@@ -81,10 +81,18 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   }
 }
 
-/** Ajoute « Se déconnecter » en bas du menu latéral, au style des autres entrées. */
+/**
+ * Ajoute « Se déconnecter » en bas du menu latéral, au style des autres entrées.
+ * Le libellé est un vrai bouton : il prend le focus au clavier, et Entrée ou Espace
+ * déclenchent un clic qui remonte jusqu'à l'entrée du menu (aller), comme à la souris.
+ */
 function avecDeconnexion(vm: Vals, deconnecter: () => void): Vals {
   const sortie = {
-    nom: vm.estEn ? "Sign out" : "Se déconnecter",
+    nom: (
+      <button type="button" className="pl-sortie">
+        {vm.estEn ? "Sign out" : "Se déconnecter"}
+      </button>
+    ),
     aller: deconnecter,
     actif: "false",
     poids: 500,

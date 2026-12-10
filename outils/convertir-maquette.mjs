@@ -204,14 +204,20 @@ const nomAuto = (t) =>
     .map((m) => m[0].toUpperCase() + m.slice(1).toLowerCase()).join("");
 
 const composants = []; // { dossier, nom, titre, noeuds }
+const fichiersSections = new Map(); // « dossier/Nom » → titre : deux sections ne doivent pas viser le même fichier
 function extraireSections(noeud) {
   if (noeud.type !== "el") return;
   const sortie = [];
   let courant = null;
   for (const n of noeud.enfants) {
     const m = n.type === "commentaire" && n.texte.match(/^[=-]{3,}\s*(.+?)\s*[=-]{3,}$/);
-    if (m) {
+    if (m && /[\p{L}\p{N}]/u.test(m[1])) { // un filet décoratif (« ====== ») n'est pas une section
       const [dossier, nom] = NOMS[m[1]] || ["ecrans", nomAuto(m[1])];
+      const cle = dossier + "/" + nom;
+      if (fichiersSections.has(cle)) {
+        throw new Error(`Deux sections produiraient le même fichier ${cle}.tsx : « ${fichiersSections.get(cle)} » et « ${m[1]} ». Renommer l'une des deux dans la maquette (ou ajuster NOMS).`);
+      }
+      fichiersSections.set(cle, m[1]);
       courant = { dossier, nom, titre: m[1], noeuds: [] };
       composants.push(courant);
       sortie.push({ type: "composant", ref: courant });
@@ -229,7 +235,9 @@ extraireSections(arbre);
 /* ------------------------------------------------------------------ *
  * 4. Génération JSX.                                                  *
  * ------------------------------------------------------------------ */
-const RESERVES = new Set("do in if for new var let try case else enum void with break catch class const super throw while yield delete export import return switch typeof default extends finally package private continue debugger function arguments interface protected implements instanceof static public".split(" "));
+// mots réservés du langage, et noms que le code généré utilise lui-même (une variable de boucle les masquerait)
+const RESERVES = new Set(("do in if for new var let try case else enum void with break catch class const super throw while yield delete export import return switch typeof default extends finally package private continue debugger function arguments interface protected implements instanceof static public" +
+  " vm liste sx cssDe Fragment React undefined").split(" "));
 const POLICES = [
   [/'Montserrat',\s*sans-serif/g, "var(--font-montserrat), sans-serif"],
   [/'IBM Plex Mono',\s*monospace/g, "var(--font-plex-mono), monospace"],
@@ -325,7 +333,17 @@ const EVENEMENTS = Object.fromEntries([
   "TouchStart", "TouchMove", "TouchEnd", "TouchCancel", "Copy", "Cut", "Paste", "Load", "Error",
   "AnimationStart", "AnimationEnd", "AnimationIteration", "TransitionEnd",
 ].map((e) => ["on" + e.toLowerCase(), "on" + e]).concat([["ondblclick", "onDoubleClick"], ["onfocusin", "onFocus"], ["onfocusout", "onBlur"]]));
-const INLINE = new Set(["span", "a", "strong", "b", "em", "i", "u", "s", "q", "mark", "abbr", "small", "code", "kbd", "time", "br", "input", "label", "select", "button", "textarea", "img", "svg", "sup", "sub"]);
+// Balises qui ne s'écoulent pas dans la ligne. Toutes les autres (span, a, del, cite, svg, tspan,
+// balises inconnues…) sont en ligne, comme dans le navigateur : les espaces autour comptent.
+const BLOCS = new Set([
+  "div", "p", "ul", "ol", "li", "dl", "dt", "dd", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "caption", "colgroup", "col",
+  "section", "article", "header", "footer", "nav", "main", "aside", "h1", "h2", "h3", "h4", "h5", "h6", "hgroup", "form", "fieldset",
+  "legend", "hr", "pre", "blockquote", "figure", "figcaption", "address", "details", "summary", "dialog", "menu", "search",
+  "option", "optgroup", "datalist", "template", "style", "script", "noscript",
+  // dans un SVG, seuls tspan et textPath s'écoulent dans une ligne de texte
+  "g", "defs", "rect", "path", "circle", "ellipse", "line", "polyline", "polygon", "text", "use", "symbol", "image", "clippath",
+  "mask", "pattern", "lineargradient", "radialgradient", "stop", "filter", "marker", "foreignobject", "title", "desc",
+]);
 /** Display écrit en dur dans le style de l'élément (null s'il est absent ou calculé). */
 function displayEcrit(el) {
   const s = (el.attrs.find((a) => a.nom === "style") || {}).valeur || "";
@@ -336,7 +354,14 @@ function displayEcrit(el) {
 function enLigneEl(el) {
   const d = displayEcrit(el);
   if (d && d !== "contents") return /^inline/.test(d);
-  return INLINE.has(el.tag.toLowerCase());
+  return !BLOCS.has(el.tag.toLowerCase());
+}
+/** white-space de l'élément : vrai s'il garde les blancs (pre…), sinon ce qu'il hérite. */
+function preDe(el, herite) {
+  const s = (el.attrs.find((a) => a.nom === "style") || {}).valeur || "";
+  const m = s.match(/(?:^|;)\s*white-space\s*:\s*([^;]+)/);
+  if (!m || m[1].includes("{{")) return !!herite;
+  return /^(pre|pre-wrap|pre-line|break-spaces)\b/.test(m[1].trim());
 }
 
 function displayDe(el) {
@@ -360,21 +385,31 @@ function bordElement(n, fin) {
   return enLigneEl(n) ? "inline" : "bloc";
 }
 
-function jsxEnfants(enfants, portee, parentEl, ind, besoins) {
+/** Nœud qui compte pour les espaces voisins (ni commentaire, ni blanc seul). */
+const significatif = (k) => k.type !== "commentaire" && !(k.type === "texte" && !k.texte.trim());
+const enLigneB = (b) => b === "inline" || b === "texte" || b === "inconnu";
+
+/**
+ * bords : pour le contenu d'un sc-if ou d'un sc-for, ce qui touche ses bords de l'extérieur
+ * ({ prec, suiv } : "inline", "texte", "bloc" ou "inconnu"). Sans bords, les bords sont ceux du
+ * parent : bord d'un bloc (le navigateur efface l'espace), ou d'une balise en ligne (voisin inconnu :
+ * on garde l'espace, le navigateur l'effacera lui-même s'il tombe en début ou fin de ligne).
+ */
+function jsxEnfants(enfants, portee, parentEl, ind, besoins, bords = null) {
   const flex = flexOuGrille(displayDe(parentEl));
-  const preWrap = /white-space\s*:\s*pre/.test((parentEl.attrs.find((a) => a.nom === "style") || {}).valeur || "");
+  const preWrap = preDe(parentEl, portee.pre);
+  const bordParent = parentEl.tag !== "#racine" && enLigneEl(parentEl) ? "inconnu" : "bloc";
+  const avant = (idx) => bordElement(enfants.slice(0, idx).reverse().find(significatif), true) ?? (bords ? bords.prec : bordParent);
+  const apres = (idx) => bordElement(enfants.slice(idx + 1).find(significatif), false) ?? (bords ? bords.suiv : bordParent);
   const items = []; // un tableau de lignes par enfant rendu
   const lignes = { push: (...l) => items.push(l) };
   enfants.forEach((n, idx) => {
     if (n.type === "commentaire") return;
     if (n.type === "texte") {
-      const prec = bordElement(enfants.slice(0, idx).reverse().find((k) => k.type !== "commentaire" && !(k.type === "texte" && !k.texte.trim())), true);
-      const suiv = bordElement(enfants.slice(idx + 1).find((k) => k.type !== "commentaire" && !(k.type === "texte" && !k.texte.trim())), false);
+      const prec = avant(idx);
+      const suiv = apres(idx);
       let t = preWrap ? n.texte : n.texte.replace(/[\t\n\r ]+/g, " ");
-      // au bord d'une balise en ligne (<span> b</span>), l'espace dépend de ce qui l'entoure : on le garde,
-      // le navigateur l'efface lui-même en début de ligne
-      const parentEnLigne = parentEl.tag !== "#racine" && !flex && enLigneEl(parentEl);
-      const enLigne = (b) => !flex && (b === "inline" || b === "texte" || (b == null && parentEnLigne));
+      const enLigne = (b) => !flex && enLigneB(b);
       if (!t.trim()) {
         if (preWrap) return;
         if (enLigne(prec) && enLigne(suiv)) lignes.push(ind + '{" "}');
@@ -390,7 +425,8 @@ function jsxEnfants(enfants, portee, parentEl, ind, besoins) {
           return flex && mele ? "<span>{" + e + "}</span>" : "{" + e + "}";
         }
         if (!p) return "";
-        return /^[^{}<>&"']*$/.test(p) && !/^ | $/.test(p) ? p : "{" + JSON.stringify(p) + "}";
+        // texte brut seulement s'il n'a ni caractère spécial ni blanc à garder (JSX replierait un retour à la ligne)
+        return /^[^{}<>&"'\n\r\t]*$/.test(p) && !/^ | $|  /.test(p) ? p : "{" + JSON.stringify(p) + "}";
       }).join("");
       if (sortie) lignes.push(ind + sortie);
       return;
@@ -400,24 +436,24 @@ function jsxEnfants(enfants, portee, parentEl, ind, besoins) {
       lignes.push(ind + "<" + n.ref.nom + " vm={vm} />");
       return;
     }
-    items.push(jsxElement(n, portee, parentEl, ind, besoins));
+    items.push(jsxElement(n, portee, parentEl, ind, besoins, { prec: avant(idx), suiv: apres(idx) }));
   });
   return items;
 }
 
 /** Contenu d'un sc-if ou d'un composant : un seul élément tel quel, sinon un fragment. */
-function bloc(enfants, portee, parentEl, ind, besoins) {
-  const items = jsxEnfants(enfants, portee, parentEl, ind + "  ", besoins);
+function bloc(enfants, portee, parentEl, ind, besoins, bords = null) {
+  const items = jsxEnfants(enfants, portee, parentEl, ind + "  ", besoins, bords);
   if (items.length === 1 && /^\s*</.test(items[0][0])) return items[0].map((l) => l.replace(/^ {2}/, ""));
   return [ind + "<>", ...items.flat(), ind + "</>"];
 }
 
-function jsxElement(el, portee, parentEl, ind, besoins) {
+function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
   const attr = (nom) => (el.attrs.find((a) => a.nom === nom) || {}).valeur;
   if (el.tag === "sc-if") {
     const v = attr("value") || "";
     const cond = entier(v) ? expr(entier(v)[1], portee) : JSON.stringify(v);
-    const corps = bloc(el.enfants, portee, parentEl, ind + "  ", besoins);
+    const corps = bloc(el.enfants, portee, parentEl, ind + "  ", besoins, bordsExt);
     return [ind + "{" + cond + " ? (", ...corps, ind + ") : null}"];
   }
   if (el.tag === "sc-for") {
@@ -425,10 +461,18 @@ function jsxElement(el, portee, parentEl, ind, besoins) {
     const as = attr("as") || "item";
     const nomVar = RESERVES.has(as) ? as + "_" : as;
     const idx = "i_" + nomVar;
-    const sous = { vars: new Map(portee.vars).set(as, nomVar), index: idx };
+    const sous = { ...portee, vars: new Map(portee.vars).set(as, nomVar), index: idx };
     besoins.aides.add("liste");
     besoins.fragment = true;
-    const corps = jsxEnfants(el.enfants, sous, parentEl, ind + "    ", besoins).flat();
+    // d'un tour à l'autre, le début du corps touche la fin du tour précédent (et inversement)
+    const ks = el.enfants.filter(significatif);
+    const debut = bordElement(ks[0], false), fin = bordElement(ks[ks.length - 1], true);
+    const ext = bordsExt || { prec: "inconnu", suiv: "inconnu" };
+    const bordsTour = {
+      prec: enLigneB(ext.prec) || enLigneB(fin) ? "inconnu" : "bloc",
+      suiv: enLigneB(ext.suiv) || enLigneB(debut) ? "inconnu" : "bloc",
+    };
+    const corps = jsxEnfants(el.enfants, sous, parentEl, ind + "    ", besoins, bordsTour).flat();
     return [
       ind + "{liste(" + liste + ").map((" + nomVar + ", " + idx + ") => (",
       ind + "  <Fragment key={" + idx + "}>",
@@ -445,7 +489,13 @@ function jsxElement(el, portee, parentEl, ind, besoins) {
   let svgPolice = null;
   for (const { nom, valeur } of el.attrs) {
     if (nom.startsWith("hint-")) continue;
-    if (nom.startsWith("style-")) { classes.push(classePseudo(nom.slice(6), valeur)); continue; }
+    if (nom.startsWith("style-")) {
+      if ((valeur || "").includes("{{")) {
+        throw new Error(`Attribut ${nom} calculé ({{ … }}) sur <${tag}> : une classe CSS ne peut pas dépendre d'une valeur. Le remplacer dans la maquette par un style en ligne calculé.`);
+      }
+      classes.push(classePseudo(nom.slice(6), valeur));
+      continue;
+    }
     if (nom === "class") { classes.unshift(valeur); continue; }
     if (nom === "style") continue;
     if (dansSvg && nom === "font-family" && !valeur.includes("{{")) { svgPolice = valeur; continue; }
@@ -468,7 +518,10 @@ function jsxElement(el, portee, parentEl, ind, besoins) {
       props.push(/["\\{}]/.test(valeur) ? cle + "={" + JSON.stringify(valeur) + "}" : cle + '="' + valeur + '"');
     }
   }
-  if (classes.length) props.unshift('className="' + classes.join(" ") + '"');
+  if (classes.length) {
+    const c = classes.join(" ");
+    props.unshift(c.includes("{{") ? "className={" + gabaritLitteral(c, portee) + "}" : 'className="' + c + '"');
+  }
   const st = attr("style");
   if (st != null || svgPolice) {
     const s = style(st || "", portee, svgPolice);
@@ -476,7 +529,7 @@ function jsxElement(el, portee, parentEl, ind, besoins) {
     props.push("style={" + s.code + "}");
   }
   const ouverture = "<" + tag + (props.length ? " " + props.join(" ") : "");
-  const sousPortee = dansSvg ? { ...portee, svg: true } : portee;
+  const sousPortee = { ...portee, svg: dansSvg, pre: preDe(el, portee.pre) };
   const enfants = jsxEnfants(el.enfants, sousPortee, el, ind + "  ", besoins).flat();
   if (!enfants.length) return [ind + ouverture + " />"];
   if (enfants.length === 1 && ind.length + ouverture.length + enfants[0].trim().length < 150 && !/^\s*</.test(enfants[0]) && !/^\s*\{(liste|.*\? \()/.test(enfants[0])) {
@@ -513,15 +566,13 @@ function trouverParents(noeud, parentEl, acc) {
 }
 const parents = trouverParents(arbre, arbre, new Map());
 
-fs.rmSync(path.join(SORTIE, "ecrans"), { recursive: true, force: true });
-fs.rmSync(path.join(SORTIE, "coquille"), { recursive: true, force: true });
-fs.mkdirSync(path.join(SORTIE, "ecrans"), { recursive: true });
-fs.mkdirSync(path.join(SORTIE, "coquille"), { recursive: true });
-fs.mkdirSync(path.join(SORTIE, "moteur"), { recursive: true });
+// Tout est préparé en mémoire ; rien n'est écrit tant qu'un contrôle peut encore arrêter la conversion.
+const aEcrire = new Map(); // chemin relatif à SORTIE → contenu
+const preparer = (relatif, contenu) => aEcrire.set(relatif, contenu);
 
-fs.writeFileSync(path.join(SORTIE, "Coquille.tsx"), fichierComposant("Coquille", arbre.enfants, arbre, ".", null));
+preparer("Coquille.tsx", fichierComposant("Coquille", arbre.enfants, arbre, ".", null));
 for (const c of composants) {
-  fs.writeFileSync(path.join(SORTIE, c.dossier, c.nom + ".tsx"), fichierComposant(c.nom, c.noeuds, parents.get(c) || arbre, c.dossier, c.titre));
+  preparer(path.join(c.dossier, c.nom + ".tsx"), fichierComposant(c.nom, c.noeuds, parents.get(c) || arbre, c.dossier, c.titre));
 }
 
 /* ------------------------------------------------------------------ *
@@ -537,7 +588,7 @@ for (const [k, cls] of pseudos) {
   const element = pseudo === "before" || pseudo === "after";
   css += `.${cls}${element ? "::" : ":"}${pseudo} { ${element ? polices(decl) : important(polices(decl))} }\n`;
 }
-fs.writeFileSync(path.join(SORTIE, "maquette.css"), css);
+preparer("maquette.css", css);
 
 /* ------------------------------------------------------------------ *
  * 6. Script : données d'un côté, logique de l'autre.                  *
@@ -579,23 +630,35 @@ const listeNoms = coupe(noms, 8).map((l) => "  " + l.join(", ") + ",").join("\n"
 
 // La maquette s'appuyait sur window.React (fourni par son moteur) : on l'importe là où il sert.
 const importReact = (code) => (/\bReact\./.test(code) ? 'import * as React from "react";\n' : "");
-fs.writeFileSync(
-  path.join(SORTIE, "moteur/donnees.js"),
+preparer(
+  "moteur/donnees.js",
   ENTETE("données et fonctions") + "/* eslint-disable */\n\n" + importReact(donnees) + (importReact(donnees) ? "\n" : "") +
     donnees + "\n\nexport {\n" + listeNoms + "\n};\n",
 );
 const corpsClasse = script.slice(classe.getStart(), classe.getEnd())
   .replace(/^class Component extends DCLogic \{/, "export class Moteur extends LogiqueBase {");
-fs.writeFileSync(
-  path.join(SORTIE, "moteur/moteur.js"),
+preparer(
+  "moteur/moteur.js",
   ENTETE("logique : état, actions, valeurs d'affichage") + "/* eslint-disable */\n\n" + importReact(corpsClasse) +
     'import { LogiqueBase } from "./base";\nimport {\n' + listeNoms + '\n} from "./donnees";\n\n' +
     corpsClasse + "\n",
 );
 const reglages = Object.fromEntries(Object.entries(dataProps).filter(([k]) => !k.startsWith("$")).map(([k, v]) => [k, v.default]));
-fs.writeFileSync(
-  path.join(SORTIE, "moteur/reglages.json"),
+preparer(
+  "moteur/reglages.json",
   JSON.stringify({ maquette: NOM_MAQUETTE, apercu: dataProps.$preview || null, reglages }, null, 2) + "\n",
 );
 
+/* ------------------------------------------------------------------ *
+ * 7. Écriture, seulement si tout a réussi.                            *
+ * ------------------------------------------------------------------ */
+fs.rmSync(path.join(SORTIE, "ecrans"), { recursive: true, force: true });
+fs.rmSync(path.join(SORTIE, "coquille"), { recursive: true, force: true });
+for (const [relatif, contenu] of aEcrire) {
+  fs.mkdirSync(path.dirname(path.join(SORTIE, relatif)), { recursive: true });
+  fs.writeFileSync(path.join(SORTIE, relatif), contenu);
+}
+if (entitesInconnues.size) {
+  console.warn(`Attention : entité(s) HTML inconnue(s), laissée(s) telle(s) quelle(s) : ${[...entitesInconnues].join(" ")}. Les ajouter à ENTITES.`);
+}
 console.log(`Maquette « ${NOM_MAQUETTE} » convertie : ${composants.length + 1} composants, ${pseudos.size} classes de survol, ${noms.length} données.`);

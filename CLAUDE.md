@@ -67,10 +67,14 @@ Un script la convertit en composants React :
 - `/connexion` ouvre une session, puis envoie vers `/app`. Sans session, `/app` renvoie
   vers `/connexion`. Les deux pages sont en `noindex`.
 - Comptes gérés par `outils/compte.mjs` :
-  - `node outils/compte.mjs <identifiant>` : crée le compte ou change son mot de passe. Le
-    script tire toujours un mot de passe au hasard (16 caractères) et l'écrit dans
-    `acces.local.txt`. Il refuse un mot de passe passé dans la commande : il resterait dans
-    l'historique du terminal ;
+  - `node outils/compte.mjs <nom>` : crée un compte. L'identifiant reçoit un suffixe tiré au
+    hasard (`<nom>-xxxxxxxx`) : sans lui, un identifiant au nom d'un client se retrouverait en
+    quelques secondes à partir de son empreinte publiée. Ne jamais mettre le nom d'un client
+    dans `<nom>` pour autant ;
+  - `node outils/compte.mjs <identifiant>` (identifiant existant, complet) : nouveau mot de passe ;
+  - le mot de passe est toujours tiré au hasard (16 caractères) et écrit dans `acces.local.txt`.
+    Le script refuse un mot de passe passé dans la commande : il resterait dans l'historique du
+    terminal. Identifiants admis : lettres minuscules, chiffres, `.`, `-`, `_` (2 à 64) ;
   - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
   - `node outils/compte.mjs --liste` : nombre de comptes.
 - Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,

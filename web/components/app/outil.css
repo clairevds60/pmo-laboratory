@@ -11,6 +11,16 @@
   box-sizing: revert;
 }
 
+/* « Se déconnecter » (ajouté par OutilPmoLab.tsx) : un bouton qui prend l'allure de l'entrée du menu. */
+.pl-sortie {
+  all: unset;
+  cursor: pointer;
+}
+.pl-sortie:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 4px;
+}
+
 /* Thème clair : la page entière passe en blanc, y compris au-delà des bords quand on fait défiler. */
 html:has(body[data-clair="1"]) {
   background: #ffffff;
