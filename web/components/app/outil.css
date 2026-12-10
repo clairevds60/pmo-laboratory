@@ -25,3 +25,78 @@
 html:has(body[data-clair="1"]) {
   background: #ffffff;
 }
+
+/* ----- Téléphone -----
+   La maquette prévoit l'écran étroit (menu en bandeau), mais quelques blocs gardent une largeur fixe et
+   font glisser toute la page sur le côté. Les styles de la maquette sont écrits dans l'attribut « style » :
+   on les repère par leur valeur, d'où les « !important ». Si la maquette change une de ces valeurs, la
+   règle ne s'applique plus, sans rien casser. */
+@media (max-width: 760px) {
+  /* Traits décoratifs (le petit reflet blanc dépasse quand le trait n'a plus de place). */
+  .pl-outil [style*="flex: 1 1 0%"][style*="height: 2px"] {
+    overflow: hidden;
+  }
+
+  /* Grands panneaux côte à côte (Stratégie, Risques) : un par ligne, à la largeur de l'écran. */
+  .pl-outil [style*="minmax(430px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Titres et légendes d'une seule ligne : ils passent à la ligne. */
+  .pl-outil span[style*="letter-spacing: 1.5px"][style*="nowrap"],
+  .pl-outil [style*="flex-wrap: wrap"] > [style*="nowrap"][style*="font-size: 11.5px"] {
+    white-space: normal !important;
+  }
+  .pl-outil [style*="gap: 14px"][style*="align-items: center"] > span[style*="font-size: 10.5px"][style*="flex: 0 0 auto"] {
+    flex: 0 1 auto !important;
+  }
+
+  /* Registre des décisions : les compteurs passent à la ligne ; chaque décision s'empile
+     (le titre sur toute la largeur, puis ses quatre informations deux par deux). */
+  .pl-outil [style*="flex-wrap: wrap"] > [style*="display: flex"][style*="gap: 24px"][style*="flex: 0 0 auto"] {
+    flex: 1 1 100% !important;
+    flex-wrap: wrap;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px 16px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"][style*="text-transform: uppercase"] {
+    display: none !important;
+  }
+
+  /* Reste à faire (Charge & temps) : le nom du projet au-dessus, ses quatre chiffres dessous. */
+  .pl-outil [style*="minmax(0px, 1fr) 78px 88px 84px 112px"] {
+    grid-template-columns: 1fr 1fr 1fr 1.4fr !important;
+    gap: 8px 10px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 78px 88px 84px 112px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] > :first-child [style*="text-overflow: ellipsis"] {
+    white-space: normal !important;
+  }
+
+  /* Seuils d'alerte (Stratégie) et criticité (Risques) : le texte au-dessus, les valeurs dessous. */
+  .pl-outil [style*="minmax(0px, 1fr) 96px 148px 44px"] {
+    grid-template-columns: 96px minmax(0, 1fr) 44px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 30px 24px 30px 76px"] {
+    grid-template-columns: 30px 24px 30px minmax(0, 1fr) !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 96px 148px 44px"] > :first-child,
+  .pl-outil [style*="minmax(0px, 1fr) 30px 24px 30px 76px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="26px repeat(5, 52px)"] {
+    grid-template-columns: 20px repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  /* Budget CAPEX / OPEX (Stratégie) : la légende passe sous la barre. */
+  .pl-outil [style*="gap: 14px"][style*="padding: 9px 0px 0px"] {
+    flex-wrap: wrap;
+  }
+}

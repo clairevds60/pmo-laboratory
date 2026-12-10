@@ -225,7 +225,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   <div style={{ fontSize: "17px", fontWeight: "800", marginBottom: "6px" }}>{vm.L.n79}</div>
                   <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)" }}>{vm.resumeComite}</div>
                 </div>
-                <span className="pl-ho" style={{ padding: "11px 18px", border: "1px solid #10B981", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                <span className="pl-ho" onClick={vm.ouvrirExport} style={{ padding: "11px 18px", border: "1px solid #10B981", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.L.n80}
                 </span>
               </div>

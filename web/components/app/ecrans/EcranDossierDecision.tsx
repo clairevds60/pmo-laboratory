@@ -304,9 +304,11 @@ export default function EcranDossierDecision({ vm }: { vm: Vals }) {
             ) : null}
           </div>
           <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
-            <span onClick={vm.P?.ouvrirFiche} style={{ padding: "11px 17px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
-              {vm.P?.ficheNom}
-            </span>
+            {vm.P?.aFiche ? (
+              <span onClick={vm.P?.ouvrirFiche} style={{ padding: "11px 17px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
+                {vm.P?.ficheNom}
+              </span>
+            ) : null}
             {liste(vm.P?.nav).map((nv, i_nv) => (
               <Fragment key={i_nv}>
                 <span onClick={nv.aller} style={{ padding: "11px 17px", border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", fontSize: "12.5px", fontWeight: "600", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
