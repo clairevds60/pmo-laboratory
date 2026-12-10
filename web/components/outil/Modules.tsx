@@ -104,9 +104,9 @@ const ARBITRAGE: {
   haut: boolean;
 }[] = [
   { nom: "Bascule SAP", valeur: "9", risque: "8", cout: "7", score: "7,4", haut: true },
-  { nom: "Data centre", valeur: "8", risque: "6", cout: "8", score: "6,1", haut: true },
+  { nom: "Data centre", valeur: "8", risque: "6", cout: "8", score: "6,0", haut: true },
   { nom: "Refonte SIRH", valeur: "7", risque: "5", cout: "6", score: "5,8", haut: true },
-  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "3", score: "5,1", haut: false },
+  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "3", score: "5,0", haut: false },
 ];
 
 /* ---------------- 04 risques ---------------- */

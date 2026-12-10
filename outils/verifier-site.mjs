@@ -43,7 +43,8 @@ for (const [page, source] of html) {
   // le code embarqué par Next n'est pas du contenu
   const corps = source.replace(/<script\b[\s\S]*?<\/script>/g, "");
 
-  for (const [, lien] of corps.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
+  for (const [, href] of corps.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)) {
+    const lien = href.startsWith(SITE + "/") ? href.slice(SITE.length) : href;
     if (!/^[/#]/.test(lien)) continue; // autre site, mailto…
     const [adresse, ancre] = lien.replace(/&amp;/g, "&").split("#");
     const cible = adresse ? destination(adresse.split("?")[0]) : page;
@@ -53,6 +54,15 @@ for (const [page, source] of html) {
 
   for (const [image] of corps.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt="/.test(image)) erreurs.push(`${page} : image sans texte de remplacement, ${image.slice(0, 90)}`);
+  }
+
+  // feuilles de style, scripts et image de partage que la page appelle
+  const appeles = [
+    ...source.matchAll(/(?:src|href)="(\/_next\/[^"?]+)/g),
+    ...source.matchAll(/content="https:\/\/pmo-laboratory\.com(\/[^"?]+\.(?:jpe?g|png))/g),
+  ];
+  for (const f of new Set(appeles.map((m) => m[1]))) {
+    if (!destination(f)) erreurs.push(`${page} : fichier appelé mais absent, ${f}`);
   }
 
   if (corps.includes("à compléter")) avertissements.push(`${page} : il reste une mention « à compléter »`);
@@ -73,6 +83,10 @@ for (const [page, source] of html) {
 for (const page of ["connexion.html", "app.html"]) {
   if (!/<meta name="robots" content="noindex/.test(html.get(page) ?? "")) erreurs.push(`${page} : doit rester en noindex`);
 }
+
+const robots = estFichier("robots.txt") ? fs.readFileSync(path.join(SORTIE, "robots.txt"), "utf8") : "";
+if (!robots) erreurs.push("robots.txt absent");
+if (/^Disallow:\s*\/\s*$/im.test(robots)) erreurs.push("robots.txt : « Disallow: / » fermerait tout le site aux moteurs de recherche");
 
 const plan = fs.existsSync(path.join(SORTIE, "sitemap.xml")) ? fs.readFileSync(path.join(SORTIE, "sitemap.xml"), "utf8") : "";
 if (!plan) erreurs.push("sitemap.xml absent");

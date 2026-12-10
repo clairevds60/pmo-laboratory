@@ -60,7 +60,7 @@ const FORMULES: Formule[] = [
     features: [
       "Tout Équipe, plus :",
       "SSO et annuaire d'entreprise",
-      "Hébergement France dédié",
+      "Hébergement à convenir ensemble",
       "Consolidation multi-portefeuilles",
       "Reprise de vos référentiels",
       "Formation des équipes incluse",

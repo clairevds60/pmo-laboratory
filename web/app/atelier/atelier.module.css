@@ -209,12 +209,20 @@
   max-width: 700px;
 }
 
+/* Une grille, pas une ligne libre : la place des logos est réservée avant leur chargement,
+   sinon la page bouge et le lien « Demander une démo » arrive à côté. */
 .logoRow {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   align-items: center;
   padding-bottom: 10px;
+}
+
+@media (max-width: 760px) {
+  .logoRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .logoPlate {
@@ -229,7 +237,7 @@
 
 .logoImg {
   max-height: 30px;
-  max-width: 112px;
+  max-width: min(112px, 100%);
   width: auto;
   height: auto;
   display: block;

@@ -20,7 +20,7 @@ export default function ConnexionPage() {
         <div className={styles.content}>
           <div className={styles.eyebrow}>Espace client</div>
           <h1 className={styles.title}>Connexion à l&apos;outil</h1>
-          <p className={styles.lead}>Votre portefeuille, vos arbitrages et vos comités, là où vous les avez laissés.</p>
+          <p className={styles.lead}>Votre portefeuille, vos arbitrages et vos comités, au même endroit.</p>
           <FormulaireConnexion />
           <div className={styles.aide}>
             <span>

@@ -119,7 +119,7 @@ export default function MockApp() {
     .map((p, i) => ({
       ...p,
       rang: "0" + (i + 1),
-      score: (Math.round(p.n * 10 + 1e-9) / 10).toFixed(1).replace(".", ","),
+      score: p.n.toFixed(1).replace(".", ","),
       scoreColor: i === 0 ? CYAN : "rgba(255,255,255,0.86)",
       scoreOmbre: i === 0 ? "0 0 16px rgba(0,217,255,0.85)" : "none",
       decision: i < 2 ? "Financé" : i < 4 ? "Conditionné" : "Reporté",

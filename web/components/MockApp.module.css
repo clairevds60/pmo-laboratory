@@ -441,7 +441,7 @@
 
 /* ---------- Téléphone : sans la colonne de gauche, une fiche par projet ---------- */
 
-@media (max-width: 760px) {
+@media (max-width: 840px) {
   .body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -525,5 +525,16 @@
     padding: 0;
     white-space: normal;
     text-align: left;
+  }
+}
+
+/* Petit téléphone : les trois onglets tiennent sur une ligne. */
+@media (max-width: 374px) {
+  .tabs {
+    gap: 0 14px;
+  }
+  .tab {
+    font-size: 11px;
+    letter-spacing: 0.4px;
   }
 }
