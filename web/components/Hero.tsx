@@ -53,7 +53,7 @@ export default function Hero() {
                 </a>
               </div>
               <div className={styles.priceNote}>
-                À partir de <strong>39 € HT / mois</strong> · essai de 14 jours · hébergé en France
+                À partir de <strong>39 € HT / mois</strong> · essai de 14 jours · sans engagement
               </div>
             </div>
           </div>

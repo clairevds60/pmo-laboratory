@@ -8,13 +8,13 @@ import styles from "./tarifs.module.css";
 export const metadata: Metadata = {
   title: "Tarifs — PMO Laboratory | Outil PPM à partir de 39 € HT / mois",
   description:
-    "Les tarifs de l'outil PPM PMO Laboratory : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement, hébergé en France.",
+    "Les tarifs de l'outil PPM PMO Laboratory : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement.",
 };
 
 const FAQ: { q: string; r: string }[] = [
   {
-    q: "Nos données sortent-elles de France ?",
-    r: "Non. Hébergement en France, sauvegardes en France, aucun sous-traitant hors UE. Le registre de traitement est fourni sur demande.",
+    q: "Où vont nos données ?",
+    r: "La démonstration ne contient que des données fictives. Avant d'y mettre vos projets, vous recevez par écrit le nom de l'hébergeur, le pays et la liste des sous-traitants.",
   },
   {
     q: "On part de six fichiers Excel. Ça se reprend ?",
@@ -119,7 +119,7 @@ export default function TarifsPage() {
             Demander une démo
           </a>
           <div className={styles.ctaFine}>
-            Sans engagement · résiliation en un clic · hébergé en France
+            Sans engagement · résiliation à tout moment
           </div>
         </div>
       </div>
