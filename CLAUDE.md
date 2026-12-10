@@ -1,0 +1,104 @@
+# PMO Laboratory : consignes du projet
+
+Ces consignes complètent celles de Claire (répondre en français, simplement, être proactif).
+
+## Ce que contient le dépôt
+- Le site **pmo-laboratory.com** : Next.js en export statique, dans `web/`.
+  Pages : accueil, `/outil` (présentation), `/tarifs`, `/ressources`, `/atelier`.
+- L'outil PPM **PMO Lab**, accessible après connexion : `/connexion` puis `/app`.
+- Publication : à chaque envoi sur `main` (ou lancement manuel sur GitHub), GitHub Actions
+  (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (Node 22)
+  et publie le dossier `web/out` sur GitHub Pages. Le domaine vient de `web/public/CNAME`.
+- `outils/` : deux scripts (conversion de la maquette, gestion des comptes), voir plus bas.
+- `LICENSE.md` : tous droits réservés, aucune licence libre. Ne pas la remplacer.
+
+## Dépôt public : rien de secret
+Le dépôt GitHub est **PUBLIC**. Jamais de mot de passe, de clé, de jeton, de donnée client
+ni de document confidentiel : ni dans le code, ni dans un message de commit, ni dans une
+pull request. Dans le doute, ne pas l'ajouter et demander à Claire.
+Les données affichées dans l'outil sont fictives (démonstration).
+
+## Règles de travail
+- Toute modification passe par une **branche + pull request**. Jamais directement sur `main`.
+- Envoyer sur `main` (donc aussi fusionner une pull request) = **publier en production**.
+  Demander à Claire avant.
+- Le dépôt n'a pas de suite de tests, et GitHub Actions ne contrôle rien sur une pull
+  request : il ne fait que construire et publier après un envoi sur `main`. Avant de
+  proposer une pull request : `npm run build` dans `web/`, puis vérifier le changement dans
+  l'aperçu local. Ne pas relancer toute une suite de contrôles « pour voir ».
+- Écrire tout en français (voir « Langue » en bas).
+
+## Lancer en local
+- Aperçu **« site »** de `.claude/launch.json` (port 3000), ou `npm --prefix web run dev`.
+- Première fois sur un poste : `npm --prefix web ci`.
+- Pour voir l'outil, se connecter sur `/connexion` avec un compte (voir « Connexion »).
+- `web/out`, `web/.next` et `web/node_modules` sont ignorés par git.
+
+## L'outil PMO Lab : écrans générés
+Les écrans viennent de la maquette Claude Design « PMO Lab App » (artefact claude.ai
+https://claude.ai/code/artifact/504a1c84-eaa5-427c-b9b9-bfb16934f769, version actuelle : **v7**).
+Un script la convertit en composants React :
+
+    node outils/convertir-maquette.mjs "<chemin>/PMO Lab App vN.dc.html"
+
+- Fichiers **GÉNÉRÉS** (commentaire en tête) dans `web/components/app/` : `Coquille.tsx`,
+  `coquille/`, `ecrans/`, `moteur/donnees.js`, `moteur/moteur.js`, `moteur/reglages.json`,
+  `maquette.css`. **Ne pas les retoucher à la main** : la prochaine conversion effacerait
+  la retouche. Pour changer un écran : faire évoluer la maquette, la récupérer, relancer.
+- Fichiers **écrits à la main**, que la conversion ne touche pas : `OutilPmoLab.tsx`,
+  `outils.ts`, `outil.css`, `moteur/base.js` (et, côté site, `web/app/app/`,
+  `web/app/connexion/`, `web/components/connexion/`).
+- `outil.css` recrée l'environnement du moteur d'origine : le site impose `box-sizing:
+  border-box` partout, la maquette suppose le réglage du navigateur.
+- Si le calcul d'un écran échoue, `OutilPmoLab` garde le dernier affichage ; si rien n'a pu
+  s'afficher, `web/app/app/error.tsx` montre un message.
+- Récupérer la maquette : avec l'outil `claude-artifacts`, `list_files` puis `read_file`
+  (avec `paths`) sur le lien ci-dessus. Toujours repartir de l'artefact : une copie locale
+  du même nom peut être plus ancienne. Enregistrer le fichier `.dc.html` où l'on veut
+  (inutile de l'ajouter au dépôt), sous son nom d'origine : l'en-tête des fichiers générés
+  le reprend.
+- La conversion s'arrête avec un message clair sur ce qu'elle ne sait pas traiter (par
+  exemple une donnée du script réaffectée par la logique).
+- Les polices (Montserrat, IBM Plex Mono) passent par les variables `next/font` du site
+  (`--font-montserrat`, `--font-plex-mono`, définies dans `web/app/layout.tsx`).
+- Après une conversion : `npm run build` dans `web/`, puis regarder `/app`.
+
+## Connexion
+- `/connexion` ouvre une session, puis envoie vers `/app`. Sans session, `/app` renvoie
+  vers `/connexion`. Les deux pages sont en `noindex`.
+- Comptes gérés par `outils/compte.mjs` :
+  - `node outils/compte.mjs <identifiant>` : crée le compte ou change son mot de passe. Le
+    script tire toujours un mot de passe au hasard (16 caractères) et l'écrit dans
+    `acces.local.txt`. Il refuse un mot de passe passé dans la commande : il resterait dans
+    l'historique du terminal ;
+  - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
+  - `node outils/compte.mjs --liste` : nombre de comptes.
+- Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,
+  tenu par le script : ne pas le modifier à la main. Ce fichier, lui, est publié.
+- Les identifiants et mots de passe **en clair** vivent UNIQUEMENT dans `acces.local.txt`, à la
+  racine. Il est ignoré par git : ne jamais le commiter, ne jamais l'afficher ni en recopier
+  le contenu (réponse, commit, pull request).
+- Un changement de comptes ne prend effet en ligne qu'après publication (voir règles de travail).
+- **Limite à rappeler** : la vérification se fait dans le navigateur (le site est statique, il
+  n'y a pas de serveur). C'est une **porte d'entrée, pas une protection de données** : le code
+  de l'outil reste téléchargeable. Passer à une authentification côté serveur **avant** toute
+  vraie donnée client.
+
+## Indexation (à vérifier au lancement)
+- `index.html` (racine) est l'ancienne page « Site en préparation ». Elle n'est **plus
+  publiée** : `deploy.yml` ne publie que `web/out`. Elle reste dans le dépôt sans effet sur le
+  site en ligne. Elle porte un `noindex,nofollow` volontaire, avec un avertissement en
+  commentaire : retirer la balise quand le vrai site remplace la page, sinon il ne serait
+  jamais indexé.
+- Le site Next (`web/app/layout.tsx`) n'a **pas** de noindex général : seules `/connexion` et
+  `/app` en ont un. Il n'y a ni `robots.txt` ni plan de site (sitemap) dans le dépôt.
+- Au lancement : ouvrir le code source de la page d'accueil en ligne et chercher « robots »,
+  puis regarder Search Console (message « exclue par une balise noindex »).
+- L'ancien site a déménagé vers clairevandesype.com ; ses pages en 404 se désindexent d'elles-mêmes,
+  c'est voulu. Ne pas utiliser l'outil de suppression de Search Console sur ce domaine : il
+  le masquerait six mois, le nouveau site avec lui.
+
+## Langue
+Tout en français, comme le reste du dépôt : commentaires, noms de fichiers et de composants
+(`Coquille`, `EcranBudget`…), textes de l'interface, messages de commit, descriptions de
+pull request. Expliquer simplement, sans jargon inutile.
