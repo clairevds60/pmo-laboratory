@@ -1,0 +1,135 @@
+/* Généré par outils/convertir-maquette.mjs depuis la maquette « PMO Lab App v7 » — styles.
+   Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md). */
+
+a { color:#00D9FF; text-decoration:none; } a:hover { color:#FFFFFF; }
+@keyframes app-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes app-pulse { 0%,100% { opacity:0.45; } 50% { opacity:0.9; } }
+input[type="range"] { accent-color:#00D9FF; }
+
+body[data-clair="1"] { background:#FFFFFF; }
+body[data-clair="1"] [style*="background: rgb(12, 6, 24)"] { background-color:#FFFFFF !important; }
+body[data-clair="1"] [style*="background: rgb(10, 4, 22)"] { background-color:#F4F4F8 !important; }
+body[data-clair="1"] [style*="background: rgb(16, 10, 32)"] { background-color:#FBFBFD !important; }
+body[data-clair="1"] [style*="background: rgb(13, 7, 25)"] { background-color:#F0F0F5 !important; }
+body[data-clair="1"] [style*="background: rgb(26, 18, 48)"] { background-color:#E3E3EA !important; }
+body[data-clair="1"] [style*="background: rgb(22, 16, 42)"] { background-color:#F0F0F6 !important; }
+body[data-clair="1"] [style*="color: rgb(255, 255, 255)"] { color:#15131C !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.3)"] { color:rgba(20, 18, 27, 0.32) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.35)"] { color:rgba(20, 18, 27, 0.36) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.4)"] { color:rgba(20, 18, 27, 0.40) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.42)"] { color:rgba(20, 18, 27, 0.42) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.45)"] { color:rgba(20, 18, 27, 0.45) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.48)"] { color:rgba(20, 18, 27, 0.47) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.5)"] { color:rgba(20, 18, 27, 0.49) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.55)"] { color:rgba(20, 18, 27, 0.53) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.6)"] { color:rgba(20, 18, 27, 0.58) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.62)"] { color:rgba(20, 18, 27, 0.59) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.65)"] { color:rgba(20, 18, 27, 0.62) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.66)"] { color:rgba(20, 18, 27, 0.63) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.68)"] { color:rgba(20, 18, 27, 0.64) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.7)"] { color:rgba(20, 18, 27, 0.66) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.72)"] { color:rgba(20, 18, 27, 0.68) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.74)"] { color:rgba(20, 18, 27, 0.70) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.75)"] { color:rgba(20, 18, 27, 0.71) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.76)"] { color:rgba(20, 18, 27, 0.71) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.78)"] { color:rgba(20, 18, 27, 0.73) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.8)"] { color:rgba(20, 18, 27, 0.75) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.82)"] { color:rgba(20, 18, 27, 0.77) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.84)"] { color:rgba(20, 18, 27, 0.78) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.86)"] { color:rgba(20, 18, 27, 0.80) !important; }
+body[data-clair="1"] [style*="color: rgba(255, 255, 255, 0.9)"] { color:rgba(20, 18, 27, 0.83) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.04)"] { border-color:rgba(20, 18, 27, 0.090) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.05)"] { border-color:rgba(20, 18, 27, 0.105) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.06)"] { border-color:rgba(20, 18, 27, 0.120) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.07)"] { border-color:rgba(20, 18, 27, 0.135) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.08)"] { border-color:rgba(20, 18, 27, 0.150) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.09)"] { border-color:rgba(20, 18, 27, 0.165) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.1)"] { border-color:rgba(20, 18, 27, 0.180) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.12)"] { border-color:rgba(20, 18, 27, 0.210) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.14)"] { border-color:rgba(20, 18, 27, 0.240) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.16)"] { border-color:rgba(20, 18, 27, 0.270) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.18)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.2)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.22)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.24)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.25)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="solid rgba(255, 255, 255, 0.28)"] { border-color:rgba(20, 18, 27, 0.300) !important; }
+body[data-clair="1"] [style*="background: rgba(255, 255, 255, 0.09)"] { background-color:rgba(20, 18, 27, 0.10) !important; }
+body[data-clair="1"] [style*="background: rgba(255, 255, 255, 0.04)"] { background-color:rgba(20, 18, 27, 0.04) !important; }
+body[data-clair="1"] [style*="background: rgba(255, 255, 255, 0.03)"] { background-color:rgba(20, 18, 27, 0.035) !important; }
+body[data-clair="1"] [style*="background: rgba(255, 255, 255, 0.06)"] { background-color:rgba(20, 18, 27, 0.06) !important; }
+body[data-clair="1"] [style*="background: rgba(255, 255, 255, 0.05)"] { background-color:rgba(20, 18, 27, 0.05) !important; }
+body[data-clair="1"] [style*="color: rgb(0, 217, 255)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.5)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.55)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.6)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.7)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.75)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.8)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="color: rgba(0, 217, 255, 0.85)"] { color:#067A96 !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.24)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.28)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.35)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.42)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.45)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgba(0, 217, 255, 0.5)"] { border-color:rgba(6, 122, 150, 0.45) !important; }
+body[data-clair="1"] [style*="solid rgb(0, 217, 255)"] { border-color:#067A96 !important; }
+body[data-clair="1"] [style*="box-shadow: rgb(0, 217, 255)"] { box-shadow:none !important; }
+body[data-clair="1"] [style*="text-shadow"] { text-shadow:none !important; }
+body[data-clair="1"] [style*="rgba(10, 4, 22, 0.6)"], body[data-clair="1"] [style*="rgba(16, 10, 32, 0.4)"] { background-image:none !important; background-color:#F7F7FB !important; }
+body[data-clair="1"] [style*="background: rgba(10, 4, 22, 0.7)"] { background-color:#F7F7FB !important; }
+body[data-clair="1"] [style*="background: rgba(6, 3, 14, 0.72)"], body[data-clair="1"] [style*="background: rgba(6, 3, 14, 0.6)"] { background-color:rgba(30, 28, 40, 0.42) !important; }
+body[data-clair="1"] [style*="background: rgba(8, 4, 18, 0.95)"] { background-color:rgba(255, 255, 255, 0.97) !important; }
+body[data-clair="1"] [style*="background: rgba(16, 10, 32, 0.72)"] { background-color:rgba(255, 255, 255, 0.86) !important; }
+@keyframes visite-prog { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes recu-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes tiroir-in { from { opacity:0; transform:translateX(26px); } to { opacity:1; transform:none; } }
+@keyframes barre-in { from { opacity:0; transform:translateY(100%); } to { opacity:1; transform:none; } }
+
+/* Survols, focus et filets (attributs style-hover / style-focus / style-after de la maquette) */
+.pl-h0:hover { color:#FFFFFF !important; background:rgba(255,255,255,0.04) !important }
+.pl-h1:hover { color:#FFFFFF !important }
+.pl-h2:hover { border-color:rgba(0,217,255,0.5) !important; color:#FFFFFF !important }
+.pl-h3:hover { background:rgba(255,255,255,0.07) !important }
+.pl-h4:hover { border-color:rgba(0,217,255,0.5) !important }
+.pl-h5:hover { border-color:rgba(0,217,255,0.6) !important }
+.pl-h6:hover { background:rgba(255,255,255,0.08) !important }
+.pl-h7:hover { background:rgba(0,217,255,0.2) !important }
+.pl-h8:hover { background:rgba(0,217,255,0.14) !important }
+.pl-h9:hover { background:rgba(255,255,255,0.045) !important }
+.pl-ha:hover { background:rgba(0,217,255,0.08) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-hb:hover { background:rgba(255,255,255,0.06) !important }
+.pl-hc:hover { border-color:#00D9FF !important; color:#FFFFFF !important }
+.pl-hd:hover { background:rgba(0,217,255,0.22) !important }
+.pl-he:hover { background:#16102A !important; border-color:rgba(0,217,255,0.4) !important }
+.pl-af::after { content:''; position:absolute; top:0; right:0; width:12px; height:12px; border-top:1px solid rgba(0,217,255,0.55); border-right:1px solid rgba(0,217,255,0.55); }
+.pl-hg:hover { background:rgba(255,255,255,0.04) !important; box-shadow:inset 3px 0 0 rgba(0,217,255,0.7) !important }
+.pl-hh:hover { border-color:#EF4444 !important }
+.pl-fi:focus { border-color:#00D9FF !important; box-shadow:0 0 0 3px rgba(0,217,255,0.16) !important }
+.pl-hj:hover { background:rgba(0,217,255,0.07) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-hk:hover { border-color:#F59E0B !important; background:rgba(245,158,11,0.12) !important }
+.pl-hl:hover { border-color:#00D9FF !important }
+.pl-hm:hover { background:rgba(0,217,255,0.18) !important }
+.pl-fn:focus { border-color:#00D9FF !important; box-shadow:0 0 0 2px rgba(0,217,255,0.2) !important }
+.pl-ho:hover { background:rgba(16,185,129,0.16) !important }
+.pl-hp:hover { border-color:#00D9FF !important; background:#16102A !important }
+.pl-hq:hover { background:rgba(0,217,255,0.10) !important }
+.pl-hr:hover { border-color:rgba(0,217,255,0.45) !important }
+.pl-hs:hover { border-color:rgba(0,217,255,0.7) !important }
+.pl-ht:hover { border-color:rgba(255,255,255,0.4) !important }
+.pl-hu:hover { background:rgba(0,217,255,0.09) !important }
+.pl-hv:hover { background:rgba(0,217,255,0.04) !important }
+.pl-hw:hover { opacity:1 !important }
+.pl-hx:hover { border-color:#00D9FF !important; color:#00D9FF !important }
+.pl-hy:hover { background:rgba(239,68,68,0.1) !important }
+.pl-hz:hover { border-color:#EF4444 !important; background:rgba(239,68,68,0.12) !important }
+.pl-h10:hover { background:rgba(0,217,255,0.12) !important }
+.pl-h11:hover { background:rgba(0,217,255,0.05) !important }
+.pl-h12:hover { color:#00D9FF !important }
+.pl-h13:hover { color:#EF4444 !important }
+.pl-h14:hover { border-color:rgba(255,255,255,0.5) !important; color:#FFFFFF !important }
+.pl-h15:hover { background:rgba(255,255,255,0.05) !important }
+.pl-h16:hover { border-color:rgba(0,217,255,0.45) !important; background:#16102A !important }
+.pl-h17:hover { background:rgba(0,217,255,0.06) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-a18::after { content:''; position:absolute; top:0; right:0; width:14px; height:14px; border-top:1px solid #00D9FF; border-right:1px solid #00D9FF; }
+.pl-h19:hover { background:rgba(0,217,255,0.16) !important }

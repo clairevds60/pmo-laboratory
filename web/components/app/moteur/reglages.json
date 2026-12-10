@@ -1,0 +1,12 @@
+{
+  "maquette": "PMO Lab App v7",
+  "apercu": {
+    "width": 1280,
+    "height": 860
+  },
+  "reglages": {
+    "visiteAuto": true,
+    "rythme": 5200,
+    "chapitreInitial": 1
+  }
+}

@@ -1,0 +1,17 @@
+/* Écrit à la main (la conversion ne touche pas ce fichier).
+   L'environnement de l'outil : ce que le moteur de la maquette offrait, et que le site change. */
+
+/* Le site impose « box-sizing: border-box » partout (app/globals.css). La maquette, elle, suppose le
+   réglage du navigateur : elle écrit border-box là où elle le veut. On rend donc la main au navigateur,
+   sans quoi les boîtes de taille fixe avec bordure rétrécissent (reçu, drapeaux, pastilles…). */
+.pl-outil,
+.pl-outil *,
+.pl-outil *::before,
+.pl-outil *::after {
+  box-sizing: revert;
+}
+
+/* Thème clair : la page entière passe en blanc, y compris au-delà des bords quand on fait défiler. */
+html:has(body[data-clair="1"]) {
+  background: #ffffff;
+}
