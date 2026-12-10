@@ -375,10 +375,10 @@ export default function Contenu({ vm }: { vm: Vals }) {
                     {vm.detailFichier}
                   </div>
                   <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                    <span style={{ padding: "12px 20px", background: "#10B981", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                    <span onClick={vm.telechargerExport} style={{ padding: "12px 20px", background: "#10B981", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                       {vm.L.n270}
                     </span>
-                    <span style={{ padding: "12px 20px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                    <span onClick={vm.envoyerExport} style={{ padding: "12px 20px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                       {vm.L.n271}
                     </span>
                   </div>

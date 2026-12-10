@@ -18,7 +18,7 @@ export default function EcranComex({ vm }: { vm: Vals }) {
                     {vm.L.n82}
                   </div>
                   <h1 style={{ margin: "0", fontSize: "clamp(24px,3.4vw,36px)", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.3px" }}>
-                    {vm.L.n83}
+                    {vm.comexTitre}
                   </h1>
                 </div>
                 <span className="pl-h8" onClick={vm.ouvrirExport} style={{ padding: "10px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>

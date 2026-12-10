@@ -19,7 +19,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
           ) : null}
           <div style={{ display: "flex", flexDirection: "column", gap: "7px", maxWidth: "740px" }}>
             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "#00D9FF" }}>
-              Cycle de septembre 2026 · séance du 24/09
+              Cycle de septembre 2026 · séance du 18/09
             </div>
             <div style={{ fontSize: "22px", fontWeight: "800", letterSpacing: "-0.02em" }}>Le mois est le parcours</div>
             {vm.explications ? (
@@ -223,7 +223,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", flexWrap: "wrap", alignItems: "flex-end" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", maxWidth: "660px" }}>
-                  <div style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-0.02em" }}>Séance du 24 septembre</div>
+                  <div style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-0.02em" }}>Séance du 18 septembre</div>
                   {vm.explications ? (
                     <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.66)", textWrap: "pretty" }}>
                       Un dossier à la fois, un temps alloué, une décision par dossier. Rien ne sort de la séance sans un verbe, un porteur et une date.

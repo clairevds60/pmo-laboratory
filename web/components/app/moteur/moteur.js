@@ -6,25 +6,25 @@ import * as React from "react";
 import { LogiqueBase } from "./base";
 import {
   CYAN, GREEN, AMBER, RED, BLANC, GROUPES, EMPILE, RESTREINT,
-  PARENT_ECRAN, membresGroupe, groupeDe, visiblePanneau, TITRES_GROUPE, NOM_ONGLET, PROJETS, PROJET_RISQUE,
-  RISQUES, MITIGATIONS, STRATEGIE, LEVIERS, CHARGE, SEM_DATES, libSem, libSemCourt,
-  CAPACITE, DISPO, CAPACITE_NETTE, RAF_ME, CRITERES_PORTE, TJM, HEURES_JOUR, ATTENDU_SEMAINE,
-  JOURS, CRA_PROJETS, MOIS_CRA, CRA_LIGNES, CATS_CRA, PROFILS_CRA, MOTIFS_RENVOI, CRA_EQUIPE,
-  CRA_HISTO_BASE, RESSOURCES, PLAN_PROJETS, PLAN_BASE, RAF_BASE, CONSO_BASE, PERMISSIONS, CP_PROJET,
-  MOI, ROLE_MOI, CHAMPS_FICHE, FICHE_BASE, CHALLENGES_BASE, MOTIFS_CHALLENGE, UTILISATEURS, AUDIT,
-  EXPO, NATURE, CIBLE_MIX, MIX_COULEUR, ATTENTE, ETP, ROUTE, EVM,
-  SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT, GROUPES_DEPOT, PORTES,
-  GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES, NOTE_POND, SCENARIOS,
-  BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI, CP_POSSIBLES, CHAMPS_BC,
-  GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED, FIL_SEED, DROIT_ECRAN,
-  NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe, perimetreDe, nomMoi,
-  CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR, NOTIFS_BASE, NOTIF_COULEUR,
-  DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS, COLONNES_MODELE, NIVEAUX_MODELE,
-  SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE, METHO_MIGRATION, LECONS,
-  MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2, FRAGS, tr,
-  trad, ENVELOPPE, BUDGET, LEVIERS_BUDGET, RETRO, VERDICT_COULEUR, CONTESTE, REPONSES,
-  R0, CHAPITRES, VIOLET, GRIS_P, MEMBRES_P, SIGNAUX_P, OPTIONS_P, MOTIFS_TYPES_P,
-  RETOURS_P, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, DOSSIERS_P,
+  PARENT_ECRAN, membresGroupe, groupeDe, visiblePanneau, TITRES_GROUPE, NOM_ONGLET, PROJETS, JALONS_FICHE,
+  PROJET_RISQUE, RISQUES, MITIGATIONS, STRATEGIE, LEVIERS, CHARGE, SEM_DATES, libSem,
+  libSemCourt, CAPACITE, DISPO, CAPACITE_NETTE, RAF_ME, CRITERES_PORTE, TJM, HEURES_JOUR,
+  ATTENDU_SEMAINE, JOURS, CRA_PROJETS, MOIS_CRA, CRA_LIGNES, CATS_CRA, PROFILS_CRA, MOTIFS_RENVOI,
+  CRA_EQUIPE, CRA_HISTO_BASE, RESSOURCES, PLAN_PROJETS, PLAN_BASE, RAF_BASE, CONSO_BASE, PERMISSIONS,
+  CP_PROJET, MOI, ROLE_MOI, CHAMPS_FICHE, FICHE_BASE, CHALLENGES_BASE, MOTIFS_CHALLENGE, UTILISATEURS,
+  AUDIT, EXPO, NATURE, CIBLE_MIX, MIX_COULEUR, ATTENTE, ETP, ROUTE,
+  EVM, SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT, GROUPES_DEPOT,
+  PORTES, GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES, NOTE_POND,
+  SCENARIOS, BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI, CP_POSSIBLES,
+  CHAMPS_BC, GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED, FIL_SEED,
+  DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe, perimetreDe,
+  nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR, NOTIFS_BASE,
+  NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS, COLONNES_MODELE,
+  NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE, METHO_MIGRATION,
+  LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2, FRAGS,
+  tr, trad, ENVELOPPE, BUDGET, LEVIERS_BUDGET, RETRO, VERDICT_COULEUR, CONTESTE,
+  REPONSES, R0, CHAPITRES, VIOLET, GRIS_P, MEMBRES_P, SIGNAUX_P, OPTIONS_P,
+  MOTIFS_TYPES_P, RETOURS_P, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, DOSSIERS_P,
 } from "./donnees";
 
 export class Moteur extends LogiqueBase {
@@ -44,7 +44,7 @@ export class Moteur extends LogiqueBase {
     engIssue: null, engMotif: '', craPersonne: null, depEdit: null, depPieces: [], brouillons: [], demSur: {}, notation: {}, notesSaisie: {}, bc: {}, demEtats: {}, etapesPlus: {}, porteIssue: null, porteMotif: '', fil: {}, message: '', projetsCrees: [], notifsDem: [],
     cyStation: 'preparer', cySais: { 'derive-sap': true, 'risq-r1': true, 'sur-ba': true },
     cyReco: { 'derive-sap': 'a', 'risq-r1': 'a' },
-    cyMotif: { 'derive-sap': 'Reconnaître la dérive maintenant coûte 0,50 M€ ; la découvrir au cutover en coûtera le double et la crédibilité du comité avec.' },
+    cyMotif: { 'derive-sap': 'Reconnaître la dérive maintenant coûte 0,60 M€ ; la découvrir au cutover en coûtera le double et la crédibilité du comité avec.' },
     cyIssue: {}, cyOuvert: {}, cyDossier: null, cyFiltre: 'tous',
     persona: 'PMO', contrib: 'diallo', refus: null, plan: {}, leviers: {}, exportOuvert: false, exportFormat: 'PowerPoint', exportPret: false, exportContenu: {},
     droits: {
@@ -418,7 +418,7 @@ export class Moteur extends LogiqueBase {
         ouvert: ouvert, tranche: !!iss,
         ouvrir: () => this.majP('cyOuvert', x.id, !ouvert),
         decCouleur: iss === 'reporte' ? AMBER : (iss === 'autre' ? VIOLET : GREEN),
-        decQuand: '24/09 · 14h' + (12 + i * 9),
+        decQuand: '18/09 · 14h' + (12 + i * 9),
         decTitre: iss === 'reco' ? 'Adopté — recommandation suivie' : (iss === 'autre' ? 'Adopté — option alternative retenue en séance' : 'Reporté au comité du 22 octobre'),
         decTexte: iss === 'reco' ? ('« ' + (choisi ? choisi.nom : '') + ' » est adopté tel qu\u2019instruit. Les engagements partent avec les porteurs et les dates portés au dossier.')
           : (iss === 'autre' ? ('Le comité écarte la recommandation et retient « ' + (autre ? autre.nom : '') + ' ». L\u2019écart entre instruction et décision est tracé : c\u2019est lui qu\u2019on relira au J+30.')
@@ -433,7 +433,7 @@ export class Moteur extends LogiqueBase {
           fond: iss === b[0] ? (b[0] === 'reporte' ? 'rgba(245,158,11,0.14)' : 'rgba(16,185,129,0.14)') : 'transparent',
           couleur: iss === b[0] ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
           poids: iss === b[0] ? 700 : 500,
-          choisir: () => { if (!peutTrancherP) return; this.majP('cyIssue', x.id, b[0]); this.majP('cyOuvert', x.id, true); this.tracer('Séance du 24/09 — « ' + x.titre + ' » : ' + b[1], signataire); },
+          choisir: () => { if (!peutTrancherP) return; this.majP('cyIssue', x.id, b[0]); this.majP('cyOuvert', x.id, true); this.tracer('Séance du 18/09 — « ' + x.titre + ' » : ' + b[1], signataire); },
         })),
       };
     });
@@ -461,7 +461,7 @@ export class Moteur extends LogiqueBase {
       { nom: 'Bénéfices promis', avant: '8,70 M€', apres: (8.7 + dBen).toFixed(2).replace('.', ',') + ' M€', couleur: dBen < 0 ? AMBER : (dBen > 0 ? GREEN : '#FFFFFF'), note: dBen === 0 ? 'Aucune promesse n\u2019a été révisée.' : 'Toute révision de promesse est datée et porte un nom.' },
     ];
 
-    const evmL = [['Bascule SAP S/4HANA', 4.0, 3.4, 3.9], ['Refonte SIRH', 2.2, 2.1, 2.2], ['Migration data centre', 0.7, 0.75, 0.8], ['Socle données & reporting', 0.95, 0.9, 0.9], ['CRM commerce phase 2', 1.5, 1.45, 1.4]].map((e) => {
+    const evmL = [['Bascule SAP S/4HANA', 'sap'], ['Refonte SIRH', 'sirh'], ['Migration data centre', 'dc'], ['Socle données & reporting', 'data'], ['CRM commerce phase 2', 'crm']].map((x) => [x[0], EVM[x[1]].pv, EVM[x[1]].ev, EVM[x[1]].ac]).map((e) => {
       const spi = e[2] / e[1], cpi = e[2] / e[3];
       const col = (x) => (x >= 1 ? GREEN : (x >= 0.95 ? CYAN : (x >= 0.9 ? AMBER : RED)));
       return { nom: e[0], spi: spi.toFixed(2).replace('.', ','), cpi: cpi.toFixed(2).replace('.', ','), spiCouleur: col(spi), cpiCouleur: col(cpi) };
@@ -488,7 +488,7 @@ export class Moteur extends LogiqueBase {
       pBouton = 'Clore et tracer';
     } else if (s.cyStation === 'tracer') {
       ok = tranches.length > 0;
-      pTexte = ok ? ('Référentiel mis à jour et ' + engs.length + ' engagement(s) ouvert(s). La mesure de ces décisions est due au 24/10.') : 'Rien n\u2019a été décidé : il n\u2019y a pas de référentiel à mettre à jour.';
+      pTexte = ok ? ('Référentiel mis à jour et ' + engs.length + ' engagement(s) ouvert(s). La mesure de ces décisions est due au 18/10.') : 'Rien n\u2019a été décidé : il n\u2019y a pas de référentiel à mettre à jour.';
       pBouton = 'Aller à la mesure';
     } else {
       pEtiq = 'Le cycle se referme';
@@ -617,7 +617,7 @@ export class Moteur extends LogiqueBase {
       rienTrace: tranches.length === 0, quelqueChoseTrace: tranches.length > 0,
       bascules, engagements: engs,
       nbEngagements: engs.length + (engs.length > 1 ? ' engagements' : ' engagement'),
-      pvTexte: 'Procès-verbal du 24/09 · ' + tranches.length + ' dossier(s) traité(s), ' + engs.length + ' engagement(s) ouvert(s). Signé par les quatre présents, diffusé sous 24 h, non modifiable. Toute reprise d\u2019une décision passe par une nouvelle saisine.',
+      pvTexte: 'Procès-verbal du 18/09 · ' + tranches.length + ' dossier(s) traité(s), ' + engs.length + ' engagement(s) ouvert(s). Signé par les quatre présents, diffusé sous 24 h, non modifiable. Toute reprise d\u2019une décision passe par une nouvelle saisine.',
       retours, evmLignes: evmL, promesses,
       porteCouleur: ok ? CYAN : AMBER,
       porteBord: ok ? 'rgba(0,217,255,0.35)' : 'rgba(245,158,11,0.4)',
@@ -633,7 +633,7 @@ export class Moteur extends LogiqueBase {
       enJeu: BASE.reduce((t, x) => t + parseFloat(x.montant.replace(',', '.')), 0).toFixed(2).replace('.', ',') + ' M€',
       perimTexte: perimP ? ('Registre restreint à votre périmètre — ' + BASE.length + ' dossier(s) sur ' + DOSSIERS_P.length + '.') : '',
       perimActif: !!perimP,
-      ficheNom: dd ? ('Ouvrir la fiche — ' + dd.projet) : '',
+      aFiche: !!(dd && PID_DOSSIER[dd.id]), ficheNom: dd ? ('Ouvrir la fiche — ' + dd.projet) : '',
       ouvrirFiche: () => { if (dd) this.aller('fiche', { fiche: PID_DOSSIER[dd.id] }); },
       tenuTexte: tenues + ' / ' + mesures.length,
       tenuCouleur: (mesures.length > 0 && tenues === mesures.length) ? GREEN : AMBER,
@@ -770,7 +770,6 @@ export class Moteur extends LogiqueBase {
     const aInstruire = DEM_TOUTES.filter((d) => { const g = gateDe(d); return (g === 1 || g === 2) && etatDe(d) !== 'refusee'; }).length;
     const evmAlertes = PROJETS.filter((p) => { const e = EVM[p.id]; return (e.ev / e.pv) < 0.9 || (e.ev / e.ac) < 0.9; }).length;
     const restantes = soumis.length - Object.keys(s.decisions).length;
-    const nbActions = (restantes > 0 ? 1 : 0) + (retards > 0 ? 1 : 0) + (aInstruire > 0 ? 1 : 0) + (evmAlertes > 0 ? 1 : 0) + (surcharges > 0 ? 1 : 0);
 
     // ---------- CAPEX / OPEX ----------
     const bGain = (axe) => LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id]).reduce((t, l) => t + l[axe], 0);
@@ -860,7 +859,7 @@ export class Moteur extends LogiqueBase {
         ['mesdemandes', 'Mes demandes', { Contributeur: 'Demandes que je porte' }, String(mesDepots.length + (s.brouillons || []).length), ['Demandeur', 'Contributeur']],
       ] },
       { titre: 'Piloter', items: [
-        ['pilotage', 'Pilotage du mois', { Contributeur: 'Mon pilotage' }, nbActions ? String(nbActions) : ''],
+        ['pilotage', 'Pilotage du mois', { Contributeur: 'Mon pilotage' }, ''],
         ['comex', 'Tableau COMEX', {}, '', ['Direction']],
       ] },
       { titre: 'Cadrer', items: [
@@ -902,7 +901,7 @@ export class Moteur extends LogiqueBase {
     const menu = NAV.map((g) => ({
       titre: g.titre,
       items: g.items.filter(ouvert).map((it) => Object.assign({
-        nom: lisible(it), badge: it[3],
+        cle: it[0], nom: lisible(it), badge: it[3],
         badgeCouleur: it[0] === 'temps' ? AMBER : 'rgba(255,255,255,0.4)',
         aller: () => this.aller(cleReelle(it[0])),
       }, style(it[0]))),
@@ -1013,24 +1012,34 @@ export class Moteur extends LogiqueBase {
       { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', filet: CYAN, source: 'somme des budgets des ' + actifsPf.length + ' projets' },
       { valeur: String(soumis.length), libelle: 'à arbitrer', couleur: CYAN, filet: CYAN, source: 'projets soumis au comité du 18/09' },
     ];
+    // une décision reste due tant que le projet soumis n'est ni tranché ni sorti par un scénario arrêté
+    const decisionsDues = soumis.filter((p) => !s.decisions[p.id] && !estSorti(p.id)).length;
+    const comexTitre = decisionsDues === 0
+      ? EF('Portefeuille 2026 — aucune décision due', 'Portfolio 2026 — no decision due')
+      : EF('Portefeuille 2026 — ' + decisionsDues + (decisionsDues > 1 ? ' décisions dues' : ' décision due'), 'Portfolio 2026 — ' + decisionsDues + (decisionsDues > 1 ? ' decisions due' : ' decision due'));
     const comexKpis = [
       { valeur: String(actifsPf.length), libelle: 'projets au portefeuille', couleur: '#FFFFFF', ombre: 'none', source: srcLignes, aller: () => this.aller('portefeuille', { etatFiltre: 'Tous' }) },
       { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, ombre: '0 0 26px rgba(239,68,68,0.55)', source: 'état saisi par le chef de projet', aller: () => this.aller('portefeuille', { etatFiltre: 'Dérive' }) },
       { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', ombre: 'none', source: 'somme des budgets des ' + actifsPf.length + ' projets', aller: () => this.aller('budget') },
-      { valeur: String(soumis.length), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: 'projets soumis au comité du 18/09', aller: () => this.aller('arbitrage') },
+      { valeur: String(decisionsDues), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: 'projets soumis au comité du 18/09', aller: () => this.aller('arbitrage') },
     ];
     const evmPV = PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0), evmEV = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0);
     const ratioAv = evmPV ? evmEV / evmPV : 1;
-    const yPlan = [268, 258, 236, 206, 170, 131, 98, 70, 48, 33, 24, 20];
+    const evmBudget = PROJETS.reduce((t, p) => t + BUDGET[p.id].capex + BUDGET[p.id].opex, 0);
     const xMois = (i) => Math.round(70 + i * 79.27);
     const moisCourantIdx = 8;
-    const pctDe = (y) => (272 - y) / 252 * 100;
-    const yReel = (i) => Math.round(272 - (272 - yPlan[i]) * ratioAv);
+    // la courbe passe par le planifié réel du mois (valeur planifiée ÷ budget) et atteint 100 % en décembre
+    const penteAv = Math.log(evmPV / evmBudget) / Math.log((moisCourantIdx + 1) / 12);
+    const pctPlan = (i) => 100 * Math.pow((i + 1) / 12, penteAv);
+    const pctReel = (i) => pctPlan(i) * ratioAv;
+    const yPlan = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => Math.round(272 - pctPlan(i) * 2.52));
+    const yReel = (i) => Math.round(272 - pctReel(i) * 2.52);
+    const avPrevu = Math.round(pctPlan(moisCourantIdx)), avReel = Math.round(pctReel(moisCourantIdx));
     const comexPrevu = yPlan.map((y, i) => xMois(i) + ',' + y).join(' ');
     const comexReel = yPlan.slice(0, moisCourantIdx + 1).map((y, i) => xMois(i) + ',' + yReel(i)).join(' ');
     const comexX = xMois(moisCourantIdx), comexYPlan = yPlan[moisCourantIdx], comexYReel = yReel(moisCourantIdx);
-    const comexEcart = '−' + Math.round(pctDe(comexYPlan) - pctDe(comexYReel)) + ' pts';
-    const comexLegende = EF('Prévu ' + Math.round(pctDe(comexYPlan)) + ' % contre réalisé ' + Math.round(pctDe(comexYReel)) + ' % en septembre — valeur acquise sur valeur planifiée, ' + PROJETS.length + ' projets', 'Planned ' + Math.round(pctDe(comexYPlan)) + '% against actual ' + Math.round(pctDe(comexYReel)) + '% in September — earned value over planned value, ' + PROJETS.length + ' projects');
+    const comexEcart = (avReel < avPrevu ? '−' : '+') + Math.abs(avPrevu - avReel) + ' pts';
+    const comexLegende = EF('Prévu ' + avPrevu + ' % contre réalisé ' + avReel + ' % en septembre — valeur planifiée et valeur acquise rapportées au budget, ' + PROJETS.length + ' projets', 'Planned ' + avPrevu + '% against actual ' + avReel + '% in September — planned and earned value over budget, ' + PROJETS.length + ' projects');
     const comexDossiers = DOSSIERS_P.filter((x) => x.etat === 'seance' || x.etat === 'instruire').slice(0, 3).map((x, i) => {
       const cle = x.optsCle || x.id; const iss = s.cyIssue[cle];
       return {
@@ -1043,6 +1052,15 @@ export class Moteur extends LogiqueBase {
 
     // ---------- fiche ----------
     const p0 = PROJETS.filter((p) => p.id === s.fiche)[0] || PROJETS[0];
+    // l'écart de budget se lit sur l'atterrissage : (consommé + reste à engager) rapporté au budget voté
+    const budgetP0 = BUDGET[p0.id].capex + BUDGET[p0.id].opex;
+    const ecartBudP0 = Math.round((atterrissageDe(p0) / budgetP0 - 1) * 100);
+    // jalons propres au projet : passés en vert, le prochain coloré selon l'écart de délai, les suivants grisés
+    const rangJour = (d) => d.slice(3, 5) + d.slice(0, 2);
+    const jalonsP0 = JALONS_FICHE[p0.id] || [];
+    const jalonPasse = (j) => rangJour(j[2]) < rangJour(AUJOURDHUI);
+    const prochainP0 = jalonsP0.filter((j) => !jalonPasse(j))[0];
+    const risquesP0 = RISQUES.filter((r) => r.projet === PROJET_RISQUE[p0.id] && !s.clos[r.id]);
     const fiche = {
       nom: p0.nom, owner: p0.owner, phase: phaseDe(p0.phase), etat: estSorti(p0.id) ? EF('Sorti · 2027', 'Out · 2027') : p0.etat, etatCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.45)' : ETAT_COULEUR[p0.etat],
       maj: '08.09.2026', budget: p0.budget,
@@ -1055,21 +1073,19 @@ export class Moteur extends LogiqueBase {
       partOpex: Math.round((BUDGET[p0.id].opex / (BUDGET[p0.id].capex + BUDGET[p0.id].opex)) * 100) + '%',
       nature: BUDGET[p0.id].nature,
       amorti: (BUDGET[p0.id].capex / ENVELOPPE.amort).toFixed(2).replace('.', ',') + ' M€ d\u2019amortissement par an sur ' + ENVELOPPE.amort + ' ans · ' + BUDGET[p0.id].opex.toFixed(2).replace('.', ',') + ' M€ de charge dès cette année',
-      ecartBudget: estSorti(p0.id) ? EF('rendu', 'returned') : ((p0.ecart > 0 ? '+' : '') + Math.round(p0.ecart * 0.6) + ' %'),
-      ecartCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.5)' : (p0.ecart > 5 ? RED : (p0.ecart > 0 ? AMBER : GREEN)),
+      ecartBudget: estSorti(p0.id) ? EF('rendu', 'returned') : ((ecartBudP0 > 0 ? '+' : (ecartBudP0 < 0 ? '−' : '')) + Math.abs(ecartBudP0) + ' %'),
+      ecartCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.5)' : (ecartBudP0 > 5 ? RED : (ecartBudP0 > 0 ? AMBER : GREEN)),
       // projet sorti : les jalons restants sont suspendus (→ 2027), les risques ouverts gelés
-      jalons: estSorti(p0.id) ? [
-        { nom: 'Cadrage validé', date: '12.02', couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' },
-        { nom: EF('Recette métier — suspendu → 2027', 'Business acceptance — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' },
-        { nom: EF('Bascule en production — suspendu → 2027', 'Go-live — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' },
+      jalons: estSorti(p0.id) ? jalonsP0.slice(0, 3).map((j) => (jalonPasse(j)
+        ? { nom: EF(j[0], j[1]), date: j[2], couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' }
+        : { nom: EF(j[0] + ' — suspendu → 2027', j[1] + ' — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' })).concat([
         { nom: EF('Clôture 2026 — décision du comité du 18.09', '2026 closure — committee decision of 18.09'), date: AUJOURDHUI.slice(0, 5), couleur: CYAN, dateCouleur: CYAN },
-      ] : [
-        { nom: 'Cadrage validé', date: '12.02', couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' },
-        { nom: 'Recette métier', date: '30.09', couleur: p0.ecart > 5 ? RED : AMBER, dateCouleur: p0.ecart > 5 ? RED : BLANC },
-        { nom: 'Bascule en production', date: '18.11', couleur: 'rgba(255,255,255,0.3)', dateCouleur: 'rgba(255,255,255,0.6)' },
-        { nom: 'Clôture et transfert', date: '20.12', couleur: 'rgba(255,255,255,0.3)', dateCouleur: 'rgba(255,255,255,0.6)' },
-      ],
-      risques: RISQUES.slice(0, 3).map((r) => (estSorti(p0.id) ? { nom: r.nom, niveau: EF('Gelé', 'Frozen'), couleur: 'rgba(255,255,255,0.45)' } : { nom: r.nom, niveau: r.niveau, couleur: NIVEAU_COULEUR[r.niveau] })),
+      ]) : jalonsP0.map((j) => ({
+        nom: EF(j[0], j[1]), date: j[2],
+        couleur: jalonPasse(j) ? GREEN : (j === prochainP0 ? (p0.ecart > 5 ? RED : AMBER) : 'rgba(255,255,255,0.3)'),
+        dateCouleur: jalonPasse(j) ? 'rgba(255,255,255,0.6)' : (j === prochainP0 ? (p0.ecart > 5 ? RED : BLANC) : 'rgba(255,255,255,0.6)'),
+      })),
+      risques: risquesP0.length === 0 ? [{ nom: EF('Aucun risque ouvert sur ce projet', 'No open risk on this project'), niveau: EF('Néant', 'None'), couleur: GREEN }] : risquesP0.map((r) => (estSorti(p0.id) ? { nom: r.nom, niveau: EF('Gelé', 'Frozen'), couleur: 'rgba(255,255,255,0.45)' } : { nom: r.nom, niveau: r.niveau, couleur: NIVEAU_COULEUR[r.niveau] })),
       cp: CP_PROJET[p0.id],
       completude: completude(p0.id) + ' %',
       completudeBarre: completude(p0.id) + '%',
@@ -1169,11 +1185,12 @@ export class Moteur extends LogiqueBase {
           this.tracer('Comité du 18.09 — ' + p.nom + ' : ' + mot, identite.nom);
           this.confirmer('Décision enregistrée', p.nom + ' — ' + mot, 'horodatée · notifiée au sponsor et au chef de projet');
         };
-        cumEtp += (ETP[p.id] || 0); cumBud += parseFloat(p.budget.replace(',', '.'));
-        const tient = cumEtp <= CAPACITE_NETTE;
-        if (tient) rangFlottaison += 1;
+        const repousse = d === 'Reporter';
+        if (!repousse) { cumEtp += (ETP[p.id] || 0); cumBud += parseFloat(p.budget.replace(',', '.')); }
+        const tient = repousse || cumEtp <= CAPACITE_NETTE;
+        if (tient && !repousse) rangFlottaison += 1;
         return {
-          cumul: cumEtp.toFixed(1).replace('.', ',') + ' ETP',
+          cumul: repousse ? '—' : (cumEtp.toFixed(1).replace('.', ',') + ' ETP'),
           cumulBud: cumBud.toFixed(1).replace('.', ',') + ' M€',
           cumulCouleur: tient ? 'rgba(255,255,255,0.72)' : RED,
           filetFlot: tient ? 'transparent' : RED,
@@ -1196,6 +1213,7 @@ export class Moteur extends LogiqueBase {
       });
     const aTrancherComite = soumis.filter((p) => !sortiParScenario(p.id));
     const nbDecisions = Object.keys(s.decisions).filter((k) => !sortiParScenario(k)).length;
+    const nbAFinancer = aTrancherComite.filter((p) => s.decisions[p.id] !== 'Reporter').length;
     const complet = nbDecisions === aTrancherComite.length;
     const compte = (v) => Object.keys(s.decisions).filter((k) => s.decisions[k] === v).length;
 
@@ -1258,7 +1276,7 @@ export class Moteur extends LogiqueBase {
         const g = gateDe(d), et = etatDe(d), dv = valeurDe(d), dc = coutDe(d);
         const aEngagerD = g === 3 && et !== 'refusee' && !decisionPrise(d.id);
         const notee = dv !== null && dv !== undefined && dc !== null && dc !== undefined;
-        const sc = notee ? (dv * wV + (11 - dc) * wC) / (wV + wC) : 0;
+        const sc = notee ? (dv * wV + (11 - dc) * wC) / Math.max(1, wV + wC) : 0;
         return {
           nom: d.nom, demandeur: d.demandeur,
           valeur: notee ? (dv + '/10') : '—', cout: notee ? (dc + '/10') : '—',
@@ -1309,7 +1327,7 @@ export class Moteur extends LogiqueBase {
       const gSel = gateDe(dSel);
       const notee = !!(xSel.notesV && xSel.notesC);
       const vSel = notee ? valeurDe(dSel) : null, cSel = notee ? coutDe(dSel) : null;
-      const scSel = notee ? (vSel * wV + (11 - cSel) * wC) / (wV + wC) : 0;
+      const scSel = notee ? (vSel * wV + (11 - cSel) * wC) / Math.max(1, wV + wC) : 0;
       const saisieSel = xSel.saisie || {}, bcSel = xSel.bc || {}, etatSel = etatDe(dSel), piecesSel = piecesDe(dSel);
       const filSel = (FIL_SEED[dSel.id] || []).concat((s.fil || {})[dSel.id] || []);
       const estMienne = mesDepots.filter((m) => m.id === dSel.id).length > 0;
@@ -1767,7 +1785,9 @@ export class Moteur extends LogiqueBase {
     const route = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
       const r = ROUTE[p.id];
       const dec = (s.decale && r.vague === 2) ? 1 : 0;
-      const derive = (r.debut + r.duree) - (r.base + r.baseDuree) + dec;
+      // un seul écart par projet : celui du portefeuille, en jours ; le référentiel s'en déduit
+      const ecartJ = p.ecart + dec * 30;
+      const baseDuree = r.duree - p.ecart / 30.4;
       return {
         nom: p.nom,
         cp: CP_PROJET[p.id] + ' \u00b7 ' + EF('fiche ', 'sheet ') + completude(p.id) + ' %',
@@ -1775,12 +1795,12 @@ export class Moteur extends LogiqueBase {
         ouvrir: () => this.aller('fiche', { fiche: p.id }),
         left: (((r.debut + dec) / 12) * 100).toFixed(2) + '%',
         width: ((r.duree / 12) * 100).toFixed(2) + '%',
-        baseLeft: ((r.base / 12) * 100).toFixed(2) + '%',
-        baseWidth: ((r.baseDuree / 12) * 100).toFixed(2) + '%',
+        baseLeft: ((r.debut / 12) * 100).toFixed(2) + '%',
+        baseWidth: ((baseDuree / 12) * 100).toFixed(2) + '%',
         jalon: (((r.jalon + dec) / 12) * 100).toFixed(2) + '%',
         couleur: estSorti(p.id) ? 'rgba(255,255,255,0.28)' : ETAT_COULEUR[p.etat],
-        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : (derive > 0.2 ? ('+' + Math.round(derive * 4.3) + ' sem. sur référentiel') : 'au référentiel'),
-        derCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.5)' : (derive > 0.9 ? RED : (derive > 0.2 ? AMBER : 'rgba(255,255,255,0.5)')),
+        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : (ecartJ === 0 ? EF('au référentiel', 'on baseline') : ((ecartJ > 0 ? '+' : '−') + Math.abs(ecartJ) + EF(' j sur référentiel', ' d against baseline'))),
+        derCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.5)' : (ecartJ > 5 ? RED : (ecartJ > 0 ? AMBER : 'rgba(255,255,255,0.5)')),
         opacite: estSorti(p.id) ? 0.5 : 1,
       };
     });
@@ -2174,7 +2194,7 @@ export class Moteur extends LogiqueBase {
         picker: s.challOuvert === k,
         motifs: MOTIFS_CHALLENGE.map((m) => ({
           texte: m,
-          choisir: () => { this.setState((st) => ({ ficheChall: Object.assign({}, st.ficheChall, { [k]: m }), challOuvert: null })); this.tracer('Fiche \u00ab ' + p0.nom + ' \u00bb : le PMO challenge \u00ab ' + c.nom + ' \u00bb \u2014 ' + m, moi); this.confirmer('Challenge envoy\u00e9', c.nom, 'le chef de projet est notifi\u00e9'); },
+          choisir: () => { this.setState((st) => ({ ficheChall: Object.assign({}, st.ficheChall, { [k]: m }), challOuvert: null })); this.tracer('Fiche \u00ab ' + p0.nom + ' \u00bb : le PMO challenge \u00ab ' + c.nom + ' \u00bb \u2014 ' + m, moi); this.notifier('Contributeur|' + CP_PROJET[idF], moi, EF('Le PMO conteste « ' + c.nom + ' » sur la fiche « ' + p0.nom + ' » : ' + m, 'The PMO challenges “' + tr(c.nom) + '” on the sheet “' + tr(p0.nom) + '”: ' + tr(m)), 'relance', null, EF('Répondre au challenge', 'Answer the challenge'), 'fiche', { fiche: idF }); this.confirmer('Challenge envoyé', c.nom, 'le chef de projet est notifié'); },
         })),
       };
     });
@@ -2348,9 +2368,13 @@ export class Moteur extends LogiqueBase {
             const n = Math.max(0, Math.min(100, Number(e.target.value) || 0));
             this.setState((st) => {
               const pp = Object.assign({}, st.plan); pp[k] = n;
-              const nouveau = (!st.conflitDejaVu && !st.conflit && n > 0)
-                ? { ligne: r, col: p.court, mienne: n, sienne: Math.min(100, n + 12), qui: 'Marc Leroy', quand: 'il y a 12 s', par: st.persona }
-                : st.conflit;
+              // l'autre version part de la valeur d'avant la saisie ; tant qu'on tape dans la même case, « la mienne » suit
+              const autreQui = CP_PROJET[p.id] !== identite.nom ? CP_PROJET[p.id] : (MOI.PMO !== identite.nom ? MOI.PMO : 'Sophie Bertin');
+              const nouveau = (st.conflit && st.conflit.k === k)
+                ? Object.assign({}, st.conflit, { mienne: n })
+                : ((!st.conflitDejaVu && !st.conflit && n > 0)
+                  ? { k: k, ligne: r, col: p.court, mienne: n, sienne: Math.min(100, cellePlan(ri, pi) + 12), qui: autreQui, quand: 'il y a 12 s', par: st.persona }
+                  : st.conflit);
               return { plan: pp, conflit: nouveau, conflitDejaVu: true };
             });
           },
@@ -2489,7 +2513,7 @@ export class Moteur extends LogiqueBase {
       };
     });
     const nbContenus = contenus.filter((c) => c.actif).length;
-    const extension = s.exportFormat === 'PowerPoint' ? '.pptx' : (s.exportFormat === 'Excel' ? '.xlsx' : '.pdf');
+    const extension = s.exportFormat === 'PowerPoint' ? '.pptx' : (s.exportFormat === 'Excel' ? '.csv' : '.pdf');
 
     // ---------- matrice de portefeuille ----------
     const matrice = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
@@ -2583,14 +2607,15 @@ export class Moteur extends LogiqueBase {
     const actions = [];
     const saisinesPretes = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8).length;
     if (s.persona === 'Contributeur') {
-      const champsTotal = CHAMPS_FICHE.length;
-      const manquants = mesProjets.reduce((t, p) => t + Math.max(0, champsTotal - ((FICHE_BASE[p.id] || []).length)), 0);
-      const contestes = mesProjets.reduce((t, p) => t + Object.keys(CHALLENGES_BASE[p.id] || {}).length, 0);
+      const manquantsDe = (id) => CHAMPS_FICHE.filter((c) => !champOk(id, c.cle)).length;
+      const manquants = mesProjets.reduce((t, p) => t + manquantsDe(p.id), 0);
+      const contestes = mesProjets.reduce((t, p) => t + nbChallenges(p.id), 0);
+      const ficheManquante = mesProjets.filter((p) => manquantsDe(p.id) > 0)[0], ficheContestee = mesProjets.filter((p) => nbChallenges(p.id) > 0)[0];
       const decidesMoi = mesDossiers.filter((x) => x.decision).length;
       const enCoursMoi = mesDossiers.filter((x) => !x.decision).length;
       if (etatCra === 'Brouillon') actions.push({ nb: '1', libelle: 'feuille de temps à soumettre', texte: 'Tant qu\u2019elle n\u2019est pas soumise, le reste à faire de vos projets ne se déduit pas et votre charge réelle reste invisible au comité.', couleur: AMBER, cible: 'cra', cta: 'Ouvrir ma feuille de temps', source: 'statut du mois en cours sur votre CRA', aller: () => this.aller('cra') });
-      if (contestes > 0) actions.push({ nb: String(contestes), libelle: 'champ(s) contesté(s) par le PMO', texte: 'Un champ contesté bloque l\u2019instruction du projet : le PMO ne peut pas le porter en comité tant que vous n\u2019avez pas répondu.', couleur: RED, cible: 'fiche', cta: 'Répondre au challenge', source: 'challenges ouverts sur les fiches de votre périmètre', aller: () => this.aller('fiche') });
-      if (manquants > 0) actions.push({ nb: String(manquants), libelle: 'champ(s) manquant(s) sur vos fiches', texte: 'Un champ vide n\u2019est pas un oubli administratif : c\u2019est une décision que le comité ne pourra pas prendre sur votre projet.', couleur: AMBER, cible: 'fiche', cta: 'Compléter ma fiche', source: 'complétude des fiches dont vous êtes chef de projet', aller: () => this.aller('fiche') });
+      if (contestes > 0) actions.push({ nb: String(contestes), libelle: 'champ(s) contesté(s) par le PMO', texte: 'Un champ contesté bloque l\u2019instruction du projet : le PMO ne peut pas le porter en comité tant que vous n\u2019avez pas répondu.', couleur: RED, cible: 'fiche', cta: 'Répondre au challenge', source: 'challenges ouverts sur les fiches de votre périmètre', aller: () => this.aller('fiche', { fiche: ficheContestee.id }) });
+      if (manquants > 0) actions.push({ nb: String(manquants), libelle: 'champ(s) manquant(s) sur vos fiches', texte: 'Un champ vide n\u2019est pas un oubli administratif : c\u2019est une décision que le comité ne pourra pas prendre sur votre projet.', couleur: AMBER, cible: 'fiche', cta: 'Compléter ma fiche', source: 'complétude des fiches dont vous êtes chef de projet', aller: () => this.aller('fiche', { fiche: ficheManquante.id }) });
       if (enCoursMoi > 0) actions.push({ nb: String(enCoursMoi), libelle: 'décision(s) en préparation sur vos projets', texte: 'Un arbitrage se prépare sur un projet que vous portez. Vous pouvez lire le dossier et ses options avant qu\u2019il passe en séance.', couleur: CYAN, cible: 'registre', cta: 'Lire le dossier', source: 'dossiers ouverts sur les projets de votre périmètre', aller: () => this.aller('registre') });
       if (decidesMoi > 0) actions.push({ nb: String(decidesMoi), libelle: 'décision(s) prise(s) sur vos projets', texte: 'Le comité a tranché. Le motif, les options écartées et les engagements qui vous reviennent sont au dossier.', couleur: VIOLET, cible: 'registre', cta: 'Voir la décision', source: 'dossiers décidés sur les projets de votre périmètre', aller: () => this.aller('registre') });
       const aLireMoi = sortis.filter((id) => CP_PROJET[id] === identite.nom && !sortieLue(id));
@@ -2606,7 +2631,7 @@ export class Moteur extends LogiqueBase {
     } else {
       const nonLus = sortis.filter((id) => !sortieLue(id));
       if (nonLus.length > 0) actions.push({ nb: String(nonLus.length), libelle: 'sortie(s) de projet dont le chef de projet n\u2019a pas encore pris connaissance', texte: 'Le scénario « ' + scenArrete.nom + ' » est arrêté et ses ajustements sont appliqués (charge gelée, fiches closes, reste à faire porté à 2027). Reste la lecture : ' + nonLus.map((id) => CP_PROJET[id]).filter((v, i, a) => a.indexOf(v) === i).join(', ') + ' n\u2019a/ont pas encore tracé la sienne.', couleur: AMBER, cible: 'scenarios', cta: 'Suivre la prise de connaissance', source: 'projets sortis par décision de comité − lectures tracées par les chefs de projet', aller: () => this.aller('scenarios', { scenario: scenArrete.id }) });
-      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'saisine(s) prêtes pour la séance', texte: 'Instruites, chiffrées et motivées. Les autres ne passeront pas la porte du comité du 24/09.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir le cycle', source: 'saisines retenues avec recommandation et motif écrits', aller: () => this.aller('cycle') });
+      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'saisine(s) prêtes pour la séance', texte: 'Instruites, chiffrées et motivées. Les autres ne passeront pas la porte du comité du 18/09.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir le cycle', source: 'saisines retenues avec recommandation et motif écrits', aller: () => this.aller('cycle') });
       if (restantes > 0) actions.push({ nb: String(restantes), libelle: 'décisions à prendre', texte: 'En attente depuis ' + Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length)) + ' jours en moyenne, ' + Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0)) + ' pour le plus ancien. Un sujet qui attend une décision consomme du budget sans produire de valeur.', couleur: CYAN, cible: 'arbitrage', cta: 'Ouvrir la séance', source: 'projets soumis (' + soumis.length + ') − décisions enregistrées (' + Object.keys(s.decisions).length + ')', aller: () => this.aller('arbitrage') });
       if (retards > 0) actions.push({ nb: String(retards), libelle: 'risques en revue dépassée', texte: 'Une mitigation dont la date est passée n\u2019est plus une mitigation, c\u2019est un problème.', couleur: RED, cible: 'risques', cta: 'Voir le registre', source: 'risques non clos dont la date de revue est passée', aller: () => this.aller('risques') });
       if (surcharges > 0) actions.push({ nb: String(surcharges), libelle: 'profils en surcharge', texte: 'Au-delà de la capacité déclarée sur la semaine du ' + libSem(s.semaine) + ' : un jalon va sauter si rien ne bouge.', couleur: AMBER, cible: 'charge', cta: 'Voir la charge', source: 'profils dont la charge saisie dépasse la capacité déclarée', aller: () => this.aller('charge') });
@@ -2671,6 +2696,8 @@ export class Moteur extends LogiqueBase {
       });
     });
 
+    // le badge « Pilotage du mois » compte exactement les sujets listés ci-dessus
+    menu.forEach((g) => g.items.forEach((it) => { if (it.cle === 'pilotage') it.badge = actionsVues.length ? String(actionsVues.length) : ''; }));
     const echeances = [
       { date: '12.09', nom: 'Revue de risque — reprise de données SAP', couleur: RED },
       { date: '18.09', nom: 'Comité de direction — 5 arbitrages', couleur: CYAN },
@@ -2810,7 +2837,7 @@ export class Moteur extends LogiqueBase {
       const pousseDir = (quoi, type, action, cible, extra) => notifsDirection.push({ quand: 'ce matin', qui: 'PMO · ' + MOI.PMO, quoi: quoi, type: type, couleur: NOTIF_COULEUR[type] || CYAN, action: action, actionCouleur: '#FFFFFF', actionBord: 'rgba(255,255,255,0.22)', opacite: 1, agir: () => { this.setState({ notifsOuvert: false }); this.aller(cible, extra || {}); } });
       if (scenSoumis && !scenArrete) pousseDir(EF('Scénario « ', 'Scenario “') + scenSoumis.nom + EF(' » soumis par ', '” submitted by ') + scenSoumis.par + EF(' — à arrêter en séance du 18/09 : ', ' — to settle in the 18/09 session: ') + scenSoumis.exclus.length + EF(' projet(s) sortiraient', ' project(s) would leave'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'arbitrage', { etapeComite: 2 });
       const pretsDir = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8 && !s.cyIssue[x.id]).length;
-      if (pretsDir > 0) pousseDir(pretsDir + EF(' dossier(s) instruit(s) attendent votre arbitrage en séance du 24/09', ' assessed file(s) await your decision in the 24/09 session'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'cycle', { cyStation: 'seance' });
+      if (pretsDir > 0) pousseDir(pretsDir + EF(' dossier(s) instruit(s) attendent votre arbitrage en séance du 18/09', ' assessed file(s) await your decision in the 18/09 session'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'cycle', { cyStation: 'seance' });
       DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && !decisionPrise(d.id)).forEach((d) => pousseDir(EF('« ', '“') + d.nom + EF(' » a franchi G3 : la décision d\u2019engagement vous revient', '” crossed G3: the commitment decision is yours'), 'validation', EF('Engager', 'Commit'), 'demande', { demande: d.id }));
       if (beneficesNonTenus > 0) pousseDir(beneficesNonTenus + EF(' promesse(s) faite(s) en comité non tenue(s) à l\u2019échéance', ' promise(s) made in committee not kept at due date'), 'risque', EF('Voir les promesses', 'See the promises'), 'benefices');
       if (!budgetTenu) pousseDir(EF('Enveloppe 2026 dépassée : CAPEX + OPEX au-dessus des 18,0 M€ votés', '2026 envelope exceeded: CAPEX + OPEX above the voted €18.0M'), 'risque', EF('Ouvrir le budget', 'Open the budget'), 'budget');
@@ -2841,12 +2868,12 @@ export class Moteur extends LogiqueBase {
 
     // ---------- amorçage ----------
     const gestes = [
-      { titre: 'Partir de votre fichier', texte: 'Le tableau Excel que le PMO tient déjà à la main. Vingt-six lignes suffisent pour commencer.', duree: '≈ 15 min', cta: 'Importer un fichier', cible: 'import' },
+      { titre: 'Partir de votre fichier', texte: 'Le tableau Excel que le PMO tient déjà à la main. Une dizaine de lignes suffit pour commencer.', duree: '≈ 15 min', cta: 'Importer un fichier', cible: 'import' },
       { titre: 'Partir des demandes métier', texte: 'Aucun portefeuille formalisé ? On commence par le pipeline : les demandes entrent, les portes filtrent.', duree: '≈ 30 min', cta: 'Ouvrir le pipeline', cible: 'demandes' },
       { titre: 'Reprendre un modèle', texte: 'Le référentiel DSI industrie : phases, portes, rôles et seuils déjà réglés. Vous ajustez ensuite.', duree: '≈ 5 min', cta: 'Voir le paramétrage', cible: 'param' },
     ].map((g) => Object.assign({}, g, { aller: () => this.aller(g.cible) }));
     const jalonsAmorce = [
-      { nom: 'Portefeuille importé', detail: '24 projets, 2 lignes rejetées', fait: s.etapeImport === 4, cible: 'import' },
+      { nom: 'Portefeuille importé', detail: PROJETS.length + ' projets, 2 lignes rejetées', fait: s.etapeImport === 4, cible: 'import' },
       { nom: 'Lignes douteuses tranchées', detail: DOUTEUSES.length + ' anomalies détectées à l\u2019import', fait: toutesTraitees, cible: 'import' },
       { nom: 'Seuils d\u2019alerte réglés', detail: 'SPI, CPI, charge, revue de risque', fait: Object.keys(s.seuils).length > 0, cible: 'param' },
       { nom: 'Première décision enregistrée', detail: 'le premier comité tenu dans l\u2019outil', fait: Object.keys(s.decisions).length > 0, cible: 'arbitrage' },
@@ -2873,9 +2900,10 @@ export class Moteur extends LogiqueBase {
     // le conflit n'apparaît qu'à celui qui a saisi : un autre persona n'a pas de « mienne » à garder
     const cf = s.conflit && (!s.conflit.par || s.conflit.par === s.persona) ? s.conflit : null;
     const resoudre = (mode) => () => {
+      if (!cf) return;
       const v = cf ? (mode === 'sienne' ? cf.sienne : (mode === 'fusion' ? Math.round((cf.mienne + cf.sienne) / 2) : cf.mienne)) : 0;
       const libelle = mode === 'sienne' ? 'version de ' + cf.qui + ' retenue' : (mode === 'fusion' ? 'versions fusionnées à ' + v + ' %' : 'votre version conservée à ' + v + ' %');
-      this.setState({ conflit: null });
+      this.setState((st) => ({ conflit: null, plan: cf.k ? Object.assign({}, st.plan, { [cf.k]: v }) : st.plan }));
       this.tracer('Conflit d\u2019édition sur ' + cf.ligne + ' · ' + cf.col + ' — ' + libelle);
       this.confirmer('Conflit résolu', cf.ligne + ' · ' + cf.col + ' — ' + v + ' %', libelle + ' · ' + cf.qui + ' est notifié');
     };
@@ -2985,6 +3013,21 @@ export class Moteur extends LogiqueBase {
     });
     const nbVerifs = verifs.filter((v) => v.marque).length;
     const pretPPM = nbVerifs === verifs.length;
+    // l'export de démonstration livre les données du portefeuille en CSV ; la mise en page PDF ou PowerPoint n'est pas produite
+    const telechargerExport = () => {
+      const nom = 'PMO-Lab_Comite_18-09-2026.csv';
+      try {
+        const n2 = (v) => v.toFixed(2).replace('.', ',');
+        const entete = (s.langue === 'en' ? ['Project', 'Owner', 'Phase', 'Status', 'Budget (M€)', 'Spent (M€)', 'Forecast (M€)', 'Delay (days)', 'Load (%)'] : ['Projet', 'Porteur', 'Phase', 'État', 'Budget (M€)', 'Consommé (M€)', 'Atterrissage (M€)', 'Écart (jours)', 'Charge (%)']).join(';');
+        const corps = actifsPf.map((p) => [(s.langue === 'en' ? tr : String)(p.nom), (s.langue === 'en' ? tr : String)(p.owner), (s.langue === 'en' ? tr : String)(p.phase), (s.langue === 'en' ? tr : String)(p.etat), n2(BUDGET[p.id].capex + BUDGET[p.id].opex), n2(CONSO_BASE[p.id] + craKe(p.id) / 1000), n2(atterrissageDe(p)), p.ecart, p.charge].join(';'));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + [entete].concat(corps).join('\n')], { type: 'text/csv;charset=utf-8' }));
+        a.download = nom;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        this.confirmer(EF('Données téléchargées', 'Data downloaded'), nom, EF(actifsPf.length + ' projets, à ouvrir dans Excel · démonstration : la mise en page du support n’est pas générée', actifsPf.length + ' projects, to open in Excel · demo: the deck layout is not generated'));
+      } catch (e) { this.confirmer(EF('Téléchargement indisponible', 'Download unavailable'), nom, EF('l’aperçu bloque les téléchargements', 'the preview blocks downloads')); }
+    };
+    const envoyerExport = () => this.confirmer(EF('Envoi simulé', 'Simulated sending'), 'PMO-Lab_Comite_18-09-2026', EF('démonstration : aucun message n’est parti', 'demo: no message was sent'));
     const telecharger = () => {
       try {
         const entete = COLONNES_MODELE.map((c) => c.col).join(';');
@@ -3001,7 +3044,7 @@ export class Moteur extends LogiqueBase {
 
     // ---------- logo vivant ----------
     const reporte = (p) => s.decisions[p.id] === 'Reporter' || estSorti(p.id);
-    const actifs = PROJETS.filter((p) => !reporte(p));
+    const actifs = actifsPf;
     const parEtat = { 'Tenu': 0, 'Surveiller': 0, 'Dérive': 0 };
     actifs.forEach((p) => { parEtat[p.etat] = (parEtat[p.etat] || 0) + 1; });
     const pouls = PROJETS.map((p) => ({
@@ -3150,7 +3193,11 @@ export class Moteur extends LogiqueBase {
       titreBudget: budgetTenu ? 'L\u2019enveloppe 2026 est tenue' : 'L\u2019enveloppe 2026 est dépassée de ' + me(capexReel + opexReel - 18),
       verdictBudget: budgetTenu
         ? 'CAPEX et OPEX tiennent le plafond voté. Vérifiez tout de même la nature des leviers retenus : basculer du CAPEX vers l\u2019OPEX soulage l\u2019investissement mais alourdit le compte de résultat, chaque année, sans terme.'
-        : 'Le dépassement porte sur les deux natures : ' + me(ecartCapex) + ' de CAPEX et ' + me(ecartOpex) + ' d\u2019OPEX. Un report d\u2019achat déplace la charge sur 2027, une immobilisation la lisse sur cinq ans, un passage en cloud la rend perpétuelle : ce ne sont pas des économies équivalentes.',
+        : (ecartCapex > 0 && ecartOpex > 0
+          ? 'Le dépassement porte sur les deux natures : ' + me(ecartCapex) + ' de CAPEX et ' + me(ecartOpex) + ' d’OPEX.'
+          : (ecartCapex > 0
+            ? EF('Le dépassement vient du CAPEX seul : ' + me(ecartCapex) + ' au-dessus de son enveloppe, l’OPEX reste dans la sienne.', 'The overrun comes from CAPEX alone: ' + me(ecartCapex) + ' above its envelope, OPEX stays within its own.')
+            : EF('Le dépassement vient de l’OPEX seul : ' + me(ecartOpex) + ' au-dessus de son enveloppe, le CAPEX reste dans la sienne.', 'The overrun comes from OPEX alone: ' + me(ecartOpex) + ' above its envelope, CAPEX stays within its own.'))) + ' Un report d\u2019achat déplace la charge sur 2027, une immobilisation la lisse sur cinq ans, un passage en cloud la rend perpétuelle : ce ne sont pas des économies équivalentes.',
       bordBudget: budgetTenu ? GREEN : RED,
       fondBudget: budgetTenu ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
       detailCapex, detailOpex,
@@ -3258,7 +3305,7 @@ export class Moteur extends LogiqueBase {
       douteuses, nbDouteuses: String(DOUTEUSES.length),
       compteurDouteuses: nbTraitees + ' / ' + DOUTEUSES.length + ' tranchée(s)',
       toutesTraitees, resteDouteuses: !toutesTraitees,
-      libelleImport: toutesTraitees ? 'Importer les 24 lignes' : ('Tranchez les ' + (DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s)'),
+      libelleImport: toutesTraitees ? ('Importer les ' + PROJETS.length + ' lignes') : ('Tranchez les ' + (DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s)'),
       fondImport: toutesTraitees ? CYAN : 'transparent',
       texteImport: toutesTraitees ? '#0C0618' : 'rgba(255,255,255,0.55)',
       fiabilite: fiabilite + ' %',
@@ -3345,6 +3392,7 @@ export class Moteur extends LogiqueBase {
       libelleGenerer: nbContenus > 0 ? ('Générer le fichier ' + extension) : 'Choisissez au moins une section',
       fondGenerer: nbContenus > 0 ? CYAN : 'transparent',
       texteGenerer: nbContenus > 0 ? '#0C0618' : 'rgba(255,255,255,0.55)',
+      telechargerExport, envoyerExport,
       nomFichier: 'PMO-Lab_Comite_18-09-2026' + extension,
       detailFichier: nbContenus + ' section(s) · ' + (s.exportFormat === 'PowerPoint' ? (nbContenus * 4 + ' planches') : (s.exportFormat === 'Excel' ? (nbContenus + ' feuilles') : (nbContenus * 3 + ' pages'))) + ' · relevé du 09.09.2026 14:20',
       craGroupes, enteteJours, totauxJour, equipeCra, moisCraListe, craKpis, histoCra, motifsRenvoi,
@@ -3368,7 +3416,7 @@ export class Moteur extends LogiqueBase {
       craValidable: peutValiderCra && etatCra === 'Soumis',
       craRouvrable: peutValiderCra && etatCra === 'Validé',
       craVerrouille: etatCra === 'Validé' && !peutValiderCra,
-      demanderReouverture: () => { this.tracer('Demande de r\u00e9ouverture de la feuille de temps ' + moisCra.nom + ' adress\u00e9e au manager'); this.confirmer('Demande envoy\u00e9e', moisCra.nom, 'seul le manager peut rouvrir une feuille valid\u00e9e'); },
+      demanderReouverture: () => { this.tracer('Demande de r\u00e9ouverture de la feuille de temps ' + moisCra.nom + ' adressée au manager'); this.notifier('PMO', craQui.nom, EF('Demande de réouverture de la feuille de temps de ' + moisCra.nom, 'Request to reopen the timesheet for ' + moisCra.nom), 'relance', null, EF('Ouvrir la feuille', 'Open the timesheet'), 'cra', { craPersonne: craQui.id, craMois: s.craMois }); this.confirmer('Demande envoyée', moisCra.nom, 'seul le manager peut rouvrir une feuille valid\u00e9e'); },
       craBloque: blocage !== '',
       blocageCra: blocage,
       fondSoumettre: blocage === '' ? CYAN : 'transparent',
@@ -3537,8 +3585,8 @@ export class Moteur extends LogiqueBase {
       voirArbitrage: VIS('arbitrage') && !s.chargement,
       P: this.pv(s, ecran),
       voirComex: VIS('comex') && !s.chargement,
-      comexPrevu, comexReel, comexX, comexYPlan, comexYReel, comexEcart, comexLegende, comexDossiers, comexMois: 'SEPT',
-      comexXTexte: comexX + 22, comexYTexte: comexYReel - 17,
+      comexTitre, comexPrevu, comexReel, comexX, comexYPlan, comexYReel, comexEcart, comexLegende, comexDossiers, comexMois: 'SEPT',
+      comexXTexte: comexX + 22, comexYTexte: comexYReel + 34,
       voirImport: VIS('import') && !s.chargement,
       voirParam: VIS('param') && !s.chargement,
 
@@ -3554,7 +3602,7 @@ export class Moteur extends LogiqueBase {
         : 'Réglementaire, dette technique, efficacité et croissance restent dans les proportions votées. La composition n\u2019appelle pas d\u2019arbitrage.',
       mixCouleur: horsCible > 0 ? AMBER : GREEN,
       attenteMoy: attenteMoy + ' j', attenteMax: attenteMax + ' j',
-      compteur: lignesVues.length + ' projet(s) affiché(s) sur ' + PROJETS.length,
+      compteur: lignesVues.length + ' projet(s) affiché(s) sur ' + (PROJETS.length + (s.projetsCrees || []).filter((p) => s.persona !== 'Contributeur' || p.cp === identite.nom).length),
       reinitialiser: () => this.setState({ q: '', etatFiltre: 'Tous' }),
 
       fiche, retourPortefeuille: () => this.aller('portefeuille'), allerRisques: () => this.aller('risques'), allerCra: () => this.aller('cra'),
@@ -3571,11 +3619,13 @@ export class Moteur extends LogiqueBase {
       compteurRisques: risques.length + ' risque(s) · ' + nbClos + ' clos',
 
       arbitrage, pValeur: wV, pRisque: wR, pCout: wC,
-      flottaisonTexte: rangFlottaison >= aTrancherComite.length
-        ? 'Les ' + aTrancherComite.length + ' projets ' + (sortisArrete.length ? 'restant à trancher' : 'soumis') + ' tiennent dans la capacité nette' + (sortisArrete.length ? ' — le scénario arrêté a sorti ' + sortisArrete.length + ' projet(s), ils ne pèsent plus' : '') + '. Le classement peut être financé de bout en bout.'
-        : 'Capacité nette épuisée après ' + rangFlottaison + ' projet(s) finançable(s) : au-delà, financer revient à promettre sans capacité. Sortez un projet, obtenez des ETP, ou décalez — mais ne signez pas ' + ((aTrancherComite.length - rangFlottaison) === 1 ? 'le dernier' : ('les ' + (aTrancherComite.length - rangFlottaison) + ' derniers')) + ' en l\u2019état.',
-      flottaisonChiffre: 'capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP · ' + etpEngages.toFixed(1).replace('.', ',') + ' déjà engagés hors comité · ' + rangFlottaison + '/' + aTrancherComite.length + ' finançables' + (sortisArrete.length ? ' · ' + sortisArrete.length + ' sorti(s) par scénario' : ''),
-      flotCouleur: rangFlottaison >= aTrancherComite.length ? GREEN : AMBER,
+      flottaisonTexte: rangFlottaison >= nbAFinancer
+        ? nbAFinancer < aTrancherComite.length
+          ? EF('Les projets non reportés (' + nbAFinancer + ' sur ' + aTrancherComite.length + ') tiennent dans la capacité nette : ils peuvent être financés.', 'The projects not deferred (' + nbAFinancer + ' of ' + aTrancherComite.length + ') fit within net capacity: they can be funded.')
+          : 'Les ' + nbAFinancer + ' projets ' + ((sortisArrete.length ? 'restant à trancher' : 'soumis')) + ' tiennent dans la capacité nette' + (sortisArrete.length ? ' — le scénario arrêté a sorti ' + sortisArrete.length + ' projet(s), ils ne pèsent plus' : '') + '. Le classement peut être financé de bout en bout.'
+        : 'Capacité nette épuisée après ' + rangFlottaison + ' projet(s) finançable(s) : au-delà, financer revient à promettre sans capacité. Sortez un projet, obtenez des ETP, ou décalez — mais ne signez pas ' + ((nbAFinancer - rangFlottaison) === 1 ? 'le dernier' : ('les ' + (nbAFinancer - rangFlottaison) + ' derniers')) + ' en l\u2019état.',
+      flottaisonChiffre: 'capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP · ' + etpEngages.toFixed(1).replace('.', ',') + ' déjà engagés hors comité · ' + rangFlottaison + '/' + nbAFinancer + ' finançables' + (sortisArrete.length ? ' · ' + sortisArrete.length + ' sorti(s) par scénario' : ''),
+      flotCouleur: rangFlottaison >= nbAFinancer ? GREEN : AMBER,
       pctValeur: pct(wV), pctRisque: pct(wR), pctCout: pct(wC),
       setValeur: (e) => this.setState({ pValeur: Number(e.target.value) }),
       setRisque: (e) => this.setState({ pRisque: Number(e.target.value) }),
@@ -3593,7 +3643,7 @@ export class Moteur extends LogiqueBase {
       mappings,
       deposer: () => this.setState({ etapeImport: 2 }),
       controler: () => this.setState({ etapeImport: 3 }),
-      importer: () => { if (!toutesTraitees) return; this.setState({ etapeImport: 4, qualiteCorrigee: true }); this.tracer('Import de portefeuille : 24 projets, 2 lignes rejetées, ' + nbBrutes + ' importée(s) telle(s) quelle(s)'); this.confirmer('24 projets importés', 'fiabilité ' + fiabilite + ' %', 'les lignes rejetées restent dans le journal d\u2019import'); },
+      importer: () => { if (!toutesTraitees) return; this.setState({ etapeImport: 4, qualiteCorrigee: true }); this.tracer('Import de portefeuille : ' + PROJETS.length + ' projets, 2 lignes rejetées, ' + nbBrutes + ' importée(s) telle(s) quelle(s)'); this.confirmer('24 projets importés', 'fiabilité ' + fiabilite + ' %', 'les lignes rejetées restent dans le journal d\u2019import'); },
       recommencer: () => this.setState({ etapeImport: 1 }),
       allerPortefeuille: () => this.aller('portefeuille', { etapeImport: 1 }),
 
