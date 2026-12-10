@@ -27,9 +27,9 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 78px 32px 66px;
+  padding: 78px var(--gouttiere) 66px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 52px;
   align-items: start;
 }
@@ -127,7 +127,7 @@
 .principesInner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 72px 32px;
+  padding: 72px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -152,7 +152,7 @@
 
 .principeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
@@ -196,7 +196,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 76px 32px;
+  padding: 76px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 38px;
@@ -237,7 +237,7 @@
 
 .missionGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 26px;
 }
 
@@ -355,9 +355,9 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 88px 32px;
+  padding: 88px var(--gouttiere);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 56px;
   align-items: start;
 }
@@ -420,7 +420,7 @@
 }
 
 .panel {
-  padding: 36px 32px;
+  padding: 36px var(--gouttiere);
   background: rgba(12, 6, 24, 0.7);
   border: 1px solid rgba(0, 217, 255, 0.34);
   box-shadow: 0 0 60px rgba(0, 217, 255, 0.14);
@@ -478,7 +478,7 @@
 
 .inputRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 12px;
 }
 
@@ -534,4 +534,30 @@
   font-size: 12px;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.66);
+}
+
+button.submit {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.suite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--cyan);
+  background: rgba(0, 217, 255, 0.08);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+.suite p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.suite .textarea {
+  width: 100%;
 }

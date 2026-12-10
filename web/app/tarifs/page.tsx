@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import section from "@/components/section.module.css";
+import Formules from "./Formules";
 import styles from "./tarifs.module.css";
 
 export const metadata: Metadata = {
@@ -9,69 +10,6 @@ export const metadata: Metadata = {
   description:
     "Les tarifs de l'outil PPM PMO Laboratory : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement, hébergé en France.",
 };
-
-type Plan = {
-  tier: string;
-  tagline: string;
-  price: string;
-  unit?: string;
-  meta: string;
-  features: string[];
-  cta: string;
-  featured: boolean;
-};
-
-const PLANS: Plan[] = [
-  {
-    tier: "Solo",
-    tagline: "Le PMO seul aux commandes",
-    price: "39 €",
-    unit: "/ mois HT",
-    meta: "1 utilisateur · jusqu'à 20 projets",
-    features: [
-      "Portefeuille et vue COMEX",
-      "Registre des risques",
-      "Suivi budgétaire simple",
-      "Import Excel",
-      "Export PDF du reporting",
-    ],
-    cta: "Commencer",
-    featured: false,
-  },
-  {
-    tier: "Équipe",
-    tagline: "Un PMO et son portefeuille",
-    price: "149 €",
-    unit: "/ mois HT",
-    meta: "Jusqu'à 10 utilisateurs · projets illimités",
-    features: [
-      "Tout Solo, plus :",
-      "Charge & capacité par profil",
-      "Grille d'arbitrage pondérée",
-      "Comptes rendus de comité",
-      "CAPEX / OPEX et trajectoire",
-      "Rôles et droits par utilisateur",
-    ],
-    cta: "Demander une démo",
-    featured: true,
-  },
-  {
-    tier: "Entreprise",
-    tagline: "Plusieurs portefeuilles, une DSI",
-    price: "Sur devis",
-    meta: "Utilisateurs illimités · plusieurs entités",
-    features: [
-      "Tout Équipe, plus :",
-      "SSO et annuaire d'entreprise",
-      "Hébergement France dédié",
-      "Consolidation multi-portefeuilles",
-      "Reprise de vos référentiels",
-      "Formation des équipes incluse",
-    ],
-    cta: "Parler du besoin",
-    featured: false,
-  },
-];
 
 const FAQ: { q: string; r: string }[] = [
   {
@@ -104,6 +42,7 @@ export default function TarifsPage() {
   return (
     <div>
       <Nav />
+      <main id="contenu">
 
       <div className={styles.hero}>
         <div className={styles.heroPulse} />
@@ -116,65 +55,16 @@ export default function TarifsPage() {
             Pas de coût de mise en service, pas de licence à négocier six mois. Vous vous abonnez, vous
             importez vos fichiers, vous pilotez. Résiliation à tout moment.
           </p>
-          <div className={styles.billing}>
-            <span className={styles.billingOn}>Annuel — 2 mois offerts</span>
-            <span className={styles.billingOff}>Mensuel</span>
-          </div>
         </div>
       </div>
 
       <div className={styles.plansWrap}>
-        <div className={styles.plans}>
-          {PLANS.map((p) => (
-            <div
-              key={p.tier}
-              className={p.featured ? `${styles.card} ${styles.cardFeatured}` : styles.card}
-            >
-              {p.featured ? <div className={styles.ribbon}>Le plus choisi</div> : null}
-              <div className={styles.cardHead}>
-                <div className={p.featured ? `${styles.tier} ${styles.tierFeatured}` : styles.tier}>
-                  {p.tier}
-                </div>
-                <div className={styles.tagline}>{p.tagline}</div>
-              </div>
-              <div className={styles.priceRow}>
-                <span className={p.featured ? `${styles.price} ${styles.priceFeatured}` : styles.price}>
-                  {p.price}
-                </span>
-                {p.unit ? (
-                  <span
-                    className={
-                      p.featured ? `${styles.priceUnit} ${styles.priceUnitFeatured}` : styles.priceUnit
-                    }
-                  >
-                    {p.unit}
-                  </span>
-                ) : null}
-              </div>
-              <div className={p.featured ? `${styles.meta} ${styles.metaFeatured}` : styles.meta}>
-                {p.meta}
-              </div>
-              <div className={p.featured ? `${styles.rule} ${styles.ruleFeatured}` : styles.rule} />
-              <div
-                className={
-                  p.featured ? `${styles.features} ${styles.featuresFeatured}` : styles.features
-                }
-              >
-                {p.features.map((f) => (
-                  <div key={f}>{f}</div>
-                ))}
-              </div>
-              <a href="/atelier#demo" className={p.featured ? styles.ctaSolid : styles.ctaGhost}>
-                {p.cta}
-              </a>
-            </div>
-          ))}
-        </div>
+        <Formules />
 
         <div className={styles.option}>
           <div className={styles.optionCopy}>
             <div className={styles.optionEyebrow}>Option · formation</div>
-            <div className={styles.optionTitle}>Prendre en main l&apos;outil PPM</div>
+            <h2 className={styles.optionTitle}>Prendre en main l&apos;outil PPM</h2>
             <div className={styles.optionText}>
               Une demi-journée pour piloter votre portefeuille dedans, pas à côté : import de vos
               fichiers, paramétrage de la grille d&apos;arbitrage, premier comité préparé avec vous.
@@ -209,7 +99,7 @@ export default function TarifsPage() {
           <div className={styles.faqList}>
             {FAQ.map((item) => (
               <div key={item.q} className={styles.faqItem}>
-                <div className={styles.faqQ}>{item.q}</div>
+                <h3 className={styles.faqQ}>{item.q}</h3>
                 <div className={styles.faqA}>{item.r}</div>
               </div>
             ))}
@@ -234,6 +124,7 @@ export default function TarifsPage() {
         </div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );

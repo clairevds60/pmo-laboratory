@@ -104,9 +104,9 @@ const ARBITRAGE: {
   haut: boolean;
 }[] = [
   { nom: "Bascule SAP", valeur: "9", risque: "8", cout: "7", score: "7,4", haut: true },
-  { nom: "Data centre", valeur: "8", risque: "6", cout: "8", score: "7,1", haut: true },
-  { nom: "Refonte SIRH", valeur: "7", risque: "5", cout: "6", score: "6,1", haut: true },
-  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "3", score: "4,8", haut: false },
+  { nom: "Data centre", valeur: "8", risque: "6", cout: "8", score: "6,1", haut: true },
+  { nom: "Refonte SIRH", valeur: "7", risque: "5", cout: "6", score: "5,8", haut: true },
+  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "3", score: "5,1", haut: false },
 ];
 
 /* ---------------- 04 risques ---------------- */
@@ -201,7 +201,7 @@ export default function Modules() {
               </div>
             ))}
             <div className={`${styles.note} ${styles.chNote}`}>
-              Deux profils au-delà de la capacité : le jalon du 30/09 n&apos;est pas tenable en l&apos;état.
+              Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n&apos;est pas tenable en l&apos;état.
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function Modules() {
               </div>
             ))}
             <div className={`${styles.note} ${styles.arNote}`}>
-              Pondération : valeur 40 % · risque 35 % · coût 25 %
+              Pondération : valeur 40 % · risque 35 % · coût 25 %, un coût élevé fait baisser le score
             </div>
           </div>
         </div>

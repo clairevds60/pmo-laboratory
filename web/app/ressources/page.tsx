@@ -69,6 +69,7 @@ export default function Ressources() {
   return (
     <div>
       <Nav />
+      <main id="contenu">
 
       <div className={styles.hero}>
         <div className={styles.heroPulse} />
@@ -99,14 +100,14 @@ export default function Ressources() {
             {KIT.map((k) => (
               <a key={k.href} href={k.href} className={styles.kitCard}>
                 <div className={styles.kitKicker}>{k.kicker}</div>
-                <div className={styles.kitTitle}>{k.title}</div>
+                <h3 className={styles.kitTitle}>{k.title}</h3>
                 <div className={styles.kitText}>{k.text}</div>
                 <div className={styles.kitDownload}>Télécharger ↓</div>
               </a>
             ))}
             <div className={styles.kitNext}>
               <div className={styles.kitKicker}>Et ensuite</div>
-              <div className={styles.kitTitle}>Les mêmes modèles, exécutés</div>
+              <h3 className={styles.kitTitle}>Les mêmes modèles, exécutés</h3>
               <div className={styles.kitNextText}>
                 Ces PDF sont la méthode. L&apos;outil PPM les tient à jour tout seul, calcule les écarts
                 et sort la vue COMEX.
@@ -168,7 +169,7 @@ export default function Ressources() {
                 <div className={styles.guideKicker}>Guide · disponible</div>
                 <div className={styles.guidePrice}>12 €</div>
               </div>
-              <div className={styles.guideTitle}>Le marché du pilotage</div>
+              <h3 className={styles.guideTitle}>Le marché du pilotage</h3>
               <div className={styles.guideText}>
                 Ce que des milliers d&apos;annonces disent des TJM, du remote et de la durée de vie des
                 missions. 27 pages, les fourchettes par rôle, la carte des bassins, et comment défendre
@@ -184,7 +185,7 @@ export default function Ressources() {
                 <div className={styles.guideKicker}>Formation à l&apos;outil</div>
                 <div className={styles.guidePriceGlow}>890 €</div>
               </div>
-              <div className={styles.guideTitle}>Prendre en main l&apos;outil PPM</div>
+              <h3 className={styles.guideTitle}>Prendre en main l&apos;outil PPM</h3>
               <div className={styles.guideTextBright}>
                 Une demi-journée, jusqu&apos;à six personnes : import de vos fichiers, paramétrage de la
                 grille d&apos;arbitrage, premier comité préparé avec vous. Éligible OPCO.
@@ -199,7 +200,7 @@ export default function Ressources() {
                 <div className={styles.guideKickerMuted}>Parcours métier</div>
                 <div className={styles.guidePrice}>1 290 €</div>
               </div>
-              <div className={styles.guideTitle}>Piloter par la valeur</div>
+              <h3 className={styles.guideTitle}>Piloter par la valeur</h3>
               <div className={styles.guideText}>
                 Apprendre le métier : quatre modules vidéo, les cahiers d&apos;exercices et leurs
                 corrigés, les modèles de la boîte à outils. 20 h, à votre rythme. Offre accompagnée à
@@ -241,6 +242,7 @@ export default function Ressources() {
         </div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );

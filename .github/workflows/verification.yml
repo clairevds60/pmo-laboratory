@@ -1,0 +1,32 @@
+# Contrôle une pull request avant sa fusion : le site se construit et rien n'est cassé.
+# Ne publie rien (la publication, c'est deploy.yml).
+name: Vérifier le site
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Installer
+        run: npm ci
+        working-directory: web
+      - name: Construire
+        run: npm run build
+        working-directory: web
+      - name: Contrôler le site construit
+        run: node outils/verifier-site.mjs

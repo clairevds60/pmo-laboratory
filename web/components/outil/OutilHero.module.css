@@ -25,7 +25,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 78px 32px 66px;
+  padding: 78px var(--gouttiere) 66px;
   display: flex;
   flex-direction: column;
   gap: 26px;

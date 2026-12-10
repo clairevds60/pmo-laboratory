@@ -27,7 +27,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 78px 32px 62px;
+  padding: 78px var(--gouttiere) 62px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -76,7 +76,7 @@
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 72px 32px;
+  padding: 72px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -85,7 +85,7 @@
 .wrapTall {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 76px 32px;
+  padding: 76px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -142,7 +142,7 @@
    3, 2 and 1 — never let auto-fit settle on 4 or 5 columns. */
 .kitGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
@@ -232,7 +232,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 76px 32px;
+  padding: 76px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -240,7 +240,7 @@
 
 .statGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
@@ -288,7 +288,7 @@
 
 .guideGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 26px;
 }
 
@@ -438,7 +438,7 @@
   position: relative;
   max-width: 840px;
   margin: 0 auto;
-  padding: 82px 32px;
+  padding: 82px var(--gouttiere);
   display: flex;
   flex-direction: column;
   align-items: center;

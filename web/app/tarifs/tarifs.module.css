@@ -27,7 +27,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 78px 32px 62px;
+  padding: 78px var(--gouttiere) 62px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -61,10 +61,26 @@
   padding-top: 8px;
   flex-wrap: wrap;
   justify-content: center;
+  margin-bottom: 40px;
+}
+
+.billingOn,
+.billingOff {
+  min-height: 44px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.billingOff {
+  background: none;
+}
+.billingOff:hover {
+  border-color: var(--cyan);
+  color: #fff;
 }
 
 .billingOn {
   padding: 11px 22px;
+  border: 1px solid var(--cyan);
   background: var(--cyan);
   color: var(--bg);
   font-size: 12.5px;
@@ -88,12 +104,12 @@
 .plansWrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 64px 32px;
+  padding: 64px var(--gouttiere);
 }
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 26px;
   align-items: stretch;
 }
@@ -102,7 +118,7 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 36px 32px;
+  padding: 36px var(--gouttiere);
   background: var(--panel);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -161,6 +177,13 @@
   font-size: 46px;
   font-weight: 800;
   letter-spacing: -1px;
+}
+
+.priceDetail {
+  margin-top: 4px;
+  min-height: 18px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .priceFeatured {
@@ -244,11 +267,11 @@
 
 .option {
   margin-top: 26px;
-  padding: 30px 32px;
+  padding: 30px var(--gouttiere);
   border: 1px solid rgba(0, 217, 255, 0.24);
   background: rgba(0, 217, 255, 0.05);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 30px;
   align-items: center;
 }
@@ -313,9 +336,9 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 80px 32px;
+  padding: 80px var(--gouttiere);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 48px;
   align-items: start;
 }
@@ -401,7 +424,7 @@
   position: relative;
   max-width: 840px;
   margin: 0 auto;
-  padding: 82px 32px;
+  padding: 82px var(--gouttiere);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -428,7 +451,7 @@
 }
 
 .ctaButton {
-  padding: 17px 32px;
+  padding: 17px var(--gouttiere);
   background: var(--cyan);
   color: var(--bg);
   font-size: 14px;

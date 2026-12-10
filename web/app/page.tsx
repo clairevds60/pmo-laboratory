@@ -11,12 +11,14 @@ export default function Home() {
   return (
     <div>
       <Nav />
+      <main id="contenu">
       <Hero />
       <PourQui />
       <Courbe />
       <Outil />
       <Methode />
       <Acces />
+      </main>
       <Footer />
     </div>
   );

@@ -77,6 +77,7 @@ export default function Atelier() {
   return (
     <div>
       <Nav />
+      <main id="contenu">
 
       {/* ------------------------------------------------------------ hero */}
       <div className={styles.hero}>
@@ -122,7 +123,7 @@ export default function Atelier() {
             {PRINCIPES.map((p) => (
               <div key={p.num} className={styles.principe}>
                 <div className={styles.principeNum}>{p.num}</div>
-                <div className={styles.principeTitle}>{p.title}</div>
+                <h3 className={styles.principeTitle}>{p.title}</h3>
                 <div className={styles.principeText}>{p.text}</div>
               </div>
             ))}
@@ -142,7 +143,7 @@ export default function Atelier() {
             {LOGOS.map((l) => (
               <div key={l.alt} className={styles.logoPlate}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt={l.alt} className={styles.logoImg} />
+                <img src={l.src} alt={l.alt} className={styles.logoImg} loading="lazy" decoding="async" />
               </div>
             ))}
           </div>
@@ -150,7 +151,7 @@ export default function Atelier() {
           <div className={styles.missionGrid}>
             <div className={styles.mission}>
               <div className={styles.missionMeta}>GSK · industrie pharmaceutique · 2026</div>
-              <div className={styles.missionTitle}>PMO &amp; Cutover Lead — bascule SAP S/4HANA</div>
+              <h3 className={styles.missionTitle}>PMO &amp; Cutover Lead — bascule SAP S/4HANA</h3>
               <div className={styles.missionText}>
                 Préparer la bascule ERP d&apos;un site industriel BPF, l&apos;un des trois de la première vague
                 France d&apos;un programme mondial.
@@ -212,6 +213,7 @@ export default function Atelier() {
         </div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );

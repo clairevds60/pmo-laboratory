@@ -17,11 +17,13 @@ export default function OutilPage() {
   return (
     <div>
       <Nav />
+      <main id="contenu">
       <OutilHero />
       <SectionDivider />
       <Modules />
       <NeFaitPas />
       <OutilCta />
+      </main>
       <Footer />
     </div>
   );

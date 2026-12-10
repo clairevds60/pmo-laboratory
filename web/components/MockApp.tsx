@@ -90,9 +90,9 @@ const CHARGE = [
 ];
 
 const NOTES: Record<Vue, string> = {
-  portefeuille: "Capacité consommée sur la semaine 38 — 4 profils au-delà de 100 %.",
-  charge: "Deux profils au-delà de la capacité : le jalon du 30/09 n'est pas tenable en l'état.",
-  arbitrage: "Déplacez les pondérations : le classement et les décisions se recalculent en direct.",
+  portefeuille: "Charge des équipes sur la semaine 38 — un projet au-delà de 100 %.",
+  charge: "Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n'est pas tenable en l'état.",
+  arbitrage: "Déplacez les pondérations : le classement se recalcule en direct. Un coût élevé fait baisser le score.",
 };
 
 const TABS: { id: Vue; label: string }[] = [
@@ -112,13 +112,14 @@ export default function MockApp() {
 
   const arbitrage = ARBITRAGE_BASE.map((p) => ({
     ...p,
-    n: (p.valeur * pValeur + p.risque * pRisque + p.cout * pCout) / somme,
+    // même calcul que dans l'outil : plus le coût est haut, moins il rapporte de points
+    n: (p.valeur * pValeur + p.risque * pRisque + (11 - p.cout) * pCout) / somme,
   }))
     .sort((a, b) => b.n - a.n)
     .map((p, i) => ({
       ...p,
       rang: "0" + (i + 1),
-      score: p.n.toFixed(1).replace(".", ","),
+      score: (Math.round(p.n * 10 + 1e-9) / 10).toFixed(1).replace(".", ","),
       scoreColor: i === 0 ? CYAN : "rgba(255,255,255,0.86)",
       scoreOmbre: i === 0 ? "0 0 16px rgba(0,217,255,0.85)" : "none",
       decision: i < 2 ? "Financé" : i < 4 ? "Conditionné" : "Reporté",
@@ -133,7 +134,7 @@ export default function MockApp() {
           <span className={styles.dot} />
           <span className={styles.dot} />
         </div>
-        <div className={styles.urlbar}>app.pmo-laboratory.com/portefeuille</div>
+        <div className={styles.urlbar}>pmo-laboratory.com/app</div>
       </div>
 
       <div className={styles.body}>
@@ -186,6 +187,7 @@ export default function MockApp() {
                 key={t.id}
                 type="button"
                 onClick={() => setVue(t.id)}
+                aria-pressed={vue === t.id}
                 className={`${styles.tab} ${vue === t.id ? styles.tabActive : ""}`}
               >
                 {t.label}
@@ -197,7 +199,7 @@ export default function MockApp() {
             <>
               <div className={styles.sliders}>
                 <SliderCol label="Valeur" value={pValeur} display={pct(pValeur)} onChange={setPValeur} />
-                <SliderCol label="Risque maîtrisé" value={pRisque} display={pct(pRisque)} onChange={setPRisque} />
+                <SliderCol label="Risque à ne pas faire" value={pRisque} display={pct(pRisque)} onChange={setPRisque} />
                 <SliderCol label="Coût" value={pCout} display={pct(pCout)} onChange={setPCout} />
               </div>
               <div className={styles.arbHeadRow}>
@@ -321,6 +323,7 @@ function SliderCol({
       </div>
       <input
         type="range"
+        aria-label={`Poids du critère ${label}`}
         min={0}
         max={100}
         step={5}

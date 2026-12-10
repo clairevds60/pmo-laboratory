@@ -44,7 +44,7 @@ export default function Outil() {
           {FEATURES.map((f) => (
             <div key={f.num} className={styles.card}>
               <div className={styles.num}>{f.num}</div>
-              <div className={styles.cardTitle}>{f.title}</div>
+              <h3 className={styles.cardTitle}>{f.title}</h3>
               <div className={styles.cardText}>{f.text}</div>
             </div>
           ))}

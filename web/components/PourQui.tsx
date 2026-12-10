@@ -33,7 +33,7 @@ export default function PourQui() {
           {CARDS.map((c) => (
             <div key={c.title} className={styles.card}>
               <div className={styles.dash} />
-              <div className={styles.cardTitle}>{c.title}</div>
+              <h3 className={styles.cardTitle}>{c.title}</h3>
               <div className={styles.cardText}>{c.text}</div>
             </div>
           ))}

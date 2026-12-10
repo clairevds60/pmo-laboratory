@@ -62,7 +62,7 @@ export default function Hero() {
             <div className={styles.featureList}>
               {FEATURES.map((f) => (
                 <div key={f.title}>
-                  <div className={styles.featureTitle}>{f.title}</div>
+                  <h2 className={styles.featureTitle}>{f.title}</h2>
                   <div className={styles.featureText}>{f.text}</div>
                 </div>
               ))}

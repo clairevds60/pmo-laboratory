@@ -58,7 +58,7 @@ export default function Methode() {
             {LOGOS.map((l) => (
               <div key={l.alt} className={styles.logoPlate}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt={l.alt} className={styles.logoImg} />
+                <img src={l.src} alt={l.alt} className={styles.logoImg} loading="lazy" decoding="async" />
               </div>
             ))}
           </div>

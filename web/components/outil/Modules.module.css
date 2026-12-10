@@ -1,7 +1,7 @@
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--gouttiere);
 }
 
 /* ---------- module row ---------- */
@@ -10,7 +10,7 @@
   padding: 76px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 52px;
   align-items: center;
 }
@@ -371,4 +371,19 @@
 
 .bdNote {
   padding-top: 16px;
+}
+
+/* ---------- téléphone ---------- */
+
+@media (max-width: 480px) {
+  .arHead,
+  .arRow {
+    grid-template-columns: minmax(0, 1fr) 42px 44px 34px 42px;
+    gap: 6px;
+  }
+  .chRow,
+  .rqRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
 }
