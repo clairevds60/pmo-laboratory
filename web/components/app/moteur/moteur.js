@@ -1,0 +1,3603 @@
+// Généré par outils/convertir-maquette.mjs depuis la maquette « PMO Lab App v7 » — logique : état, actions, valeurs d'affichage.
+// Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
+/* eslint-disable */
+
+import * as React from "react";
+import { LogiqueBase } from "./base";
+import {
+  CYAN, GREEN, AMBER, RED, BLANC, GROUPES, EMPILE, RESTREINT,
+  PARENT_ECRAN, membresGroupe, groupeDe, visiblePanneau, TITRES_GROUPE, NOM_ONGLET, PROJETS, PROJET_RISQUE,
+  RISQUES, MITIGATIONS, STRATEGIE, LEVIERS, CHARGE, SEM_DATES, libSem, libSemCourt,
+  CAPACITE, DISPO, CAPACITE_NETTE, RAF_ME, CRITERES_PORTE, TJM, HEURES_JOUR, ATTENDU_SEMAINE,
+  JOURS, CRA_PROJETS, MOIS_CRA, CRA_LIGNES, CATS_CRA, PROFILS_CRA, MOTIFS_RENVOI, CRA_EQUIPE,
+  CRA_HISTO_BASE, RESSOURCES, PLAN_PROJETS, PLAN_BASE, RAF_BASE, CONSO_BASE, PERMISSIONS, CP_PROJET,
+  MOI, ROLE_MOI, CHAMPS_FICHE, FICHE_BASE, CHALLENGES_BASE, MOTIFS_CHALLENGE, UTILISATEURS, AUDIT,
+  EXPO, NATURE, CIBLE_MIX, MIX_COULEUR, ATTENTE, ETP, ROUTE, EVM,
+  SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT, GROUPES_DEPOT, PORTES,
+  GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES, NOTE_POND, SCENARIOS,
+  BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI, CP_POSSIBLES, CHAMPS_BC,
+  GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED, FIL_SEED, DROIT_ECRAN,
+  NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe, perimetreDe, nomMoi,
+  CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR, NOTIFS_BASE, NOTIF_COULEUR,
+  DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS, COLONNES_MODELE, NIVEAUX_MODELE,
+  SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE, METHO_MIGRATION, LECONS,
+  MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2, FRAGS, tr,
+  trad, ENVELOPPE, BUDGET, LEVIERS_BUDGET, RETRO, VERDICT_COULEUR, CONTESTE, REPONSES,
+  R0, CHAPITRES, VIOLET, GRIS_P, MEMBRES_P, SIGNAUX_P, OPTIONS_P, MOTIFS_TYPES_P,
+  RETOURS_P, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, DOSSIERS_P,
+} from "./donnees";
+
+export class Moteur extends LogiqueBase {
+  state = {
+    ecran: 'cycle', chargement: false, q: '', etatFiltre: 'Tous', tri: 'nom', sens: 1,
+    fiche: 'sap', pValeur: 40, pRisque: 35, pCout: 25, decisions: {}, comiteClos: false,
+    semaine: 38, critFiltre: 'Tous', clos: {}, etapeImport: 1,
+    porte: 'Toutes', gates: {}, scenario: 'ref', horsScenario: {}, decale: false, scenSoumis: null, scenArrete: null, scenApplique: {},
+    paletteOuverte: false, paletteQ: '', etapeComite: 1, sources: false,
+    ficheChamps: {}, ficheChall: {}, challOuvert: null,
+    craMois: '2026-09', craVue: 'semaine', craSem: 1, craEdits: {}, rafEdits: {}, rafDepuis: {}, craStatuts: { '2026-07': 'Validé', '2026-08': 'Validé' }, craHisto: {}, craRenvoi: false, delegation: true,
+    seuils: {}, reglesActives: {}, projetSurvol: null, bLeviers: {}, porteEnCours: null, critCoches: {},
+    langue: 'fr', clair: false, pemOuvert: false, mFait: {}, client: null, gabarit: false, metho: null, methoFormat: 'excel', methoAppliquee: false, verifPPM: {}, voie: null, srcPPM: 'Microsoft Project',
+    visActive: false, visChap: 0, visEtape: 0, visPause: false, visChoix: false,
+    journalOuvert: false, notifsOuvert: false, journal: [], notifsFaites: {}, notifsVues: false, actesFaits: {}, focus: null, reglagesOuverts: false, explicationsManuel: null, demande: null, dep: {}, nouvelles: [], depEnvoye: null,
+    recu: null, conflit: null, douteuses: {}, qualiteCorrigee: false, larg: 1280, mobileFocus: 'm1',
+    engIssue: null, engMotif: '', craPersonne: null, depEdit: null, depPieces: [], brouillons: [], demSur: {}, notation: {}, notesSaisie: {}, bc: {}, demEtats: {}, etapesPlus: {}, porteIssue: null, porteMotif: '', fil: {}, message: '', projetsCrees: [], notifsDem: [],
+    cyStation: 'preparer', cySais: { 'derive-sap': true, 'risq-r1': true, 'sur-ba': true },
+    cyReco: { 'derive-sap': 'a', 'risq-r1': 'a' },
+    cyMotif: { 'derive-sap': 'Reconnaître la dérive maintenant coûte 0,50 M€ ; la découvrir au cutover en coûtera le double et la crédibilité du comité avec.' },
+    cyIssue: {}, cyOuvert: {}, cyDossier: null, cyFiltre: 'tous',
+    persona: 'PMO', contrib: 'diallo', refus: null, plan: {}, leviers: {}, exportOuvert: false, exportFormat: 'PowerPoint', exportPret: false, exportContenu: {},
+    droits: {
+      'Lecteur': { lire: true, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: false, porte: false, param: false, exporter: true },
+      'Contributeur projet': { lire: true, cra: true, validerCra: false, fiche: true, challenger: false, saisir: true, arbitrer: false, porte: false, param: false, exporter: true, deposer: true },
+      'Demandeur métier': { lire: false, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: false, porte: false, param: false, exporter: false, deposer: true },
+      'Direction': { lire: true, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: true, porte: false, param: false, exporter: true },
+      'PMO': { lire: true, cra: true, validerCra: true, fiche: false, challenger: true, saisir: true, arbitrer: true, porte: true, param: true, exporter: true, deposer: true },
+      'Administrateur': { lire: true, cra: true, validerCra: true, fiche: true, challenger: true, saisir: true, arbitrer: true, porte: true, param: true, exporter: true },
+    },
+  };
+
+  cycleCra(k, v) {
+    const PAS = [0, 0.25, 0.5, 0.75, 1];
+    const i = PAS.indexOf(v);
+    const nv = PAS[(i < 0 ? 0 : i + 1) % PAS.length];
+    this.setState((st) => {
+      const ee = Object.assign({}, st.craEdits); ee[k] = nv;
+      const mid = k.split('|')[0];
+      const ns = mid.indexOf('#') !== -1 ? mid.split('#')[0] : '';
+      const cur = st.craStatuts[mid] || ((CRA_STATUT_INIT[ns] || {})[mid.replace(ns + '#', '')]);
+      if (cur === 'Renvoyé') return { craEdits: ee };
+      const stt = Object.assign({}, st.craStatuts); stt[mid] = 'Brouillon';
+      return { craEdits: ee, craStatuts: stt };
+    });
+  }
+
+  autorisePour(cle, persona) {
+    const role = ROLE_PERSONA[persona || this.state.persona] || 'Administrateur';
+    const d = this.state.droits[role] || {};
+    const besoin = DROIT_ECRAN[cle];
+    if (!besoin) return true;
+    return !!d[besoin];
+  }
+
+  droitManquant(cle) { return DROIT_ECRAN[cle] || 'lire'; }
+
+  // Sans le droit « Lire », on ne voit que ses propres demandes.
+  demandeAccessible(id, persona) {
+    const p = persona || this.state.persona;
+    if (this.autorisePour('demandes', p)) return true;
+    const idn = IDENTITES[p] || {};
+    const d = DEMANDES.filter((x) => x.id === id)[0];
+    if (d) return d.demandeur === idn.service;
+    const n = (this.state.nouvelles || []).filter((x) => x.id === id)[0];
+    return !!n && (!n._par || n._par === idn.nom);
+  }
+
+  aller(ecran, extra) {
+    const persona = (extra && extra.persona) || this.state.persona;
+    if (GROUPES[ecran]) ecran = membresGroupe(ecran, persona)[0];
+    if (extra && extra.fiche) extra = Object.assign({}, extra, { focus: extra.fiche });
+    if (ecran === 'demande' && !(extra && extra.demande) && !this.state.demande) ecran = 'demandes';
+    const ok = this.autorisePour(ecran, persona) && (ecran !== 'demande' || this.demandeAccessible((extra && extra.demande) || this.state.demande, persona));
+    let marque = {};
+    if (ok && !this.state.visActive) {
+      const mm = Object.assign({}, this.state.mFait);
+      if (ecran === 'fiche') mm.m1 = true;
+      if (ecran === 'charge') mm.m3 = true;
+      marque = { mFait: mm };
+    }
+    this.setState(Object.assign({ ecran: ok ? ecran : 'refus', chargement: true, refus: ok ? null : ecran, notifsOuvert: false, journalOuvert: false, reglagesOuverts: false, exportOuvert: false, paletteOuverte: false }, marque, extra || {}), () => { this.majURL(); try { const a = document.querySelector('[data-nav-actif="true"]'); if (a && a.parentElement) { const r = a.parentElement.closest('[style*="overflow-x: auto"], [style*="overflow-x:auto"]'); if (r) r.scrollTo({ left: Math.max(0, a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2), behavior: 'smooth' }); } } catch (e) {} });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ chargement: false }), 380);
+  }
+
+  majDep(k, v) { this.setState((st) => ({ dep: Object.assign({}, st.dep, { [k]: v }) })); }
+  majNote(id, k, champ, v) { this.setState((st) => { const ns = Object.assign({}, st.notesSaisie); const cur = Object.assign({}, ns[id] || {}); cur[k] = Object.assign({}, cur[k] || {}, { [champ]: v }); ns[id] = cur; return { notesSaisie: ns }; }); }
+  majBc(id, cle, v) { this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { [cle]: v }); return { bc: bc }; }); }
+  maintenant() { const d = new Date(); return AUJOURDHUI.slice(0, 5) + ' \u00b7 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  notifier(pour, qui, quoi, type, demande, action, cible, extra) {
+    const parts = String(pour).split('|');
+    this.setState((st) => ({ notifsDem: [{ id: 'nd' + ((st.notifsDem || []).length + 1), pour: parts[0], pourNom: parts[1] || null, cible: cible || null, extra: extra || null, qui: qui, quoi: quoi, type: type, demande: demande, action: action || 'Ouvrir la demande', quand: '\u00e0 l\u2019instant' }].concat(st.notifsDem || []) }));
+  }
+  ajouterEtape(id, texte) {
+    this.setState((st) => { const ep = Object.assign({}, st.etapesPlus); ep[id] = (ep[id] || []).concat([[AUJOURDHUI.slice(0, 5), [texte, texte], 'fait']]); return { etapesPlus: ep }; });
+  }
+
+  basculerDep(k, v) {
+    this.setState((st) => {
+      const cur = ((st.dep || {})[k] || []).slice();
+      const i = cur.indexOf(v);
+      if (i === -1) { cur.push(v); } else { cur.splice(i, 1); }
+      return { dep: Object.assign({}, st.dep, { [k]: cur }) };
+    });
+  }
+
+  majURL() {
+    try {
+      const st = this.state;
+      let h = '#' + (groupeDe(st.ecran) || st.ecran);
+      if (groupeDe(st.ecran)) h += '.' + st.ecran;
+      if (st.ecran === 'demande' && st.demande) h += '/' + st.demande;
+      else if (st.focus) h += '/' + st.focus;
+      if (st.persona !== 'PMO') h += '?r=' + encodeURIComponent(st.persona + (st.persona === 'Contributeur' && st.contrib ? ':' + st.contrib : ''));
+      if (window.location.hash !== h) window.history.replaceState(null, '', h);
+    } catch (e) {}
+  }
+
+  lireURL() {
+    try {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      const m = h.match(/^([a-z]+)(?:\.([a-z]+))?(?:\/([a-z0-9]+))?(?:\?r=(.+))?$/);
+      if (!m) return;
+      const dem = m[2] || m[1];
+      const cible = GROUPES[dem] ? membresGroupe(dem, 'PMO')[0] : dem;
+      const ch = {};
+      if (m[4]) { const rc = decodeURIComponent(m[4]).split(':'); const r = rc[0]; if (['PMO', 'Contributeur', 'Direction', 'Demandeur'].indexOf(r) !== -1) ch.persona = r; if (r === 'Contributeur' && rc[1] && CONTRIBUTEURS.some((c) => c.id === rc[1])) ch.contrib = rc[1]; }
+      if (cible === 'demande') {
+        const dd = m[3] && DEMANDES.filter((x) => x.id === m[3]).length ? m[3] : null;
+        if (dd) ch.demande = dd; else return false;
+      } else if (m[3] && PROJETS.filter((p) => p.id === m[3]).length) { ch.focus = m[3]; if (cible === 'fiche') ch.fiche = m[3]; }
+      if (DROIT_ECRAN[cible] || cible === 'fiche' || cible === 'demande') {
+        const p = ch.persona || this.state.persona;
+        const ok = this.autorisePour(cible, p) && (cible !== 'demande' || this.demandeAccessible(ch.demande, p));
+        ch.ecran = ok ? cible : 'refus';
+        if (!ok) ch.refus = cible;
+      }
+      if (!Object.keys(ch).length) return false;
+      this.setState(ch);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  componentDidMount() {
+    this._mesurer = () => this.setState({ larg: window.innerWidth });
+    window.addEventListener('resize', this._mesurer);
+    this._mesurer();
+    const depuisLien = this.lireURL();
+    const auto = depuisLien ? false : (this.props.visiteAuto === undefined ? true : this.props.visiteAuto);
+    const chap = Math.max(1, Math.min(CHAPITRES.length, Number(this.props.chapitreInitial || 1))) - 1;
+    if (auto) this._tv = setTimeout(() => { if (!this._aInteragi) this.lancerVisite(chap); }, 2200);
+    // un clic avant le départ de la visite l'annule : l'utilisateur a déjà pris la main
+    this._clicPrecoce = () => { this._aInteragi = true; clearTimeout(this._tv); };
+    window.addEventListener('pointerdown', this._clicPrecoce, { once: true });
+    // les réglages se ferment au clic en dehors du panneau
+    this._clicDehors = (e) => { if (!this.state.reglagesOuverts) return; const t = e.target; if (t && t.closest && t.closest('[data-reglages]')) return; this.setState({ reglagesOuverts: false }); };
+    window.addEventListener('pointerdown', this._clicDehors);
+    this._clavier = (e) => {
+      const t = e.target || {};
+      const saisie = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable;
+      const s = this.state;
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState({ paletteOuverte: true, journalOuvert: false, notifsOuvert: false }); this.pauseSiVisite(); return; }
+      if (e.key === 'Escape') { this.fermerTout(); return; }
+      if (saisie || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (s.visActive && e.key === ' ') { e.preventDefault(); this.basculerPause(); return; }
+      if (s.visActive && e.key === 'ArrowRight') { e.preventDefault(); clearTimeout(this._tv); this.setState({ visPause: true }); this.suivante(); return; }
+      if (s.visActive && e.key === 'ArrowLeft') { e.preventDefault(); clearTimeout(this._tv); this.setState({ visPause: true }); this.precedente(); return; }
+      if (e.key === 'j' || e.key === 'J') { this.pauseSiVisite(); this.setState({ journalOuvert: !s.journalOuvert, notifsOuvert: false }); return; }
+      if (e.key === 'a' || e.key === 'A') { this.pauseSiVisite(); this.setState({ notifsOuvert: !s.notifsOuvert, journalOuvert: false }); return; }
+      if (e.key === 'v' || e.key === 'V') { if (s.visActive) this.quitterVisite(); else this.lancerVisite(0); return; }
+      if (e.key >= '1' && e.key <= '7' && s.visActive) { this.lancerVisite(Number(e.key) - 1); return; }
+    };
+    window.addEventListener('keydown', this._clavier);
+  }
+
+  fermerTout() {
+    const s = this.state;
+    if (s.paletteOuverte || s.exportOuvert || s.journalOuvert || s.notifsOuvert || s.visChoix || s.recu || s.reglagesOuverts) {
+      this.setState({ paletteOuverte: false, paletteQ: '', exportOuvert: false, journalOuvert: false, notifsOuvert: false, visChoix: false, recu: null, reglagesOuverts: false });
+    } else if (s.visActive) { this.quitterVisite(); }
+  }
+
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._tv); clearTimeout(this._tr); window.removeEventListener('resize', this._mesurer); window.removeEventListener('pointerdown', this._clicDehors); }
+
+  dureeEtape() { return Math.max(2500, Number(this.props.rythme || 5200)); }
+
+  horloge() {
+    const n = 20 + this.state.journal.length * 2;
+    return '09.09 · 14:' + (n < 10 ? '0' + n : String(n % 60));
+  }
+
+  tracer(quoi, qui) {
+    this.setState((st) => ({ journal: [{ quand: '09.09 · 14:' + (((20 + st.journal.length * 2) % 60 < 10) ? '0' : '') + ((20 + st.journal.length * 2) % 60), quoi: quoi, qui: qui || nomMoi(st.persona, st.contrib), frais: true }].concat(st.journal.map((j) => Object.assign({}, j, { frais: false }))) }));
+  }
+
+  confirmer(titre, detail, pied) {
+    clearTimeout(this._tr);
+    this.setState({ recu: { titre: titre, detail: detail, pied: pied } });
+    this._tr = setTimeout(() => this.setState({ recu: null }), 5000);
+  }
+
+  lancerVisite(chap) {
+    clearTimeout(this._tv);
+    this.setState({ visActive: true, visPause: false, visChoix: false });
+    this.appliquer(chap === undefined ? this.state.visChap : chap, 0);
+  }
+
+  appliquer(chap, idx) {
+    const ch = CHAPITRES[chap]; if (!ch) return;
+    const st = ch.steps[idx]; if (!st) return;
+    const base = { visChap: chap, visEtape: idx, ecran: st.e, chargement: false, refus: null, recu: null };
+    if (ch.persona) base.persona = ch.persona;
+    clearTimeout(this._tr);
+    this.setState(Object.assign(base, st.p || {}), () => { if (st.j) this.tracer(st.j); this.planifier(); });
+    if (st.p && st.p.recu) this._tr = setTimeout(() => this.setState({ recu: null }), 6000);
+  }
+
+  planifier() {
+    clearTimeout(this._tv);
+    const s = this.state;
+    if (!s.visActive || s.visPause) return;
+    const ch = CHAPITRES[s.visChap]; if (!ch) return;
+    const st = ch.steps[s.visEtape];
+    this._tv = setTimeout(() => this.suivante(), (st && st.d) || this.dureeEtape());
+  }
+
+  suivante() {
+    const s = this.state;
+    const ch = CHAPITRES[s.visChap]; if (!ch) return;
+    this.appliquer(s.visChap, (s.visEtape + 1) % ch.steps.length);
+  }
+
+  precedente() {
+    const s = this.state;
+    const ch = CHAPITRES[s.visChap]; if (!ch) return;
+    this.appliquer(s.visChap, (s.visEtape - 1 + ch.steps.length) % ch.steps.length);
+  }
+
+  pauseSiVisite() {
+    if (this.state.visActive && !this.state.visPause) {
+      clearTimeout(this._tv);
+      this.setState({ visPause: true });
+    }
+  }
+
+  basculerPause() {
+    if (this.state.visPause) this.setState({ visPause: false }, () => this.planifier());
+    else { clearTimeout(this._tv); this.setState({ visPause: true }); }
+  }
+
+  quitterVisite() {
+    clearTimeout(this._tv);
+    this.setState({ visActive: false, visPause: false, visChoix: false, journalOuvert: false, notifsOuvert: false, recu: null });
+  }
+
+  trier(cle) {
+    this.setState((s) => ({ tri: cle, sens: s.tri === cle ? -s.sens : 1 }));
+  }
+
+  bascule(role, droit) {
+    const on = !((this.state.droits[role] || {})[droit]);
+    const pm = PERMISSIONS.find((p) => p.cle === droit);
+    this.setState((s) => {
+      const d = Object.assign({}, s.droits);
+      d[role] = Object.assign({}, d[role]);
+      d[role][droit] = on;
+      return { droits: d };
+    });
+    this.tracer('Droit \u00ab ' + (pm ? pm.nom : droit) + ' \u00bb ' + (on ? 'accord\u00e9 au' : 'retir\u00e9 au') + ' r\u00f4le ' + role);
+  }
+
+  majP(cle, id, val) {
+    this.setState((s) => {
+      const o = {};
+      o[cle] = Object.assign({}, s[cle]);
+      o[cle][id] = val;
+      return o;
+    });
+  }
+
+  pv(s, ecran) {
+    const VIS = (c) => visiblePanneau(c, ecran, s.persona);
+    const src = s.sources;
+    const perimP = perimetreDe(s.persona, s.contrib);
+    const dansP = (id) => !perimP || perimP.indexOf(id) !== -1;
+    const BASE = DOSSIERS_P.filter((x) => dansP(PID_DOSSIER[x.id]));
+    const ordre = ['preparer', 'instruire', 'seance', 'tracer', 'mesurer'];
+    const idx = ordre.indexOf(s.cyStation);
+    const peutTrancherP = s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation);
+    const signataire = nomMoi(s.persona, s.contrib);
+
+    const retenus = SIGNAUX_P.filter((x) => s.cySais[x.id]);
+    const nbSais = retenus.length;
+    const enjeuNum = retenus.reduce((t, x) => t + parseFloat(x.montant.replace(',', '.')), 0);
+    const instruits = retenus.filter((x) => s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8);
+    const prets = instruits.length;
+    const tranches = instruits.filter((x) => s.cyIssue[x.id]);
+
+    const etatDe = (cle) => {
+      if (cle === 'preparer') return nbSais > 0 ? 'livré' : 'à faire';
+      if (cle === 'instruire') return (nbSais > 0 && prets === nbSais) ? 'livré' : (nbSais === 0 ? 'en attente' : 'à compléter');
+      if (cle === 'seance') return (prets > 0 && tranches.length === prets) ? 'livré' : (prets === 0 ? 'en attente' : 'à tenir');
+      if (cle === 'tracer') return tranches.length > 0 ? 'livré' : 'en attente';
+      return 'permanent';
+    };
+    const couleurEtat = (e) => (e === 'livré' ? GREEN : (e === 'permanent' ? CYAN : (e === 'en attente' ? GRIS_P : AMBER)));
+
+    const defSt = [
+      ['preparer', 'J−22', 'Préparer', 'Les règles remontent ce qui force une décision.'],
+      ['instruire', 'J−7', 'Instruire', 'Des options chiffrées et une recommandation motivée.'],
+      ['seance', 'J', 'Séance', 'Un dossier, un temps, une décision tracée.'],
+      ['tracer', 'J+1', 'Tracer', 'Le nouveau référentiel et les engagements datés.'],
+      ['mesurer', 'J+30', 'Mesurer', 'Les décisions du cycle précédent, à l\u2019épreuve.'],
+    ];
+    const stations = defSt.map((d) => {
+      const e = etatDe(d[0]), c = couleurEtat(e), act = s.cyStation === d[0];
+      return {
+        jour: d[1], nom: d[2], sous: d[3], etat: e, pastille: c,
+        couleurJour: act ? CYAN : 'rgba(255,255,255,0.42)',
+        couleurNom: act ? '#FFFFFF' : 'rgba(255,255,255,0.66)',
+        poids: act ? 800 : 600,
+        fond: act ? 'rgba(0,217,255,0.10)' : '#100A20',
+        filet: act ? CYAN : 'transparent',
+        aller: () => this.setState({ cyStation: d[0] }),
+      };
+    });
+
+    const signaux = SIGNAUX_P.map((x) => {
+      const on = !!s.cySais[x.id];
+      return Object.assign({}, x, {
+        coche: on ? '✓' : '',
+        caseBord: on ? CYAN : 'rgba(255,255,255,0.3)',
+        caseFond: on ? CYAN : 'transparent',
+        fond: on ? 'rgba(0,217,255,0.055)' : '#100A20',
+        basculer: () => this.majP('cySais', x.id, !on),
+        srcNom: (SOURCE_SIGNAL[x.id] || [])[1] || '',
+        ouvrirSource: () => this.aller((SOURCE_SIGNAL[x.id] || ['portefeuille'])[0]),
+      });
+    });
+
+    const dossiersInstr = retenus.map((x, i) => {
+      const ops = OPTIONS_P[x.id] || [];
+      const choisi = s.cyReco[x.id];
+      const mot = s.cyMotif[x.id] || '';
+      const ok = choisi && mot.trim().length > 8;
+      return {
+        num: '0' + (i + 1), titre: x.titre, motif: mot,
+        etatTexte: ok ? 'prêt pour la séance' : (choisi ? 'motif manquant' : 'sans recommandation'),
+        etatCouleur: ok ? GREEN : AMBER,
+        etatBord: ok ? 'rgba(16,185,129,0.5)' : 'rgba(245,158,11,0.5)',
+        motifBord: ok ? 'rgba(16,185,129,0.4)' : 'rgba(255,255,255,0.14)',
+        setMotif: (e) => this.majP('cyMotif', x.id, e.target.value),
+        motifsTypes: MOTIFS_TYPES_P.map((m) => ({ nom: m, choisir: () => this.majP('cyMotif', x.id, m) })),
+        options: ops.map((o) => ({
+          nom: o.nom, note: o.note,
+          marque: choisi === o.id ? 'recommandée' : (o.reco ? 'suggérée' : ''),
+          marqueCouleur: choisi === o.id ? CYAN : 'rgba(255,255,255,0.35)',
+          bord: choisi === o.id ? CYAN : 'rgba(255,255,255,0.12)',
+          fond: choisi === o.id ? 'rgba(0,217,255,0.09)' : 'rgba(255,255,255,0.02)',
+          axes: o.axes.map((a) => ({ nom: a[0], valeur: a[1], couleur: a[2] })),
+          choisir: () => this.majP('cyReco', x.id, o.id),
+        })),
+      };
+    });
+
+    const POS = {
+      reco: [['HR', 'Pour', GREEN], ['ML', 'Pour', GREEN], ['CM', 'Pour', GREEN], ['SB', 'Abstention', AMBER]],
+      autre: [['HR', 'Pour', GREEN], ['ML', 'Réserve', AMBER], ['CM', 'Pour', GREEN], ['SB', 'Pour', GREEN]],
+      reporte: [['HR', 'Report', AMBER], ['ML', 'Contre', RED], ['CM', 'Report', AMBER], ['SB', 'Report', AMBER]],
+    };
+
+    const agenda = instruits.map((x, i) => {
+      const ops = OPTIONS_P[x.id] || [];
+      const choisi = ops.filter((o) => o.id === s.cyReco[x.id])[0] || ops[0];
+      const iss = s.cyIssue[x.id];
+      const ouvert = s.cyOuvert[x.id] === undefined ? (i === 0 && !iss) : s.cyOuvert[x.id];
+      const autre = ops.filter((o) => o.id !== (choisi ? choisi.id : ''))[0];
+      const pos = iss === 'reco' ? POS.reco : (iss === 'autre' ? POS.autre : POS.reporte);
+      return {
+        num: '0' + (i + 1), titre: x.titre, duree: '8 min',
+        sous: 'porté par le PMO · ' + x.montant + ' en jeu',
+        reco: choisi ? choisi.nom : '—',
+        motif: s.cyMotif[x.id] || '',
+        bord: iss ? 'rgba(255,255,255,0.16)' : 'rgba(0,217,255,0.35)',
+        numCouleur: iss ? GREEN : CYAN,
+        badge: iss ? (iss === 'reporte' ? 'reporté' : 'tranché') : 'à trancher',
+        badgeFond: iss ? (iss === 'reporte' ? 'rgba(245,158,11,0.16)' : 'rgba(16,185,129,0.16)') : 'rgba(0,217,255,0.16)',
+        badgeCouleur: iss ? (iss === 'reporte' ? AMBER : GREEN) : CYAN,
+        ouvert: ouvert, tranche: !!iss,
+        ouvrir: () => this.majP('cyOuvert', x.id, !ouvert),
+        decCouleur: iss === 'reporte' ? AMBER : (iss === 'autre' ? VIOLET : GREEN),
+        decQuand: '24/09 · 14h' + (12 + i * 9),
+        decTitre: iss === 'reco' ? 'Adopté — recommandation suivie' : (iss === 'autre' ? 'Adopté — option alternative retenue en séance' : 'Reporté au comité du 22 octobre'),
+        decTexte: iss === 'reco' ? ('« ' + (choisi ? choisi.nom : '') + ' » est adopté tel qu\u2019instruit. Les engagements partent avec les porteurs et les dates portés au dossier.')
+          : (iss === 'autre' ? ('Le comité écarte la recommandation et retient « ' + (autre ? autre.nom : '') + ' ». L\u2019écart entre instruction et décision est tracé : c\u2019est lui qu\u2019on relira au J+30.')
+          : 'Le comité ne tranche pas et demande un complément d\u2019instruction. Le report est daté : l\u2019exposition court pendant quatre semaines de plus, et cela figure au procès-verbal.'),
+        voix: pos.map((p) => {
+          const m = MEMBRES_P.filter((mm) => mm.init === p[0])[0];
+          return { init: p[0], nom: m.nom, position: p[1], couleur: p[2], pastille: m.couleur, bord: 'rgba(255,255,255,0.12)' };
+        }),
+        issues: [['reco', 'Adopter la recommandation'], ['autre', 'Retenir une autre option'], ['reporte', 'Reporter']].map((b) => ({
+          nom: b[1],
+          bord: iss === b[0] ? (b[0] === 'reporte' ? AMBER : GREEN) : 'rgba(255,255,255,0.18)',
+          fond: iss === b[0] ? (b[0] === 'reporte' ? 'rgba(245,158,11,0.14)' : 'rgba(16,185,129,0.14)') : 'transparent',
+          couleur: iss === b[0] ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
+          poids: iss === b[0] ? 700 : 500,
+          choisir: () => { if (!peutTrancherP) return; this.majP('cyIssue', x.id, b[0]); this.majP('cyOuvert', x.id, true); this.tracer('Séance du 24/09 — « ' + x.titre + ' » : ' + b[1], signataire); },
+        })),
+      };
+    });
+
+    const adoptes = instruits.filter((x) => s.cyIssue[x.id] === 'reco' || s.cyIssue[x.id] === 'autre');
+    let dB = 0, dC = 0, dBen = 0;
+    const engs = [];
+    adoptes.forEach((x) => {
+      const ops = OPTIONS_P[x.id] || [];
+      const ch = s.cyIssue[x.id] === 'reco' ? (ops.filter((o) => o.id === s.cyReco[x.id])[0] || ops[0]) : (ops.filter((o) => o.id !== s.cyReco[x.id])[0] || ops[0]);
+      if (!ch) return;
+      ch.axes.forEach((a) => {
+        const m = String(a[1]).match(/([+\-−])\s?(\d+[,.]?\d*)\s?M€/);
+        if (m && a[0] === 'Budget') dB += (m[1] === '+' ? 1 : -1) * parseFloat(m[2].replace(',', '.'));
+        if (m && a[0] === 'Bénéfice') dBen += (m[1] === '+' ? 1 : -1) * parseFloat(m[2].replace(',', '.'));
+      });
+      const mc = String(ch.axes.map((a) => a[1]).join(' ')).match(/([+\-−])\s?(\d+)\s?j/);
+      if (mc) dC += (mc[1] === '+' ? 1 : -1) * parseFloat(mc[2]);
+      (ch.engagements || []).forEach((e) => engs.push({ qui: e[0], quoi: e[1], quand: e[2], origine: '↳ ' + x.titre, dateCouleur: CYAN }));
+    });
+    const sgn = (n, u) => (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n).toFixed(2).replace('.', ',') + u;
+    const bascules = [
+      { nom: 'Enveloppe IT 2026', avant: '18,00 M€', apres: (18 + dB).toFixed(2).replace('.', ',') + ' M€', couleur: dB > 0 ? RED : (dB < 0 ? GREEN : '#FFFFFF'), note: dB === 0 ? 'Aucune décision n\u2019a bougé l\u2019enveloppe ce mois-ci.' : ('Écart de ' + sgn(dB, ' M€') + ' porté au référentiel et notifié au COMEX.') },
+      { nom: 'Charge du mois', avant: '112 %', apres: (112 + Math.round(dC * 0.35)) + ' %', couleur: dC > 0 ? RED : (dC < 0 ? GREEN : '#FFFFFF'), note: dC === 0 ? 'La charge projetée reste inchangée.' : 'Le plan de charge est recalculé sur la décision, pas sur une intention.' },
+      { nom: 'Bénéfices promis', avant: '8,70 M€', apres: (8.7 + dBen).toFixed(2).replace('.', ',') + ' M€', couleur: dBen < 0 ? AMBER : (dBen > 0 ? GREEN : '#FFFFFF'), note: dBen === 0 ? 'Aucune promesse n\u2019a été révisée.' : 'Toute révision de promesse est datée et porte un nom.' },
+    ];
+
+    const evmL = [['Bascule SAP S/4HANA', 4.0, 3.4, 3.9], ['Refonte SIRH', 2.2, 2.1, 2.2], ['Migration data centre', 0.7, 0.75, 0.8], ['Socle données & reporting', 0.95, 0.9, 0.9], ['CRM commerce phase 2', 1.5, 1.45, 1.4]].map((e) => {
+      const spi = e[2] / e[1], cpi = e[2] / e[3];
+      const col = (x) => (x >= 1 ? GREEN : (x >= 0.95 ? CYAN : (x >= 0.9 ? AMBER : RED)));
+      return { nom: e[0], spi: spi.toFixed(2).replace('.', ','), cpi: cpi.toFixed(2).replace('.', ','), spiCouleur: col(spi), cpiCouleur: col(cpi) };
+    });
+    const promesses = [['Délai de traitement commande — Portail fournisseurs', 0.60, 0.72, 'Achats · mesuré le 30/06'], ['Temps de production du reporting — Socle données', 0.90, 0.88, 'DSI Data · mesuré le 31/03'], ['Taux de conversion commercial — CRM phase 2', 1.20, 0.45, 'Direction commerciale · mesuré le 05/09']].map((p) => {
+      const r = p[2] / p[1];
+      const col = r >= 1 ? GREEN : (r >= 0.9 ? CYAN : (r >= 0.6 ? AMBER : RED));
+      return { nom: p[0], couleur: col, porteur: p[3], chiffres: p[2].toFixed(2).replace('.', ',') + ' / ' + p[1].toFixed(2).replace('.', ',') + ' M€', barre: Math.min(100, Math.round(r * 100)) + '%' };
+    });
+    const retours = RETOURS_P.map((r) => Object.assign({}, r, { badgeFond: r.couleur === GREEN ? 'rgba(16,185,129,0.16)' : (r.couleur === RED ? 'rgba(239,68,68,0.16)' : 'rgba(245,158,11,0.16)') }));
+
+    let ok = true, pTexte = '', pBouton = 'Station suivante', pEtiq = 'Porte ouverte';
+    if (s.cyStation === 'preparer') {
+      ok = nbSais > 0;
+      pTexte = ok ? (nbSais + ' saisine(s) retenue(s) pour ' + enjeuNum.toFixed(2).replace('.', ',') + ' M€ en jeu. Les signaux non retenus restent tracés comme écartés au 10/09.') : 'Aucun signal retenu. Un cycle sans saisine ne produit rien — cochez au moins un signal pour ouvrir l\u2019instruction.';
+      pBouton = 'Instruire les saisines';
+    } else if (s.cyStation === 'instruire') {
+      ok = nbSais > 0 && prets === nbSais;
+      pTexte = ok ? (prets + ' dossier(s) instruit(s) avec option recommandée et motif écrit. L\u2019ordre du jour peut être diffusé.') : ('Il manque une recommandation ou un motif sur ' + (nbSais - prets) + ' dossier(s). Un dossier sans motif écrit ne passe pas en séance.');
+      pBouton = 'Ouvrir la séance';
+    } else if (s.cyStation === 'seance') {
+      ok = prets > 0 && tranches.length === prets;
+      pTexte = ok ? ('Les ' + tranches.length + ' dossiers sont tranchés. La séance peut être close et le procès-verbal figé.') : ('Il reste ' + (prets - tranches.length) + ' dossier(s) à trancher. Un dossier non tranché repart en saisine au cycle suivant, avec un mois d\u2019exposition en plus.');
+      pBouton = 'Clore et tracer';
+    } else if (s.cyStation === 'tracer') {
+      ok = tranches.length > 0;
+      pTexte = ok ? ('Référentiel mis à jour et ' + engs.length + ' engagement(s) ouvert(s). La mesure de ces décisions est due au 24/10.') : 'Rien n\u2019a été décidé : il n\u2019y a pas de référentiel à mettre à jour.';
+      pBouton = 'Aller à la mesure';
+    } else {
+      pEtiq = 'Le cycle se referme';
+      pTexte = 'Cette station juge le cycle précédent. Le cycle d\u2019octobre s\u2019ouvre sur les signaux que cette mesure vient de produire — dont la promesse CRM non tenue.';
+      pBouton = 'Ouvrir le cycle d\u2019octobre';
+    }
+    if (!ok) pEtiq = 'Porte fermée';
+
+    // ---- registre ----
+    const chaineDe = (d) => {
+      const f = (d.etat === 'solde' || d.etat === 'mesure') ? 5 : (d.etat === 'decide' ? 4 : 2);
+      return ETAPES_CHAINE.map((n, i) => ({ nom: n, fond: i < f ? (d.etat === 'solde' ? GREEN : CYAN) : 'transparent', bord: i < f ? 'transparent' : 'rgba(255,255,255,0.22)' }));
+    };
+    const filtresDef = [['tous', 'Tous', 'rgba(255,255,255,0.4)'], ['instruire', 'À instruire', AMBER], ['seance', 'En séance', CYAN], ['decide', 'Décidé', VIOLET], ['mesure', 'En mesure', 'rgba(0,217,255,0.55)'], ['solde', 'Soldé', GREEN]];
+    const filtres = filtresDef.map((f) => ({
+      nom: f[1], pastille: f[2],
+      nb: f[0] === 'tous' ? BASE.length : BASE.filter((d) => d.etat === f[0]).length,
+      bord: s.cyFiltre === f[0] ? CYAN : 'rgba(255,255,255,0.14)',
+      fond: s.cyFiltre === f[0] ? 'rgba(0,217,255,0.10)' : 'transparent',
+      poids: s.cyFiltre === f[0] ? 700 : 500,
+      choisir: () => this.setState({ cyFiltre: f[0] }),
+    }));
+    const liste = BASE.filter((d) => s.cyFiltre === 'tous' || d.etat === s.cyFiltre).map((d) => ({
+      ref: d.ref, titre: d.titre, montant: d.montant, montantCouleur: d.montantCouleur, porteur: d.porteur, age: d.age, declType: d.declType,
+      etatNom: ETATS_DOSSIER[d.etat].nom, etatCouleur: ETATS_DOSSIER[d.etat].couleur,
+      chaine: chaineDe(d),
+      ouvrir: () => this.setState({ cyDossier: d.id }),
+    }));
+    const mesures = BASE.filter((d) => d.preuve);
+    const tenues = mesures.filter((d) => d.preuve.verdict === 'Tenu').length;
+    const jauge = Object.keys(ETATS_DOSSIER).map((k) => {
+      const n = BASE.filter((d) => d.etat === k).length;
+      return { titre: ETATS_DOSSIER[k].nom + ' · ' + n, largeur: (n / Math.max(1, BASE.length) * 100) + '%', couleur: ETATS_DOSSIER[k].couleur };
+    });
+
+    const dd = DOSSIERS_P.filter((x) => x.id === s.cyDossier)[0] || null;
+    let d = {};
+    const nav = [];
+    if (dd) {
+      const ops = dd.options || OPTIONS_P[dd.optsCle] || [];
+      const ret = dd.decision ? dd.decision.retenue : null;
+      const f = (dd.etat === 'solde' || dd.etat === 'mesure') ? 5 : (dd.etat === 'decide' ? 4 : 2);
+      d = {
+        ref: dd.ref, projet: dd.projet, titre: dd.titre, resume: dd.resume, montant: dd.montant,
+        montantCouleur: dd.montantCouleur, montantFilet: dd.montantCouleur, porteur: dd.porteur,
+        etatNom: ETATS_DOSSIER[dd.etat].nom, etatCouleur: ETATS_DOSSIER[dd.etat].couleur, etatFond: 'rgba(255,255,255,0.07)',
+        chaine: ETAPES_CHAINE.map((n, i) => ({
+          num: '0' + (i + 1), nom: n, etat: i < f ? 'fait' : 'à venir',
+          filet: i < f ? (dd.etat === 'solde' ? GREEN : CYAN) : 'rgba(255,255,255,0.16)',
+          fond: i < f ? 'rgba(0,217,255,0.06)' : '#100A20',
+          couleur: i < f ? '#FFFFFF' : 'rgba(255,255,255,0.42)',
+          poids: i < f ? 700 : 500,
+        })),
+        declQuand: dd.declQuand, declRegle: dd.declRegle, declTexte: dd.declTexte, declSource: dd.declSource, preuves: dd.preuves,
+        options: ops.map((o) => {
+          const est = ret && o.nom === ret;
+          return {
+            nom: o.nom, note: o.note,
+            nomCouleur: est ? '#FFFFFF' : 'rgba(255,255,255,0.88)',
+            marque: est ? 'retenue' : (o.reco ? 'recommandée' : ''),
+            marqueCouleur: est ? VIOLET : (o.reco ? CYAN : 'rgba(255,255,255,0.3)'),
+            bord: est ? VIOLET : (o.reco ? 'rgba(0,217,255,0.4)' : 'rgba(255,255,255,0.12)'),
+            fond: est ? 'rgba(167,139,250,0.09)' : 'rgba(255,255,255,0.02)',
+            axes: o.axes.map((a) => ({ nom: a[0], valeur: a[1], couleur: a[2] })),
+          };
+        }),
+        decPrise: !!dd.decision, decAttente: !dd.decision,
+        decAccent: dd.decision ? VIOLET : AMBER,
+        decBord: dd.decision ? 'rgba(167,139,250,0.35)' : 'rgba(245,158,11,0.35)',
+        decSousTitre: dd.decision ? 'ce qui a été retenu, et ce qui a été refusé' : 'pas encore prise',
+        decQuand: dd.decision ? dd.decision.quand : '',
+        decInstance: dd.decision ? dd.decision.instance : '',
+        decRetenue: dd.decision ? dd.decision.retenue : '',
+        decMotif: dd.decision ? dd.decision.motif : '',
+        ecartees: dd.decision ? dd.decision.ecartees.map((e) => ({ nom: e[0], pourquoi: e[1] })) : [],
+        voix: dd.decision ? dd.decision.voix.map((p) => {
+          const m = MEMBRES_P.filter((mm) => mm.init === p[0])[0];
+          return { init: p[0], nom: m.nom, position: p[1], pastille: m.couleur, bord: 'rgba(255,255,255,0.12)', couleur: p[1] === 'Pour' ? GREEN : (p[1] === 'Contre' ? RED : AMBER) };
+        }) : [],
+        decAttenteTitre: dd.decAttenteTitre || '', decAttenteTexte: dd.decAttenteTexte || '',
+        promPrise: !!dd.promesse, promVide: !dd.promesse,
+        promAccent: dd.promesse ? CYAN : 'rgba(255,255,255,0.35)',
+        promIndic: dd.promesse ? dd.promesse.indic : '',
+        promMontant: dd.promesse ? dd.promesse.montant : '',
+        promDate: dd.promesse ? dd.promesse.date : '',
+        promPorteur: dd.promesse ? dd.promesse.porteur : '',
+        promCritere: dd.promesse ? dd.promesse.critere : '',
+        promVideTexte: dd.promVideTexte || '',
+        preuveFaite: !!dd.preuve, preuveAttente: !dd.preuve,
+        preuveAccent: dd.preuve ? dd.preuve.couleur : 'rgba(255,255,255,0.35)',
+        preuveBord: dd.preuve ? (dd.preuve.couleur === GREEN ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.35)') : 'rgba(255,255,255,0.10)',
+        preuveFond: dd.preuve ? (dd.preuve.couleur === GREEN ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)') : 'transparent',
+        preuveChiffre: dd.preuve ? dd.preuve.chiffre : '',
+        preuveContre: dd.preuve ? dd.preuve.contre : '',
+        preuveVerdict: dd.preuve ? dd.preuve.verdict : '',
+        preuveBarre: dd.preuve ? dd.preuve.barre : '0%',
+        preuveTexte: dd.preuve ? dd.preuve.texte : '',
+        relance: !!(dd.preuve && dd.preuve.relance),
+        relanceTexte: dd.preuve && dd.preuve.relance ? dd.preuve.relance : '',
+        preuveAttenteTexte: dd.preuveAttenteTexte || '',
+      };
+      const i2 = DOSSIERS_P.indexOf(dd);
+      if (DOSSIERS_P[i2 - 1]) nav.push({ nom: '← ' + DOSSIERS_P[i2 - 1].ref, aller: () => this.setState({ cyDossier: DOSSIERS_P[i2 - 1].id }) });
+      if (DOSSIERS_P[i2 + 1]) nav.push({ nom: DOSSIERS_P[i2 + 1].ref + ' →', aller: () => this.setState({ cyDossier: DOSSIERS_P[i2 + 1].id }) });
+    }
+
+    return {
+      voirCycle: VIS('cycle') && !s.chargement,
+      voirRegistre: VIS('registre') && !s.chargement && !s.cyDossier,
+      voirDossier: VIS('registre') && !s.chargement && !!s.cyDossier,
+      src: src, stations, signaux,
+      nbSaisines: nbSais,
+      enjeuTotal: enjeuNum.toFixed(2).replace('.', ',') + ' M€',
+      enjeuCouleur: enjeuNum > 2 ? RED : (enjeuNum > 0 ? AMBER : 'rgba(255,255,255,0.5)'),
+      aPreparer: s.cyStation === 'preparer', aInstruire: s.cyStation === 'instruire',
+      aSeance: s.cyStation === 'seance', aTracer: s.cyStation === 'tracer', aMesurer: s.cyStation === 'mesurer',
+      dossiersInstr, aucuneSaisine: nbSais === 0,
+      allerPreparer: () => this.setState({ cyStation: 'preparer' }),
+      allerInstruire: () => this.setState({ cyStation: 'instruire' }),
+      allerSeance: () => this.setState({ cyStation: 'seance' }),
+      membres: MEMBRES_P, agenda, agendaVide: prets === 0,
+      minutesTotal: prets * 8 + 10,
+      traiteTexte: tranches.length + ' / ' + prets,
+      traiteCouleur: (prets > 0 && tranches.length === prets) ? GREEN : (tranches.length > 0 ? AMBER : 'rgba(255,255,255,0.5)'),
+      raisonAgendaVide: nbSais === 0 ? 'Aucune saisine n\u2019a été retenue à la station Préparer : le comité est sans objet.' : 'Des saisines existent mais aucune n\u2019est instruite. Un dossier sans option chiffrée ni motif écrit ne passe pas la porte de la séance.',
+      rienTrace: tranches.length === 0, quelqueChoseTrace: tranches.length > 0,
+      bascules, engagements: engs,
+      nbEngagements: engs.length + (engs.length > 1 ? ' engagements' : ' engagement'),
+      pvTexte: 'Procès-verbal du 24/09 · ' + tranches.length + ' dossier(s) traité(s), ' + engs.length + ' engagement(s) ouvert(s). Signé par les quatre présents, diffusé sous 24 h, non modifiable. Toute reprise d\u2019une décision passe par une nouvelle saisine.',
+      retours, evmLignes: evmL, promesses,
+      porteCouleur: ok ? CYAN : AMBER,
+      porteBord: ok ? 'rgba(0,217,255,0.35)' : 'rgba(245,158,11,0.4)',
+      porteFond: ok ? 'rgba(0,217,255,0.14)' : 'transparent',
+      porteTexteCouleur: ok ? '#FFFFFF' : AMBER,
+      porteCurseur: ok ? 'pointer' : 'not-allowed',
+      porteEtiquette: pEtiq, porteTexte: pTexte, porteBouton: pBouton,
+      peutReculer: idx > 0,
+      reculer: () => this.setState({ cyStation: ordre[Math.max(0, idx - 1)] }),
+      avancer: () => { if (ok) this.setState({ cyStation: ordre[Math.min(4, idx + 1)] }); },
+      filtres, liste, jauge,
+      enAttente: BASE.filter((x) => x.etat === 'instruire' || x.etat === 'seance').length,
+      enJeu: BASE.reduce((t, x) => t + parseFloat(x.montant.replace(',', '.')), 0).toFixed(2).replace('.', ',') + ' M€',
+      perimTexte: perimP ? ('Registre restreint à votre périmètre — ' + BASE.length + ' dossier(s) sur ' + DOSSIERS_P.length + '.') : '',
+      perimActif: !!perimP,
+      ficheNom: dd ? ('Ouvrir la fiche — ' + dd.projet) : '',
+      ouvrirFiche: () => { if (dd) this.aller('fiche', { fiche: PID_DOSSIER[dd.id] }); },
+      tenuTexte: tenues + ' / ' + mesures.length,
+      tenuCouleur: (mesures.length > 0 && tenues === mesures.length) ? GREEN : AMBER,
+      legende: [{ nom: 'étape franchie', fond: CYAN, bord: 'transparent' }, { nom: 'étape à venir', fond: 'transparent', bord: 'rgba(255,255,255,0.22)' }, { nom: 'dossier soldé', fond: GREEN, bord: 'transparent' }],
+      d: d, nav: nav,
+      retour: () => this.setState({ cyDossier: null }),
+      seanceVerrou: !peutTrancherP, seanceVerrouTexte: s.persona === 'PMO' ? 'Sans délégation active, le PMO instruit et la Direction tranche : activez la délégation dans Décisions pour trancher à sa place.' : 'Seule la Direction tranche en séance. Vous pouvez lire les dossiers, pas les clore.',
+    };
+  }
+
+  renderVals() {
+    const v = this.calculVals();
+    if (this.state.langue !== 'en') return v;
+    const out = trad(v);
+    out.L = Object.assign({}, LABELS, LABELS_EN);
+    return out;
+  }
+
+  calculVals() {
+    const s = this.state;
+    const ecran = s.ecran;
+    const VIS = (c) => visiblePanneau(c, ecran, s.persona);
+    const contribCourant = contribDe(s.contrib);
+    const perimContrib = perimetreDe('Contributeur', s.contrib);
+    // projets sortis du portefeuille 2026 par un scénario arrêté en séance ; l'application est tracée par le chef de projet
+    const sortis = (s.scenArrete && s.scenArrete.exclus) || [];
+    const estSorti = (id) => sortis.indexOf(id) !== -1;
+    const sortieAppliquee = (id) => !!(s.scenApplique && s.scenApplique[id]);
+    const actifsPf = PROJETS.filter((p) => !estSorti(p.id));
+    const monCourt = contribCourant.nom.charAt(0) + '. ' + contribCourant.nom.split(' ').slice(1).join(' ');
+    const mienRisque = (r) => s.persona !== 'Contributeur' || r.owner === monCourt || perimContrib.some((id) => PROJET_RISQUE[id] === r.projet);
+    const peutInstruire = !!(((s.droits || {})[ROLE_PERSONA[s.persona]] || {}).porte);
+    const peutTrancher = s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation);
+    const craQui = s.persona === 'Contributeur' ? contribCourant : contribDe(s.craPersonne || 'diallo');
+    const NS = craQui.id === 'diallo' ? '' : craQui.id + '#';
+    const refS38 = CHARGE[38];
+    const facteur = (ri) => { const base = PLAN_BASE[RESSOURCES[ri]].reduce((t, v) => t + v, 0); const cible = (CHARGE[s.semaine] || CHARGE[38])[ri][1]; return base ? cible / base : 0; };
+    const cellePlan = (ri, pi) => {
+      const k = 'plan|' + s.semaine + '|' + ri + '|' + pi;
+      if (sortieAppliquee(PLAN_PROJETS[pi].id)) return 0;
+      if (s.plan[k] !== undefined) return s.plan[k];
+      return Math.round(PLAN_BASE[RESSOURCES[ri]][pi] * facteur(ri));
+    };
+    const listeCharge = RESSOURCES.map((r, ri) => [r, PLAN_PROJETS.reduce((t, _p, pi) => t + cellePlan(ri, pi), 0)]);
+    const surcharges = listeCharge.filter((c) => c[1] > 100 && (s.persona !== 'Contributeur' || c[0] === contribCourant.profil)).length;
+    const soumis = PROJETS.slice(0, 5);
+    const sortisArrete = (s.scenArrete && s.scenArrete.exclus) || [];
+    const sortiParScenario = (id) => sortisArrete.indexOf(id) !== -1;
+    const enDerive = actifsPf.filter((p) => p.etat === 'Dérive').length;
+    const budgetTotal = actifsPf.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0).toFixed(1).replace('.', ',') + ' M€';
+
+    const titres = { portefeuille: 'Portefeuille · table', fiche: 'Fiche projet', charge: 'Charge & temps · prévu', risques: 'Registre des risques', arbitrage: 'Décisions · en séance', comex: 'Vue COMEX', import: 'Import de fichier', param: 'Administration & droits', demandes: 'Demandes & portes', demande: 'Fiche de demande', depot: 'Déposer une demande', mesdemandes: 'Mes demandes', route: 'Portefeuille · calendrier', scenarios: 'Scénarios de portefeuille', evm: 'Économie · prévision', journee: 'Pilotage · aujourd\u2019hui', cra: 'Charge & temps · réalisé', matrice: 'Portefeuille · matrice', benefices: 'Économie · valeur constatée', strategie: 'Stratégie DSI', budget: 'Économie · enveloppe', retro: 'Décisions · passées au crible', amorcage: 'Premier jour', mobile: 'En mobilité', cycle: 'Pilotage · le mois', registre: 'Décisions · à instruire', refus: 'Accès refusé' };
+
+    const gateDe = (d) => (s.gates[d.id] === undefined ? d.gate : s.gates[d.id]);
+    const DEM_TOUTES = DEMANDES.concat(s.nouvelles || []);
+    const etatDe = (d) => ((s.demEtats || {})[d.id] || {}).etat || '';
+    const motifDe = (d) => ((s.demEtats || {})[d.id] || {}).motif || '';
+    const identite = s.persona === 'Contributeur' ? { nom: contribCourant.nom, service: contribCourant.service, role: contribCourant.role, mail: contribCourant.mail, tel: contribCourant.tel } : (IDENTITES[s.persona] || DEMANDEUR_MOI);
+    const bcDe = (id) => Object.assign({}, BC_SEED[id] || {}, (s.bc || {})[id] || {});
+    const notationDe = (d) => (s.notation || {})[d.id] || null;
+    const valeurDe = (d) => { const n = notationDe(d); return n ? Math.round(NOTE_POND(n.notesV, GRILLE_VALEUR)) : d.valeur; };
+    const coutDe = (d) => { const n = notationDe(d); return n ? Math.round(NOTE_POND(n.notesC, GRILLE_COUT)) : d.cout; };
+    const enPorte = DEM_TOUTES.filter((d) => gateDe(d) < 4 && etatDe(d) !== 'refusee').length;
+    const decisionPrise = (id) => { const dcn = bcDe(id).decision; return !!dcn && dcn !== '—'; };
+    const aEngager = DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && !decisionPrise(d.id)).length;
+    const estNotee = (d) => !!(notationDe(d) || (DEMANDE_DETAIL[d.id] || {}).notesV);
+    const aNoter = DEM_TOUTES.filter((d) => etatDe(d) !== 'refusee' && gateDe(d) < 4 && !estNotee(d)).length;
+    const mesDepots = (s.persona === 'Demandeur' ? DEMANDES.filter((d) => d.demandeur === identite.service) : DEMANDES.filter((d) => bcDe(d.id).cp === identite.nom)).concat((s.nouvelles || []).filter((d) => !d._par || d._par === identite.nom));
+    const MOISO = (mid) => MOIS_CRA.filter((m) => m.id === mid)[0] || MOIS_CRA[2];
+    const estOuvre = (mo, d) => ((((mo.premier - 1 + d - 1) % 7) + 1) <= 5);
+    const joursOuvres = (mo) => { let n = 0; for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d)) n++; } return n; };
+    const hashCra = (str) => { let h = 7; for (let i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) % 9973; } return h; };
+    const mappeCra = CRA_MAPPE[craQui.id] || null;
+    const remapAvec = (b, mappe) => { if (!b || !mappe) return b; const o = {}; Object.keys(b).forEach((k) => { const t = mappe[k] || k; o[t] = (o[t] || 0) + b[k]; }); return o; };
+    const remapCra = (b) => remapAvec(b, mappeCra);
+    const baseJour = (mo, d) => remapCra(baseJourBrut(mo, d));
+    const lignesToutes = CRA_LIGNES.concat(CRA_LIGNES_EXTRA);
+    const craLignes = craQui.craProjets.map((id) => lignesToutes.filter((l) => l.id === id)[0]).filter(Boolean).concat(CRA_LIGNES.filter((l) => l.cat !== 'Projet'));
+    const initStatut = CRA_STATUT_INIT[craQui.id] || {};
+    const baseJourBrut = (mo, d) => {
+      if (!estOuvre(mo, d)) return null;
+      if (mo.feries[d]) return { ferie: 1 };
+      if (!mo.rempli) return {};
+      if (mo.id === '2026-09' && d === 17) return { sap: 0.75 };
+      if (mo.id === '2026-09' && d === 24) return { sirh: 0.5 };
+      return PROFILS_CRA[hashCra(mo.id + '-' + d) % PROFILS_CRA.length];
+    };
+    const valCra = (mid, lid, d) => {
+      const k = NS + mid + '|' + lid + '|' + d;
+      if (s.craEdits[k] !== undefined) return s.craEdits[k];
+      const b = baseJour(MOISO(mid), d);
+      return (b && b[lid]) || 0;
+    };
+    const totalJourCra = (mid, d) => craLignes.reduce((t, l) => t + valCra(mid, l.id, d), 0);
+    const totalLigne = (mid, lid) => { const mo = MOISO(mid); let t = 0; for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d)) t += valCra(mid, lid, d); } return t; };
+    const statutMois = (mid) => s.craStatuts[NS + mid] || initStatut[mid] || (MOISO(mid).rempli ? 'Brouillon' : 'À venir');
+    const joursValides = (lid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Validé').reduce((t, m) => t + totalLigne(m.id, lid), 0);
+    const joursAttente = (lid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Soumis' || statutMois(m.id) === 'Renvoyé').reduce((t, m) => t + totalLigne(m.id, lid), 0);
+    const craKe = (id) => joursValides(id) * TJM / 1000;
+    const peutRenseignerFiche = (id) => (s.persona === 'Contributeur' || s.persona === 'PMO') && jeSuisCp(id);
+    const peutChallenger = () => s.persona === 'PMO';
+
+    const EF = (fr, en) => (s.langue === 'en' ? en : fr);
+    const moi = nomMoi(s.persona, s.contrib);
+    const jeSuisCp = (id) => CP_PROJET[id] === moi;
+    const champOk = (id, cle) => { const k = id + '|' + cle; return s.ficheChamps[k] !== undefined ? s.ficheChamps[k] : ((FICHE_BASE[id] || []).indexOf(cle) !== -1); };
+    const champChall = (id, cle) => { const k = id + '|' + cle; return s.ficheChall[k] !== undefined ? s.ficheChall[k] : (((CHALLENGES_BASE[id] || {})[cle]) || ''); };
+    const champVert = (id, cle) => champOk(id, cle) && !champChall(id, cle);
+    const completude = (id) => Math.round(CHAMPS_FICHE.filter((c) => champVert(id, c.cle)).length / CHAMPS_FICHE.length * 100);
+    const nbChallenges = (id) => CHAMPS_FICHE.filter((c) => champChall(id, c.cle)).length;
+    const nbFr = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+    const jFr = (v) => nbFr(v) + ' j';
+    const joursValidesDepuis = (id, mid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Valid\u00e9' && m.id > mid).reduce((t, m) => t + totalLigne(m.id, id), 0);
+    const rafRef = (id) => { const e = s.rafEdits['raf|' + id]; return (e !== undefined) ? e : Math.round((RAF_ME[id] || 0) * 1000000 / TJM); };
+    const rafDepuis = (id) => (s.rafDepuis[id] || '2026-06');
+    const rafDeduit = (id) => joursValidesDepuis(id, rafDepuis(id));
+    const rafJours = (id) => Math.max(0, rafRef(id) - rafDeduit(id));
+    const consoJours = (id) => Math.round((CONSO_BASE[id] || 0) * 1000000 / TJM) + joursValides(id);
+    const chargeInit = (id) => Math.round((CONSO_BASE[id] || 0) * 1000000 / TJM) + Math.round((RAF_ME[id] || 0) * 1000000 / TJM);
+
+    const etatCra = statutMois(s.craMois);
+    const beneficesNonTenus = PROJETS.filter((p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+    const seuilDe = (cle) => { const r = REGLES_BASE.filter((x) => x.cle === cle)[0]; return (s.seuils[cle] !== undefined) ? s.seuils[cle] : r.seuil; };
+    const regleActive = (cle) => (s.reglesActives[cle] === undefined ? true : s.reglesActives[cle]);
+    const budgetNum = actifsPf.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+    const spiPort = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0) / PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0);
+    const etpDemandes = actifsPf.reduce((t, p) => t + (ETP[p.id] || 0), 0);
+    const chargeCrete = Math.round((etpDemandes / CAPACITE_NETTE) * 100);
+    const gainLevier = (axe) => LEVIERS.filter((l) => s.leviers[l.id]).reduce((t, l) => t + l[axe], 0);
+    const reelAxe = { budget: budgetNum + gainLevier('budget'), qualite: spiPort + gainLevier('qualite'), ressources: chargeCrete + gainLevier('ressources') };
+    const dansLaCible = (cle) => (cle === 'qualite' ? reelAxe.qualite >= 0.95 : (cle === 'budget' ? reelAxe.budget <= 18.0 : reelAxe.ressources <= 95));
+    const axesEnDerive = STRATEGIE.filter((a) => !dansLaCible(a.cle)).length;
+    const retards = RISQUES.filter((r) => r.retard && !s.clos[r.id]).length;
+    const aInstruire = DEM_TOUTES.filter((d) => { const g = gateDe(d); return (g === 1 || g === 2) && etatDe(d) !== 'refusee'; }).length;
+    const evmAlertes = PROJETS.filter((p) => { const e = EVM[p.id]; return (e.ev / e.pv) < 0.9 || (e.ev / e.ac) < 0.9; }).length;
+    const restantes = soumis.length - Object.keys(s.decisions).length;
+    const nbActions = (restantes > 0 ? 1 : 0) + (retards > 0 ? 1 : 0) + (aInstruire > 0 ? 1 : 0) + (evmAlertes > 0 ? 1 : 0) + (surcharges > 0 ? 1 : 0);
+
+    // ---------- CAPEX / OPEX ----------
+    const bGain = (axe) => LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id]).reduce((t, l) => t + l[axe], 0);
+    const capexBrut = PROJETS.reduce((t, p) => t + BUDGET[p.id].capex, 0);
+    const opexBrut = PROJETS.reduce((t, p) => t + BUDGET[p.id].opex, 0);
+    const capexReel = capexBrut + bGain('capex');
+    const opexReel = opexBrut + bGain('opex');
+    const me = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace('.', ',') + ' M€';
+    const me1 = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + ' M€';
+    const ecartCapex = capexReel - ENVELOPPE.capex, ecartOpex = opexReel - ENVELOPPE.opex;
+    const chargeCr = capexReel / ENVELOPPE.amort + opexReel;
+    const atterrissageDe = (p) => CONSO_BASE[p.id] + craKe(p.id) / 1000 + rafJours(p.id) * TJM / 1000000;
+    const attTot = PROJETS.reduce((t, p) => t + atterrissageDe(p), 0);
+    const budgetKpis = [
+      { valeur: me1(capexReel), libelle: 'CAPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.capex), ecart: (ecartCapex > 0 ? '+' : '') + me(ecartCapex), couleur: ecartCapex > 0 ? RED : GREEN, barre: Math.min(100, Math.round((capexReel / ENVELOPPE.capex) * 100)) + '%', source: 'immobilisations : matériel, licences perpétuelles, développements immobilisés' },
+      { valeur: me1(opexReel), libelle: 'OPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.opex), ecart: (ecartOpex > 0 ? '+' : '') + me(ecartOpex), couleur: ecartOpex > 0 ? RED : GREEN, barre: Math.min(100, Math.round((opexReel / ENVELOPPE.opex) * 100)) + '%', source: 'charges de l\u2019exercice : abonnements, conseil, hébergement, run' },
+      { valeur: me1(capexReel + opexReel), libelle: 'enveloppe IT 2026', cible: 'plafond COMEX ' + me1(ENVELOPPE.capex + ENVELOPPE.opex), ecart: ((capexReel + opexReel - 18) > 0 ? '+' : '') + me(capexReel + opexReel - 18), couleur: (capexReel + opexReel) > 18 ? RED : GREEN, barre: Math.min(100, Math.round(((capexReel + opexReel) / 18) * 100)) + '%', source: 'CAPEX + OPEX, tel que voté en décembre' },
+      { valeur: me1(attTot), libelle: 'atterrissage prévu', cible: 'consommé + reste à engager réestimé', ecart: ((attTot - 18) > 0 ? '+' : '−') + Math.abs(attTot - 18).toFixed(2).replace('.', ',') + ' M€ vs plafond', couleur: attTot > 18 ? RED : GREEN, barre: Math.min(100, Math.round((attTot / 18) * 100)) + '%', source: 'consommé réel + reste à engager déclaré par les chefs de projet — pas la soustraction budget moins consommé' },
+      { valeur: me1(chargeCr), libelle: 'impact compte de résultat 2026', cible: 'CAPEX amorti sur ' + ENVELOPPE.amort + ' ans + OPEX', ecart: 'dont ' + me(capexReel / ENVELOPPE.amort) + ' d\u2019amortissement', couleur: CYAN, barre: '100%', source: 'CAPEX ÷ ' + ENVELOPPE.amort + ' + OPEX — ce que la DAF constatera réellement cette année' },
+    ];
+    const budgetLignes = PROJETS.map((p) => {
+      const b = BUDGET[p.id];
+      const tot = b.capex + b.opex;
+      const conso = CONSO_BASE[p.id] + craKe(p.id) / 1000;
+      const att = atterrissageDe(p);
+      const derive = att - tot;
+      return {
+        nom: p.nom, nature: b.nature,
+        capex: me(b.capex), opex: me(b.opex), total: me(tot),
+        partCapex: Math.round((b.capex / tot) * 100) + '%',
+        partOpex: Math.round((b.opex / tot) * 100) + '%',
+        capexCouleur: b.capex === 0 ? 'rgba(255,255,255,0.35)' : '#FFFFFF',
+        conso: me(conso), reste: me(tot - conso),
+        atterrissage: me(att), raf: me(rafJours(p.id) * TJM / 1000000),
+        derive: (derive > 0 ? '+' : '−') + Math.abs(derive).toFixed(2).replace('.', ',') + ' M€',
+        deriveCouleur: derive > 0.03 ? RED : (derive > 0 ? AMBER : GREEN),
+        resteCouleur: (tot - conso) < 0 ? RED : 'rgba(255,255,255,0.72)',
+        amorti: me(b.capex / ENVELOPPE.amort),
+        ouvrir: () => this.aller('fiche', { fiche: p.id }),
+      };
+    });
+    const leviersBudget = LEVIERS_BUDGET.map((l) => {
+      const on = !!(s.bLeviers && s.bLeviers[l.id]);
+      const sg = (v) => (v === 0 ? '—' : ((v > 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace('.', ',') + ' M€'));
+      return {
+        nom: l.nom, note: l.note,
+        capex: sg(l.capex), opex: sg(l.opex),
+        capexCouleur: l.capex < 0 ? GREEN : (l.capex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        opexCouleur: l.opex < 0 ? GREEN : (l.opex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        etat: on ? 'Retenu' : 'Simuler',
+        etatCouleur: on ? GREEN : 'rgba(255,255,255,0.55)',
+        fond: on ? 'rgba(16,185,129,0.10)' : '#100A20',
+        bord: on ? GREEN : 'rgba(255,255,255,0.10)',
+        basculer: () => this.setState((st) => { const ll = Object.assign({}, st.bLeviers); ll[l.id] = !(st.bLeviers && st.bLeviers[l.id]); return { bLeviers: ll }; }),
+      };
+    });
+    const nbBLeviers = LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id]).length;
+    const budgetTenu = (capexReel + opexReel) <= 18.0;
+
+    const methoOn = !!s.methoAppliquee;
+    const PHASE_MAP = {};
+    METHO_MIGRATION.forEach((m) => { if (m.sur) PHASE_MAP[m.avant] = m.apres; });
+    const phaseDe = (ph) => (methoOn && PHASE_MAP[ph]) ? PHASE_MAP[ph] : ph;
+    const porteDe = (i) => {
+      if (!methoOn) return PORTES[i];
+      const p = METHO_DETECTE.portes[i];
+      if (!p) return PORTES[i];
+      const bout = p.nom.split(' — ');
+      return { code: bout[0], nom: bout[1] || p.nom };
+    };
+    const instanceDe = (mEur) => {
+      if (!methoOn) return null;
+      const c = METHO_DETECTE.comites.filter((x) => x.tranche.indexOf('au-delà') === 0)[0];
+      const d = METHO_DETECTE.comites.filter((x) => x.tranche.indexOf('jusqu') === 0)[0];
+      return (mEur > 2 ? c : d) || null;
+    };
+    const autorise = (cle) => this.autorisePour(cle, s.persona);
+    const perim = perimetreDe(s.persona, s.contrib);
+    const dansPerim = (id) => !perim || perim.indexOf(id) !== -1;
+    const mesProjets = PROJETS.filter((p) => dansPerim(p.id));
+    const mesDossiers = DOSSIERS_P.filter((x) => dansPerim(PID_DOSSIER[x.id]));
+    const mesBenefNonTenus = mesProjets.filter((p) => { const b = BENEFICES[p.id]; return b && b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+
+    const NAV = [
+      { titre: 'Ma demande', items: [
+        ['depot', 'Déposer une demande', {}, '', ['Demandeur', 'Contributeur']],
+        ['mesdemandes', 'Mes demandes', { Contributeur: 'Demandes que je porte' }, String(mesDepots.length + (s.brouillons || []).length), ['Demandeur', 'Contributeur']],
+      ] },
+      { titre: 'Piloter', items: [
+        ['pilotage', 'Pilotage du mois', { Contributeur: 'Mon pilotage' }, nbActions ? String(nbActions) : ''],
+        ['comex', 'Tableau COMEX', {}, '', ['Direction']],
+      ] },
+      { titre: 'Cadrer', items: [
+        ['strategie', 'Stratégie DSI', {}, axesEnDerive ? String(axesEnDerive) : '', ['PMO', 'Direction']],
+        ['demandes', 'Demandes & portes', { Direction: 'Demandes & engagements' }, String(s.persona === 'Direction' ? aEngager : enPorte), ['PMO', 'Direction']],
+      ] },
+      { titre: 'Conduire', items: [
+        ['portefeuille', 'Portefeuille', { Contributeur: 'Mes projets' }, String(s.persona === 'Contributeur' ? mesProjets.length : PROJETS.length)],
+        ['temps', 'Charge & temps', { Contributeur: 'Ma charge & mon temps' }, (s.persona !== 'Direction' && etatCra === 'Brouillon') ? '!' : (surcharges ? String(surcharges) : '')],
+        ['risques', 'Risques', { Contributeur: 'Mes risques' }, String(RISQUES.filter(mienRisque).length)],
+      ] },
+      { titre: 'Décider', items: [
+        ['decisions', 'Décisions', { Contributeur: 'Décisions sur mes projets' }, String(s.persona === 'Contributeur' ? mesDossiers.length : DOSSIERS_P.filter((x) => x.etat === 'instruire' || x.etat === 'seance').length)],
+        ['scenarios', 'Scénarios', {}, String(SCENARIOS.length), ['PMO', 'Direction']],
+      ] },
+      { titre: 'Rendre compte', items: [
+        ['economie', 'Économie du portefeuille', { Contributeur: 'Bénéfices que je porte' }, s.persona === 'Contributeur' ? (mesBenefNonTenus ? String(mesBenefNonTenus) : '') : (budgetTenu ? String(beneficesNonTenus) : '!')],
+      ] },
+    ];
+    const BAS_NAV = [
+      ['amorcage', 'Premier jour', {}, '', ['PMO', 'Contributeur']],
+      ['param', 'Administration', {}, '', ['PMO']],
+    ];
+    const cleReelle = (k) => (GROUPES[k] ? membresGroupe(k, s.persona)[0] : k);
+    const lisible = (it) => (it[2] && it[2][s.persona]) || it[1];
+    const ouvert = (it) => (s.persona === 'Demandeur'
+      ? (!!it[4] && it[4].indexOf('Demandeur') !== -1)
+      : (!it[4] || it[4].indexOf(s.persona) !== -1)) && autorise(cleReelle(it[0]));
+
+    const actif = groupeDe(ecran) || (ecran === 'fiche' ? 'portefeuille' : ecran);
+    const style = (cle) => ({
+      couleur: actif === cle ? '#FFFFFF' : 'rgba(255,255,255,0.62)',
+      actif: actif === cle ? 'true' : 'false',
+      poids: actif === cle ? 700 : 500,
+      fond: actif === cle ? 'rgba(0,217,255,0.12)' : 'transparent',
+      filet: actif === cle ? CYAN : 'transparent',
+      ombre: actif === cle ? 'inset 12px 0 26px -14px rgba(0,217,255,0.9)' : 'none',
+    });
+    const menu = NAV.map((g) => ({
+      titre: g.titre,
+      items: g.items.filter(ouvert).map((it) => Object.assign({
+        nom: lisible(it), badge: it[3],
+        badgeCouleur: it[0] === 'temps' ? AMBER : 'rgba(255,255,255,0.4)',
+        aller: () => this.aller(cleReelle(it[0])),
+      }, style(it[0]))),
+    })).filter((g) => g.items.length > 0);
+    const menuBas = BAS_NAV.filter(ouvert).map((it) => Object.assign({ nom: lisible(it), aller: () => this.aller(cleReelle(it[0])) }, style(it[0])));
+
+    const LIB_SECTION = { cycle: 'Le mois', journee: 'Aujourd\u2019hui', budget: 'Enveloppe engagée et consommée', evm: 'Prévision à terminaison', benefices: 'Valeur constatée' };
+    const rangSection = (c) => {
+      const m = membresGroupe(groupeDe(c), s.persona);
+      return m.length > 1 ? (m.indexOf(c) + 1) + ' · ' + LIB_SECTION[c] : '';
+    };
+    const sepPilotage = membresGroupe('pilotage', s.persona).length > 1;
+    const sepEconomie = membresGroupe('economie', s.persona).length > 1;
+
+    const gActif = groupeDe(ecran);
+    const membresActifs = gActif ? membresGroupe(gActif, s.persona).filter((c) => autorise(c)) : [];
+    const ongletsVisibles = !!gActif && !EMPILE[gActif] && membresActifs.length > 1 && !s.chargement;
+    const onglets = ongletsVisibles ? membresActifs.map((c) => {
+      const on = ecran === c || (ecran === 'fiche' && c === 'portefeuille');
+      return {
+        nom: (NOM_ONGLET[c] || [c, ''])[0],
+        note: (NOM_ONGLET[c] || ['', ''])[1],
+        couleur: on ? '#FFFFFF' : 'rgba(255,255,255,0.58)',
+        noteCouleur: on ? 'rgba(0,217,255,0.85)' : 'rgba(255,255,255,0.32)',
+        poids: on ? 800 : 500,
+        filet: on ? CYAN : 'transparent',
+        fond: on ? 'rgba(0,217,255,0.07)' : 'transparent',
+        choisir: () => this.aller(c),
+      };
+    }) : [];
+    const contributeurs = CONTRIBUTEURS.map((c) => {
+      const on = s.persona === 'Contributeur' && s.contrib === c.id;
+      return {
+        id: c.id, nom: c.nom, init: c.init, role: c.role + ' \u00b7 ' + perimetreDe('Contributeur', c.id).length + EF(' projet(s)', ' project(s)'),
+        bord: on ? CYAN : 'rgba(255,255,255,0.16)', fond: on ? 'rgba(0,217,255,0.16)' : 'transparent', poids: on ? 700 : 500,
+        choisir: () => { const cible = this.autorisePour(s.ecran, 'Contributeur') ? s.ecran : 'journee'; this.aller(cible, { persona: 'Contributeur', contrib: c.id, dep: {}, depEdit: null, depPieces: [], craRenvoi: false }); },
+      };
+    });
+    const personas = ['PMO', 'Contributeur', 'Direction', 'Demandeur'].map((p) => ({
+      nom: p,
+      bord: s.persona === p ? CYAN : 'rgba(255,255,255,0.16)',
+      fond: s.persona === p ? 'rgba(0,217,255,0.16)' : 'transparent',
+      poids: s.persona === p ? 700 : 500,
+      choisir: () => { const cible = ACCUEIL_PERSONA[p] || 'journee'; this.aller(this.autorisePour(s.ecran, p) ? s.ecran : cible, { persona: p }); },
+    }));
+
+    // ---------- portefeuille ----------
+    const q = s.q.trim().toLowerCase();
+    let lignes = mesProjets.filter((p) => {
+      const okQ = !q || (p.nom + ' ' + p.owner).toLowerCase().indexOf(q) !== -1;
+      const okE = s.etatFiltre === 'Tous' || (p.etat === s.etatFiltre && !estSorti(p.id));
+      return okQ && okE && (!s.focus || p.id === s.focus);
+    });
+    const cle = s.tri;
+    lignes = lignes.slice().sort((a, b) => {
+      if (cle === 'nom') return a.nom.localeCompare(b.nom) * s.sens;
+      return (a[cle] - b[cle]) * s.sens;
+    });
+    const fleche = (c) => (s.tri === c ? (s.sens === 1 ? '↑' : '↓') : '');
+
+    const lignesVues = lignes.map((p) => ({
+      nom: p.nom, phase: phaseDe(p.phase),
+      owner: estSorti(p.id) ? (p.owner + EF(' · sorti du portefeuille 2026 — comité du 18.09 · ajustements appliqués · ', ' · out of the 2026 portfolio — 18.09 committee · adjustments applied · ') + (sortieAppliquee(p.id) && s.scenApplique[p.id].lu ? EF('lu par ', 'read by ') + CP_PROJET[p.id] : EF('à lire par ', 'to be read by ') + CP_PROJET[p.id])) : p.owner,
+      etat: estSorti(p.id) ? EF('Sorti · 2027', 'Out · 2027') : p.etat,
+      etatCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.45)' : ETAT_COULEUR[p.etat],
+      opacite: estSorti(p.id) ? 0.55 : 1,
+      charge: p.charge + ' %', barre: Math.min(100, p.charge) + '%',
+      chargeCouleur: p.charge > 100 ? RED : (p.charge >= 90 ? AMBER : CYAN),
+      ecart: (p.ecart > 0 ? '+' : '') + p.ecart + ' j',
+      ecartCouleur: p.ecart > 5 ? RED : (p.ecart > 0 ? AMBER : GREEN),
+      budget: p.budget,
+      ouvrir: () => this.aller('fiche', { fiche: p.id }),
+    }));
+    (s.projetsCrees || []).filter((p) => s.persona !== 'Contributeur' || p.cp === identite.nom).forEach((p) => {
+      const okQ = !q || (p.nom + ' ' + p.owner).toLowerCase().indexOf(q) !== -1;
+      const okE = s.etatFiltre === 'Tous' || p.etat === s.etatFiltre;
+      if (!okQ || !okE || s.focus) return;
+      lignesVues.push({
+        nom: p.nom, owner: p.owner + EF(' · issu de la demande — fiche projet à produire', ' · from the request — project sheet to produce'), phase: phaseDe(p.phase), etat: p.etat,
+        opacite: 1, etatCouleur: ETAT_COULEUR[p.etat], charge: '0 %', barre: '0%', chargeCouleur: CYAN, ecart: '0 j', ecartCouleur: GREEN, budget: p.budget,
+        ouvrir: () => this.aller('demande', { demande: p.demande }),
+      });
+    });
+
+    const filtres = ['Tous', 'Tenu', 'Surveiller', 'Dérive'].map((f) => ({
+      nom: f,
+      bord: s.etatFiltre === f ? CYAN : 'rgba(0,217,255,0.35)',
+      fond: s.etatFiltre === f ? 'rgba(0,217,255,0.16)' : 'transparent',
+      poids: s.etatFiltre === f ? 700 : 500,
+      choisir: () => this.setState({ etatFiltre: f }),
+    }));
+
+    const parNature = Object.keys(CIBLE_MIX).map((n) => {
+      const bud = actifsPf.filter((p) => NATURE[p.id] === n).reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+      const pct = Math.round((bud / budgetNum) * 100);
+      const ec = pct - CIBLE_MIX[n];
+      return { nom: n, pct: pct + ' %', larg: pct + '%', couleur: MIX_COULEUR[n], budget: bud.toFixed(1).replace('.', ',') + ' M€',
+        cible: 'cible ' + CIBLE_MIX[n] + ' %', ecart: (ec > 0 ? '+' : '') + ec + ' pts',
+        ecartCouleur: Math.abs(ec) <= 5 ? GREEN : (Math.abs(ec) <= 12 ? AMBER : RED) };
+    });
+    const horsCible = parNature.filter((n) => n.ecartCouleur === RED).length;
+    const attenteMoy = Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length));
+    const attenteMax = Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0));
+    const srcLignes = sortis.length ? (PROJETS.length + ' lignes importées − ' + sortis.length + ' sortie(s) actées au comité du 18.09') : 'lignes du portefeuille importé';
+    const kpis = [
+      { valeur: String(actifsPf.length), libelle: 'projets', couleur: '#FFFFFF', filet: CYAN, source: srcLignes },
+      { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, filet: RED, source: 'état saisi par le chef de projet' },
+      { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', filet: CYAN, source: 'somme des budgets des ' + actifsPf.length + ' projets' },
+      { valeur: String(soumis.length), libelle: 'à arbitrer', couleur: CYAN, filet: CYAN, source: 'projets soumis au comité du 18/09' },
+    ];
+    const comexKpis = [
+      { valeur: String(actifsPf.length), libelle: 'projets au portefeuille', couleur: '#FFFFFF', ombre: 'none', source: srcLignes, aller: () => this.aller('portefeuille', { etatFiltre: 'Tous' }) },
+      { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, ombre: '0 0 26px rgba(239,68,68,0.55)', source: 'état saisi par le chef de projet', aller: () => this.aller('portefeuille', { etatFiltre: 'Dérive' }) },
+      { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', ombre: 'none', source: 'somme des budgets des ' + actifsPf.length + ' projets', aller: () => this.aller('budget') },
+      { valeur: String(soumis.length), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: 'projets soumis au comité du 18/09', aller: () => this.aller('arbitrage') },
+    ];
+    const evmPV = PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0), evmEV = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0);
+    const ratioAv = evmPV ? evmEV / evmPV : 1;
+    const yPlan = [268, 258, 236, 206, 170, 131, 98, 70, 48, 33, 24, 20];
+    const xMois = (i) => Math.round(70 + i * 79.27);
+    const moisCourantIdx = 8;
+    const pctDe = (y) => (272 - y) / 252 * 100;
+    const yReel = (i) => Math.round(272 - (272 - yPlan[i]) * ratioAv);
+    const comexPrevu = yPlan.map((y, i) => xMois(i) + ',' + y).join(' ');
+    const comexReel = yPlan.slice(0, moisCourantIdx + 1).map((y, i) => xMois(i) + ',' + yReel(i)).join(' ');
+    const comexX = xMois(moisCourantIdx), comexYPlan = yPlan[moisCourantIdx], comexYReel = yReel(moisCourantIdx);
+    const comexEcart = '−' + Math.round(pctDe(comexYPlan) - pctDe(comexYReel)) + ' pts';
+    const comexLegende = EF('Prévu ' + Math.round(pctDe(comexYPlan)) + ' % contre réalisé ' + Math.round(pctDe(comexYReel)) + ' % en septembre — valeur acquise sur valeur planifiée, ' + PROJETS.length + ' projets', 'Planned ' + Math.round(pctDe(comexYPlan)) + '% against actual ' + Math.round(pctDe(comexYReel)) + '% in September — earned value over planned value, ' + PROJETS.length + ' projects');
+    const comexDossiers = DOSSIERS_P.filter((x) => x.etat === 'seance' || x.etat === 'instruire').slice(0, 3).map((x, i) => {
+      const cle = x.optsCle || x.id; const iss = s.cyIssue[cle];
+      return {
+        num: EF('Décision ', 'Decision ') + (i + 1), titre: x.titre, sous: x.projet + ' · ' + x.montant + ' · ' + EF('porté par ', 'carried by ') + x.porteur,
+        etat: iss ? (iss === 'reporte' ? EF('reportée', 'deferred') : EF('tranchée', 'settled')) : (x.etat === 'seance' ? EF('à trancher en séance', 'to settle in session') : EF('en instruction', 'under assessment')),
+        etatCouleur: iss ? (iss === 'reporte' ? AMBER : GREEN) : (x.etat === 'seance' ? CYAN : 'rgba(255,255,255,0.55)'),
+        ouvrir: () => this.aller('registre', { cyDossier: x.id }),
+      };
+    });
+
+    // ---------- fiche ----------
+    const p0 = PROJETS.filter((p) => p.id === s.fiche)[0] || PROJETS[0];
+    const fiche = {
+      nom: p0.nom, owner: p0.owner, phase: phaseDe(p0.phase), etat: estSorti(p0.id) ? EF('Sorti · 2027', 'Out · 2027') : p0.etat, etatCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.45)' : ETAT_COULEUR[p0.etat],
+      maj: '08.09.2026', budget: p0.budget,
+      conso: (CONSO_BASE[p0.id] + craKe(p0.id) / 1000).toFixed(2).replace('.', ',') + ' M€',
+      consoCra: CRA_PROJETS.indexOf(p0.id) === -1 ? 'aucune saisie CRA sur ce projet' : ('dont ' + Math.round(craKe(p0.id)) + ' k€ saisis en CRA sur la période'),
+      consoBarre: Math.min(100, Math.round(((CONSO_BASE[p0.id] + craKe(p0.id) / 1000) / parseFloat(p0.budget.replace(',', '.'))) * 100)) + '%',
+      capex: BUDGET[p0.id].capex.toFixed(2).replace('.', ',') + ' M€',
+      opex: BUDGET[p0.id].opex.toFixed(2).replace('.', ',') + ' M€',
+      partCapex: Math.round((BUDGET[p0.id].capex / (BUDGET[p0.id].capex + BUDGET[p0.id].opex)) * 100) + '%',
+      partOpex: Math.round((BUDGET[p0.id].opex / (BUDGET[p0.id].capex + BUDGET[p0.id].opex)) * 100) + '%',
+      nature: BUDGET[p0.id].nature,
+      amorti: (BUDGET[p0.id].capex / ENVELOPPE.amort).toFixed(2).replace('.', ',') + ' M€ d\u2019amortissement par an sur ' + ENVELOPPE.amort + ' ans · ' + BUDGET[p0.id].opex.toFixed(2).replace('.', ',') + ' M€ de charge dès cette année',
+      ecartBudget: estSorti(p0.id) ? EF('rendu', 'returned') : ((p0.ecart > 0 ? '+' : '') + Math.round(p0.ecart * 0.6) + ' %'),
+      ecartCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.5)' : (p0.ecart > 5 ? RED : (p0.ecart > 0 ? AMBER : GREEN)),
+      // projet sorti : les jalons restants sont suspendus (→ 2027), les risques ouverts gelés
+      jalons: estSorti(p0.id) ? [
+        { nom: 'Cadrage validé', date: '12.02', couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' },
+        { nom: EF('Recette métier — suspendu → 2027', 'Business acceptance — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' },
+        { nom: EF('Bascule en production — suspendu → 2027', 'Go-live — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' },
+        { nom: EF('Clôture 2026 — décision du comité du 18.09', '2026 closure — committee decision of 18.09'), date: AUJOURDHUI.slice(0, 5), couleur: CYAN, dateCouleur: CYAN },
+      ] : [
+        { nom: 'Cadrage validé', date: '12.02', couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' },
+        { nom: 'Recette métier', date: '30.09', couleur: p0.ecart > 5 ? RED : AMBER, dateCouleur: p0.ecart > 5 ? RED : BLANC },
+        { nom: 'Bascule en production', date: '18.11', couleur: 'rgba(255,255,255,0.3)', dateCouleur: 'rgba(255,255,255,0.6)' },
+        { nom: 'Clôture et transfert', date: '20.12', couleur: 'rgba(255,255,255,0.3)', dateCouleur: 'rgba(255,255,255,0.6)' },
+      ],
+      risques: RISQUES.slice(0, 3).map((r) => (estSorti(p0.id) ? { nom: r.nom, niveau: EF('Gelé', 'Frozen'), couleur: 'rgba(255,255,255,0.45)' } : { nom: r.nom, niveau: r.niveau, couleur: NIVEAU_COULEUR[r.niveau] })),
+      cp: CP_PROJET[p0.id],
+      completude: completude(p0.id) + ' %',
+      completudeBarre: completude(p0.id) + '%',
+      completudeCouleur: completude(p0.id) >= 85 ? GREEN : (completude(p0.id) >= 60 ? AMBER : RED),
+      chargeInit: jFr(chargeInit(p0.id)),
+      consoJours: jFr(consoJours(p0.id)),
+      rafJours: jFr(rafJours(p0.id)),
+      attJours: jFr(consoJours(p0.id) + rafJours(p0.id)),
+      attCout: ((consoJours(p0.id) + rafJours(p0.id)) * TJM / 1000000).toFixed(2).replace('.', ',') + ' M\u20ac',
+      avancement: (consoJours(p0.id) + rafJours(p0.id)) > 0 ? Math.round(consoJours(p0.id) / (consoJours(p0.id) + rafJours(p0.id)) * 100) + ' %' : '0 %',
+      avancementBarre: (consoJours(p0.id) + rafJours(p0.id)) > 0 ? Math.round(consoJours(p0.id) / (consoJours(p0.id) + rafJours(p0.id)) * 100) + '%' : '0%',
+      ecartCharge: (function () { const e = consoJours(p0.id) + rafJours(p0.id) - chargeInit(p0.id); return (e > 0 ? '+' : (e < 0 ? '\u2212' : '')) + jFr(Math.abs(e)); })(),
+      ecartChargeCouleur: (function () { const e = consoJours(p0.id) + rafJours(p0.id) - chargeInit(p0.id); return e > 30 ? RED : (e > 0 ? AMBER : GREEN); })(),
+      rafDeduitTexte: (function () { const LM = {"2026-06":"juin","2026-07":"juillet","2026-08":"août","2026-09":"septembre","2026-10":"octobre","2026-11":"novembre"}; const d = rafDeduit(p0.id); return d > 0 ? ('\u2212 ' + jFr(d) + ' retir\u00e9s du reste \u00e0 faire depuis la r\u00e9estimation de ' + (LM[rafDepuis(p0.id)] || '')) : 'aucune consommation valid\u00e9e depuis la derni\u00e8re r\u00e9estimation'; })(),
+    };
+
+    // ---------- charge ----------
+    const semaines = [36, 37, 38, 39, 40].map((n) => ({
+      nom: libSemCourt(n),
+      bord: s.semaine === n ? CYAN : 'rgba(0,217,255,0.35)',
+      fond: s.semaine === n ? 'rgba(0,217,255,0.16)' : 'transparent',
+      choisir: () => this.setState({ semaine: n }),
+    }));
+    const profils = listeCharge.map((c) => ({
+      nom: c[0], pct: c[1] + ' %', barre: Math.min(100, Math.round(c[1] * 0.89)) + '%',
+      couleur: c[1] > 100 ? RED : (c[1] >= 90 ? AMBER : CYAN),
+      texte: c[1] > 100 ? RED : (c[1] >= 90 ? AMBER : BLANC),
+      projets: c[1] > 100 ? 'engagé sur 4 projets' : 'engagé sur 2 projets',
+    }));
+    const alerteCharge = surcharges > 0 ? (surcharges + ' profil(s) au-delà de la capacité sur la semaine du ' + libSem(s.semaine)) : ('Aucune surcharge sur la semaine du ' + libSem(s.semaine));
+
+    // ---------- risques ----------
+    const critFiltre = s.critFiltre;
+    const rFocus = s.focus ? PROJET_RISQUE[s.focus] : null;
+    const risques = RISQUES.filter((r) => mienRisque(r) && (critFiltre === 'Tous' || r.niveau === critFiltre) && (!rFocus || r.projet === rFocus)).map((r) => {
+      const clos = !!s.clos[r.id];
+      return {
+        nom: r.nom, projet: r.projet, owner: r.owner, echeance: r.echeance,
+        niveau: clos ? 'Clos' : r.niveau,
+        couleur: clos ? GREEN : NIVEAU_COULEUR[r.niveau],
+        dateCouleur: (!clos && r.retard) ? RED : 'rgba(255,255,255,0.7)',
+        opacite: clos ? 0.5 : 1,
+        barre: clos ? 'line-through' : 'none',
+        action: clos ? 'Réouvrir' : 'Clore',
+        basculer: () => this.setState((st) => {
+          const c = Object.assign({}, st.clos); c[r.id] = !c[r.id];
+          const mm = st.visActive ? st.mFait : Object.assign({}, st.mFait, { m4: true });
+          return { clos: c, mFait: mm };
+        }),
+      };
+    });
+    const filtresRisque = ['Tous', 'Critique', 'Élevé', 'Modéré'].map((f) => ({
+      nom: f,
+      bord: critFiltre === f ? CYAN : 'rgba(0,217,255,0.35)',
+      fond: critFiltre === f ? 'rgba(0,217,255,0.16)' : 'transparent',
+      poids: critFiltre === f ? 700 : 500,
+      choisir: () => this.setState({ critFiltre: f }),
+    }));
+    const nbClos = Object.keys(s.clos).filter((k) => s.clos[k]).length;
+
+    // ---------- arbitrage ----------
+    const wV = s.pValeur, wR = s.pRisque, wC = s.pCout;
+    const somme = Math.max(1, wV + wR + wC);
+    const pct = (w) => Math.round((w / somme) * 100) + ' %';
+    const scoreDe = (v, r, c) => (v * wV + r * wR + (11 - c) * wC) / somme;
+    // les projets engagés non soumis au comité consomment déjà leur capacité : le classement se finance sur le reste
+    const etpEngages = PROJETS.filter((p) => soumis.indexOf(p) === -1).reduce((t, p) => t + (ETP[p.id] || 0), 0);
+    let cumEtp = etpEngages, cumBud = 0, rangFlottaison = 0;
+    const arbitrage = soumis.map((p) => Object.assign({}, p, { n: scoreDe(p.valeur, p.risque, p.cout) }))
+      .sort((a, b) => b.n - a.n)
+      .map((p, i) => {
+        // un projet sorti par le scénario arrêté ne se tranche plus : la décision est prise, il ne pèse plus sur le cumul
+        if (sortiParScenario(p.id)) {
+          const inst0 = instanceDe(parseFloat(p.budget.replace(',', '.')));
+          return {
+            cumul: '—', cumulBud: cumBud.toFixed(1).replace('.', ',') + ' M€', cumulCouleur: 'rgba(255,255,255,0.3)', filetFlot: 'transparent', fondFlot: 'transparent',
+            rang: '0' + (i + 1), nom: p.nom, valeur: p.valeur, risque: p.risque, cout: (11 - p.cout), instance: inst0 ? inst0.nom : '', instanceCouleur: 'rgba(255,255,255,0.3)',
+            score: p.n.toFixed(1).replace('.', ','), scoreCouleur: 'rgba(255,255,255,0.3)', scoreOmbre: 'none', opacite: 0.45, sorti: true, nonSorti: false,
+            etatDecision: EF('Sorti · 2027 — scénario', 'Out · 2027 — scenario'), etatCouleur: 'rgba(255,255,255,0.55)', etatBord: 'rgba(255,255,255,0.2)',
+            bordFinance: 'transparent', fondFinance: 'transparent', bordCond: 'transparent', fondCond: 'transparent', bordRep: 'transparent', fondRep: 'transparent',
+            financer: () => {}, conditionner: () => {}, reporter: () => {},
+          };
+        }
+        const d = s.decisions[p.id] || '';
+        const sel = (v) => ({
+          bord: d === v ? (v === 'Financer' ? GREEN : (v === 'Conditionner' ? AMBER : 'rgba(255,255,255,0.5)')) : 'rgba(255,255,255,0.18)',
+          fond: d === v ? (v === 'Financer' ? 'rgba(16,185,129,0.22)' : (v === 'Conditionner' ? 'rgba(245,158,11,0.22)' : 'rgba(255,255,255,0.12)')) : 'transparent',
+        });
+        const poser = (v) => () => {
+          if (!peutTrancher) { this.confirmer(EF('Décision réservée', 'Decision reserved'), p.nom, EF('seule la Direction tranche — ou le PMO sous délégation active', 'only the Executive decides — or the PMO under an active delegation')); return; }
+          this.setState((st) => {
+            const dd = Object.assign({}, st.decisions); dd[p.id] = v;
+            const mm = st.visActive ? st.mFait : Object.assign({}, st.mFait, { m2: true });
+            return { decisions: dd, comiteClos: false, mFait: mm };
+          });
+          const mot = { 'Financer': 'financé', 'Conditionner': 'conditionné', 'Reporter': 'reporté' }[v];
+          this.tracer('Comité du 18.09 — ' + p.nom + ' : ' + mot, identite.nom);
+          this.confirmer('Décision enregistrée', p.nom + ' — ' + mot, 'horodatée · notifiée au sponsor et au chef de projet');
+        };
+        cumEtp += (ETP[p.id] || 0); cumBud += parseFloat(p.budget.replace(',', '.'));
+        const tient = cumEtp <= CAPACITE_NETTE;
+        if (tient) rangFlottaison += 1;
+        return {
+          cumul: cumEtp.toFixed(1).replace('.', ',') + ' ETP',
+          cumulBud: cumBud.toFixed(1).replace('.', ',') + ' M€',
+          cumulCouleur: tient ? 'rgba(255,255,255,0.72)' : RED,
+          filetFlot: tient ? 'transparent' : RED,
+          fondFlot: tient ? 'transparent' : 'rgba(239,68,68,0.06)',
+          rang: '0' + (i + 1), nom: p.nom, valeur: p.valeur, risque: p.risque, cout: (11 - p.cout),
+          instance: (function () { const inst = instanceDe(parseFloat(p.budget.replace(',', '.'))); return inst ? inst.nom : ''; })(),
+          instanceCouleur: parseFloat(p.budget.replace(',', '.')) > 2 ? AMBER : 'rgba(255,255,255,0.5)',
+          score: p.n.toFixed(1).replace('.', ','),
+          scoreCouleur: i === 0 ? CYAN : BLANC,
+          scoreOmbre: i === 0 ? '0 0 16px rgba(0,217,255,0.85)' : 'none',
+          opacite: 1, sorti: false, nonSorti: true,
+          etatDecision: d ? ({ 'Financer': 'Financé', 'Conditionner': 'Conditionné', 'Reporter': 'Reporté' })[d] : 'À trancher',
+          etatCouleur: d === 'Financer' ? GREEN : (d === 'Conditionner' ? AMBER : (d === 'Reporter' ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.5)')),
+          etatBord: d === 'Financer' ? GREEN : (d === 'Conditionner' ? AMBER : 'rgba(255,255,255,0.2)'),
+          bordFinance: sel('Financer').bord, fondFinance: sel('Financer').fond,
+          bordCond: sel('Conditionner').bord, fondCond: sel('Conditionner').fond,
+          bordRep: sel('Reporter').bord, fondRep: sel('Reporter').fond,
+          financer: poser('Financer'), conditionner: poser('Conditionner'), reporter: poser('Reporter'),
+        };
+      });
+    const aTrancherComite = soumis.filter((p) => !sortiParScenario(p.id));
+    const nbDecisions = Object.keys(s.decisions).filter((k) => !sortiParScenario(k)).length;
+    const complet = nbDecisions === aTrancherComite.length;
+    const compte = (v) => Object.keys(s.decisions).filter((k) => s.decisions[k] === v).length;
+
+    // ---------- import ----------
+    const etapes = [['01', 'Fichier'], ['02', 'Mapping'], ['03', 'Contrôle']].map((e, i) => {
+      const n = i + 1;
+      const cur = Math.min(3, s.etapeImport);
+      return {
+        num: e[0], nom: e[1],
+        filet: cur === n ? CYAN : 'transparent',
+        couleur: cur >= n ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
+        numCouleur: cur >= n ? CYAN : 'rgba(255,255,255,0.4)',
+        poids: cur === n ? 700 : 500,
+      };
+    });
+    const mappings = [
+      ['A — Nom du projet', 'Projet', 'reconnu'],
+      ['C — Étape', 'Phase', 'reconnu'],
+      ['D — Responsable', 'Propriétaire', 'reconnu'],
+      ['F — Budget engagé', 'Budget', 'reconnu'],
+      ['H — Commentaire libre', 'Non importé', 'ignoré'],
+    ].map((m) => ({
+      source: m[0], cible: m[1],
+      couleur: m[2] === 'reconnu' ? '#FFFFFF' : 'rgba(255,255,255,0.55)',
+      etat: m[2], etatCouleur: m[2] === 'reconnu' ? GREEN : 'rgba(255,255,255,0.45)',
+    }));
+
+    // ---------- rôles ----------
+    const roles = ['Lecteur', 'Contributeur projet', 'Direction', 'PMO', 'Administrateur'].map((nom) => {
+      const d = s.droits[nom];
+      const qui = { 'Lecteur': 'sponsors, membres du COMEX', 'Contributeur projet': 'chefs de projet', 'Direction': 'COMEX, direction générale', 'PMO': 'équipe PMO', 'Administrateur': 'DSI, référent outil' }[nom];
+      const sw = (k) => ({
+        f: d[k] ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.06)',
+        c: d[k] ? CYAN : 'rgba(255,255,255,0.22)',
+        x: d[k] ? '18px' : '2px',
+        p: d[k] ? CYAN : 'rgba(255,255,255,0.4)',
+      });
+      const a = sw('lire'), b = sw('saisir'), c = sw('arbitrer'), e = sw('param');
+      return {
+        nom: nom, qui: qui,
+        fLire: a.f, cLire: a.c, xLire: a.x, pLire: a.p, bLire: () => this.bascule(nom, 'lire'),
+        fSaisir: b.f, cSaisir: b.c, xSaisir: b.x, pSaisir: b.p, bSaisir: () => this.bascule(nom, 'saisir'),
+        fArbitrer: c.f, cArbitrer: c.c, xArbitrer: c.x, pArbitrer: c.p, bArbitrer: () => this.bascule(nom, 'arbitrer'),
+        fParam: e.f, cParam: e.c, xParam: e.x, pParam: e.p, bParam: () => this.bascule(nom, 'param'),
+      };
+    });
+
+    // ---------- demandes · stage-gate ----------
+    const nbParPorte = PORTES.map((_, i) => DEM_TOUTES.filter((d) => gateDe(d) === i).length);
+    const portes = PORTES.map((g, i) => ({
+      code: porteDe(i).code, nom: porteDe(i).nom, nb: String(nbParPorte[i]),
+      fond: s.porte === g.code ? 'rgba(0,217,255,0.12)' : '#100A20',
+      filet: s.porte === g.code ? CYAN : 'transparent',
+      codeCouleur: s.porte === g.code ? CYAN : 'rgba(255,255,255,0.5)',
+      nbCouleur: nbParPorte[i] === 0 ? 'rgba(255,255,255,0.35)' : '#FFFFFF',
+      choisir: () => this.setState({ porte: s.porte === g.code ? 'Toutes' : g.code }),
+    }));
+    const demandesVues = DEM_TOUTES.filter((d) => s.porte === 'Toutes' || PORTES[gateDe(d)].code === s.porte)
+      .map((d) => {
+        const g = gateDe(d), et = etatDe(d), dv = valeurDe(d), dc = coutDe(d);
+        const aEngagerD = g === 3 && et !== 'refusee' && !decisionPrise(d.id);
+        const notee = dv !== null && dv !== undefined && dc !== null && dc !== undefined;
+        const sc = notee ? (dv * wV + (11 - dc) * wC) / (wV + wC) : 0;
+        return {
+          nom: d.nom, demandeur: d.demandeur,
+          valeur: notee ? (dv + '/10') : '—', cout: notee ? (dc + '/10') : '—',
+          score: notee ? sc.toFixed(1).replace('.', ',') : '—',
+          scoreCouleur: notee ? (sc >= 2.5 ? CYAN : (sc >= 1.2 ? BLANC : 'rgba(255,255,255,0.55)')) : 'rgba(255,255,255,0.4)',
+          gate: porteDe(g).code, gateNom: porteDe(g).nom,
+          gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : 'rgba(255,255,255,0.5)')),
+          etatLibelle: et === 'refusee' ? EF(' · refusée', ' · refused') : (et === 'renvoyee' ? EF(' · renvoyée au demandeur', ' · sent back') : ''),
+          etatCouleur: et === 'refusee' ? RED : AMBER,
+          action: et === 'refusee' ? EF('Refusée', 'Refused') : (g === 4 ? 'Projet ouvert' : (et === 'renvoyee' ? EF('Compléments attendus', 'Additions expected') : (!peutInstruire ? (aEngagerD ? EF('Engager →', 'Commit →') : EF('Lire le dossier →', 'Read the file →')) : (aEngagerD ? EF('Engagement attendu', 'Commitment awaited') : 'Faire passer →')))),
+          actionCouleur: (g === 4 || et) ? 'rgba(255,255,255,0.45)' : (aEngagerD ? AMBER : CYAN),
+          promouvoir: () => { if (!peutInstruire) { this.aller('demande', { demande: d.id }); return; } if (g >= 4 || et === 'refusee') return; this.setState({ porteEnCours: d.id, critCoches: {}, porteIssue: null, porteMotif: '' }); },
+          ouvrir: () => this.aller('demande', { demande: d.id }),
+        };
+      });
+
+    const TT = (v) => (Array.isArray(v) ? (s.langue === 'en' ? v[1] : v[0]) : v);
+    const detailDe = (d) => {
+      const sur = (s.demSur || {})[d.id] || {};
+      const base = Object.assign({}, DEMANDE_DETAIL[d.id] || d._detail || {}, sur._detail || {}, notationDe(d) || {});
+      base.saisie = Object.assign({}, SAISIE_SEED[d.id] || {}, base.saisie || {});
+      base.bc = bcDe(d.id);
+      base.demandeur = d.demandeur;
+      return base;
+    };
+    const saisieDe = (d) => {
+      const sur = (s.demSur || {})[d.id];
+      if (sur && sur._saisie) return sur._saisie;
+      if (d._saisie) return d._saisie;
+      const x = DEMANDE_DETAIL[d.id] || {}; const sd = SAISIE_SEED[d.id] || {};
+      const canalTxt = TT(x.canal || '') || ''; const canal = CANAUX_POSSIBLES.filter((o) => o[0] !== '—' && canalTxt.indexOf(o[0]) === 0)[0];
+      const enjeuTxt = TT(x.enjeu || '') || ''; const enjeu = ENJEUX_POSSIBLES.filter((o) => o[0] === enjeuTxt)[0];
+      const sponsor = SPONSORS_POSSIBLES.filter((o) => o[0] !== '—' && x.sponsor && o[0] === x.sponsor)[0];
+      return { intitule: d.nom, canal: canal ? canal[0] : '—', probleme: TT(x.probleme || '') || '', sansRien: TT(x.sansRien || '') || '', ordre: sd.ordre || '—', utilisateurs: sd.utilisateurs || '', enjeu: enjeu ? enjeu[0] : '—', charge: sd.charge || '', impacts: (sd.impacts || []).slice(), sponsor: sponsor ? sponsor[0] : '—' };
+    };
+    const piecesDe = (d) => { const sur = (s.demSur || {})[d.id] || {}; return sur._pieces || (PIECES_SEED[d.id] || []).concat(d._pieces || []); };
+    const pourDe = (d) => {
+      if (d._persona) return d._persona === 'Contributeur' ? 'Contributeur|' + (d._par || '') : d._persona;
+      const cp = bcDe(d.id).cp;
+      if (cp && d.demandeur !== DEMANDEUR_MOI.service && CONTRIBUTEURS.some((c) => c.nom === cp)) return 'Contributeur|' + cp;
+      // Une autre direction métier n'a pas de persona ici : sa notification est adressée nommément, donc invisible de Rémi Fauvel.
+      return d.demandeur === DEMANDEUR_MOI.service ? 'Demandeur' : 'Demandeur|' + d.demandeur;
+    };
+    const dSel = DEM_TOUTES.filter((x) => x.id === s.demande)[0] || null;
+    const xSel = dSel ? detailDe(dSel) : null;
+    let fd = {};
+    if (dSel && xSel) {
+      const gSel = gateDe(dSel);
+      const notee = !!(xSel.notesV && xSel.notesC);
+      const vSel = notee ? valeurDe(dSel) : null, cSel = notee ? coutDe(dSel) : null;
+      const scSel = notee ? (vSel * wV + (11 - cSel) * wC) / (wV + wC) : 0;
+      const saisieSel = xSel.saisie || {}, bcSel = xSel.bc || {}, etatSel = etatDe(dSel), piecesSel = piecesDe(dSel);
+      const filSel = (FIL_SEED[dSel.id] || []).concat((s.fil || {})[dSel.id] || []);
+      const estMienne = mesDepots.filter((m) => m.id === dSel.id).length > 0;
+      const peutCompleter = estMienne && (s.persona === 'Demandeur' || s.persona === 'Contributeur') && gSel < 3 && etatSel !== 'refusee';
+      const ns = (s.notesSaisie || {})[dSel.id] || {};
+      const ligneNote = (k, g, i) => { const e = ns[k + i] || {}; return { nom: TT([g[0], g[1]]), poids: g[2] + ' %', note: e.note === undefined ? '' : e.note, preuve: e.preuve || '', source: e.source || '', saisirNote: (ev) => this.majNote(dSel.id, k + i, 'note', ev.target.value), saisirPreuve: (ev) => this.majNote(dSel.id, k + i, 'preuve', ev.target.value), saisirSource: (ev) => this.majNote(dSel.id, k + i, 'source', ev.target.value) }; };
+      const noteOk = (e) => !!e && e.note !== undefined && e.note !== '' && Number(e.note) >= 0 && Number(e.note) <= 10;
+      const notationComplete = [0, 1, 2, 3].every((i) => noteOk(ns['V' + i]) && noteOk(ns['C' + i]));
+      const projetCree = (s.projetsCrees || []).filter((p) => p.demande === dSel.id)[0] || null;
+      const peutEditerBc = s.persona === 'PMO' || s.persona === 'Contributeur';
+      const messageTxt = String(s.message || '').trim();
+      const ligne = (grille, notes, preuves, sources, i) => ({
+        nom: TT([grille[i][0], grille[i][1]]),
+        poids: grille[i][2] + ' %',
+        note: notes[i] + '/10',
+        pesee: ((notes[i] * grille[i][2]) / 100).toFixed(2).replace('.', ','),
+        barre: (notes[i] * 10) + '%',
+        preuve: TT(preuves[i]),
+        source: sources[i],
+        couleur: notes[i] >= 7 ? CYAN : (notes[i] >= 4 ? BLANC : 'rgba(255,255,255,0.5)'),
+      });
+      const critSuiv = CRITERES_PORTE[gSel + 1] || [];
+      fd = {
+        nom: dSel.nom, demandeur: dSel.demandeur, sponsor: xSel.sponsor,
+        canal: TT(xSel.canal), date: xSel.date, instance: TT(xSel.instance),
+        probleme: TT(xSel.probleme), sansRien: TT(xSel.sansRien), enjeu: TT(xSel.enjeu),
+        budget: xSel.budget, run: xSel.run, phase: TT(xSel.phase),
+        gate: porteDe(gSel).code, gateNom: porteDe(gSel).nom,
+        gateCouleur: gSel >= 3 ? GREEN : (gSel >= 2 ? CYAN : 'rgba(255,255,255,0.5)'),
+        valeur: notee ? (vSel + '/10') : '—', cout: notee ? (cSel + '/10') : '—',
+        score: notee ? scSel.toFixed(1).replace('.', ',') : '—',
+        scoreCouleur: notee ? (scSel >= 2.5 ? CYAN : (scSel >= 1.2 ? BLANC : 'rgba(255,255,255,0.55)')) : 'rgba(255,255,255,0.4)',
+        noteeVisible: notee, nonNoteeVisible: !notee,
+        manquants: (xSel.manquants || []).map((m2) => ({ texte: m2 })),
+        manquantsVisibles: !notee && (xSel.manquants || []).length > 0,
+        formule: EF('score = (valeur × ' + wV + ' + (11 − coût) × ' + wC + ') ÷ ' + (wV + wC) + ' · pondérations du comité', 'score = (value × ' + wV + ' + (11 − cost) × ' + wC + ') ÷ ' + (wV + wC) + ' · committee weightings'),
+        lignesV: notee ? GRILLE_VALEUR.map((_, i) => ligne(GRILLE_VALEUR, xSel.notesV, xSel.preuvesV, xSel.sourcesV, i)) : [],
+        lignesC: notee ? GRILLE_COUT.map((_, i) => ligne(GRILLE_COUT, xSel.notesC, xSel.preuvesC, xSel.sourcesC, i)) : [],
+        totalV: notee ? NOTE_POND(xSel.notesV, GRILLE_VALEUR).toFixed(2).replace('.', ',') : '—',
+        totalC: notee ? NOTE_POND(xSel.notesC, GRILLE_COUT).toFixed(2).replace('.', ',') : '—',
+        etapes: (xSel.etapes || []).concat((s.etapesPlus || {})[dSel.id] || []).map((e) => ({
+          date: e[0], texte: TT(e[1]),
+          couleur: e[2] === 'fait' ? GREEN : AMBER,
+          marque: e[2] === 'fait' ? '■' : '□',
+          opacite: e[2] === 'fait' ? 1 : 0.85,
+        })),
+        repris: CHAMPS_REPRIS.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
+        aCompleter: CHAMPS_A_COMPLETER.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
+        critSuiv: critSuiv.map((c) => ({ texte: c })),
+        porteSuivante: gSel >= 4 ? '' : porteDe(gSel + 1).code + ' · ' + porteDe(gSel + 1).nom,
+        critVisibles: gSel < 4 && critSuiv.length > 0,
+        devenue: gSel >= 4,
+        promouvoirVisible: peutInstruire && gSel < 4 && etatSel !== 'refusee',
+        promouvoir: () => this.aller('demandes', { porteEnCours: dSel.id, critCoches: {}, porteIssue: null, porteMotif: '' }),
+        retour: () => this.aller(autorise('demandes') && s.persona !== 'Contributeur' ? 'demandes' : 'mesdemandes'),
+        retourNom: autorise('demandes') && s.persona !== 'Contributeur' ? EF('← Demandes & portes', '← Demands & gates') : EF('← Mes demandes', '← My requests'),
+        sOrdre: saisieSel.ordre && saisieSel.ordre !== '—' ? saisieSel.ordre : '—',
+        sUtilisateurs: saisieSel.utilisateurs ? String(saisieSel.utilisateurs) : '—',
+        sImpacts: (saisieSel.impacts || []).length ? saisieSel.impacts.join(' · ') : '—',
+        sCharge: saisieSel.charge ? String(saisieSel.charge) : '—',
+        etatVisible: !!etatSel,
+        etatTitre: etatSel === 'refusee' ? EF('Demande refusée', 'Request refused') : EF('Demande renvoyée — compléments attendus', 'Request sent back — additions expected'),
+        etatMotif: motifDe(dSel), etatCouleur: etatSel === 'refusee' ? RED : AMBER,
+        etatFond: etatSel === 'refusee' ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)',
+        completerVisible: peutCompleter,
+        completer: () => this.aller('depot', { dep: Object.assign({}, saisieDe(dSel)), depPieces: piecesDe(dSel).slice(), depEdit: dSel.id, depEtape: null }),
+        pieces: piecesSel.map((p) => ({ nom: p.nom, taille: p.taille })), piecesVisibles: piecesSel.length > 0,
+        noterVisible: !notee && peutInstruire && etatSel !== 'refusee',
+        notesV: GRILLE_VALEUR.map((g, i) => ligneNote('V', g, i)),
+        notesC: GRILLE_COUT.map((g, i) => ligneNote('C', g, i)),
+        fondNoter: notationComplete ? CYAN : 'transparent', texteNoter: notationComplete ? '#0C0618' : 'rgba(255,255,255,0.55)', curseurNoter: notationComplete ? 'pointer' : 'not-allowed',
+        aideNoter: notationComplete ? EF('8 notes posées — preuves et sources seront tracées avec la notation', '8 scores set — proofs and sources will be recorded with the scoring') : EF('Une note de 0 à 10 sur chacun des 8 critères', 'A score from 0 to 10 on each of the 8 criteria'),
+        enregistrerNotation: () => {
+          if (!notationComplete) return;
+          const prendre = (k) => [0, 1, 2, 3].map((i) => ns[k + i] || {});
+          const nv = prendre('V'), nc = prendre('C');
+          const notation = {
+            notesV: nv.map((e) => Number(e.note)), notesC: nc.map((e) => Number(e.note)),
+            preuvesV: nv.map((e) => [e.preuve || '—', e.preuve || '—']), preuvesC: nc.map((e) => [e.preuve || '—', e.preuve || '—']),
+            sourcesV: nv.map((e) => e.source || '—'), sourcesC: nc.map((e) => e.source || '—'),
+          };
+          const v = Math.round(NOTE_POND(notation.notesV, GRILLE_VALEUR)), c = Math.round(NOTE_POND(notation.notesC, GRILLE_COUT));
+          this.setState((st) => ({ notation: Object.assign({}, st.notation, { [dSel.id]: notation }) }));
+          this.ajouterEtape(dSel.id, 'Notation du PMO : valeur ' + v + '/10, co\u00fbt ' + c + '/10 \u2014 sur la grille du comit\u00e9, preuves et sources trac\u00e9es');
+          this.tracer('Demande not\u00e9e : ' + dSel.nom + ' \u2014 valeur ' + v + '/10, co\u00fbt ' + c + '/10');
+          this.notifier(pourDe(dSel), identite.nom, EF('Votre demande « ', 'Your request “') + dSel.nom + EF(' » a été notée : valeur ', '” has been scored: value ') + v + EF('/10, coût ', '/10, cost ') + c + '/10', 'demande', dSel.id);
+          this.confirmer(EF('Notation enregistrée', 'Scoring saved'), dSel.nom, EF('valeur ' + v + '/10 · coût ' + c + '/10 · preuves et sources tracées', 'value ' + v + '/10 · cost ' + c + '/10 · proofs and sources recorded'));
+        },
+        bcVisible: gSel >= 2, bcEditable: peutEditerBc && gSel < 4, bcLecture: !(peutEditerBc && gSel < 4),
+        bcGroupes: GROUPES_BC.filter((g) => gSel >= g.gate - 1).map((g) => ({
+          titre: TT(g.titre), sous: TT(g.sous),
+          compteur: CHAMPS_BC.filter((c) => c.gate === g.gate && bcSel[c.cle] && bcSel[c.cle] !== '—').length + ' / ' + CHAMPS_BC.filter((c) => c.gate === g.gate).length,
+          filet: gSel === g.gate - 1 ? AMBER : GREEN,
+          champs: CHAMPS_BC.filter((c) => c.gate === g.gate).map((c) => {
+            const v = bcSel[c.cle] === undefined ? '' : String(bcSel[c.cle]);
+            const opts = c.options || [];
+            const rempli = !!v && v !== '—';
+            const opt = opts.filter((o) => o[0] === v)[0];
+            const verrou = c.cle === 'decision';
+            return { cle: c.cle, nom: TT(c.nom), exemple: c.exemple ? TT(c.exemple) : '', exempleVisible: !!c.exemple && !rempli && !verrou,
+              valeur: v, estTexte: c.type === 'texte', estNombre: c.type === 'nombre', estChoix: c.type === 'choix' && !verrou,
+              options: opts.map((o) => ({ nom: TT(o), valeur: o[0] })),
+              verrou: verrou, lectureVisible: !(peutEditerBc && gSel < 4) || verrou,
+              verrouTexte: verrou ? (bcSel.decisionPar ? (EF('décidé par ', 'decided by ') + bcSel.decisionPar + ' · ' + (bcSel.decisionDate || '') + (bcSel.decisionMotif ? ' — ' + bcSel.decisionMotif : '')) : EF('à la main de la Direction — se décide en séance, pas dans un formulaire', 'in the hands of the Executive — decided in session, not in a form')) : '',
+              lecture: rempli ? (opt ? TT(opt) : v) : '—',
+              etat: rempli ? EF('renseigné', 'filled in') : EF('à produire', 'to produce'), etatCouleur: rempli ? GREEN : 'rgba(255,255,255,0.45)',
+              bord: rempli ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.16)',
+              saisir: (ev) => this.majBc(dSel.id, c.cle, ev.target.value) };
+          }),
+        })),
+        fil: filSel.map((m) => ({ qui: m.qui, role: ROLE_PERSONA[m.role] || m.role, quand: m.quand, texte: m.texte, bord: m.role === 'PMO' ? CYAN : AMBER })),
+        filVide: filSel.length === 0,
+        message: s.message || '', saisirMessage: (ev) => this.setState({ message: ev.target.value }),
+        envoyerFond: messageTxt ? 'rgba(0,217,255,0.16)' : 'transparent', envoyerBord: messageTxt ? CYAN : 'rgba(255,255,255,0.2)', envoyerTexte: messageTxt ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
+        envoyer: () => {
+          if (!messageTxt) return;
+          const m = { qui: identite.nom, role: s.persona, quand: this.maintenant(), texte: messageTxt };
+          this.setState((st) => { const f = Object.assign({}, st.fil); f[dSel.id] = (f[dSel.id] || []).concat([m]); return { fil: f, message: '' }; });
+          const pour = s.persona === 'PMO' ? pourDe(dSel) : 'PMO';
+          this.notifier(pour, identite.nom, EF('Message sur « ', 'Message on “') + dSel.nom + EF(' » : ', '”: ') + messageTxt, 'demande', dSel.id, EF('Répondre', 'Reply'));
+          this.tracer('Message sur la demande « ' + dSel.nom + ' » : ' + messageTxt, identite.nom);
+        },
+        engagerVisible: s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee',
+        engagerResume: (bcSel.benefice || EF('bénéfice non chiffré', 'benefit not quantified')) + ' · ' + EF('mesure ', 'measured ') + (bcSel.dateMesure || '—') + ' · CAPEX ' + (bcSel.capex || '—') + ' M€ · OPEX ' + (bcSel.opex || '—') + ' M€/an · ' + (bcSel.capacite || EF('capacité non vérifiée', 'capacity not checked')),
+        engIssues: [['financer', EF('Financer', 'Fund'), GREEN], ['condition', EF('Financer sous condition', 'Fund with conditions'), AMBER], ['reporter', EF('Reporter', 'Defer'), 'rgba(255,255,255,0.6)']].map((b) => ({
+          nom: b[1], bord: s.engIssue === b[0] ? b[2] : 'rgba(255,255,255,0.2)', fond: s.engIssue === b[0] ? (b[0] === 'financer' ? 'rgba(16,185,129,0.16)' : (b[0] === 'condition' ? 'rgba(245,158,11,0.16)' : 'rgba(255,255,255,0.08)')) : 'transparent',
+          poids: s.engIssue === b[0] ? 700 : 500, choisir: () => this.setState({ engIssue: s.engIssue === b[0] ? null : b[0] }),
+        })),
+        engMotif: s.engMotif || '', saisirEngMotif: (ev) => this.setState({ engMotif: ev.target.value }),
+        engMotifTitre: s.engIssue === 'financer' ? EF('Motif — facultatif, il sera porté au dossier', 'Reason — optional, it will be put on file') : EF('Motif — obligatoire : la condition ou le report se motive', 'Reason — required: a condition or a deferral must be justified'),
+        engOk: !!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10),
+        engFond: (!!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10)) ? CYAN : 'transparent',
+        engTexte: (!!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10)) ? '#0C0618' : 'rgba(255,255,255,0.55)',
+        confirmerEngagement: () => {
+          const ok = !!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10);
+          if (!ok) return;
+          const lib = { financer: 'Financé — comité du 18.09', condition: 'Financé sous condition — comité du 18.09', reporter: 'Reporté — comité du 18.09' }[s.engIssue];
+          const motif = String(s.engMotif || '').trim();
+          const id = dSel.id;
+          this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { decision: lib, decisionMotif: motif, decisionPar: identite.nom, decisionDate: AUJOURDHUI }); return { bc: bc, engIssue: null, engMotif: '' }; });
+          this.ajouterEtape(id, 'Décision d\u2019engagement de la Direction : ' + lib + (motif ? ' — ' + motif : ''));
+          this.tracer('Engagement — « ' + dSel.nom + ' » : ' + lib + (motif ? ' — ' + motif : ''), identite.nom);
+          this.notifier('PMO', identite.nom, EF('Engagement tranché sur « ', 'Commitment settled on “') + dSel.nom + EF(' » : ', '”: ') + lib + (s.engIssue === 'reporter' ? '' : EF(' — affecter un chef de projet et poser le jalon pour lancer', ' — assign a project manager and set the milestone to launch')), s.engIssue === 'reporter' ? 'relance' : 'validation', id, EF('Préparer le lancement', 'Prepare the launch'));
+          this.notifier(pourDe(dSel), identite.nom, EF('« ', '“') + dSel.nom + EF(' » — décision de la Direction : ', '” — Executive decision: ') + lib + (motif ? ' — ' + motif : ''), s.engIssue === 'reporter' ? 'relance' : 'validation', id);
+          this.confirmer(EF('Décision d\u2019engagement tracée', 'Commitment decision recorded'), dSel.nom, lib + EF(' · horodatée, attribuée, notifiée au PMO et au porteur', ' · timestamped, attributed, PMO and owner notified'));
+        },
+        projetCreeVisible: !!projetCree,
+        projetCreeDetail: projetCree ? (projetCree.nom + ' · ' + EF('CP ', 'PM ') + projetCree.cp + ' · ' + projetCree.budget + ' · ' + EF('lancement ', 'launch ') + projetCree.jalon) : '',
+        allerPortefeuille: () => this.aller('portefeuille'),
+      };
+    }
+    const OPTS_DEPOT = { CANAUX_POSSIBLES: CANAUX_POSSIBLES, ORDRES_VALEUR: ORDRES_VALEUR, ENJEUX_POSSIBLES: ENJEUX_POSSIBLES, SPONSORS_POSSIBLES: SPONSORS_POSSIBLES, IMPACTS_POSSIBLES: IMPACTS_POSSIBLES };
+    const dep = s.dep || {};
+    const depVide = (c) => {
+      const v = dep[c.cle];
+      if (c.type === 'multi') return !v || v.length === 0;
+      if (c.type === 'choix') return !v || v === '—';
+      if (c.type === 'nombre') return !v || Number(v) <= 0;
+      return !v || String(v).trim().length < (c.type === 'long' ? 20 : 3);
+    };
+    const champDepot = (c) => {
+      const v = dep[c.cle];
+      const manque = depVide(c);
+      const opts = c.options ? OPTS_DEPOT[c.options] : [];
+      return {
+        cle: c.cle, nom: TT([c.nom[0], c.nom[1]]), aide: TT([c.aide[0], c.aide[1]]),
+        exemple: c.exemple ? TT([c.exemple[0], c.exemple[1]]) : '',
+        exempleVisible: !!c.exemple && manque,
+        valeur: c.type === 'multi' ? '' : (v === undefined ? '' : v),
+        estTexte: c.type === 'texte', estLong: c.type === 'long', estChoix: c.type === 'choix',
+        estNombre: c.type === 'nombre', estMulti: c.type === 'multi',
+        saisir: (e) => this.majDep(c.cle, e.target.value),
+        options: c.type === 'choix' ? opts.map((o) => ({ nom: TT(o), valeur: o[0] })) : [],
+        puces: c.type === 'multi' ? opts.map((o) => {
+          const on = (v || []).indexOf(o[0]) !== -1;
+          return {
+            nom: TT(o), actif: on,
+            bord: on ? CYAN : 'rgba(255,255,255,0.2)',
+            fond: on ? 'rgba(0,217,255,0.16)' : 'transparent',
+            basculer: () => this.basculerDep(c.cle, o[0]),
+          };
+        }) : [],
+        manque: manque,
+        etat: manque ? (c.groupe === 0 ? EF('obligatoire pour déposer', 'required to file') : EF('attendu pour la porte', 'expected for the gate')) : EF('renseigné', 'filled in'),
+        etatCouleur: manque ? (c.groupe === 0 ? AMBER : 'rgba(255,255,255,0.45)') : GREEN,
+        bord: manque ? (c.groupe === 0 ? 'rgba(245,158,11,0.5)' : 'rgba(255,255,255,0.16)') : 'rgba(16,185,129,0.45)',
+      };
+    };
+    const groupesDepot = GROUPES_DEPOT.map((g) => {
+      const champs = CHAMPS_DEPOT.filter((c) => c.groupe === g.gate);
+      const remplis = champs.filter((c) => !depVide(c)).length;
+      return {
+        titre: TT([g.titre[0], g.titre[1]]), sous: TT([g.sous[0], g.sous[1]]),
+        compteur: remplis + ' / ' + champs.length,
+        compteurCouleur: remplis === champs.length ? GREEN : (g.gate === 0 ? AMBER : 'rgba(255,255,255,0.45)'),
+        filet: g.gate === 0 ? CYAN : 'rgba(255,255,255,0.14)',
+        champs: champs.map(champDepot),
+      };
+    });
+    const manquantsDepot = CHAMPS_DEPOT.filter((c) => c.groupe === 0 && depVide(c));
+    const deposable = manquantsDepot.length === 0;
+    const nomsManquants = manquantsDepot.map((c) => TT([c.nom[0], c.nom[1]])).join(' · ');
+    const modeBrouillon = !!s.depEdit && String(s.depEdit).indexOf('b') === 0;
+    const demEdit = (s.depEdit && !modeBrouillon) ? (DEM_TOUTES.filter((x) => x.id === s.depEdit)[0] || null) : null;
+    const modeEdit = !!demEdit;
+    const depPieces = s.depPieces || [];
+    const detailDepuis = (d, etapes, neuf) => {
+      const det = {
+        probleme: [d.probleme, d.probleme], sansRien: [d.sansRien, d.sansRien],
+        manquants: CHAMPS_DEPOT.filter((c) => c.groupe > 0 && depVide(c)).map((c) => c.nom[0] + ' — ' + porteDe(c.groupe).code),
+        saisie: { ordre: d.ordre, utilisateurs: d.utilisateurs, impacts: (d.impacts || []).slice(), charge: d.charge },
+      };
+      if (etapes) det.etapes = etapes;
+      if (neuf || (d.canal && d.canal !== '—')) { det.canal = [d.canal, d.canal]; det.instance = [d.canal, d.canal]; }
+      if (neuf || (d.sponsor && d.sponsor !== '—')) det.sponsor = (d.sponsor && d.sponsor !== '—') ? d.sponsor : EF('non désigné — bloque la porte G2', 'not appointed — blocks gate G2');
+      if (neuf || (d.enjeu && d.enjeu !== '—')) det.enjeu = (d.enjeu && d.enjeu !== '—') ? [d.enjeu, d.enjeu] : [EF('aucun enjeu visé', 'no stake targeted'), 'no stake targeted'];
+      if (neuf) { det.date = AUJOURDHUI; det.budget = '—'; det.run = '—'; det.phase = ['Idée', 'Idea']; }
+      return det;
+    };
+    const deposer = () => {
+      if (!deposable) return;
+      const nom = String(dep.intitule).trim();
+      const saisie = Object.assign({}, dep);
+      if (modeEdit) {
+        const id = demEdit.id;
+        const etaitRenvoyee = etatDe(demEdit) === 'renvoyee';
+        const det = detailDepuis(saisie, null, false);
+        this.setState((st) => {
+          const sur = Object.assign({}, st.demSur); sur[id] = { _saisie: saisie, _detail: det, _pieces: depPieces.slice() };
+          const de = Object.assign({}, st.demEtats); delete de[id];
+          return { demSur: sur, demEtats: de, dep: {}, depPieces: [], depEdit: null, depEtape: null };
+        });
+        this.ajouterEtape(id, identite.nom + ' apporte des compl\u00e9ments \u00e0 la demande' + (etaitRenvoyee ? ' \u2014 le renvoi est lev\u00e9, instruction \u00e0 reprendre' : ''));
+        this.tracer('Compl\u00e9ments apport\u00e9s \u00e0 la demande \u00ab ' + nom + ' \u00bb' + (etaitRenvoyee ? ' \u2014 renvoi lev\u00e9, instruction \u00e0 reprendre' : ''), identite.nom);
+        this.notifier('PMO', identite.nom, EF('Compléments apportés à « ', 'Details added to “') + nom + EF(' » — instruction à reprendre', '” — assessment to resume'), 'validation', id, EF('Reprendre l\u2019instruction', 'Resume assessment'));
+        this.confirmer(EF('Compléments enregistrés', 'Additions saved'), nom, EF('le PMO est notifié · instruction à reprendre', 'the PMO is notified · assessment to resume'));
+        this.aller('demande', { demande: id });
+        return;
+      }
+      const n = (s.nouvelles || []).length + 1;
+      const id = 'dn' + n;
+      const etapes = [
+        [AUJOURDHUI.slice(0, 5), [identite.nom + ' dépose la demande — recevable', identite.nom + ' files the request — admissible'], 'fait'],
+        ['—', ['Instruction du PMO : notation valeur et coût sur la grille du comité', 'PMO assessment: value and cost scoring on the committee grid'], 'attente'],
+      ];
+      const nouvelle = { id: id, nom: nom, demandeur: identite.service, valeur: null, cout: null, gate: 0, _par: identite.nom, _persona: s.persona, _saisie: saisie, _pieces: depPieces.slice(), _detail: detailDepuis(saisie, etapes, true) };
+      const idBrouillon = modeBrouillon ? s.depEdit : null;
+      this.setState((st) => ({ nouvelles: (st.nouvelles || []).concat([nouvelle]), dep: {}, depPieces: [], depEdit: null, depEtape: null, brouillons: (st.brouillons || []).filter((b) => b.id !== idBrouillon) }), () => this.aller('demande', { demande: id }));
+      this.tracer('Demande déposée par ' + identite.nom + ' — « ' + nom + ' » : recevable, en attente d\u2019instruction', identite.nom);
+      this.notifier('PMO', identite.nom, EF('Nouvelle demande déposée : « ', 'New request filed: “') + nom + EF(' » — à instruire', '” — to assess'), 'demande', id, EF('Instruire', 'Assess'));
+      this.confirmer(EF('Demande déposée', 'Request filed'), nom, EF('recevable · instruction attendue du PMO', 'admissible · assessment awaited from the PMO'));
+    };
+    const enregistrerBrouillon = () => {
+      if (Object.keys(dep).length === 0 && depPieces.length === 0) return;
+      const nomB = String(dep.intitule || '').trim() || EF('Sans titre', 'Untitled');
+      const idB = modeBrouillon ? s.depEdit : ('b' + Date.now());
+      const b = { id: idB, saisie: Object.assign({}, dep), pieces: depPieces.slice(), date: AUJOURDHUI, nom: nomB };
+      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB).concat([b]), dep: {}, depPieces: [], depEdit: null, depEtape: null }));
+      this.confirmer(EF('Brouillon enregistré', 'Draft saved'), nomB, EF('reprenez-le depuis Mes demandes — rien n\u2019est envoyé au PMO', 'resume it from My requests — nothing is sent to the PMO'));
+      this.aller('mesdemandes');
+    };
+    const supprimerBrouillon = () => {
+      if (!modeBrouillon) return;
+      const idB = s.depEdit;
+      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB), dep: {}, depPieces: [], depEdit: null, depEtape: null }));
+      this.aller('mesdemandes');
+    };
+    const abandonner = () => {
+      this.setState({ dep: {}, depPieces: [], depEdit: null, depEtape: null });
+      if (modeEdit) this.aller('demande', { demande: demEdit.id }); else this.aller('mesdemandes');
+    };
+    const fmtTaille = (o) => (o >= 1048576 ? (o / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(o / 1024)) + ' Ko');
+    const joindre = (ev) => {
+      const fs = Array.prototype.slice.call((ev.target && ev.target.files) || []);
+      if (!fs.length) return;
+      const ajout = fs.map((f) => ({ nom: f.name, taille: fmtTaille(f.size) }));
+      this.setState((st) => ({ depPieces: (st.depPieces || []).concat(ajout) }));
+      try { ev.target.value = ''; } catch (e) {}
+    };
+    const piecesDepot = depPieces.map((p, i) => ({ nom: p.nom, taille: p.taille, retirer: () => this.setState((st) => ({ depPieces: (st.depPieces || []).filter((_, j) => j !== i) })) }));
+    const STOP_MOTS = ['dans', 'pour', 'avec', 'sans', 'sous', 'vers', 'entre', 'projet', 'refonte', 'mise', 'outil', 'outils', 'application', 'nouvelle', 'nouveau', 'gestion', 'portail', 'systeme', 'solution', 'plateforme', 'service', 'services', 'direction', 'groupe', 'phase', 'vague'];
+    const motsDe = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((m) => m.length >= 4 && STOP_MOTS.indexOf(m) === -1);
+    const motsQ = motsDe(dep.intitule);
+    const scoreDoublon = (nomX) => { const communs = motsDe(nomX).filter((m) => motsQ.indexOf(m) !== -1); return communs.reduce((t, m) => t + m.length, 0) + (communs.length > 1 ? 4 : 0); };
+    let doublon = null;
+    if (motsQ.length) {
+      const cands = DEM_TOUTES.filter((d) => d.id !== s.depEdit).map((d) => ({ nom: d.nom, sc: scoreDoublon(d.nom), sous: porteDe(gateDe(d)).code + ' · ' + porteDe(gateDe(d)).nom + ' · ' + d.demandeur, ouvrir: () => this.aller('demande', { demande: d.id }) }))
+        .concat(PROJETS.map((p) => ({ nom: p.nom, sc: scoreDoublon(p.nom), sous: EF('projet en cours · ', 'project underway · ') + p.owner, ouvrir: autorise('fiche') ? (() => this.aller('fiche', { fiche: p.id })) : null })));
+      doublon = cands.filter((c) => c.sc >= 6).sort((a, b) => b.sc - a.sc)[0] || null;
+    }
+    // ---------- assistant de saisie : une question à la fois, avec aide ----------
+    const ETAPES_DEP = CHAMPS_DEPOT;
+    const nbEtapesDep = ETAPES_DEP.length + 1;
+    const premierManquant = (() => { for (let i = 0; i < ETAPES_DEP.length; i++) { if (depVide(ETAPES_DEP[i])) return i; } return ETAPES_DEP.length; })();
+    const etapeDep = (s.depEtape === null || s.depEtape === undefined) ? (Object.keys(dep).length ? premierManquant : 0) : Math.max(0, Math.min(nbEtapesDep - 1, s.depEtape));
+    const allerEtape = (i) => this.setState({ depEtape: Math.max(0, Math.min(nbEtapesDep - 1, i)) });
+    // L'étape auto (premier champ manquant) se fige dès la première saisie, sinon l'écran sauterait en pleine frappe.
+    const fixer = () => { if (s.depEtape === null || s.depEtape === undefined) this.setState({ depEtape: etapeDep }); };
+    const poser = (cle, v) => { fixer(); this.majDep(cle, v); };
+    const cDep = etapeDep < ETAPES_DEP.length ? ETAPES_DEP[etapeDep] : null;
+    const estRelecture = !cDep;
+    const nomGroupeDep = (g) => (g === 0 ? EF('Recevabilité', 'Admissibility') : ('G' + g + ' · ' + porteDe(g).nom));
+    const txtDe = (c) => (c.type === 'multi' ? '' : String(dep[c.cle] === undefined ? '' : dep[c.cle]));
+    const RX_SOL = /(application|logiciel|outil|plateforme|portail|\bsap\b|excel|module|licence|d[ée]velopp|\berp\b|\bcrm\b)/i;
+    const RX_QUI = /(technicien|agent|client|utilisateur|[ée]quipe|service|direction|personne|collaborateur|chef|op[ée]rateur|fournisseur|salari|comptable|acheteur|manager|staff|team|user)/i;
+    const RX_QUAND = /(20\d\d|depuis|chaque|par (jour|semaine|mois|an)|hebdo|quotidien|mensuel|tous les|toutes les|le soir|le matin|since|every|per (day|week|month))/i;
+    const RX_RISQUE = /(risque|perte|p[ée]nalit|amende|retard|non-conform|sanction|co[uû]t|marge|rupture|erreur|litige|d[ée]lai|insatisf|risk|loss|penalt|fine|delay|cost|margin)/i;
+    const RX_ECHEANCE = /(d.ici|avant |[àa] la prochaine|au prochain|fin 20|202\d|dans \d+ (mois|semaines|ans)|[àa] la cl[ôo]ture|prochain audit|trimestre|by |before |next |within)/i;
+    const RX_VERBE = /^(r[ée]duire|fiabiliser|supprimer|rendre|s[ée]curiser|acc[ée]l[ée]rer|simplifier|tracer|automatiser|garantir|mesurer|unifier|limiter|[ée]viter|tenir|saisir|reduce|remove|secure|speed|simplify|track|automate|guarantee|measure|unify|avoid)/i;
+    const checksDe = (c, t) => {
+      const n = t.trim().length, chiffre = /\d/.test(t), sol = RX_SOL.test(t);
+      if (c.cle === 'intitule') return [
+        [n >= 3 && n <= 80, EF('Court : entre 3 et 80 caractères', 'Short: 3 to 80 characters'), false],
+        [n > 0 && !sol, EF('Le besoin, pas la solution — pas d\u2019« application », d\u2019« outil », de « portail »', 'The need, not the solution — no “application”, “tool”, “portal”'), sol],
+        [RX_VERBE.test(t.trim()), EF('Commence par le résultat attendu : réduire, fiabiliser, supprimer…', 'Starts with the expected outcome: reduce, secure, remove…'), false],
+      ];
+      if (c.cle === 'probleme') return [
+        [n >= 120, EF('Assez de matière : 120 caractères au moins, une page au plus', 'Enough substance: at least 120 characters, one page at most'), false],
+        [RX_QUI.test(t), EF('Qui est concerné', 'Who is affected'), false],
+        [chiffre, EF('Un fait chiffré : volume, délai, fréquence', 'A quantified fact: volume, delay, frequency'), false],
+        [RX_QUAND.test(t), EF('Depuis quand, ou à quelle fréquence', 'Since when, or how often'), false],
+        [n > 0 && !sol, EF('Aucune solution imposée', 'No solution imposed'), sol],
+      ];
+      if (c.cle === 'sansRien') return [
+        [n >= 80, EF('Assez de matière : 80 caractères au moins', 'Enough substance: at least 80 characters'), false],
+        [RX_RISQUE.test(t), EF('La perte ou le risque, nommé', 'The loss or the risk, named'), false],
+        [chiffre, EF('Un coût, un délai ou un volume chiffré', 'A quantified cost, delay or volume'), false],
+        [RX_ECHEANCE.test(t), EF('Une échéance : quand cela devient grave', 'A deadline: when it gets serious'), false],
+      ];
+      return [];
+    };
+    const AMORCES = {
+      intitule: [['Réduire le délai de ', 'Reduce the time to '], ['Fiabiliser ', 'Make reliable: '], ['Supprimer la ressaisie de ', 'Remove the re-entry of '], ['Rendre visible ', 'Make visible: ']],
+      probleme: [['Aujourd\u2019hui, ', 'Today, '], ['Chaque semaine, ', 'Every week, '], ['Depuis 2024, ', 'Since 2024, '], ['Concrètement, ', 'Concretely, '], ['Les chiffres : ', 'The figures: ']],
+      sansRien: [['Si rien ne change d\u2019ici ', 'If nothing changes by '], ['Chaque mois de retard coûte ', 'Each month of delay costs '], ['Le risque est ', 'The risk is '], ['À la prochaine ', 'At the next ']],
+    };
+    const RAPIDES = { utilisateurs: ['10', '50', '140', '500'], charge: ['50 j/h', '150 j/h', '300 j/h', '600 j/h'] };
+    const REPERES = {
+      canal: EF('Si la demande n\u2019a encore été évoquée nulle part, choisissez « Demande directe au PMO » : ce n\u2019est pas pénalisant, c\u2019est tracé.', 'If the request has not been raised anywhere yet, choose “Direct request to the PMO”: it is not penalising, it is recorded.'),
+      ordre: EF('Gain annuel pour l\u2019entreprise, tout compris : temps économisé, pertes évitées, pénalités épargnées. Large est acceptable — c\u2019est le PMO qui affine.', 'Annual gain for the company, all included: time saved, losses avoided, penalties spared. Broad is fine — the PMO refines it.'),
+      utilisateurs: identite.service === 'Services terrain' ? EF('Comptez les personnes dont le geste change. Repère : les services terrain comptent 140 techniciens.', 'Count the people whose work changes. Benchmark: field services have 140 technicians.') : EF('Comptez les personnes dont le geste change, pas les comptes ouverts.', 'Count the people whose work changes, not the accounts opened.'),
+      enjeu: EF('Les enjeux viennent de la stratégie DSI votée. Choisissez celui que la demande sert le plus directement.', 'The stakes come from the voted IT strategy. Pick the one the request serves most directly.'),
+      charge: EF('Repères : une interface entre deux systèmes ≈ 40–80 j/h · une application mobile métier ≈ 150–300 j/h · un portail self-service ≈ 200–400 j/h.', 'Benchmarks: an interface between two systems ≈ 40–80 person-days · a business mobile app ≈ 150–300 · a self-service portal ≈ 200–400.'),
+      impacts: EF('Dans le doute, cochez : l\u2019instruction retirera ce qui ne tient pas.', 'When in doubt, tick it: the assessment will remove what does not hold.'),
+      sponsor: EF('Un directeur qui accepte de défendre le sujet en comité. Vous pouvez vous désigner vous-même.', 'A director who agrees to defend the topic in committee. You may name yourself.'),
+    };
+    const inserer = (c, texte) => { const v = txtDe(c); const sep = v && !/\s$/.test(v) ? (c.type === 'long' ? '\n' : ' ') : ''; poser(c.cle, v + sep + texte); };
+    const apercuDe = (c) => {
+      const v = dep[c.cle];
+      if (c.type === 'multi') return (v || []).map((x) => { const o = (OPTS_DEPOT[c.options] || []).filter((y) => y[0] === x)[0]; return o ? TT(o) : x; }).join(' · ');
+      if (v === undefined || v === '' || v === '—') return '';
+      const opts = c.options ? OPTS_DEPOT[c.options] : null; const o = opts ? opts.filter((x) => x[0] === v)[0] : null;
+      return o ? TT(o) : String(v);
+    };
+    const champDep = cDep ? (() => {
+      const c = cDep, t = txtDe(c), n = t.trim().length, opts = c.options ? OPTS_DEPOT[c.options] : [];
+      const nomCourt = identite.nom.split(' ').pop();
+      const checks = checksDe(c, t).map((k) => ({ texte: k[1], marque: k[0] ? '✓' : (k[2] ? '!' : '○'), couleur: k[0] ? GREEN : (k[2] ? AMBER : 'rgba(255,255,255,0.4)'), texteCouleur: k[0] ? 'rgba(255,255,255,0.88)' : (k[2] ? AMBER : 'rgba(255,255,255,0.6)') }));
+      const amorces = (AMORCES[c.cle] || []).map((a) => ({ texte: TT(a), inserer: () => inserer(c, TT(a)) }));
+      const rapides = (RAPIDES[c.cle] || []).map((r) => ({ nom: r, choisir: () => poser(c.cle, r), bord: t === r ? CYAN : 'rgba(255,255,255,0.2)', fond: t === r ? 'rgba(0,217,255,0.16)' : 'transparent' }));
+      const exemple = c.exemple ? TT(c.exemple).replace(/^(ex\.|e\.g\.)\s*/i, '') : '';
+      return {
+        cle: c.cle, nom: TT(c.nom), aide: TT(c.aide), valeur: c.type === 'multi' ? '' : t, placeholder: exemple,
+        estTexte: c.type === 'texte', estLong: c.type === 'long', estChoix: c.type === 'choix', estNombre: c.type === 'nombre', estMulti: c.type === 'multi',
+        saisir: (e) => poser(c.cle, e.target.value),
+        clavier: (e) => { if (e.key === 'Enter') { e.preventDefault(); allerEtape(etapeDep + 1); } },
+        cartes: c.type === 'choix' ? opts.filter((o) => o[0] !== '—').map((o) => { const on = t === o[0]; const vous = c.cle === 'sponsor' && o[0].indexOf(nomCourt) !== -1; return { nom: TT(o) + (vous ? EF(' · vous', ' · you') : ''), marque: on ? '●' : '○', bord: on ? CYAN : 'rgba(255,255,255,0.14)', fond: on ? 'rgba(0,217,255,0.12)' : 'rgba(255,255,255,0.02)', couleur: on ? CYAN : 'rgba(255,255,255,0.4)', choisir: () => poser(c.cle, on ? '—' : o[0]) }; }) : [],
+        puces: c.type === 'multi' ? opts.map((o) => { const on = (dep[c.cle] || []).indexOf(o[0]) !== -1; return { nom: TT(o), bord: on ? CYAN : 'rgba(255,255,255,0.2)', fond: on ? 'rgba(0,217,255,0.16)' : 'transparent', basculer: () => { fixer(); this.basculerDep(c.cle, o[0]); } }; }) : [],
+        amorces, amorcesVisibles: amorces.length > 0 && (c.type === 'long' || n === 0),
+        rapides, rapidesVisibles: rapides.length > 0,
+        exemple, exempleVisible: !!exemple && n === 0 && c.type === 'long', partirExemple: () => poser(c.cle, exemple),
+        checks, checksVisibles: checks.length > 0,
+        compteur: n + EF(' caractères', ' characters'), compteurVisible: c.type === 'long',
+        repere: REPERES[c.cle] || '', repereVisible: !!REPERES[c.cle],
+        entreeVisible: c.type === 'texte' || c.type === 'nombre',
+      };
+    })() : {};
+    const progDepot = [];
+    for (let i = 0; i < nbEtapesDep; i++) {
+      const ok = i < ETAPES_DEP.length ? !depVide(ETAPES_DEP[i]) : deposable;
+      progDepot.push({ nom: i < ETAPES_DEP.length ? TT(ETAPES_DEP[i].nom) : EF('Relecture & dépôt', 'Review & file'), fond: i === etapeDep ? CYAN : (ok ? 'rgba(16,185,129,0.65)' : 'rgba(255,255,255,0.14)'), aller: () => allerEtape(i) });
+    }
+    const etapesDepot = [];
+    GROUPES_DEPOT.forEach((g) => {
+      const champs = ETAPES_DEP.filter((c) => c.groupe === g.gate);
+      const remplis = champs.filter((c) => !depVide(c)).length;
+      etapesDepot.push({ estTitre: true, estLigne: false, nom: nomGroupeDep(g.gate), compteur: remplis + ' / ' + champs.length, couleur: remplis === champs.length ? GREEN : (g.gate === 0 ? AMBER : 'rgba(255,255,255,0.45)') });
+      champs.forEach((c) => {
+        const i = ETAPES_DEP.indexOf(c), on = i === etapeDep, ok = !depVide(c), ap = apercuDe(c);
+        etapesDepot.push({ estTitre: false, estLigne: true, nom: TT(c.nom), apercu: ap, apercuVisible: !!ap, marque: ok ? '✓' : (c.groupe === 0 ? '!' : '○'), marqueCouleur: ok ? GREEN : (c.groupe === 0 ? AMBER : 'rgba(255,255,255,0.35)'), filet: on ? CYAN : 'transparent', fond: on ? 'rgba(0,217,255,0.08)' : 'transparent', poids: on ? 700 : 500, couleur: on ? '#FFFFFF' : 'rgba(255,255,255,0.75)', aller: () => allerEtape(i) });
+      });
+    });
+    etapesDepot.push({ estTitre: true, estLigne: false, nom: EF('Dépôt', 'Filing'), compteur: '', couleur: 'rgba(255,255,255,0.45)' });
+    etapesDepot.push({ estTitre: false, estLigne: true, nom: EF('Relecture & dépôt', 'Review & file'), apercu: deposable ? EF('prête à déposer', 'ready to file') : (manquantsDepot.length + EF(' champ(s) obligatoire(s) manquant(s)', ' required field(s) missing')), apercuVisible: true, marque: deposable ? '✓' : '○', marqueCouleur: deposable ? GREEN : 'rgba(255,255,255,0.35)', filet: estRelecture ? CYAN : 'transparent', fond: estRelecture ? 'rgba(0,217,255,0.08)' : 'transparent', poids: estRelecture ? 700 : 500, couleur: estRelecture ? '#FFFFFF' : 'rgba(255,255,255,0.75)', aller: () => allerEtape(ETAPES_DEP.length) });
+    const relecture = ETAPES_DEP.map((c, i) => { const ap = apercuDe(c); return { nom: TT(c.nom), valeur: ap || '—', couleur: ap ? '#FFFFFF' : 'rgba(255,255,255,0.35)', etat: ap ? EF('renseigné', 'filled in') : (c.groupe === 0 ? EF('obligatoire', 'required') : ('G' + c.groupe)), etatCouleur: ap ? GREEN : (c.groupe === 0 ? AMBER : 'rgba(255,255,255,0.45)'), aller: () => allerEtape(i) }; });
+    const cDepRempli = !!cDep && !depVide(cDep);
+    const stopper = (fn) => (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); fn(); };
+    const brouillonsVues = (s.brouillons || []).map((b) => {
+      const reprendre = () => this.aller('depot', { dep: Object.assign({}, b.saisie || {}), depPieces: (b.pieces || []).slice(), depEdit: b.id, depEtape: null });
+      return {
+        nom: b.nom || (b.saisie || {}).intitule || EF('Sans titre', 'Untitled'), date: b.date || AUJOURDHUI, motif: '', motifVisible: false,
+        gate: EF('brouillon', 'draft'), gateCouleur: 'rgba(255,255,255,0.45)',
+        etat: EF('non déposé — invisible du PMO', 'not filed — invisible to the PMO'), etatCouleur: 'rgba(255,255,255,0.62)',
+        actionNom: EF('reprendre →', 'resume →'), actionCouleur: CYAN,
+        agir: stopper(reprendre), ouvrir: reprendre,
+      };
+    });
+    const mesDemandesVues = brouillonsVues.concat(mesDepots.map((d) => {
+      const g = gateDe(d), et = etatDe(d), x = detailDe(d);
+      const notee = !!(x.notesV && x.notesC);
+      const peutCompleter = (s.persona === 'Demandeur' || s.persona === 'Contributeur') && g < 3 && et !== 'refusee';
+      const etatTxt = et === 'refusee' ? EF('refusée — motif transmis', 'refused — reason sent')
+        : (et === 'renvoyee' ? EF('renvoyée — compléments attendus', 'sent back — additions expected')
+        : (g >= 4 ? EF('devenue projet du portefeuille', 'became a portfolio project')
+        : (notee ? EF('notée ', 'scored ') + valeurDe(d) + '/10 · ' + coutDe(d) + '/10' + EF(' — en instruction', ' — under assessment')
+        : (g === 0 ? EF('en attente d\u2019instruction', 'awaiting assessment') : EF('en instruction', 'under assessment')))));
+      const ouvrir = () => this.aller('demande', { demande: d.id });
+      const completer = () => this.aller('depot', { dep: Object.assign({}, saisieDe(d)), depPieces: piecesDe(d).slice(), depEdit: d.id, depEtape: null });
+      return {
+        nom: d.nom, date: x.date || '', motif: motifDe(d), motifVisible: !!motifDe(d),
+        gate: porteDe(g).code + ' · ' + porteDe(g).nom,
+        gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : AMBER)),
+        etat: etatTxt, etatCouleur: et === 'refusee' ? RED : (et === 'renvoyee' ? AMBER : 'rgba(255,255,255,0.72)'),
+        actionNom: peutCompleter ? EF('compléter →', 'complete →') : EF('ouvrir →', 'open →'),
+        actionCouleur: et === 'renvoyee' && peutCompleter ? AMBER : CYAN,
+        agir: stopper(peutCompleter ? completer : ouvrir), ouvrir: ouvrir,
+      };
+    }));
+    const dPorte = DEM_TOUTES.filter((x) => x.id === s.porteEnCours && gateDe(x) < 4)[0];
+    const gSuiv = dPorte ? gateDe(dPorte) + 1 : 0;
+    const critList = dPorte ? (CRITERES_PORTE[gSuiv] || []) : [];
+    const xPorte = dPorte ? detailDe(dPorte) : null;
+    const critVues = critList.map((c, i) => {
+      let auto = false;
+      try { auto = !!(xPorte && CRIT_AUTO[gSuiv] && CRIT_AUTO[gSuiv][i] && CRIT_AUTO[gSuiv][i](xPorte)); } catch (e) { auto = false; }
+      const manuel = !!(s.critCoches && s.critCoches[i]);
+      const on = auto || manuel;
+      return {
+        texte: c, marque: on ? '✓' : '',
+        origine: auto ? EF('vérifié dans la fiche', 'verified in the sheet') : (manuel ? EF('coché à la main — l\u2019écart est tracé', 'ticked by hand — the gap is recorded') : EF('absent de la fiche — à cocher seulement si vérifié autrement', 'missing from the sheet — tick only if verified otherwise')),
+        origineCouleur: auto ? GREEN : (manuel ? AMBER : 'rgba(255,255,255,0.45)'),
+        bord: on ? GREEN : 'rgba(255,255,255,0.24)',
+        fond: on ? 'rgba(16,185,129,0.20)' : 'transparent',
+        couleur: on ? '#FFFFFF' : 'rgba(255,255,255,0.72)',
+        curseur: auto ? 'default' : 'pointer',
+        basculer: () => { if (auto) return; this.setState((st) => ({ critCoches: Object.assign({}, st.critCoches, { [i]: !(st.critCoches && st.critCoches[i]) }) })); },
+      };
+    });
+    const nbCrit = critVues.filter((c) => c.marque).length;
+    const nbCritMain = critVues.filter((c) => c.marque && c.origineCouleur === AMBER).length;
+    const motifOk = String(s.porteMotif || '').trim().length >= 10;
+    const critOk = critVues.length > 0 && nbCrit === critVues.length;
+
+    // ---------- feuille de route ----------
+    const route = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
+      const r = ROUTE[p.id];
+      const dec = (s.decale && r.vague === 2) ? 1 : 0;
+      const derive = (r.debut + r.duree) - (r.base + r.baseDuree) + dec;
+      return {
+        nom: p.nom,
+        cp: CP_PROJET[p.id] + ' \u00b7 ' + EF('fiche ', 'sheet ') + completude(p.id) + ' %',
+        cpCouleur: completude(p.id) >= 85 ? 'rgba(255,255,255,0.45)' : (completude(p.id) >= 60 ? AMBER : RED),
+        ouvrir: () => this.aller('fiche', { fiche: p.id }),
+        left: (((r.debut + dec) / 12) * 100).toFixed(2) + '%',
+        width: ((r.duree / 12) * 100).toFixed(2) + '%',
+        baseLeft: ((r.base / 12) * 100).toFixed(2) + '%',
+        baseWidth: ((r.baseDuree / 12) * 100).toFixed(2) + '%',
+        jalon: (((r.jalon + dec) / 12) * 100).toFixed(2) + '%',
+        couleur: estSorti(p.id) ? 'rgba(255,255,255,0.28)' : ETAT_COULEUR[p.etat],
+        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : (derive > 0.2 ? ('+' + Math.round(derive * 4.3) + ' sem. sur référentiel') : 'au référentiel'),
+        derCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.5)' : (derive > 0.9 ? RED : (derive > 0.2 ? AMBER : 'rgba(255,255,255,0.5)')),
+        opacite: estSorti(p.id) ? 0.5 : 1,
+      };
+    });
+
+    // ---------- scénarios ----------
+    const defaut = SCENARIOS.filter((x) => x.id === s.scenario)[0] || SCENARIOS[0];
+    const scenSoumis = s.scenSoumis || null, scenArrete = s.scenArrete || null;
+    const horsCourant = s.horsScenario[s.scenario] || defaut.exclus;
+    const dedans = (id, exclus) => exclus.indexOf(id) === -1;
+    const calcul = (exclus) => {
+      const gardes = PROJETS.filter((p) => dedans(p.id, exclus));
+      const bud = gardes.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+      const etp = gardes.reduce((t, p) => t + (ETP[p.id] || 0), 0);
+      const val = gardes.reduce((t, p) => t + p.valeur, 0);
+      return { bud: bud, etp: etp, val: val, pct: Math.round((etp / CAPACITE_NETTE) * 100) };
+    };
+    // jauge d'effort : combien manque-t-il, et quel est le chemin le plus court pour tenir
+    const F1 = (n) => n.toFixed(1).replace('.', ',');
+    const ORANGE = '#F97316';
+    const jaugeEffort = (c, exclus) => {
+      const ecart = c.etp - CAPACITE_NETTE;
+      if (c.pct <= 95) return { badge: 'Tient', couleur: GREEN, niveau: 0, chemin: 'Marge de ' + F1(-ecart) + ' ETP sous la capacité nette : soumis en l\u2019état.' };
+      if (c.pct <= 100) return { badge: 'Tient · sans marge', couleur: AMBER, niveau: 1, chemin: F1(-ecart) + ' ETP de marge seulement, au-dessus de l\u2019objectif de 95 % : à soumettre avec réserve.' };
+      if (ecart <= 1) return { badge: 'Ajustement léger', couleur: AMBER, niveau: 2, chemin: 'Il manque ' + F1(ecart) + ' ETP : un décalage de jalon ou une réaffectation suffit.' };
+      // combinaison minimale de projets à sortir : moins valorisés d'abord, puis moins avancés
+      // un projet consommé à 70 % ou plus ne se sort pas : on cherche parmi les autres, toutes tailles de combinaison confondues,
+      // la moins coûteuse (valeur perdue, alourdie par l'avancement déjà engagé), puis la plus petite
+      const gardes = PROJETS.filter((p) => dedans(p.id, exclus) && p.consoPct < 70);
+      const cout = (combo) => [combo.reduce((t, p) => t + p.valeur + p.consoPct / 25, 0), combo.reduce((t, p) => t + (ETP[p.id] || 0), 0)];
+      const couvre = (combo) => combo.reduce((t, p) => t + (ETP[p.id] || 0), 0) >= ecart;
+      const combos = [];
+      const rec = (debut, acc) => { if (acc.length) combos.push(acc); if (acc.length === 3) return; for (let i = debut; i < gardes.length; i++) rec(i + 1, acc.concat([gardes[i]])); };
+      rec(0, []);
+      const choix = combos.filter(couvre).sort((a, b) => { const ca = cout(a), cb = cout(b); return (ca[0] - cb[0]) || (ca[1] - cb[1]); })[0];
+      const renfort = ecart <= 2 ? ', ou obtenir un renfort externe de 2 ETP (+0,35 M€)' : '';
+      if (!choix) return { badge: 'Hors de portée en l\u2019état', couleur: RED, niveau: 4, chemin: 'Il manque ' + F1(ecart) + ' ETP : aucune sortie de projets encore peu engagés ne suffit' + renfort + ' — la capacité elle-même est à revoir avec la DSI.' };
+      const noms = choix.map((p) => '« ' + p.nom + ' »').join(' et ');
+      const libere = choix.reduce((t, p) => t + (ETP[p.id] || 0), 0);
+      if (choix.length === 1) return { badge: 'Un projet à sortir', couleur: ORANGE, niveau: 3, chemin: 'Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + '.' };
+      return { badge: (choix.length === 2 ? 'Deux' : 'Trois') + ' projets à sortir', couleur: RED, niveau: 4, chemin: 'Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + ', ou revoir la capacité avec la DSI avant de promettre.' };
+    };
+    const scenarios = SCENARIOS.map((x) => {
+      const ex = s.horsScenario[x.id] || x.exclus;
+      const c = calcul(ex);
+      const ok = c.pct <= 100;
+      const j = jaugeEffort(c, ex);
+      return {
+        nom: x.nom, resume: (scenArrete && scenArrete.id === x.id ? EF('Arrêté au comité du 18.09 — ', 'Settled at the 18.09 committee — ') : (scenSoumis && scenSoumis.id === x.id ? EF('Soumis au comité — ', 'Submitted to the committee — ') : '')) + x.resume,
+        budget: c.bud.toFixed(1).replace('.', ',') + ' M€',
+        charge: c.pct + ' %', valeur: String(c.val),
+        chargeCouleur: c.pct <= 95 ? GREEN : (ok ? AMBER : RED),
+        faisabilite: j.badge,
+        faisCouleur: j.couleur,
+        chemin: j.chemin,
+        crans: [1, 2, 3, 4].map((n) => ({ fond: n <= j.niveau ? j.couleur : 'rgba(255,255,255,0.12)' })),
+        effort: j.niveau === 0 ? 'aucun effort' : (j.niveau === 1 ? 'effort nul, marge faible' : (j.niveau === 2 ? 'effort léger' : (j.niveau === 3 ? 'effort modéré' : 'effort lourd'))),
+        fond: s.scenario === x.id ? 'rgba(0,217,255,0.12)' : '#100A20',
+        filet: s.scenario === x.id ? CYAN : 'transparent',
+        choisir: () => this.aller('scenarios', { scenario: x.id }),
+      };
+    });
+    const cCourant = calcul(horsCourant);
+    const okCourant = cCourant.pct <= 100;
+    const serreCourant = okCourant && cCourant.pct > 95;
+    const jCourant = jaugeEffort(cCourant, horsCourant);
+    const arbitrageScenario = PROJETS.map((p) => {
+      const dans = dedans(p.id, horsCourant);
+      return {
+        nom: p.nom, budget: p.budget, etp: (ETP[p.id] || 0).toFixed(1).replace('.', ','), valeur: p.valeur + '/10',
+        etat: dans ? 'Retenu' : 'Sorti',
+        couleur: dans ? GREEN : 'rgba(255,255,255,0.5)',
+        opacite: dans ? 1 : 0.5,
+        basculer: () => this.setState((st) => {
+          const cur = (st.horsScenario[st.scenario] || (SCENARIOS.filter((y) => y.id === st.scenario)[0] || SCENARIOS[0]).exclus).slice();
+          const i = cur.indexOf(p.id);
+          if (i === -1) { cur.push(p.id); } else { cur.splice(i, 1); }
+          const h = Object.assign({}, st.horsScenario); h[st.scenario] = cur;
+          return { horsScenario: h };
+        }),
+      };
+    });
+
+    // ---------- scénario : soumission, arrêt en séance, application automatique ----------
+    // rien ne change au portefeuille tant que la séance n'a pas arrêté le scénario ; à l'arrêt, le système applique lui-même chaque sortie
+    // (plan de charge gelé, fiche close, reste à faire porté à 2027, budget non engagé rendu) et informe le chef de projet, qui n'a qu'à en prendre connaissance
+    const projetDe = (id) => PROJETS.filter((p) => p.id === id)[0];
+    const ajuste = horsCourant.slice().sort().join() !== defaut.exclus.slice().sort().join();
+    const nomCourant = defaut.nom + (ajuste ? EF(' (ajusté)', ' (adjusted)') : '');
+    const sortieLue = (id) => !!(sortieAppliquee(id) && s.scenApplique[id].lu);
+    const nbLu = sortis.filter(sortieLue).length;
+    const nomsDe = (ids) => ids.map((id) => '« ' + projetDe(id).nom + ' »').join(EF(' et ', ' and '));
+    const cRef = calcul([]);
+    const rafDe = (id) => RAF_ME[id] || 0;
+    const etpDe = (ids) => ids.reduce((t, id) => t + (ETP[id] || 0), 0);
+    const rafTot = (ids) => ids.reduce((t, id) => t + rafDe(id), 0);
+    // les ajustements que le système applique lui-même sur un projet sorti
+    const ajustementsDe = (id) => {
+      const p = projetDe(id);
+      return [
+        EF('Plan de charge gelé à partir de la semaine ' + (s.semaine + 1) + ' — ', 'Workload plan frozen from week ' + (s.semaine + 1) + ' — ') + F1(ETP[id] || 0) + EF(' ETP rendus à la capacité', ' FTE returned to capacity'),
+        EF('Fiche close en 2026 — reste à faire (', 'Sheet closed for 2026 — remaining work (') + F1(rafDe(id)) + EF(' M€) porté au portefeuille 2027, jalons restants suspendus', ' M€) carried to the 2027 portfolio, remaining milestones suspended'),
+        EF('Budget non engagé rendu à l\u2019enveloppe 2026 — consommé ', 'Uncommitted budget returned to the 2026 envelope — spent ') + p.conso + EF(' sur ', ' of ') + p.budget + ' (' + p.consoPct + ' %)',
+        EF('Sponsor (', 'Sponsor (') + p.owner + EF(') et équipe informés avec le motif du comité ; portefeuille, feuille de route et charge mis à jour', ') and team informed with the committee\u2019s reason; portfolio, roadmap and workload updated'),
+      ];
+    };
+    const soumettreScenario = () => {
+      if (scenArrete) { this.aller('portefeuille', { etatFiltre: 'Tous' }); return; }
+      if (scenSoumis) { this.aller('arbitrage', { etapeComite: 2 }); return; }
+      if (!okCourant) { this.confirmer(EF('Ce scénario ne tient pas encore', 'This scenario does not hold yet'), jCourant.badge, EF('sortez d\u2019abord un projet dans la liste ci-dessous : un scénario se soumet quand il tient', 'take a project out in the list below first: a scenario is submitted once it holds')); return; }
+      const ex = horsCourant.slice().sort();
+      this.setState({ scenSoumis: { id: s.scenario, nom: nomCourant, exclus: ex, pct: cCourant.pct, etp: cCourant.etp, bud: cCourant.bud, val: cCourant.val, par: identite.nom, quand: this.maintenant() } });
+      this.tracer('Scénario « ' + nomCourant + ' » soumis au comité du 18.09 — charge crête ' + cCourant.pct + ' %, ' + ex.length + ' projet(s) à sortir : ' + nomsDe(ex), identite.nom);
+      this.confirmer(EF('Scénario soumis', 'Scenario submitted'), nomCourant, EF('à l\u2019ordre du jour du 18.09 · la Direction est notifiée · rien ne change au portefeuille avant l\u2019arrêt en séance', 'on the 18.09 agenda · the Executive is notified · nothing changes in the portfolio until settled in session'));
+    };
+    const arreterScenario = () => {
+      if (!scenSoumis || scenArrete) return;
+      if (!peutTrancher) { this.confirmer(EF('Décision réservée', 'Decision reserved'), scenSoumis.nom, EF('seule la Direction arrête un scénario — ou le PMO sous délégation active', 'only the Executive settles a scenario — or the PMO under an active delegation')); return; }
+      const ex = scenSoumis.exclus;
+      const quand = this.maintenant();
+      const applique = {};
+      ex.forEach((id) => { applique[id] = { qui: EF('système', 'system'), quand: quand, par: identite.nom, lu: null }; });
+      this.setState((st) => ({ scenArrete: Object.assign({}, scenSoumis, { arretePar: identite.nom, arreteQuand: quand }), scenApplique: Object.assign({}, st.scenApplique, applique) }));
+      this.tracer('Comité du 18.09 — scénario « ' + scenSoumis.nom + ' » arrêté : ' + nomsDe(ex) + ' sort(ent) du portefeuille 2026 · charge crête ' + cRef.pct + ' % → ' + scenSoumis.pct + ' % · ' + F1(etpDe(ex)) + ' ETP rendus · motif : demande ' + F1(cRef.etp) + ' ETP pour ' + F1(CAPACITE_NETTE) + ' ETP nets', identite.nom);
+      ex.forEach((id) => {
+        const p = projetDe(id); const cp = CP_PROJET[id];
+        this.tracer('Ajustements appliqués automatiquement sur « ' + p.nom + ' » (décision du 18.09) — plan de charge gelé dès la semaine ' + (s.semaine + 1) + ', ' + F1(ETP[id] || 0) + ' ETP rendus, fiche close, reste à faire ' + F1(rafDe(id)) + ' M€ porté à 2027, budget non engagé rendu · ' + cp + ' informé', EF('système', 'system'));
+        this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), identite.nom, EF('Décision du comité du 18.09 — ajustements appliqués sur « ', 'Committee decision of 18.09 — adjustments applied to “') + p.nom + EF(' ». Le scénario « ', '”. Scenario “') + scenSoumis.nom + EF(' » sort ce projet du portefeuille 2026 ; le système a gelé le plan de charge (', '” takes this project out of the 2026 portfolio; the system froze the workload plan (') + F1(ETP[id] || 0) + EF(' ETP rendus), clos la fiche, porté le reste à faire (', ' FTE returned), closed the sheet, carried the remaining work (') + F1(rafDe(id)) + EF(' M€) à 2027 et rendu le budget non engagé. Motif : ', ' M€) to 2027 and returned the uncommitted budget. Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' nets. Rien à décider de votre côté : prenez-en connaissance sur la fiche.', ' net. Nothing to decide on your side: read it on the sheet.'), 'validation', null, EF('Prendre connaissance', 'Acknowledge'), 'fiche', { fiche: id });
+      });
+      if (identite.nom !== MOI.PMO) this.notifier('PMO', identite.nom, EF('Scénario « ', 'Scenario “') + scenSoumis.nom + EF(' » arrêté en séance — ajustements appliqués automatiquement sur ', '” settled in session — adjustments applied automatically to ') + ex.length + EF(' projet(s), chef(s) de projet informé(s) ; reste à suivre leur prise de connaissance', ' project(s), project manager(s) informed; acknowledgement left to track'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenSoumis.id });
+      this.confirmer(EF('Scénario arrêté · ajustements appliqués', 'Scenario settled · adjustments applied'), scenSoumis.nom, F1(etpDe(ex)) + EF(' ETP rendus · portefeuille, feuille de route, charge et fiches mis à jour · ', ' FTE returned · portfolio, roadmap, workload and sheets updated · ') + ex.length + EF(' chef(s) de projet informé(s) · inscrit au journal', ' project manager(s) informed · written to the log'));
+    };
+    // le chef de projet n'applique rien : il prend connaissance, et cette lecture est tracée
+    const prendreConnaissanceDe = (id) => {
+      const p = projetDe(id); if (!p || !sortieAppliquee(id) || sortieLue(id)) return;
+      const cp = CP_PROJET[id];
+      if (cp !== identite.nom) { this.confirmer(EF('Lecture attendue du chef de projet', 'Acknowledgement expected from the project manager'), p.nom, EF('la prise de connaissance est celle de ', 'the acknowledgement belongs to ') + cp + EF(' — les ajustements, eux, sont déjà appliqués', ' — the adjustments themselves are already applied')); return; }
+      const quand = this.maintenant();
+      this.setState((st) => ({ scenApplique: Object.assign({}, st.scenApplique, { [id]: Object.assign({}, st.scenApplique[id], { lu: { qui: identite.nom, quand: quand } }) }) }));
+      this.tracer('« ' + p.nom + ' » — ' + identite.nom + ' a pris connaissance des ajustements appliqués par décision du 18.09', identite.nom);
+      this.notifier('PMO', identite.nom, EF('« ', '“') + p.nom + EF(' » — ', '” — ') + identite.nom + EF(' a pris connaissance des ajustements de la décision du 18.09', ' has acknowledged the adjustments of the 18.09 decision'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenArrete ? scenArrete.id : s.scenario });
+      this.confirmer(EF('Lecture tracée', 'Acknowledgement recorded'), p.nom, EF('le PMO est notifié · inscrit au journal', 'the PMO is notified · written to the log'));
+    };
+    const scenRef = scenArrete || scenSoumis;
+    const ligneSortie = (id) => {
+      const p = projetDe(id); const app = sortieAppliquee(id); const lu = sortieLue(id);
+      return {
+        nom: p.nom,
+        detail: CP_PROJET[id] + ' · ' + F1(ETP[id] || 0) + ' ETP · ' + p.budget + ' (' + p.consoPct + ' %) · ' + EF('valeur ', 'value ') + p.valeur + '/10 · ' + EF('reste à faire ', 'remaining ') + F1(rafDe(id)) + ' M€ → 2027' + (lu ? ' · ' + EF('lu le ', 'read on ') + s.scenApplique[id].lu.quand : ''),
+        etat: scenArrete ? (lu ? EF('Appliquée · lue', 'Applied · read') : (app ? EF('Appliquée · à lire par ', 'Applied · to be read by ') + CP_PROJET[id] : EF('Appliquée', 'Applied'))) : EF('Sortirait', 'Would exit'),
+        couleur: scenArrete ? (lu ? GREEN : AMBER) : 'rgba(255,255,255,0.55)',
+        ouvrir: () => this.aller('fiche', { fiche: id }),
+      };
+    };
+    const scenSuiviLignes = scenRef ? scenRef.exclus.map(ligneSortie) : [];
+    const nbSorties = scenRef ? scenRef.exclus.length : 0;
+    const p0App = sortieAppliquee(p0.id) ? s.scenApplique[p0.id] : null;
+    const p0Lu = p0App && p0App.lu ? p0App.lu : null;
+    // la décision, détaillée : motif, effets chiffrés, options écartées, ce que le système applique
+    const ecartes = scenRef ? SCENARIOS.filter((x) => x.id !== scenRef.id).map((x) => { const exx = s.horsScenario[x.id] || x.exclus; return '« ' + x.nom + ' » (' + jaugeEffort(calcul(exx), exx).badge.toLowerCase() + ')'; }).join(', ') : '';
+    const scenDecisionLignes = scenRef ? [
+      { cle: EF('Motif', 'Reason'), texte: F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' ETP nets (', ' net FTE (') + cRef.pct + EF(' %) : le portefeuille 2026 ne tient pas en l\u2019état. Le scénario retenu ramène la charge crête à ', ' %): the 2026 portfolio does not hold as is. The chosen scenario brings peak load down to ') + scenRef.pct + ' %.' },
+      { cle: EF('Effets', 'Effects'), texte: nomsDe(scenRef.exclus) + EF(' sort(ent) du portefeuille 2026 : ', ' leave(s) the 2026 portfolio: ') + F1(etpDe(scenRef.exclus)) + EF(' ETP rendus, budget 2026 ramené à ', ' FTE returned, 2026 budget brought to ') + F1(scenRef.bud) + ' M€ (−' + F1(cRef.bud - scenRef.bud) + EF(' M€), valeur ', ' M€), value ') + scenRef.val + ' (−' + (cRef.val - scenRef.val) + EF(' points), reste à faire ', ' points), remaining work ') + F1(rafTot(scenRef.exclus)) + EF(' M€ porté à 2027.', ' M€ carried to 2027.') },
+      { cle: EF('Écartés', 'Set aside'), texte: ecartes + '.' },
+      { cle: EF('Application', 'Application'), texte: scenArrete ? EF('Appliquée automatiquement le ', 'Applied automatically on ') + scenArrete.arreteQuand + EF(' : plans de charge gelés, fiches closes, reste à faire porté à 2027, budget non engagé rendu, portefeuille · feuille de route · charge mis à jour. Chefs de projet informés — rien à décider de leur côté.', ': workload plans frozen, sheets closed, remaining work carried to 2027, uncommitted budget returned, portfolio · roadmap · workload updated. Project managers informed — nothing to decide on their side.') : EF('À l\u2019arrêt, le système applique lui-même : plans de charge gelés, fiches closes, reste à faire porté à 2027, budget non engagé rendu, portefeuille · feuille de route · charge mis à jour. Les chefs de projet sont informés des ajustements — ils n\u2019ont rien à décider.', 'On settlement the system applies everything itself: workload plans frozen, sheets closed, remaining work carried to 2027, uncommitted budget returned, portfolio · roadmap · workload updated. Project managers are informed of the adjustments — nothing to decide on their side.') },
+    ] : [];
+    const scenVals = {
+      soumettreScenario, arreterScenario,
+      scenBouton: scenArrete ? EF('Arrêté le 18.09 · voir le portefeuille', 'Settled on 18.09 · see the portfolio') : (scenSoumis ? EF('Soumis · ouvrir la séance', 'Submitted · open the session') : (okCourant ? EF('Soumettre au comité', 'Submit to the committee') : EF('Ne se soumet pas en l\u2019état', 'Cannot be submitted as is'))),
+      scenBoutonBord: (okCourant || scenRef) ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.22)',
+      scenBoutonCouleur: (okCourant || scenRef) ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
+      scenSuiviVisible: !!scenRef,
+      scenSuiviCouleur: scenArrete ? (nbLu === nbSorties ? GREEN : AMBER) : CYAN,
+      scenSuiviSur: scenArrete ? EF('Scénario arrêté · comité du 18.09', 'Scenario settled · 18.09 committee') : EF('Scénario soumis · en attente de la séance du 18.09', 'Scenario submitted · awaiting the 18.09 session'),
+      scenSuiviTexte: scenArrete
+        ? ('« ' + scenArrete.nom + ' »' + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + ' · ' + nbSorties + EF(' projet(s) sortis du portefeuille 2026, ajustements appliqués automatiquement · ', ' project(s) out of the 2026 portfolio, adjustments applied automatically · ') + nbLu + '/' + nbSorties + EF(' chef(s) de projet en ont pris connaissance. Portefeuille, feuille de route, charge et fiches lisent déjà ce scénario.', ' project manager(s) have acknowledged. Portfolio, roadmap, workload and sheets already read this scenario.'))
+        : (scenSoumis ? ('« ' + scenSoumis.nom + ' »' + EF(' soumis par ', ' submitted by ') + scenSoumis.par + EF(' le ', ' on ') + scenSoumis.quand + EF(' · charge crête ', ' · peak load ') + scenSoumis.pct + ' %. ' + EF('Rien ne change au portefeuille tant que la séance ne l\u2019a pas arrêté : la Direction tranche à l\u2019étape 02.', 'Nothing changes in the portfolio until the session settles it: the Executive decides at step 02.')) : ''),
+      scenSuiviLien: scenArrete ? EF('Voir le portefeuille', 'See the portfolio') : EF('Ouvrir la séance', 'Open the session'),
+      scenSuiviAller: () => (scenArrete ? this.aller('portefeuille', { etatFiltre: 'Tous' }) : this.aller('arbitrage', { etapeComite: 2 })),
+      scenSuiviLignes,
+      scenComiteVisible: !!scenRef,
+      scenComiteBord: scenArrete ? GREEN : 'rgba(0,217,255,0.4)',
+      scenComiteFond: scenArrete ? 'rgba(16,185,129,0.06)' : 'rgba(0,217,255,0.05)',
+      scenComiteCouleur: scenArrete ? GREEN : CYAN,
+      scenComiteSur: scenArrete ? EF('Scénario arrêté en séance', 'Scenario settled in session') : (EF('Scénario soumis par ', 'Scenario submitted by ') + (scenSoumis ? scenSoumis.par : '') + EF(' · à arrêter en séance', ' · to settle in session')),
+      scenComiteTitre: scenRef ? ('« ' + scenRef.nom + ' » — ' + EF('charge crête ', 'peak load ') + scenRef.pct + ' %, ' + F1(scenRef.bud) + ' M€, ' + scenRef.val + EF(' points de valeur', ' value points')) : '',
+      scenComiteTexte: scenArrete
+        ? (EF('Arrêté par ', 'Settled by ') + scenArrete.arretePar + EF(' le ', ' on ') + scenArrete.arreteQuand + '. ' + EF('Ajustements appliqués automatiquement sur ', 'Adjustments applied automatically to ') + nbSorties + EF(' projet(s) ; ', ' project(s); ') + nbLu + '/' + nbSorties + EF(' chef(s) de projet en ont pris connaissance. Portefeuille, feuille de route, charge et fiches lisent ce scénario.', ' project manager(s) have acknowledged. Portfolio, roadmap, workload and sheets read this scenario.'))
+        : (scenSoumis ? (EF('Soumis le ', 'Submitted on ') + scenSoumis.quand + '. ' + EF('L\u2019arrêter sort ', 'Settling it takes ') + nbSorties + EF(' projet(s) du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — les chefs de projet en sont informés, sans rien à décider. Rien ne bouge avant.', ' project(s) out of the 2026 portfolio and applies the adjustments below at once — project managers are informed, with nothing to decide. Nothing moves before.') + (s.etapeComite === 2 ? '' : EF(' Se tranche à l\u2019étape 02, en séance.', ' Settled at step 02, in session.'))) : ''),
+      scenComiteBouton: !!scenSoumis && !scenArrete && s.etapeComite === 2,
+      scenComiteBoutonNom: EF('Arrêter et appliquer', 'Settle and apply'),
+      scenComiteNote: scenArrete ? EF('inscrit au compte rendu · horodaté · appliqué', 'in the minutes · timestamped · applied') : (peutTrancher ? EF('décision de la Direction · appliquée aussitôt, tracée, notifiée', 'Executive decision · applied at once, logged, notified') : EF('seule la Direction arrête — ou le PMO sous délégation', 'only the Executive settles — or the PMO under delegation')),
+      scenComiteSorties: scenSuiviLignes,
+      scenDecisionLignes,
+      scenDecisionSur: scenArrete ? EF('Décision détaillée — compte rendu', 'Detailed decision — minutes') : EF('Décision détaillée — ce que la séance arrête', 'Detailed decision — what the session settles'),
+      scenArreteVisible: !!scenArrete,
+      scenArreteSur: EF('Scénario arrêté', 'Scenario settled'),
+      scenArreteTexte: scenArrete ? ('« ' + scenArrete.nom + ' »' + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + EF(' — sortent du portefeuille 2026 : ', ' — leaving the 2026 portfolio: ') + nomsDe(scenArrete.exclus) + ' (' + F1(etpDe(scenArrete.exclus)) + EF(' ETP rendus · charge crête ', ' FTE returned · peak load ') + scenArrete.pct + ' %). ' + EF('Ajustements appliqués automatiquement ; chefs de projet informés, prise de connaissance suivie depuis les fiches.', 'Adjustments applied automatically; project managers informed, acknowledgement tracked from the sheets.')) : '',
+      ficheSortieVisible: estSorti(p0.id),
+      ficheSortieCouleur: p0Lu ? GREEN : (p0App ? CYAN : AMBER),
+      ficheSortieFond: p0Lu ? 'rgba(16,185,129,0.06)' : (p0App ? 'rgba(0,217,255,0.06)' : 'rgba(245,158,11,0.07)'),
+      ficheSortieSur: EF('Décision du comité du 18.09 · scénario « ', 'Committee decision of 18.09 · scenario “') + (scenArrete ? scenArrete.nom : '') + EF(' » · arrêté par ', '” · settled by ') + (scenArrete ? scenArrete.arretePar : ''),
+      ficheSortieTitre: p0App ? (EF('Ce projet sort du portefeuille 2026 — ajustements appliqués automatiquement le ', 'This project leaves the 2026 portfolio — adjustments applied automatically on ') + p0App.quand) : EF('Ce projet sort du portefeuille 2026', 'This project leaves the 2026 portfolio'),
+      ficheSortieTexte: (EF('Motif : ', 'Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' ETP nets (', ' net FTE (') + cRef.pct + EF(' %) ; le scénario retenu ramène la charge crête à ', ' %); the chosen scenario brings peak load down to ') + (scenArrete ? scenArrete.pct : '') + ' %. ') + (p0Lu ? (EF('Lu par ', 'Read by ') + p0Lu.qui + EF(' le ', ' on ') + p0Lu.quand + EF(' · le PMO est notifié · tout est au journal.', ' · the PMO is notified · everything is in the log.')) : (CP_PROJET[p0.id] === identite.nom ? EF('Rien à décider de votre côté : les ajustements ci-dessous sont faits et tracés au journal. Prenez-en connaissance — cette lecture est notifiée au PMO.', 'Nothing to decide on your side: the adjustments below are done and written to the log. Acknowledge them — the acknowledgement is notified to the PMO.') : (EF('Rien à décider pour le chef de projet : les ajustements ci-dessous sont faits et tracés au journal. Prise de connaissance attendue de ', 'Nothing to decide for the project manager: the adjustments below are done and written to the log. Acknowledgement expected from ') + CP_PROJET[p0.id] + '.'))),
+      ficheSortieBouton: !!p0App && !p0Lu && CP_PROJET[p0.id] === identite.nom,
+      ficheSortieBoutonNom: EF('J\u2019ai pris connaissance', 'Acknowledged'),
+      ficheSortieEtapes: ajustementsDe(p0.id).map((n) => ({ nom: n, marque: '✓', couleur: p0Lu ? GREEN : CYAN })),
+      appliquerSortie: () => prendreConnaissanceDe(p0.id),
+    };
+
+    // ---------- valeur acquise ----------
+    const evm = PROJETS.map((p) => {
+      const e = EVM[p.id];
+      const acReel = e.ac + craKe(p.id) / 1000;
+      const spi = e.ev / e.pv, cpi = e.ev / acReel;
+      const bac = parseFloat(p.budget.replace(',', '.'));
+      const eac = bac / cpi, vac = bac - eac;
+      const tcpi = (bac - acReel) > 0.001 ? (bac - e.ev) / (bac - acReel) : 99;
+      const dec = tcpi > 1.10 ? 'Re-baseliner' : ((spi < 0.9 && cpi < 0.9) ? 'Replanifier + budget' : (spi < 0.9 ? 'Replanifier' : (cpi < 0.9 ? 'Arbitrer le budget' : '—')));
+      const alerte = spi < 0.9 || cpi < 0.9 || tcpi > 1.10;
+      return {
+        nom: p.nom,
+        pv: e.pv.toFixed(2).replace('.', ','), ev: e.ev.toFixed(2).replace('.', ','), ac: acReel.toFixed(2).replace('.', ','),
+        spi: spi.toFixed(2).replace('.', ','), cpi: cpi.toFixed(2).replace('.', ','),
+        bac: bac.toFixed(2).replace('.', ','),
+        eac: eac.toFixed(2).replace('.', ','),
+        vac: (vac < 0 ? '−' : '+') + Math.abs(vac).toFixed(2).replace('.', ','),
+        vacCouleur: vac < -0.05 ? RED : (vac < 0 ? AMBER : GREEN),
+        tcpi: tcpi > 9 ? '—' : tcpi.toFixed(2).replace('.', ','),
+        tcpiCouleur: tcpi > 1.10 ? RED : (tcpi > 1.02 ? AMBER : GREEN),
+        spiCouleur: spi < 0.9 ? RED : (spi < 0.98 ? AMBER : GREEN),
+        cpiCouleur: cpi < 0.9 ? RED : (cpi < 0.98 ? AMBER : GREEN),
+        decision: dec,
+        decCouleur: alerte ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
+        decBord: alerte ? AMBER : 'rgba(255,255,255,0.18)',
+      };
+    });
+    const totPv = PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0);
+    const totEv = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0);
+    const totAc = PROJETS.reduce((t, p) => t + EVM[p.id].ac + craKe(p.id) / 1000, 0);
+    const spiG = totEv / totPv, cpiG = totEv / totAc;
+    const nbAlertes = evm.filter((v) => v.decision !== '—').length;
+    const bacTot = PROJETS.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+    const eacTot = bacTot / cpiG;
+    const evmKpis = [
+      { valeur: spiG.toFixed(2).replace('.', ','), libelle: 'SPI portefeuille', couleur: spiG < 0.9 ? RED : AMBER, filet: spiG < 0.9 ? RED : AMBER, source: 'valeur acquise ÷ valeur prévue, sur les ' + PROJETS.length + ' projets' },
+      { valeur: cpiG.toFixed(2).replace('.', ','), libelle: 'CPI portefeuille', couleur: cpiG < 0.9 ? RED : AMBER, filet: cpiG < 0.9 ? RED : AMBER, source: 'valeur acquise ÷ coût réel, CRA de la période inclus' },
+      { valeur: eacTot.toFixed(1).replace('.', ',') + ' M€', libelle: 'coût final prévu (EAC)', couleur: eacTot > bacTot ? RED : GREEN, filet: eacTot > bacTot ? RED : GREEN, source: 'budget à terminaison ÷ CPI portefeuille — ce que le portefeuille coûtera si rien ne change' },
+      { valeur: ((bacTot - eacTot) > 0 ? '+' : '−') + Math.abs(bacTot - eacTot).toFixed(2).replace('.', ',') + ' M€', libelle: 'écart à terminaison (VAC)', couleur: eacTot > bacTot ? RED : GREEN, filet: eacTot > bacTot ? RED : GREEN, source: 'budget initial − coût final prévu, à performance de coût constante' },
+      { valeur: String(nbAlertes), libelle: 'décisions déclenchées', couleur: CYAN, filet: CYAN, source: 'projets sous 0,90 en SPI ou CPI, ou dont le TCPI dépasse 1,10' },
+    ];
+
+    // ---------- CRA ----------
+    const moisCra = MOISO(s.craMois);
+    const fmtT = (v) => (Math.round(v * 100) / 100).toString().replace('.', ',');
+    const fmtJ = (v) => (v === 0 ? '' : (v === 1 ? '1' : fmtT(v)));
+    const LETTRES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+    const joursMois = [];
+    for (let d = 1; d <= moisCra.n; d++) { if (estOuvre(moisCra, d)) joursMois.push(d); }
+    const isoSem = (mm, d) => { const t = new Date(Date.UTC(2026, mm - 1, d)); const dn = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - dn + 3); const f4 = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - f4) / 86400000 - 3 + ((f4.getUTCDay() + 6) % 7)) / 7); };
+    const mmCra = parseInt(moisCra.id.slice(5, 7), 10);
+    const pad2 = (n) => (n < 10 ? '0' + n : String(n));
+    const semainesMois = [];
+    joursMois.forEach((d) => {
+      const wd = ((moisCra.premier - 1 + d - 1) % 7) + 1;
+      if (wd === 1 || semainesMois.length === 0) semainesMois.push({ jours: [] });
+      semainesMois[semainesMois.length - 1].jours.push(d);
+    });
+    semainesMois.forEach((w) => {
+      w.no = isoSem(mmCra, w.jours[0]);
+      w.label = pad2(w.jours[0]) + '\u2013' + pad2(w.jours[w.jours.length - 1]) + '.' + moisCra.id.slice(5, 7);
+    });
+    const vueSemaine = s.craVue === 'semaine';
+    const semIdx = Math.max(0, Math.min(semainesMois.length - 1, s.craSem));
+    const joursVus = vueSemaine ? semainesMois[semIdx].jours : joursMois;
+    const enteteJours = joursVus.map((d) => ({
+      num: d < 10 ? ('0' + d) : String(d),
+      lettre: LETTRES[(moisCra.premier - 1 + d - 1) % 7],
+      couleur: moisCra.feries[d] ? AMBER : 'rgba(255,255,255,0.5)',
+      titre: moisCra.feries[d] ? (moisCra.feries[d] + ' — jour chômé') : '',
+    }));
+    const craFige = etatCra === 'Soumis' || etatCra === 'Validé';
+    const teinte = { 'Projet': ['rgba(0,217,255,0.16)', 'rgba(0,217,255,0.45)'], 'Run': ['rgba(159,122,234,0.20)', 'rgba(159,122,234,0.5)'], 'Hors production': ['rgba(245,158,11,0.16)', 'rgba(245,158,11,0.45)'] };
+    const couleurCat = { 'Projet': CYAN, 'Run': '#9F7AEA', 'Hors production': AMBER };
+    const craGroupes = CATS_CRA.map((cat) => {
+      const lignes = craLignes.filter((l) => l.cat === cat).map((l) => {
+        const cells = joursVus.map((d) => {
+          const v = valCra(s.craMois, l.id, d);
+          const fer = !!moisCra.feries[d];
+          const verrou = craFige || l.auto || fer;
+          const k = NS + s.craMois + '|' + l.id + '|' + d;
+          return {
+            val: fmtJ(v),
+            fond: v > 0 ? teinte[cat][0] : (fer ? 'rgba(245,158,11,0.06)' : '#0D0719'),
+            bord: v > 0 ? teinte[cat][1] : 'rgba(255,255,255,0.07)',
+            texte: v > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
+            curseur: verrou ? 'default' : 'pointer',
+            titre: fer ? (moisCra.feries[d] + ' — jour chômé, non saisissable') : (verrou ? EF('saisie verrouillée', 'entry locked') : EF('clic : 0,25 · 0,50 · 0,75 · 1 · vide', 'click: 0.25 · 0.50 · 0.75 · 1 · empty')),
+            cliquer: verrou ? null : () => this.cycleCra(k, v),
+          };
+        });
+        const tot = joursVus.reduce((t, d) => t + valCra(s.craMois, l.id, d), 0);
+        return {
+          nom: l.nom, imput: l.imput, cells: cells,
+          total: tot > 0 ? fmtT(tot) : '—',
+          totalCouleur: tot > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.3)',
+          cout: cat === 'Hors production' ? '—' : (tot * TJM / 1000).toFixed(1).replace('.', ',') + ' k€',
+          coutCouleur: cat === 'Hors production' ? 'rgba(255,255,255,0.3)' : couleurCat[cat],
+        };
+      });
+      const totCat = lignes.reduce((t, l) => t + (l.total === '—' ? 0 : parseFloat(l.total.replace(',', '.'))), 0);
+      return { nom: cat, couleur: couleurCat[cat], total: fmtT(totCat) + ' j', lignes: lignes };
+    });
+    const totauxJour = joursVus.map((d) => {
+      const t = totalJourCra(s.craMois, d);
+      return { val: t === 0 ? '·' : fmtT(t), couleur: t === 1 ? 'rgba(255,255,255,0.75)' : (t === 0 ? 'rgba(255,255,255,0.22)' : (t < 1 ? AMBER : RED)) };
+    });
+    const jOuvres = joursOuvres(moisCra);
+    const jFeries = Object.keys(moisCra.feries).filter((d) => estOuvre(moisCra, Number(d))).length;
+    const jSaisis = joursMois.reduce((t, d) => t + totalJourCra(s.craMois, d), 0);
+    const jProjet = craLignes.filter((l) => l.cat === 'Projet').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
+    const jRun = craLignes.filter((l) => l.cat === 'Run').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
+    const jHors = craLignes.filter((l) => l.cat === 'Hors production').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
+    const jTravail = jProjet + jRun;
+    const incomplets = joursMois.filter((d) => totalJourCra(s.craMois, d) !== 1);
+    const craSurcharges = joursMois.filter((d) => totalJourCra(s.craMois, d) > 1);
+    const semStrip = semainesMois.map((w, i) => {
+      const tw = w.jours.reduce((t, d) => t + totalJourCra(s.craMois, d), 0);
+      const complet = w.jours.every((d) => totalJourCra(s.craMois, d) === 1);
+      const vide = tw === 0;
+      const actif = vueSemaine && i === semIdx;
+      return {
+        titre: 'S' + w.no, plage: w.label,
+        total: fmtT(tw) + ' / ' + w.jours.length + ' j',
+        marque: complet ? '\u2713' : (vide ? '' : '!'),
+        marqueCouleur: complet ? GREEN : AMBER,
+        bord: actif ? CYAN : 'rgba(255,255,255,0.14)',
+        fond: actif ? 'rgba(0,217,255,0.14)' : 'transparent',
+        totalCouleur: complet ? GREEN : (vide ? 'rgba(255,255,255,0.35)' : AMBER),
+        choisir: () => this.setState({ craVue: 'semaine', craSem: i }),
+      };
+    });
+    const vuesCra = [['semaine', EF('Semaine', 'Week')], ['mois', EF('Mois', 'Month')]].map((v) => ({
+      nom: v[1],
+      bord: s.craVue === v[0] ? CYAN : 'rgba(255,255,255,0.16)',
+      fond: s.craVue === v[0] ? 'rgba(0,217,255,0.16)' : 'transparent',
+      poids: s.craVue === v[0] ? 800 : 500,
+      choisir: () => this.setState({ craVue: v[0] }),
+    }));
+    const idxMois = MOIS_CRA.map((m) => m.id).indexOf(s.craMois);
+    const allerMois = (pas) => { const n = MOIS_CRA[idxMois + pas]; if (n) this.setState({ craMois: n.id, craSem: 0, craRenvoi: false }); };
+    const moisSaisis = MOIS_CRA.filter((m) => m.rempli).length;
+    const LIB_MOIS = {"2026-06":"juin","2026-07":"juillet","2026-08":"août","2026-09":"septembre","2026-10":"octobre","2026-11":"novembre"};
+    const rafLignes = craLignes.filter((l) => l.cat === 'Projet').map((l) => {
+      const id = l.id;
+      const init = chargeInit(id), conso = consoJours(id), raf = rafJours(id), att = conso + raf;
+      const ded = rafDeduit(id), ec = att - init;
+      const pct = att > 0 ? Math.round((conso / att) * 100) : 0;
+      return {
+        nom: l.nom,
+        init: jFr(init),
+        conso: jFr(conso),
+        consoDetail: EF('dont ' + fmtT(joursValides(id)) + ' j de vos feuilles valid\u00e9es', 'incl. ' + fmtT(joursValides(id)) + ' d from your approved sheets'),
+        raf: raf,
+        deduit: ded > 0 ? EF('\u2212 ' + fmtT(ded) + ' j d\u00e9duits depuis la r\u00e9estimation de ' + (LIB_MOIS[rafDepuis(id)] || ''), '\u2212 ' + fmtT(ded) + ' d deducted since the ' + (LIB_MOIS[rafDepuis(id)] || '') + ' re-estimate') : EF('aucune consommation valid\u00e9e depuis la derni\u00e8re r\u00e9estimation', 'no approved time since the last re-estimate'),
+        att: jFr(att),
+        cout: (att * TJM / 1000000).toFixed(2).replace('.', ',') + ' M\u20ac',
+        pct: pct + ' %', barre: pct + '%',
+        barreCouleur: pct >= 80 ? GREEN : (pct >= 40 ? CYAN : AMBER),
+        ecart: (ec > 0 ? '+' : (ec < 0 ? '\u2212' : '')) + jFr(Math.abs(ec)),
+        ecartCouleur: ec > 30 ? RED : (ec > 0 ? AMBER : GREEN),
+        setRaf: (e) => { const n = Math.max(0, Number(e.target.value) || 0); this.setState((st) => ({ rafEdits: Object.assign({}, st.rafEdits, { ['raf|' + id]: n }), rafDepuis: Object.assign({}, st.rafDepuis, { [id]: st.craMois }) })); },
+      };
+    });
+    const idF = p0.id;
+    const monRoleFiche = s.persona === 'Contributeur' ? contribCourant.role : (ROLE_MOI[s.persona] || s.persona);
+    const jeTiens = peutRenseignerFiche(idF);
+    const jeChallenge = peutChallenger() && !jeTiens;
+    const champsFiche = CHAMPS_FICHE.map((c) => {
+      const ch = champChall(idF, c.cle), ok = champOk(idF, c.cle);
+      const etat = ch ? 'Contest\u00e9' : (ok ? 'Renseign\u00e9' : 'Manquant');
+      const coul = ch ? RED : (ok ? GREEN : AMBER);
+      const k = idF + '|' + c.cle;
+      return {
+        nom: c.nom, pourquoi: c.pourquoi, etat: etat, couleur: coul, challenge: ch, conteste: ch !== '',
+        actionVisible: (jeTiens && (!ok || ch)) || (jeChallenge && ok && !ch),
+        actionNom: jeTiens ? (ch ? EF('R\u00e9pondre', 'Answer') : EF('Renseigner', 'Fill in')) : EF('Challenger', 'Challenge'),
+        actionCouleur: jeTiens ? CYAN : AMBER,
+        agir: jeTiens
+          ? () => { this.setState((st) => ({ ficheChamps: Object.assign({}, st.ficheChamps, { [k]: true }), ficheChall: Object.assign({}, st.ficheChall, { [k]: '' }), challOuvert: null })); this.tracer((ch ? 'R\u00e9ponse au challenge PMO sur \u00ab ' : 'Champ renseign\u00e9 : \u00ab ') + c.nom + ' \u00bb \u2014 ' + p0.nom, moi); }
+          : () => this.setState({ challOuvert: s.challOuvert === k ? null : k }),
+        picker: s.challOuvert === k,
+        motifs: MOTIFS_CHALLENGE.map((m) => ({
+          texte: m,
+          choisir: () => { this.setState((st) => ({ ficheChall: Object.assign({}, st.ficheChall, { [k]: m }), challOuvert: null })); this.tracer('Fiche \u00ab ' + p0.nom + ' \u00bb : le PMO challenge \u00ab ' + c.nom + ' \u00bb \u2014 ' + m, moi); this.confirmer('Challenge envoy\u00e9', c.nom, 'le chef de projet est notifi\u00e9'); },
+        })),
+      };
+    });
+    const ficheProprio = jeTiens
+      ? EF('Vous tenez cette fiche. Le PMO peut la challenger, il ne la remplit pas \u00e0 votre place.', 'You own this sheet. The PMO can challenge it, never fill it for you.')
+      : (jeChallenge
+        ? EF('Fiche tenue par ' + CP_PROJET[idF] + '. Vous pouvez challenger un champ, pas le corriger \u2014 la correction lui revient.', 'Sheet owned by ' + CP_PROJET[idF] + '. You may challenge a field, not correct it \u2014 that is up to them.')
+        : EF('Fiche tenue par ' + CP_PROJET[idF] + '. Ce projet ne vous est pas attribu\u00e9 : lecture seule.', 'Sheet owned by ' + CP_PROJET[idF] + '. This project is not assigned to you: read only.'));
+    const ficheProprioCouleur = jeTiens ? CYAN : (jeChallenge ? AMBER : 'rgba(255,255,255,0.45)');
+    const attributions = PROJETS.map((p) => ({
+      nom: p.nom, cp: CP_PROJET[p.id],
+      moi: CP_PROJET[p.id] === moi ? EF('vous', 'you') : '',
+      pct: completude(p.id) + ' %', barre: completude(p.id) + '%',
+      couleur: completude(p.id) >= 85 ? GREEN : (completude(p.id) >= 60 ? AMBER : RED),
+      chall: nbChallenges(p.id) > 0 ? (nbChallenges(p.id) + EF(' challenge(s) ouvert(s)', ' open challenge(s)')) : EF('aucun challenge', 'no challenge'),
+      challCouleur: nbChallenges(p.id) > 0 ? RED : 'rgba(255,255,255,0.4)',
+      ouvrir: () => this.aller('fiche', { fiche: p.id }),
+    }));
+    const fichesIncompletes = PROJETS.filter((p) => completude(p.id) < 100).length;
+    const craKpis = [
+      { val: fmtT(jSaisis) + ' / ' + jOuvres, lib: EF('jours saisis sur jours ouvrés', 'days entered of working days'), couleur: jSaisis === jOuvres ? GREEN : AMBER },
+      { val: jTravail > 0 ? Math.round((jProjet / jTravail) * 100) + ' %' : '—', lib: EF('taux d’imputation projet', 'project charge rate'), couleur: CYAN },
+      { val: jTravail > 0 ? Math.round((jRun / jTravail) * 100) + ' %' : '—', lib: EF('part run & maintenance', 'run & maintenance share'), couleur: '#9F7AEA' },
+      { val: fmtT(jHors) + ' j', lib: jFeries > 0 ? EF('hors production · dont ' + jFeries + ' férié', 'non-productive · incl. ' + jFeries + ' public holiday') : EF('hors production · aucun férié ce mois', 'non-productive · no public holiday'), couleur: AMBER },
+    ];
+    const moisCraListe = MOIS_CRA.map((m) => {
+      const st = statutMois(m.id);
+      return {
+        nom: m.court,
+        bord: s.craMois === m.id ? CYAN : 'rgba(0,217,255,0.3)',
+        fond: s.craMois === m.id ? 'rgba(0,217,255,0.16)' : 'transparent',
+        marque: st === 'Validé' ? '✓' : (st === 'Soumis' ? '·' : (st === 'Renvoyé' ? '!' : '')),
+        marqueCouleur: st === 'Validé' ? GREEN : (st === 'Renvoyé' ? RED : AMBER),
+        choisir: () => this.setState({ craMois: m.id, craRenvoi: false }),
+      };
+    });
+    const histoBase = (mid) => (NS ? ((CRA_HISTO_INIT[craQui.id] || {})[mid]) : CRA_HISTO_BASE[mid]) || [];
+    const histoBrut = s.craHisto[NS + s.craMois] || histoBase(s.craMois);
+    const histoCra = histoBrut.map((e) => ({
+      quand: e.quand, qui: e.qui, quoi: e.quoi,
+      couleur: e.type === 'renvoi' ? RED : (e.type === 'valide' ? GREEN : CYAN),
+    }));
+    const nbSoumissions = histoBrut.filter((e) => e.type === 'soumis').length;
+    const versionCra = nbSoumissions === 0 ? EF('jamais soumise', 'never submitted') : EF('version ' + nbSoumissions, 'version ' + nbSoumissions);
+    const finMois = (moisCra.n < 10 ? '0' : '') + moisCra.n + '.' + moisCra.id.slice(5, 7) + '.2026';
+    const echeanceCra = etatCra === 'Validé'
+      ? EF('validée — les jours sont passés en consommé', 'approved — the days are now actuals')
+      : (etatCra === 'Soumis'
+        ? EF('soumise — en attente de validation du manager', 'submitted — awaiting manager approval')
+        : (etatCra === 'Renvoyé'
+          ? EF('à corriger et resoumettre avant le ' + finMois, 'to correct and resubmit before ' + finMois)
+          : (moisCra.courant
+            ? EF('à soumettre avant le ' + finMois + ' — il reste 21 jours', 'due before ' + finMois + ' — 21 days left')
+            : (moisCra.rempli ? EF('période close le ' + finMois, 'period closed on ' + finMois) : EF('période non ouverte — ouverture le 01.' + moisCra.id.slice(5, 7) + '.2026', 'period not open — opens 01.' + moisCra.id.slice(5, 7) + '.2026')))));
+    const echeanceCouleur = etatCra === 'Validé' ? GREEN : (etatCra === 'Renvoyé' ? RED : ((etatCra === 'Brouillon' && moisCra.courant) ? AMBER : 'rgba(255,255,255,0.5)'));
+    const peutSaisir = s.persona !== 'Direction';
+    const peutValiderCra = s.persona === 'PMO';
+    const soumettable = (etatCra === 'Brouillon' || etatCra === 'Renvoyé') && moisCra.rempli && peutSaisir;
+    const blocage = incomplets.length > 0
+      ? EF(incomplets.length + (incomplets.length > 1 ? ' journées incomplètes' : ' journée incomplète') + ' (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — un mois ne se soumet pas incomplet : chaque jour ouvré doit totaliser 1.', incomplets.length + ' incomplete day(s) (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — a month cannot be submitted incomplete: every working day must total 1.')
+      : (craSurcharges.length > 0 ? EF('des journées dépassent 1 : un jour ne se déclare pas deux fois.', 'some days exceed 1: a day cannot be declared twice.') : '');
+    const pousserHisto = (st, mid, ev) => { const h = Object.assign({}, st.craHisto); h[NS + mid] = (h[NS + mid] || histoBase(mid)).concat([ev]); return h; };
+    const craSoumissionPossible = soumettable && incomplets.length === 0 && craSurcharges.length === 0;
+    const soumettreCra = () => {
+      if (!craSoumissionPossible) return false;
+      const v = nbSoumissions + 1;
+      this.setState((st) => ({
+        craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Soumis' }),
+        craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Vous', quoi: (v > 1 ? 'Corrigée et resoumise — ' : 'Feuille de temps soumise — ') + fmtT(jSaisis) + ' jours', type: 'soumis' }),
+        craRenvoi: false,
+      }));
+      this.tracer('Feuille de temps ' + moisCra.nom + ' soumise (v' + v + ') : ' + fmtT(jSaisis) + ' jours, dont ' + fmtT(jRun) + ' j de run', identite.nom);
+      if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, 'Feuille de temps de ' + moisCra.nom + ' soumise' + (v > 1 ? ' (corrigée, v' + v + ')' : '') + ' — ' + fmtT(jSaisis) + ' jours, en attente de votre validation', 'validation', null, 'Ouvrir la validation', 'cra', { craPersonne: craQui.id, craMois: s.craMois });
+      this.confirmer('Feuille de temps soumise', moisCra.nom + ' · ' + fmtT(jSaisis) + ' jours', 'en attente de validation du manager');
+      return true;
+    };
+    const validerCra = () => {
+      this.setState((st) => ({
+        craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Validé' }),
+        craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Manager', quoi: 'Validée — ' + fmtT(jTravail) + ' jours passent en consommé', type: 'valide' }),
+        craRenvoi: false,
+      }));
+      this.tracer('Feuille de temps de ' + craQui.nom + ' · ' + moisCra.nom + ' validée — ' + fmtT(jTravail) + ' jours passent en consommé (' + Math.round(jTravail * TJM / 1000) + ' k€)');
+      this.notifier('Contributeur|' + craQui.nom, identite.nom, 'Votre feuille de temps de ' + moisCra.nom + ' est validée — ' + fmtT(jTravail) + ' jours passent en consommé', 'validation', null, 'Ouvrir ma feuille', 'cra', { craMois: s.craMois });
+      this.confirmer('Mois validé', moisCra.nom + ' · ' + fmtT(jTravail) + ' jours', 'consommé et CPI mis à jour');
+    };
+    const motifsRenvoi = MOTIFS_RENVOI.map((m) => ({
+      texte: m,
+      choisir: () => {
+        this.setState((st) => ({
+          craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Renvoyé' }),
+          craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Manager', quoi: 'Renvoyée pour correction : ' + m, type: 'renvoi' }),
+          craRenvoi: false,
+        }));
+        this.tracer('Feuille de temps de ' + craQui.nom + ' · ' + moisCra.nom + ' renvoyée pour correction : ' + m);
+        this.notifier('Contributeur|' + craQui.nom, identite.nom, 'Votre feuille de temps de ' + moisCra.nom + ' est renvoyée pour correction : ' + m, 'relance', null, 'Corriger ma feuille', 'cra', { craMois: s.craMois });
+        this.confirmer('Renvoyée pour correction', moisCra.nom, 'le collaborateur est notifié, rien ne passe en consommé');
+      },
+    }));
+    const correctionDemandee = etatCra === 'Renvoyé' ? (histoBrut.filter((e) => e.type === 'renvoi').slice(-1)[0] || {}).quoi || '' : '';
+    const nsDe = (cid) => (cid === 'diallo' ? '' : cid + '#');
+    const statutDe = (c, mid) => s.craStatuts[nsDe(c.id) + mid] || (CRA_STATUT_INIT[c.id] || {})[mid] || (MOISO(mid).rempli ? 'Brouillon' : 'À venir');
+    const joursDe = (c, mid) => {
+      const mo = MOISO(mid); const mp = CRA_MAPPE[c.id] || null;
+      const lig = c.craProjets.concat(CRA_LIGNES.filter((l) => l.cat !== 'Projet').map((l) => l.id));
+      let t = 0;
+      for (let d = 1; d <= mo.n; d++) {
+        if (!estOuvre(mo, d)) continue;
+        const b = remapAvec(baseJourBrut(mo, d), mp);
+        lig.forEach((lid) => { const k = nsDe(c.id) + mid + '|' + lid + '|' + d; t += s.craEdits[k] !== undefined ? s.craEdits[k] : ((b && b[lid]) || 0); });
+      }
+      return t;
+    };
+    const equipeCra = [{ nom: 'Marc Leroy', role: 'PMO', jours: fmtT(22) + ' j', etat: 'Validé', couleur: GREEN, relancable: false, ouvrable: false, actif: false, bord: 'transparent', relancer: null, ouvrir: null }].concat(CONTRIBUTEURS.map((c) => {
+      const et = statutDe(c, s.craMois); const j = joursDe(c, s.craMois);
+      const etAff = et === 'Brouillon' ? 'Non soumis' : et;
+      const actif = s.persona !== 'Contributeur' && craQui.id === c.id;
+      return {
+        nom: c.nom, role: c.role, jours: j > 0 ? fmtT(j) + ' j' : '—', etat: etAff,
+        couleur: ({ 'Validé': GREEN, 'Soumis': AMBER, 'Renvoyé': RED, 'Non soumis': RED })[etAff] || 'rgba(255,255,255,0.45)',
+        relancable: etAff === 'Non soumis' && MOISO(s.craMois).rempli && s.persona === 'PMO',
+        relancer: () => { this.tracer('Relance envoyée à ' + c.nom + ' — feuille de temps de ' + moisCra.nom + ' non soumise'); this.notifier('Contributeur|' + c.nom, identite.nom, 'Relance : votre feuille de temps de ' + moisCra.nom + ' n\u2019est pas soumise', 'relance', null, 'Ouvrir ma feuille', 'cra', { craMois: s.craMois }); this.confirmer('Relance envoyée', c.nom, 'feuille de temps ' + moisCra.nom + ' · alerte déposée dans sa cloche'); },
+        ouvrable: s.persona !== 'Contributeur' && !actif, actif: actif, bord: actif ? CYAN : 'transparent',
+        ouvrir: () => this.setState({ craPersonne: c.id, craRenvoi: false }),
+      };
+    }));
+    const enAttenteEquipe = equipeCra.filter((e) => e.etat === 'Soumis').length;
+    const manquantsEquipe = equipeCra.filter((e) => e.etat === 'Non soumis').length;
+
+    // ---------- administration ----------
+    const permissions = PERMISSIONS.map((pm) => pm.nom);
+    const rolesMatrice = ['Lecteur', 'Demandeur métier', 'Contributeur projet', 'Direction', 'PMO', 'Administrateur'].map((nom) => {
+      const d = s.droits[nom] || {};
+      const qui = { 'Lecteur': 'sponsors, COMEX, direction financière', 'Demandeur métier': 'directions métier qui déposent un besoin', 'Contributeur projet': 'chefs de projet, prestataires', 'Direction': 'COMEX, direction générale', 'PMO': 'équipe PMO', 'Administrateur': 'référent outil' }[nom];
+      return {
+        nom: nom, qui: qui,
+        nb: PERMISSIONS.filter((pm) => d[pm.cle]).length + '/' + PERMISSIONS.length,
+        cases: PERMISSIONS.map((pm) => ({
+          actif: !!d[pm.cle],
+          fond: d[pm.cle] ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.05)',
+          bord: d[pm.cle] ? CYAN : 'rgba(255,255,255,0.18)',
+          marque: d[pm.cle] ? '✓' : '',
+          couleur: d[pm.cle] ? CYAN : 'transparent',
+          basculer: () => this.bascule(nom, pm.cle),
+        })),
+      };
+    });
+    const utilisateurs = UTILISATEURS.map((u) => ({
+      nom: u.nom, role: u.role, perimetre: u.perimetre, vu: u.vu,
+      etat: u.actif ? 'Actif' : 'Suspendu',
+      couleur: u.actif ? GREEN : 'rgba(255,255,255,0.5)',
+      opacite: u.actif ? 1 : 0.55,
+      alerte: (!u.actif || u.vu.indexOf('46') !== -1) ? 'compte dormant' : '',
+    }));
+
+    // ---------- focus ----------
+    const pire = PROJETS.slice().sort((a, b) => b.ecart - a.ecart)[0];
+    const focus = {
+      nom: pire.nom,
+      texte: '+' + pire.ecart + ' j sur le référentiel, charge à ' + pire.charge + ' % et ' + (retards > 0 ? retards + ' risque(s) en revue dépassée' : 'aucun risque en retard') + '. C\u2019est le sujet qui coûte le plus cher si rien n\u2019est décidé au comité du 18.',
+      ouvrir: () => this.aller('fiche', { fiche: pire.id }),
+    };
+
+    // ---------- plan de charge ----------
+    const planLignes = RESSOURCES.map((r, ri) => {
+      const cells = PLAN_PROJETS.map((p, pi) => {
+        const k = 'plan|' + s.semaine + '|' + ri + '|' + pi;
+        return {
+          valeur: cellePlan(ri, pi),
+          set: (e) => {
+            const n = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+            this.setState((st) => {
+              const pp = Object.assign({}, st.plan); pp[k] = n;
+              const nouveau = (!st.conflitDejaVu && !st.conflit && n > 0)
+                ? { ligne: r, col: p.court, mienne: n, sienne: Math.min(100, n + 12), qui: 'Marc Leroy', quand: 'il y a 12 s', par: st.persona }
+                : st.conflit;
+              return { plan: pp, conflit: nouveau, conflitDejaVu: true };
+            });
+          },
+        };
+      });
+      const tot = cells.reduce((t, c) => t + c.valeur, 0);
+      return {
+        nom: r, cellules: cells, total: tot + ' %',
+        couleur: tot > 100 ? RED : (tot >= 90 ? AMBER : (tot === 0 ? 'rgba(255,255,255,0.35)' : CYAN)),
+        fond: tot > 100 ? 'rgba(239,68,68,0.10)' : 'transparent',
+      };
+    });
+    const planColonnes = PLAN_PROJETS.map((p, pi) => {
+      const t = RESSOURCES.reduce((u, _r, ri) => u + cellePlan(ri, pi), 0);
+      return { court: p.court, etp: (t / 100).toFixed(1).replace('.', ',') + ' ETP', couleur: t > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.35)' };
+    });
+    const planTotal = RESSOURCES.reduce((t, _r, ri) => t + PLAN_PROJETS.reduce((u, _p, pi) => u + cellePlan(ri, pi), 0), 0);
+    const planEtp = (planTotal / 100).toFixed(1).replace('.', ',');
+    const planLibre = (CAPACITE_NETTE - planTotal / 100).toFixed(1).replace('.', ',');
+
+    // ---------- matrice de risques ----------
+    const zone = (n) => (n >= 15 ? RED : (n >= 8 ? AMBER : (n >= 4 ? 'rgba(0,217,255,0.85)' : 'rgba(255,255,255,0.14)')));
+    const encre = (n) => (n >= 4 ? '#0C0618' : '#FFFFFF');
+    const matriceRisques = [5, 4, 3, 2, 1].map((pr) => ({
+      prob: String(pr),
+      cases: [1, 2, 3, 4, 5].map((im) => {
+        const dedans = RISQUES.filter((r) => mienRisque(r) && r.prob === pr && r.impact === im && !s.clos[r.id]);
+        const n = pr * im;
+        return {
+          nb: dedans.length ? String(dedans.length) : '',
+          fond: dedans.length ? zone(n) : 'rgba(255,255,255,0.04)',
+          bord: dedans.length ? zone(n) : 'rgba(255,255,255,0.08)',
+          texte: encre(n),
+          titre: dedans.map((r) => r.nom).join(' · '),
+        };
+      }),
+    }));
+    const expoDe = (r) => (r.prob / 5) * EXPO[r.id].impact;
+    const expoApres = (r) => (r.cibleProb / 5) * EXPO[r.id].impact;
+    const ouverts = RISQUES.filter((r) => mienRisque(r) && !s.clos[r.id]);
+    const expoBrute = ouverts.reduce((t, r) => t + expoDe(r), 0);
+    const expoResid = ouverts.reduce((t, r) => t + expoApres(r), 0);
+    const coutMitig = ouverts.reduce((t, r) => t + EXPO[r.id].cout, 0);
+    const meR = (v) => v.toFixed(2).replace('.', ',') + ' M€';
+    const expoKpis = [
+      { valeur: meR(expoBrute), libelle: 'exposition brute', couleur: RED, source: 'somme de (probabilité ÷ 5) × impact financier, sur les risques ouverts' },
+      { valeur: meR(expoResid), libelle: 'exposition résiduelle visée', couleur: AMBER, source: 'même calcul avec la probabilité cible, une fois les mitigations faites' },
+      { valeur: meR(coutMitig), libelle: 'coût des mitigations', couleur: CYAN, source: 'budget des actions de réduction inscrites au registre' },
+      { valeur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)).toFixed(1).replace('.', ',') + '×', libelle: 'retour sur mitigation', couleur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)) >= 1 ? GREEN : RED, source: 'exposition évitée ÷ coût des mitigations — sous 1, on dépense plus que ce qu\u2019on évite' },
+    ];
+    const risquesCotes = RISQUES.filter((r) => mienRisque(r) && !s.clos[r.id]).map((r) => {
+      const avant = r.prob * r.impact, apres = r.cibleProb * r.cibleImpact;
+      const gainE = expoDe(r) - expoApres(r), coutE = EXPO[r.id].cout;
+      const ratio = gainE / Math.max(0.001, coutE);
+      return {
+        nom: r.nom, projet: r.projet, owner: r.owner,
+        avant: String(avant), apres: String(apres),
+        avantCouleur: zone(avant), apresCouleur: zone(apres),
+        avantEncre: encre(avant), apresEncre: encre(apres),
+        gain: '−' + (avant - apres) + ' pts',
+        cotation: 'P' + r.prob + ' × I' + r.impact,
+        expo: meR(expoDe(r)), coutMitig: meR(coutE),
+        ratio: ratio.toFixed(1).replace('.', ',') + '×',
+        ratioCouleur: ratio >= 2 ? GREEN : (ratio >= 1 ? AMBER : RED),
+        verdictMitig: ratio >= 2 ? 'mitigation rentable' : (ratio >= 1 ? 'gain à peine supérieur au coût' : 'la mitigation coûte plus que le risque évité'),
+      };
+    });
+    const mitigations = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return r && mienRisque(r); }).map((m) => {
+      const r = RISQUES.filter((x) => x.id === m.risque)[0];
+      const c = { 'Faite': GREEN, 'En cours': CYAN, 'Planifiée': 'rgba(255,255,255,0.6)', 'En retard': RED, 'À décider': AMBER }[m.etat];
+      return { action: m.action, risque: r.nom, owner: m.owner, date: m.date, etat: m.etat, couleur: c };
+    });
+    const mitigEnRetard = MITIGATIONS.filter((m) => m.etat === 'En retard' || m.etat === 'À décider').length;
+
+    // ---------- stratégie ----------
+    const fmt = (cle, v) => (cle === 'qualite' ? v.toFixed(2).replace('.', ',') : (cle === 'ressources' ? Math.round(v) + ' %' : v.toFixed(1).replace('.', ',') + ' M€'));
+    const gainNature = (axe) => LEVIERS.filter((l) => s.leviers[l.id]).reduce((t, l) => t + (l[axe] || 0), 0);
+    const capexStrat = capexBrut + gainNature('capex') + bGain('capex');
+    const opexStrat = opexBrut + gainNature('opex') + bGain('opex');
+    const axes = STRATEGIE.map((a) => {
+      const reel = reelAxe[a.cle], ok = dansLaCible(a.cle);
+      const ecart = a.cle === 'qualite' ? (reel - a.cible) : (reel - a.cible);
+      return {
+        nom: a.nom, objectif: a.objectif, detail: a.detail,
+        cible: fmt(a.cle, a.cible), reel: fmt(a.cle, reel),
+        ecart: (ecart > 0 ? '+' : '') + (a.cle === 'qualite' ? ecart.toFixed(2).replace('.', ',') : (a.cle === 'ressources' ? Math.round(ecart) + ' pts' : ecart.toFixed(1).replace('.', ',') + ' M€')),
+        etat: ok ? 'Dans la cible' : 'En dérive',
+        couleur: ok ? GREEN : RED,
+        barre: Math.min(100, Math.round((a.cle === 'qualite' ? (reel / a.cible) : (a.cible / Math.max(reel, 0.01))) * 100)) + '%',
+        natures: a.cle !== 'budget' ? [] : [
+          { nom: 'CAPEX', valeur: capexStrat.toFixed(2).replace('.', ',') + ' M€', cible: 'cible ' + ENVELOPPE.capex.toFixed(1).replace('.', ',') + ' M€', ecart: ((capexStrat - ENVELOPPE.capex) > 0 ? '+' : '−') + Math.abs(capexStrat - ENVELOPPE.capex).toFixed(2).replace('.', ',') + ' M€', couleur: capexStrat > ENVELOPPE.capex ? RED : GREEN, barre: Math.min(100, Math.round((capexStrat / ENVELOPPE.capex) * 100)) + '%', trait: CYAN, note: 'immobilisé, amorti sur 5 ans' },
+          { nom: 'OPEX', valeur: opexStrat.toFixed(2).replace('.', ',') + ' M€', cible: 'cible ' + ENVELOPPE.opex.toFixed(1).replace('.', ',') + ' M€', ecart: ((opexStrat - ENVELOPPE.opex) > 0 ? '+' : '−') + Math.abs(opexStrat - ENVELOPPE.opex).toFixed(2).replace('.', ',') + ' M€', couleur: opexStrat > ENVELOPPE.opex ? RED : GREEN, barre: Math.min(100, Math.round((opexStrat / ENVELOPPE.opex) * 100)) + '%', trait: '#9F7AEA', note: 'charge de l\u2019exercice, reconduite chaque année' },
+        ],
+        source: a.cle === 'budget' ? 'somme des budgets engagés des ' + PROJETS.length + ' projets, leviers appliqués' : (a.cle === 'qualite' ? 'valeur acquise ÷ valeur prévue du portefeuille' : 'ETP demandés ÷ capacité nette de ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP (18 déclarés × 80 % de disponibilité)'),
+      };
+    });
+    const leviersVues = LEVIERS.map((l) => {
+      const on = !!s.leviers[l.id];
+      const sgn = (v, u) => (v === 0 ? '—' : ((v > 0 ? '+' : '') + (u === '%' ? Math.round(v) + ' pts' : (u === 'q' ? v.toFixed(2).replace('.', ',') : v.toFixed(2).replace('.', ',') + ' M€'))));
+      return {
+        nom: l.nom, type: l.type, note: l.note, delai: l.delai,
+        budget: sgn(l.budget, 'e'), qualite: sgn(l.qualite, 'q'), ressources: sgn(l.ressources, '%'),
+        capex: sgn(l.capex || 0, 'e'), opex: sgn(l.opex || 0, 'e'),
+        capexCouleur: (l.capex || 0) < 0 ? GREEN : ((l.capex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        opexCouleur: (l.opex || 0) < 0 ? GREEN : ((l.opex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        budgetCouleur: l.budget < 0 ? GREEN : (l.budget > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
+        qualiteCouleur: l.qualite > 0 ? GREEN : (l.qualite < 0 ? RED : 'rgba(255,255,255,0.45)'),
+        ressourcesCouleur: l.ressources < 0 ? GREEN : (l.ressources > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
+        typeCouleur: l.type === 'Projet' ? CYAN : AMBER,
+        etat: on ? 'Retenu' : 'Simuler',
+        etatCouleur: on ? GREEN : 'rgba(255,255,255,0.55)',
+        etatFond: on ? 'rgba(16,185,129,0.18)' : 'transparent',
+        basculer: () => this.setState((st) => { const ll = Object.assign({}, st.leviers); ll[l.id] = !st.leviers[l.id]; return { leviers: ll }; }),
+      };
+    });
+    const nbLeviers = Object.keys(s.leviers).filter((k) => s.leviers[k]).length;
+    const tousDansCible = axesEnDerive === 0;
+
+    // ---------- export ----------
+    const formats = ['PowerPoint', 'Excel', 'PDF'].map((f) => ({
+      nom: f,
+      detail: f === 'PowerPoint' ? 'support de comité, une planche par sujet' : (f === 'Excel' ? 'données brutes, une feuille par module' : 'relevé figé, prêt à diffuser'),
+      bord: s.exportFormat === f ? CYAN : 'rgba(255,255,255,0.16)',
+      fond: s.exportFormat === f ? 'rgba(0,217,255,0.14)' : 'transparent',
+      choisir: () => this.setState({ exportFormat: f, exportPret: false }),
+    }));
+    const contenuDef = ['Vue COMEX et courbe d\u2019avancement', 'Portefeuille détaillé', 'Grille d\u2019arbitrage et décisions', 'Charge et capacité', 'Registre des risques et mitigations', 'Stratégie DSI et leviers'];
+    const contenus = contenuDef.map((c, idx) => {
+      const on = s.exportContenu[idx] === undefined ? idx < 3 : s.exportContenu[idx];
+      return {
+        nom: c, actif: on,
+        fond: on ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.05)',
+        bord: on ? CYAN : 'rgba(255,255,255,0.18)',
+        marque: on ? '✓' : '',
+        basculer: () => this.setState((st) => { const cc = Object.assign({}, st.exportContenu); cc[idx] = !on; return { exportContenu: cc, exportPret: false }; }),
+      };
+    });
+    const nbContenus = contenus.filter((c) => c.actif).length;
+    const extension = s.exportFormat === 'PowerPoint' ? '.pptx' : (s.exportFormat === 'Excel' ? '.xlsx' : '.pdf');
+
+    // ---------- matrice de portefeuille ----------
+    const matrice = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
+      const taille = 18 + (parseFloat(p.budget.replace(',', '.')) / 5.4) * 34;
+      const quadrant = p.valeur >= 7
+        ? (p.charge <= 90 ? 'Faire maintenant' : 'Sécuriser la capacité')
+        : (p.charge <= 90 ? 'Optimiser' : 'Sortir du portefeuille');
+      return {
+        nom: p.nom, court: p.nom.split(' ')[0] + ' ' + (p.nom.split(' ')[1] || ''),
+        x: (Math.min(120, p.charge) / 120 * 100).toFixed(1) + '%',
+        y: (100 - (p.valeur / 10 * 100)).toFixed(1) + '%',
+        taille: Math.round(taille) + 'px',
+        decalage: '-' + Math.round(taille / 2) + 'px',
+        couleur: ETAT_COULEUR[p.etat],
+        quadrant: quadrant,
+        etiquette: p.valeur + '/10 · ' + p.charge + ' % · ' + p.budget,
+        ouvrir: () => this.aller('fiche', { fiche: p.id }),
+      };
+    });
+    const parQuadrant = ['Faire maintenant', 'Sécuriser la capacité', 'Optimiser', 'Sortir du portefeuille'].map((q) => ({
+      nom: q,
+      nb: String(matrice.filter((m) => m.quadrant === q).length),
+      couleur: q === 'Faire maintenant' ? GREEN : (q === 'Sécuriser la capacité' ? AMBER : (q === 'Sortir du portefeuille' ? RED : 'rgba(255,255,255,0.6)')),
+    }));
+
+    // ---------- bénéfices ----------
+    const benefices = PROJETS.map((p) => {
+      const b = BENEFICES[p.id];
+      const mesure = b.constate !== null;
+      const tenu = mesure && b.constate >= b.attendu * 0.9;
+      const ecart = mesure ? (b.constate - b.attendu) : null;
+      return {
+        nom: p.nom, indicateur: b.indicateur, owner: b.owner, echeance: b.echeance,
+        attendu: b.attendu.toFixed(2).replace('.', ',') + ' M€',
+        constate: mesure ? (b.constate.toFixed(2).replace('.', ',') + ' M€') : '—',
+        constateCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.4)',
+        ecart: mesure ? ((ecart > 0 ? '+' : '') + ecart.toFixed(2).replace('.', ',')) : '—',
+        ecartCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.4)',
+        etat: mesure ? (tenu ? 'Tenu' : 'Non tenu') : 'À mesurer',
+        etatCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.5)',
+        barre: Math.min(100, mesure ? Math.round((b.constate / b.attendu) * 100) : 0) + '%',
+        barreCouleur: tenu ? GREEN : RED,
+      };
+    });
+    const promis = PROJETS.reduce((t, p) => t + BENEFICES[p.id].attendu, 0);
+    const mesureTot = PROJETS.reduce((t, p) => t + (BENEFICES[p.id].constate || 0), 0);
+    const aMesurer = PROJETS.filter((p) => BENEFICES[p.id].constate === null).length;
+    const beneficesKpis = [
+      { valeur: promis.toFixed(1).replace('.', ',') + ' M€', libelle: 'bénéfices promis', couleur: '#FFFFFF', filet: CYAN, source: 'somme des bénéfices annoncés dans les dossiers d\u2019engagement' },
+      { valeur: mesureTot.toFixed(2).replace('.', ',') + ' M€', libelle: 'constatés à ce jour', couleur: CYAN, filet: CYAN, source: 'mesures réalisées par les propriétaires de bénéfice' },
+      { valeur: String(aMesurer), libelle: 'jamais mesurés', couleur: AMBER, filet: AMBER, source: 'projets dont l\u2019échéance de mesure n\u2019est pas encore atteinte' },
+      { valeur: String(beneficesNonTenus), libelle: 'promesses non tenues', couleur: RED, filet: RED, source: 'constaté inférieur à 90 % de l\u2019attendu' },
+    ];
+
+    // ---------- règles d'alerte ----------
+    const declenchees = {
+      spi: PROJETS.filter((p) => (EVM[p.id].ev / EVM[p.id].pv) < seuilDe('spi')).length,
+      cpi: PROJETS.filter((p) => (EVM[p.id].ev / (EVM[p.id].ac + craKe(p.id) / 1000)) < seuilDe('cpi')).length,
+      charge: listeCharge.filter((c) => c[1] > seuilDe('charge')).length,
+      revue: retards,
+      raf: 2,
+    };
+    const regles = REGLES_BASE.map((r) => ({
+      nom: r.nom, texte: r.texte, unite: r.unite,
+      seuil: seuilDe(r.cle),
+      setSeuil: (e) => { const v = Number(e.target.value); this.setState((st) => { const ss = Object.assign({}, st.seuils); ss[r.cle] = v; return { seuils: ss }; }); },
+      actif: regleActive(r.cle),
+      fond: regleActive(r.cle) ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.05)',
+      bord: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.18)',
+      pos: regleActive(r.cle) ? '18px' : '2px',
+      pion: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.4)',
+      basculer: () => this.setState((st) => { const rr = Object.assign({}, st.reglesActives); rr[r.cle] = !regleActive(r.cle); return { reglesActives: rr }; }),
+      nb: regleActive(r.cle) ? (declenchees[r.cle] + ' déclenchement(s)') : 'règle désactivée',
+      nbCouleur: regleActive(r.cle) ? (declenchees[r.cle] > 0 ? AMBER : GREEN) : 'rgba(255,255,255,0.4)',
+    }));
+
+    // ---------- ce qui a changé ----------
+    const heuresPeriode = CRA_PROJETS.reduce((t, id) => t + joursValides(id), 0);
+    const clos = Object.keys(s.clos).filter((k) => s.clos[k]).length;
+    const spark = (serie, couleur) => serie.map((v, i) => ({ h: Math.max(8, v) + '%', c: i === serie.length - 1 ? couleur : 'rgba(255,255,255,0.16)' }));
+    const changements = [
+      { quoi: 'projets passés en dérive depuis le 02.09', valeur: '+2', signe: '↗', couleur: RED, barres: spark([20, 20, 35, 35, 55, 80, 100], RED) },
+      { quoi: 'de budget engagé en plus', valeur: '+1,2 M€', signe: '↗', couleur: AMBER, barres: spark([46, 52, 55, 61, 70, 78, 100], AMBER) },
+      { quoi: 'nouveau risque critique ouvert', valeur: '+1', signe: '↗', couleur: RED, barres: spark([30, 30, 30, 45, 45, 60, 100], RED) },
+      { quoi: 'jours projet validés en feuille de temps', valeur: heuresPeriode + ' j', signe: '↗', couleur: CYAN, barres: spark([38, 55, 72, 60, 84, 66, 100], CYAN) },
+      { quoi: 'décisions que vous avez enregistrées', valeur: String(Object.keys(s.decisions).length), signe: Object.keys(s.decisions).length ? '↗' : '·', couleur: Object.keys(s.decisions).length ? CYAN : 'rgba(255,255,255,0.45)', barres: spark([8, 8, 8, 8, 8, 8, Math.min(100, 12 + Object.keys(s.decisions).length * 18)], Object.keys(s.decisions).length ? CYAN : 'rgba(255,255,255,0.28)') },
+      { quoi: 'risques que vous avez clos', valeur: String(clos), signe: clos ? '↘' : '·', couleur: clos ? GREEN : 'rgba(255,255,255,0.45)', barres: spark([8, 8, 8, 8, 8, 8, Math.min(100, 12 + clos * 22)], clos ? GREEN : 'rgba(255,255,255,0.28)') },
+    ];
+
+    // ---------- ma journée ----------
+    const actions = [];
+    const saisinesPretes = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8).length;
+    if (s.persona === 'Contributeur') {
+      const champsTotal = CHAMPS_FICHE.length;
+      const manquants = mesProjets.reduce((t, p) => t + Math.max(0, champsTotal - ((FICHE_BASE[p.id] || []).length)), 0);
+      const contestes = mesProjets.reduce((t, p) => t + Object.keys(CHALLENGES_BASE[p.id] || {}).length, 0);
+      const decidesMoi = mesDossiers.filter((x) => x.decision).length;
+      const enCoursMoi = mesDossiers.filter((x) => !x.decision).length;
+      if (etatCra === 'Brouillon') actions.push({ nb: '1', libelle: 'feuille de temps à soumettre', texte: 'Tant qu\u2019elle n\u2019est pas soumise, le reste à faire de vos projets ne se déduit pas et votre charge réelle reste invisible au comité.', couleur: AMBER, cible: 'cra', cta: 'Ouvrir ma feuille de temps', source: 'statut du mois en cours sur votre CRA', aller: () => this.aller('cra') });
+      if (contestes > 0) actions.push({ nb: String(contestes), libelle: 'champ(s) contesté(s) par le PMO', texte: 'Un champ contesté bloque l\u2019instruction du projet : le PMO ne peut pas le porter en comité tant que vous n\u2019avez pas répondu.', couleur: RED, cible: 'fiche', cta: 'Répondre au challenge', source: 'challenges ouverts sur les fiches de votre périmètre', aller: () => this.aller('fiche') });
+      if (manquants > 0) actions.push({ nb: String(manquants), libelle: 'champ(s) manquant(s) sur vos fiches', texte: 'Un champ vide n\u2019est pas un oubli administratif : c\u2019est une décision que le comité ne pourra pas prendre sur votre projet.', couleur: AMBER, cible: 'fiche', cta: 'Compléter ma fiche', source: 'complétude des fiches dont vous êtes chef de projet', aller: () => this.aller('fiche') });
+      if (enCoursMoi > 0) actions.push({ nb: String(enCoursMoi), libelle: 'décision(s) en préparation sur vos projets', texte: 'Un arbitrage se prépare sur un projet que vous portez. Vous pouvez lire le dossier et ses options avant qu\u2019il passe en séance.', couleur: CYAN, cible: 'registre', cta: 'Lire le dossier', source: 'dossiers ouverts sur les projets de votre périmètre', aller: () => this.aller('registre') });
+      if (decidesMoi > 0) actions.push({ nb: String(decidesMoi), libelle: 'décision(s) prise(s) sur vos projets', texte: 'Le comité a tranché. Le motif, les options écartées et les engagements qui vous reviennent sont au dossier.', couleur: VIOLET, cible: 'registre', cta: 'Voir la décision', source: 'dossiers décidés sur les projets de votre périmètre', aller: () => this.aller('registre') });
+      const aLireMoi = sortis.filter((id) => CP_PROJET[id] === identite.nom && !sortieLue(id));
+      if (aLireMoi.length > 0) actions.push({ nb: String(aLireMoi.length), libelle: 'ajustement(s) appliqué(s) sur vos projets par décision du comité', texte: 'Le comité du 18.09 a arrêté le scénario « ' + scenArrete.nom + ' » : ' + nomsDe(aLireMoi) + ' sort(ent) du portefeuille 2026. Le système a déjà gelé le plan de charge (' + F1(etpDe(aLireMoi)) + ' ETP rendus), clos la fiche, porté le reste à faire à 2027 et rendu le budget non engagé. Rien à décider : prenez-en connaissance.', couleur: CYAN, cible: 'fiche', cta: 'Prendre connaissance', source: 'projets de votre périmètre sortis par décision de comité, ajustements appliqués, lecture non tracée', aller: () => this.aller('fiche', { fiche: aLireMoi[0] }) });
+      if (surcharges > 0) actions.push({ nb: String(surcharges), libelle: 'semaine(s) au-delà de votre capacité', texte: 'Votre charge projetée dépasse la capacité nette. Signalez-le avant le comité : après, c\u2019est un jalon qui saute.', couleur: RED, cible: 'charge', cta: 'Voir ma charge', source: 'plan de charge projeté sur votre profil', aller: () => this.aller('charge') });
+    } else if (s.persona === 'Direction') {
+      if (scenSoumis && !scenArrete) actions.push({ nb: '1', libelle: 'scénario soumis à arrêter en séance', texte: '« ' + scenSoumis.nom + ' » — charge crête ' + scenSoumis.pct + ' %, ' + scenSoumis.exclus.length + ' projet(s) sortiraient du portefeuille 2026. Tant qu\u2019il n\u2019est pas arrêté, rien ne change pour les équipes.', couleur: CYAN, cible: 'arbitrage', cta: 'Ouvrir la séance', source: 'scénario soumis par le PMO, non arrêté', aller: () => this.aller('arbitrage', { etapeComite: 2 }) });
+      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'dossier(s) instruit(s) attendent votre arbitrage', texte: 'Chacun arrive avec des options chiffrées et une recommandation motivée. Vous tranchez, le motif est tracé.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir la séance', source: 'saisines instruites du cycle en cours', aller: () => this.aller('cycle') });
+      if (beneficesNonTenus > 0) actions.push({ nb: String(beneficesNonTenus), libelle: 'promesse(s) non tenue(s)', texte: 'Un bénéfice annoncé en comité et non constaté à l\u2019échéance. C\u2019est la seule mesure qui juge vos décisions passées.', couleur: RED, cible: 'benefices', cta: 'Voir les promesses', source: 'constaté inférieur à 90 % de l\u2019attendu à échéance dépassée', aller: () => this.aller('benefices') });
+      if (!budgetTenu) actions.push({ nb: '1', libelle: 'enveloppe 2026 dépassée', texte: 'Le cumul CAPEX + OPEX passe au-dessus des 18,0 M€ votés au COMEX de décembre.', couleur: AMBER, cible: 'budget', cta: 'Ouvrir le budget', source: 'atterrissage projeté contre enveloppe votée', aller: () => this.aller('budget') });
+      if (axesEnDerive > 0) actions.push({ nb: String(axesEnDerive), libelle: 'axe(s) stratégique(s) en dérive', texte: 'Un objectif que vous avez fixé n\u2019est plus tenu par le portefeuille tel qu\u2019il est engagé.', couleur: AMBER, cible: 'strategie', cta: 'Voir la stratégie', source: 'axes dont la cible n\u2019est plus atteinte', aller: () => this.aller('strategie') });
+      if (restantes > 0) actions.push({ nb: String(restantes), libelle: 'projet(s) soumis sans décision', texte: 'En attente depuis ' + Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length)) + ' jours en moyenne. Un sujet qui attend consomme du budget sans produire de valeur.', couleur: 'rgba(255,255,255,0.7)', cible: 'arbitrage', cta: 'Ouvrir la grille', source: 'projets soumis moins décisions enregistrées', aller: () => this.aller('arbitrage') });
+    } else {
+      const nonLus = sortis.filter((id) => !sortieLue(id));
+      if (nonLus.length > 0) actions.push({ nb: String(nonLus.length), libelle: 'sortie(s) de projet dont le chef de projet n\u2019a pas encore pris connaissance', texte: 'Le scénario « ' + scenArrete.nom + ' » est arrêté et ses ajustements sont appliqués (charge gelée, fiches closes, reste à faire porté à 2027). Reste la lecture : ' + nonLus.map((id) => CP_PROJET[id]).filter((v, i, a) => a.indexOf(v) === i).join(', ') + ' n\u2019a/ont pas encore tracé la sienne.', couleur: AMBER, cible: 'scenarios', cta: 'Suivre la prise de connaissance', source: 'projets sortis par décision de comité − lectures tracées par les chefs de projet', aller: () => this.aller('scenarios', { scenario: scenArrete.id }) });
+      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'saisine(s) prêtes pour la séance', texte: 'Instruites, chiffrées et motivées. Les autres ne passeront pas la porte du comité du 24/09.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir le cycle', source: 'saisines retenues avec recommandation et motif écrits', aller: () => this.aller('cycle') });
+      if (restantes > 0) actions.push({ nb: String(restantes), libelle: 'décisions à prendre', texte: 'En attente depuis ' + Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length)) + ' jours en moyenne, ' + Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0)) + ' pour le plus ancien. Un sujet qui attend une décision consomme du budget sans produire de valeur.', couleur: CYAN, cible: 'arbitrage', cta: 'Ouvrir la séance', source: 'projets soumis (' + soumis.length + ') − décisions enregistrées (' + Object.keys(s.decisions).length + ')', aller: () => this.aller('arbitrage') });
+      if (retards > 0) actions.push({ nb: String(retards), libelle: 'risques en revue dépassée', texte: 'Une mitigation dont la date est passée n\u2019est plus une mitigation, c\u2019est un problème.', couleur: RED, cible: 'risques', cta: 'Voir le registre', source: 'risques non clos dont la date de revue est passée', aller: () => this.aller('risques') });
+      if (surcharges > 0) actions.push({ nb: String(surcharges), libelle: 'profils en surcharge', texte: 'Au-delà de la capacité déclarée sur la semaine du ' + libSem(s.semaine) + ' : un jalon va sauter si rien ne bouge.', couleur: AMBER, cible: 'charge', cta: 'Voir la charge', source: 'profils dont la charge saisie dépasse la capacité déclarée', aller: () => this.aller('charge') });
+      if (evmAlertes > 0) actions.push({ nb: String(evmAlertes), libelle: 'écarts SPI ou CPI', texte: 'Sous 0,90, la décision correspondante est inscrite d\u2019office à l\u2019ordre du jour.', couleur: AMBER, cible: 'evm', cta: 'Voir la valeur acquise', source: 'projets sous 0,90 en SPI ou en CPI, CRA inclus', aller: () => this.aller('evm') });
+      if (aNoter > 0) actions.push({ nb: String(aNoter), libelle: 'demande(s) déposée(s) à noter', texte: 'Recevables et non notées : sans note de valeur et de coût sur la grille du comité, elles n\u2019ont pas de rang au portefeuille et n\u2019entreront pas en séance.', couleur: CYAN, cible: 'demandes', cta: 'Noter les demandes', source: 'demandes recevables sans notation valeur / coût', aller: () => this.aller('demandes') });
+      if (aInstruire > 0) actions.push({ nb: String(aInstruire), libelle: 'demandes à instruire', texte: 'En attente de cadrage ou de faisabilité : une porte non franchie bloque le pipeline.', couleur: 'rgba(255,255,255,0.7)', cible: 'demandes', cta: 'Ouvrir le pipeline', source: 'demandes positionnées en G1 (cadrage) ou G2 (faisabilité)', aller: () => this.aller('demandes') });
+    }
+
+    const GESTES_JOURNEE = [
+      ['pas encore pris connaissance', [['Relancer les chefs de projet', 'Relance envoyée aux chefs de projet des projets sortis — ajustements du 18.09 à lire', 'lecture attendue sous 48 h']]],
+      ['feuille de temps à soumettre', [['Soumettre la feuille', '', 'la feuille part en validation, sans ouvrir l\u2019écran']]],
+      ['au-delà de votre capacité', [['Signaler ma surcharge', 'Surcharge signalée au PMO depuis Aujourd\u2019hui', 'le PMO la voit dans son plan de charge']]],
+      ['promesse(s) non tenue(s)', [['Demander un plan de rattrapage', 'Plan de rattrapage demandé au porteur du bénéfice', 'réponse attendue avant le prochain comité']]],
+      ['enveloppe 2026 dépassée', [['Convoquer un arbitrage budgétaire', 'Arbitrage budgétaire convoqué hors séance', 'inscrit à l\u2019ordre du jour du comité']]],
+      ['projet(s) soumis sans décision', [['Fixer une date limite', 'Date limite de décision fixée sur les dossiers en attente', 'les porteurs sont notifiés']]],
+      ['saisine(s) prêtes', [['Inscrire à l\u2019ordre du jour', 'Saisines instruites inscrites à l\u2019ordre du jour de la séance', 'la séance s\u2019ouvrira sur ces dossiers']]],
+      ['risques en revue dépassée', [['Relancer les propriétaires', 'Relance envoyée aux propriétaires des risques en revue dépassée', 'réponse attendue sous 48 h'], ['Escalader au comité', 'Risques en revue dépassée escaladés au comité', 'un point est créé à l\u2019ordre du jour']]],
+      ['profils en surcharge', [['Signaler au comité', 'Surcharges de la semaine signalées au comité', 'le point est créé avec les profils concernés']]],
+      ['écarts SPI ou CPI', [['Inscrire d\u2019office à l\u2019ordre du jour', 'Écarts SPI/CPI inscrits d\u2019office à l\u2019ordre du jour', 'la règle s\u2019applique sans arbitrage']]],
+      ['demandes à instruire', [['Relancer les demandeurs', 'Relance envoyée aux demandeurs des dossiers non instruits', 'la porte reste fermée sans instruction']]],
+    ];
+    const STATION_PRIORITE = {
+      preparer: ['demandes à instruire', 'champ', 'feuille de temps'],
+      instruire: ['saisine', 'risques en revue', 'écarts SPI'],
+      seance: ['décisions à prendre', 'attendent votre arbitrage', 'projet(s) soumis'],
+      tracer: ['enveloppe 2026', 'profils en surcharge'],
+      mesurer: ['promesse', 'axe(s) stratégique'],
+    };
+    const motsStation = STATION_PRIORITE[s.cyStation] || [];
+    const prioritaire = (a) => motsStation.filter((w) => a.libelle.indexOf(w) !== -1).length > 0;
+    const actionsVues = actions.filter((a) => autorise(a.cible)).slice().sort((x, y) => (prioritaire(y) ? 1 : 0) - (prioritaire(x) ? 1 : 0)).map((a) => {
+      const cle = a.libelle;
+      const fait = !!s.actesFaits[cle];
+      let def = GESTES_JOURNEE.filter((g) => cle.indexOf(g[0]) !== -1)[0];
+      const estCra = cle.indexOf('feuille de temps à soumettre') !== -1;
+      const empeche = estCra && !craSoumissionPossible ? (blocage || EF('la feuille n\u2019est pas soumettable en l\u2019état', 'the sheet cannot be submitted as it stands')) : '';
+      if (empeche) def = null;
+      const marquer = () => this.setState((st) => ({ actesFaits: Object.assign({}, st.actesFaits, { [cle]: true }) }));
+      const gestes = (fait || !def) ? [] : def[1].map((gg, i) => ({
+        nom: gg[0],
+        primaire: i === 0,
+        bord: i === 0 ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.2)',
+        fond: i === 0 ? 'rgba(0,217,255,0.12)' : 'transparent',
+        faire: (e) => {
+          if (e && e.stopPropagation) e.stopPropagation();
+          if (gg[1] === '') { if (soumettreCra()) marquer(); return; }
+          marquer();
+          this.tracer(gg[1]);
+          this.confirmer(gg[0], a.libelle, gg[2]);
+        },
+      }));
+      return Object.assign({}, a, {
+        empeche: empeche,
+        empecheVisible: empeche !== '',
+        prioritaire: prioritaire(a),
+        marqueStation: prioritaire(a) ? 'station en cours' : '',
+        gestes: gestes,
+        gestesVisibles: gestes.length > 0,
+        fait: fait,
+        opacite: fait ? 0.62 : 1,
+        traceFaite: fait ? 'fait · inscrit au journal' : '',
+      });
+    });
+
+    const echeances = [
+      { date: '12.09', nom: 'Revue de risque — reprise de données SAP', couleur: RED },
+      { date: '18.09', nom: 'Comité de direction — 5 arbitrages', couleur: CYAN },
+      { date: '24.09', nom: 'Mitigation attendue — M. Leroy', couleur: AMBER },
+      { date: '30.09', nom: 'Jalon recette métier SIRH', couleur: AMBER },
+    ];
+
+    // ---------- palette de commandes ----------
+    const pq = s.paletteQ.trim().toLowerCase();
+    const cibles = [];
+    Object.keys(titres).forEach((k) => { if (['fiche', 'demande', 'refus'].indexOf(k) === -1) cibles.push({ type: 'écran', nom: titres[k], ecranCible: k, id: null }); });
+    PROJETS.forEach((p) => cibles.push({ type: 'projet', nom: p.nom, ecranCible: 'fiche', id: p.id }));
+    (autorise('demandes') ? DEM_TOUTES : mesDepots).forEach((d) => cibles.push({ type: 'demande', nom: d.nom, ecranCible: 'demande', id: d.id, cleId: 'demande' }));
+    const resultats = cibles.filter((c) => autorise(c.ecranCible)).filter((c) => !pq || c.nom.toLowerCase().indexOf(pq) !== -1).slice(0, 8).map((c) => ({
+      type: c.type, nom: c.nom,
+      typeCouleur: c.type === 'écran' ? CYAN : (c.type === 'projet' ? 'rgba(255,255,255,0.6)' : AMBER),
+      aller: () => { this.setState({ paletteOuverte: false, paletteQ: '' }); this.aller(c.ecranCible, c.id ? (c.cleId === 'demande' ? { demande: c.id } : { fiche: c.id }) : {}); },
+    }));
+
+    // ---------- comité guidé ----------
+    const etapesComite = [
+      { n: 1, nom: 'Préparer', detail: 'pondérations et classement' },
+      { n: 2, nom: 'En séance', detail: 'décision projet par projet' },
+      { n: 3, nom: 'Compte rendu', detail: 'trace et diffusion' },
+    ].map((e) => ({
+      num: '0' + e.n, nom: e.nom, detail: e.detail,
+      filet: s.etapeComite === e.n ? CYAN : 'transparent',
+      couleur: s.etapeComite === e.n ? '#FFFFFF' : (e.n < s.etapeComite ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.42)'),
+      numCouleur: e.n <= s.etapeComite ? CYAN : 'rgba(255,255,255,0.35)',
+      aller: () => { if (e.n < 3 || complet) this.setState({ etapeComite: e.n }); },
+    }));
+    const PARTICIPE = { 'Financer': 'Financé', 'Conditionner': 'Conditionné', 'Reporter': 'Reporté' };
+    const minutes = soumis.map((p) => ({
+      nom: p.nom,
+      decision: PARTICIPE[s.decisions[p.id]] || 'Non tranché',
+      couleur: s.decisions[p.id] === 'Financer' ? GREEN : (s.decisions[p.id] === 'Conditionner' ? AMBER : 'rgba(255,255,255,0.6)'),
+    }));
+
+    const SUITES = {
+      journee: ['Le comité du 18 se prépare depuis le portefeuille : vérifiez les états, puis ouvrez la séance.', 'Ouvrir le portefeuille', 'portefeuille'],
+      depot: ['Une fois déposée, la demande suit son instruction : c\u2019est là que vous voyez sa porte et son état.', 'Voir mes demandes', 'mesdemandes'],
+      mesdemandes: ['Un autre besoin à faire entrer dans le circuit se dépose ici, en quatre champs.', 'Déposer une demande', 'depot'],
+      strategie: ['Les leviers retenus doivent être actés : ils deviennent des décisions de comité.', 'Ouvrir la séance', 'arbitrage'],
+      demandes: ['Une demande franchie en ' + (methoOn ? porteDe(3).code : 'G3') + ' devient un projet : elle rejoint le portefeuille et le plan de charge.', 'Voir le portefeuille', 'portefeuille'],
+      portefeuille: ['Les projets en dérive attendent une décision. Le comité du 18 est à J-9.', 'Préparer le comité', 'arbitrage'],
+      fiche: ['Un écart de délai se traite par un levier : décaler, réduire le périmètre ou renforcer.', 'Voir les leviers', 'strategie'],
+      route: ['Un décalage se paie en charge : vérifiez le plan avant de l\u2019annoncer.', 'Ouvrir le plan de charge', 'charge'],
+      matrice: ['Les projets à sortir ou à sécuriser se testent en scénario avant d\u2019être proposés.', 'Simuler un scénario', 'scenarios'],
+      arbitrage: ['Une fois les décisions prises, le compte rendu se diffuse et les bénéfices se suivent.', 'Suivre les bénéfices', 'benefices'],
+      scenarios: ['Un scénario faisable se soumet au comité, avec la liste des projets qui sortent.', 'Ouvrir la séance', 'arbitrage'],
+      charge: ['Le plan est une prévision : le consommé réel remonte des CRA de l\u2019équipe.', 'Voir Mon CRA', 'cra'],
+      risques: ['Les mitigations en retard ou non décidées remontent à l\u2019ordre du jour du comité.', 'Ouvrir la séance', 'arbitrage'],
+      cra: ['Vos heures alimentent le coût réel : l\u2019écart de coût se lit dans la valeur acquise.', 'Voir la valeur acquise', 'evm'],
+      evm: ['Un projet livré ne prouve rien : le bénéfice se mesure à son échéance.', 'Voir les bénéfices', 'benefices'],
+      benefices: ['Une promesse non tenue doit corriger la stratégie, pas seulement le projet.', 'Revoir la stratégie', 'strategie'],
+      comex: ['Le mode projection sert la séance : revenez à la grille pour trancher.', 'Retour à la séance', 'arbitrage'],
+      import: ['Une fois les projets importés, affectez les ressources dans le plan de charge.', 'Ouvrir le plan de charge', 'charge'],
+      param: ['Les critères et les seuils se règlent avec les engagements qu\u2019ils servent.', 'Ouvrir la stratégie', 'strategie'],
+      budget: ['Une nature de coût n\u2019est pas l\u2019autre : ce qui tient l\u2019enveloppe peut charger le compte de résultat.', 'Revoir la stratégie', 'strategie'],
+      retro: ['Une décision se juge à ce qu\u2019elle a produit, pas à la qualité de la séance.', 'Revoir les bénéfices', 'benefices'],
+      amorcage: ['Un espace vide se remplit par le haut : le fichier d\u2019abord, les décisions ensuite.', 'Importer un fichier', 'import'],
+      mobile: ['Le mobile sert la saisie et l\u2019alerte ; l\u2019arbitrage se joue au bureau, en séance.', 'Ouvrir la séance', 'arbitrage'],
+    };
+    let sui = SUITES[ecran] || SUITES.journee;
+    if (!autorise(sui[2]) || sui[2] === ecran) {
+      const REPLIS = [
+        ['portefeuille', 'Votre périmètre s\u2019arrête ici : le portefeuille reste consultable pour situer votre projet.', 'Voir le portefeuille'],
+        ['strategie', 'La suite de cet écran sort de votre périmètre : reprenez par les engagements de la DSI.', 'Ouvrir la stratégie'],
+        ['arbitrage', 'La suite se joue en séance : c\u2019est là que les écarts deviennent des décisions.', 'Ouvrir la séance'],
+        ['matrice', 'Situez les projets les uns par rapport aux autres avant d\u2019aller plus loin.', 'Voir la matrice'],
+        ['cra', 'Votre feuille de temps du mois reste le geste utile du jour.', 'Ouvrir mon CRA'],
+        ['depot', 'Le geste utile depuis ce rôle : faire entrer un besoin dans le circuit.', 'Déposer une demande'],
+        ['journee', 'Rien d\u2019autre ne vous attend ici.', 'Revenir à ma journée'],
+      ];
+      const r = REPLIS.filter((x) => autorise(x[0]) && x[0] !== ecran)[0] || REPLIS[REPLIS.length - 1];
+      sui = [r[1], r[2], r[0]];
+    }
+    const suiteTexte = sui[0], suiteCta = sui[1];
+    const suiteAller = () => this.aller(sui[2]);
+
+    // ---------- visite guidée ----------
+    const chapCourant = CHAPITRES[s.visChap] || CHAPITRES[0];
+    const etapeVis = chapCourant.steps[s.visEtape] || chapCourant.steps[0];
+    const dureeVis = (etapeVis && etapeVis.d) || this.dureeEtape();
+    const jauge = React.createElement('div', { key: s.visChap + '|' + s.visEtape, style: { height: '100%', width: '100%', background: CYAN, boxShadow: '0 0 12px ' + CYAN, transformOrigin: 'left', animation: 'visite-prog ' + dureeVis + 'ms linear both', animationPlayState: s.visPause ? 'paused' : 'running' } });
+    const pastilles = chapCourant.steps.map((_x, i) => ({
+      fond: i === s.visEtape ? CYAN : (i < s.visEtape ? 'rgba(0,217,255,0.40)' : 'rgba(255,255,255,0.14)'),
+      larg: i === s.visEtape ? '20px' : '8px',
+    }));
+    const chapitres = CHAPITRES.map((c, i) => ({
+      num: '0' + (i + 1), titre: c.titre, sous: c.sous, nb: c.steps.length + ' étapes',
+      fond: i === s.visChap ? 'rgba(0,217,255,0.14)' : 'transparent',
+      bord: i === s.visChap ? CYAN : 'rgba(255,255,255,0.10)',
+      couleur: i === s.visChap ? '#FFFFFF' : 'rgba(255,255,255,0.66)',
+      choisir: () => this.lancerVisite(i),
+    }));
+
+    // ---------- journal vivant ----------
+    const journalVues = s.journal.concat(AUDIT.map((a) => ({ quand: a.quand, quoi: a.quoi, qui: a.qui, frais: false }))).map((j) => ({
+      quand: j.quand, quoi: j.quoi, qui: j.qui,
+      filet: j.frais ? CYAN : 'rgba(255,255,255,0.10)',
+      fond: j.frais ? 'rgba(0,217,255,0.06)' : 'transparent',
+      marque: j.frais ? 'cette session' : '',
+    }));
+
+    // ---------- alertes & relances ----------
+    const notifs = NOTIFS_BASE.map((n) => {
+      const faite = !!s.notifsFaites[n.id];
+      return {
+        quand: n.quand, qui: n.qui, quoi: n.quoi,
+        type: n.type, couleur: NOTIF_COULEUR[n.type],
+        action: faite ? 'Relance envoyée' : n.action,
+        actionCouleur: faite ? GREEN : '#FFFFFF',
+        actionBord: faite ? GREEN : 'rgba(255,255,255,0.22)',
+        opacite: faite ? 0.6 : 1,
+        agir: () => {
+          if (faite) return;
+          this.setState((st) => ({ notifsFaites: Object.assign({}, st.notifsFaites, { [n.id]: true }) }));
+          this.tracer(n.type === 'relance' ? ('Relance envoyée à ' + n.qui + ' — CRA du 07/09 au 11/09') : ('Alerte prise en charge : ' + n.quoi));
+          this.confirmer(n.type === 'relance' ? 'Relance envoyée' : 'Alerte prise en charge', n.qui, 'inscrite au journal · réponse attendue sous 48 h');
+        },
+      };
+    });
+    const pourMoi = (n) => n.pour === s.persona && (!n.pourNom || n.pourNom === moi);
+    // une alerte « prendre connaissance » s'éteint d'elle-même quand la lecture est tracée sur la fiche
+    const notifPerimee = (n) => n.cible === 'fiche' && n.pour !== 'PMO' && !!(n.extra && n.extra.fiche && s.scenApplique[n.extra.fiche] && s.scenApplique[n.extra.fiche].lu);
+    const notifsDemVues = (s.notifsDem || []).filter(pourMoi).filter((n) => !notifPerimee(n)).map((n) => {
+      const faite = !!s.notifsFaites[n.id];
+      return {
+        quand: n.quand, qui: n.qui, quoi: n.quoi, type: n.type, couleur: NOTIF_COULEUR[n.type] || CYAN,
+        action: n.action, actionCouleur: faite ? GREEN : '#FFFFFF', actionBord: faite ? GREEN : 'rgba(255,255,255,0.22)', opacite: faite ? 0.6 : 1,
+        agir: () => { this.setState((st) => ({ notifsFaites: Object.assign({}, st.notifsFaites, { [n.id]: true }), notifsOuvert: false })); this.aller(n.cible || 'demande', Object.assign({}, n.extra || {}, n.demande ? { demande: n.demande } : {})); },
+      };
+    });
+    const notifsDirection = [];
+    if (s.persona === 'Direction') {
+      const pousseDir = (quoi, type, action, cible, extra) => notifsDirection.push({ quand: 'ce matin', qui: 'PMO · ' + MOI.PMO, quoi: quoi, type: type, couleur: NOTIF_COULEUR[type] || CYAN, action: action, actionCouleur: '#FFFFFF', actionBord: 'rgba(255,255,255,0.22)', opacite: 1, agir: () => { this.setState({ notifsOuvert: false }); this.aller(cible, extra || {}); } });
+      if (scenSoumis && !scenArrete) pousseDir(EF('Scénario « ', 'Scenario “') + scenSoumis.nom + EF(' » soumis par ', '” submitted by ') + scenSoumis.par + EF(' — à arrêter en séance du 18/09 : ', ' — to settle in the 18/09 session: ') + scenSoumis.exclus.length + EF(' projet(s) sortiraient', ' project(s) would leave'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'arbitrage', { etapeComite: 2 });
+      const pretsDir = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8 && !s.cyIssue[x.id]).length;
+      if (pretsDir > 0) pousseDir(pretsDir + EF(' dossier(s) instruit(s) attendent votre arbitrage en séance du 24/09', ' assessed file(s) await your decision in the 24/09 session'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'cycle', { cyStation: 'seance' });
+      DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && !decisionPrise(d.id)).forEach((d) => pousseDir(EF('« ', '“') + d.nom + EF(' » a franchi G3 : la décision d\u2019engagement vous revient', '” crossed G3: the commitment decision is yours'), 'validation', EF('Engager', 'Commit'), 'demande', { demande: d.id }));
+      if (beneficesNonTenus > 0) pousseDir(beneficesNonTenus + EF(' promesse(s) faite(s) en comité non tenue(s) à l\u2019échéance', ' promise(s) made in committee not kept at due date'), 'risque', EF('Voir les promesses', 'See the promises'), 'benefices');
+      if (!budgetTenu) pousseDir(EF('Enveloppe 2026 dépassée : CAPEX + OPEX au-dessus des 18,0 M€ votés', '2026 envelope exceeded: CAPEX + OPEX above the voted €18.0M'), 'risque', EF('Ouvrir le budget', 'Open the budget'), 'budget');
+      if (axesEnDerive > 0) pousseDir(axesEnDerive + EF(' axe(s) stratégique(s) hors de la cible votée', ' strategic axis/axes off the voted target'), 'relance', EF('Voir la stratégie', 'See the strategy'), 'strategie');
+    }
+    const notifsToutes = notifsDemVues.concat((s.persona === 'Demandeur' || s.persona === 'Contributeur') ? [] : (s.persona === 'Direction' ? notifsDirection : notifs));
+    const nbNotifs = ((s.persona === 'Demandeur' || s.persona === 'Contributeur') ? 0 : (s.persona === 'Direction' ? notifsDirection.length : NOTIFS_BASE.filter((n) => !s.notifsFaites[n.id]).length)) + (s.notifsDem || []).filter((n) => pourMoi(n) && !notifPerimee(n) && !s.notifsFaites[n.id]).length;
+
+    // ---------- lignes douteuses ----------
+    const douteuses = DOUTEUSES.map((d) => {
+      const et = s.douteuses[d.id];
+      return {
+        ligne: d.ligne, projet: d.projet, champ: d.champ, valeur: d.valeur, probleme: d.probleme, propose: d.propose,
+        etat: et === 'corrige' ? 'Corrigée' : (et === 'brut' ? 'Importée telle quelle' : 'À trancher'),
+        etatCouleur: et === 'corrige' ? GREEN : (et === 'brut' ? AMBER : 'rgba(255,255,255,0.55)'),
+        bordCorrige: et === 'corrige' ? GREEN : 'rgba(255,255,255,0.20)',
+        fondCorrige: et === 'corrige' ? 'rgba(16,185,129,0.18)' : 'transparent',
+        bordBrut: et === 'brut' ? AMBER : 'rgba(255,255,255,0.20)',
+        fondBrut: et === 'brut' ? 'rgba(245,158,11,0.18)' : 'transparent',
+        corriger: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'corrige' }) })); this.tracer('Ligne ' + d.ligne + ' corrigée à l\u2019import : ' + d.champ + ' → ' + d.propose); },
+        garder: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'brut' }) })); this.tracer('Ligne ' + d.ligne + ' importée telle quelle malgré l\u2019alerte : ' + d.champ); },
+      };
+    });
+    const nbTraitees = DOUTEUSES.filter((d) => s.douteuses[d.id]).length;
+    const toutesTraitees = nbTraitees === DOUTEUSES.length;
+    const nbBrutes = DOUTEUSES.filter((d) => s.douteuses[d.id] === 'brut').length;
+    const fiabilite = Math.round(100 - (DOUTEUSES.length - nbTraitees) * 4.5 - nbBrutes * 2);
+
+    // ---------- amorçage ----------
+    const gestes = [
+      { titre: 'Partir de votre fichier', texte: 'Le tableau Excel que le PMO tient déjà à la main. Vingt-six lignes suffisent pour commencer.', duree: '≈ 15 min', cta: 'Importer un fichier', cible: 'import' },
+      { titre: 'Partir des demandes métier', texte: 'Aucun portefeuille formalisé ? On commence par le pipeline : les demandes entrent, les portes filtrent.', duree: '≈ 30 min', cta: 'Ouvrir le pipeline', cible: 'demandes' },
+      { titre: 'Reprendre un modèle', texte: 'Le référentiel DSI industrie : phases, portes, rôles et seuils déjà réglés. Vous ajustez ensuite.', duree: '≈ 5 min', cta: 'Voir le paramétrage', cible: 'param' },
+    ].map((g) => Object.assign({}, g, { aller: () => this.aller(g.cible) }));
+    const jalonsAmorce = [
+      { nom: 'Portefeuille importé', detail: '24 projets, 2 lignes rejetées', fait: s.etapeImport === 4, cible: 'import' },
+      { nom: 'Lignes douteuses tranchées', detail: DOUTEUSES.length + ' anomalies détectées à l\u2019import', fait: toutesTraitees, cible: 'import' },
+      { nom: 'Seuils d\u2019alerte réglés', detail: 'SPI, CPI, charge, revue de risque', fait: Object.keys(s.seuils).length > 0, cible: 'param' },
+      { nom: 'Première décision enregistrée', detail: 'le premier comité tenu dans l\u2019outil', fait: Object.keys(s.decisions).length > 0, cible: 'arbitrage' },
+    ].map((j) => ({
+      nom: j.nom, detail: j.detail,
+      marque: j.fait ? '✓' : '',
+      couleur: j.fait ? GREEN : 'rgba(255,255,255,0.30)',
+      texte: j.fait ? '#FFFFFF' : 'rgba(255,255,255,0.62)',
+      etat: j.fait ? 'fait' : 'à faire',
+      aller: () => this.aller(j.cible),
+    }));
+    const nbFaits = jalonsAmorce.filter((j) => j.marque).length;
+
+    // ---------- mobilité ----------
+    const telephones = ECRANS_MOBILE.map((m) => ({
+      titre: m.titre, sous: m.sous, entete: m.entete, valeur: m.valeur, legende: m.legende,
+      lignes: m.lignes, cta: m.cta, ctaFond: m.ctaFond, ctaTexte: m.ctaTexte, pied: m.pied,
+      bord: s.mobileFocus === m.id ? 'rgba(0,217,255,0.55)' : 'rgba(255,255,255,0.14)',
+      ombre: s.mobileFocus === m.id ? '0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(0,217,255,0.14)' : '0 20px 50px rgba(0,0,0,0.5)',
+      choisir: () => this.setState({ mobileFocus: m.id }),
+    }));
+
+    // ---------- conflit ----------
+    // le conflit n'apparaît qu'à celui qui a saisi : un autre persona n'a pas de « mienne » à garder
+    const cf = s.conflit && (!s.conflit.par || s.conflit.par === s.persona) ? s.conflit : null;
+    const resoudre = (mode) => () => {
+      const v = cf ? (mode === 'sienne' ? cf.sienne : (mode === 'fusion' ? Math.round((cf.mienne + cf.sienne) / 2) : cf.mienne)) : 0;
+      const libelle = mode === 'sienne' ? 'version de ' + cf.qui + ' retenue' : (mode === 'fusion' ? 'versions fusionnées à ' + v + ' %' : 'votre version conservée à ' + v + ' %');
+      this.setState({ conflit: null });
+      this.tracer('Conflit d\u2019édition sur ' + cf.ligne + ' · ' + cf.col + ' — ' + libelle);
+      this.confirmer('Conflit résolu', cf.ligne + ' · ' + cf.col + ' — ' + v + ' %', libelle + ' · ' + cf.qui + ' est notifié');
+    };
+
+
+    // ---------- blueprint ----------
+    const nomProjet = (id) => { const p = PROJETS.filter((x) => x.id === id)[0]; return p ? p.nom : id; };
+    const etatBp = (b) => (b.livre.length > 0 ? 'En trajectoire' : (b.prepare.length > 0 ? 'Instruit, non livré' : 'Non couvert'));
+    const couleurBp = { 'En trajectoire': GREEN, 'Instruit, non livré': AMBER, 'Non couvert': RED };
+    const blueprint = DIMENSIONS.map((d) => {
+      const lignes = BLUEPRINT.filter((b) => b.dim === d).map((b) => {
+        const et = etatBp(b);
+        return {
+          enjeu: b.enjeu, actuel: b.actuel, cible: b.cible, echeance: b.echeance, owner: b.owner,
+          etat: et, couleur: couleurBp[et],
+          projets: b.livre.length > 0 ? b.livre.map(nomProjet).join(' · ') : (b.prepare.length > 0 ? (b.prepare.map(nomProjet).join(' · ') + ' — instruction seulement') : 'aucun projet ne porte cet enjeu'),
+          projetsCouleur: b.livre.length > 0 ? 'rgba(255,255,255,0.78)' : (b.prepare.length > 0 ? AMBER : RED),
+          aller: () => this.aller(b.livre.length > 0 ? 'fiche' : 'demandes', b.livre.length > 0 ? { fiche: b.livre[0] } : {}),
+        };
+      });
+      const ok = lignes.filter((l) => l.etat === 'En trajectoire').length;
+      return { nom: d, lignes: lignes, compte: ok + '/' + lignes.length,
+        couleur: ok === lignes.length ? GREEN : (ok > 0 ? AMBER : RED),
+        barre: Math.round((ok / Math.max(1, lignes.length)) * 100) + '%' };
+    });
+    const portes_ = BLUEPRINT.reduce((t, b) => t.concat(b.livre, b.prepare), []);
+    const horsBlueprint = PROJETS.filter((p) => portes_.indexOf(p.id) === -1);
+    const budgetHors = horsBlueprint.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+    const nonCouverts = BLUEPRINT.filter((b) => etatBp(b) !== 'En trajectoire').length;
+
+    const totCapexL = LIGNES_CAPEX.reduce((t, l) => t + l.montant, 0);
+    const totOpexL = LIGNES_OPEX.reduce((t, l) => t + l.montant, 0);
+    const recurrent = LIGNES_OPEX.filter((l) => l.recurrent).reduce((t, l) => t + l.montant, 0);
+    const detailCapex = LIGNES_CAPEX.map((l) => ({
+      nom: l.nom, montant: me(l.montant), projets: l.projets, regle: l.regle, duree: l.duree,
+      part: Math.round((l.montant / totCapexL) * 100) + '%',
+      amorti: me(l.montant / (parseInt(l.duree, 10) || 5)),
+    }));
+    const detailOpex = LIGNES_OPEX.map((l) => ({
+      nom: l.nom, montant: me(l.montant), projets: l.projets, regle: l.regle,
+      part: Math.round((l.montant / totOpexL) * 100) + '%',
+      recurrence: l.recurrent ? 'Récurrent' : 'Non récurrent',
+      couleur: l.recurrent ? AMBER : 'rgba(255,255,255,0.55)',
+    }));
+
+    const COURT = { sap: 'SAP', sirh: 'SIRH', dc: 'Data centre', sdsi: 'Schéma dir.', four: 'Portail', crm: 'CRM', data: 'Socle données', cyber: 'NIS2' };
+    const colsBp = PROJETS.map((p) => ({ court: COURT[p.id] || p.nom, hors: portes_.indexOf(p.id) === -1 }));
+    const lignesBp = BLUEPRINT.map((b) => ({
+      enjeu: b.enjeu, dim: b.dim,
+      etat: etatBp(b), couleur: couleurBp[etatBp(b)],
+      cases: PROJETS.map((p) => {
+        const l = b.livre.indexOf(p.id) !== -1, pr = b.prepare.indexOf(p.id) !== -1;
+        return {
+          fond: l ? CYAN : 'transparent',
+          bord: l ? CYAN : (pr ? AMBER : 'rgba(255,255,255,0.10)'),
+          taille: l ? '13px' : (pr ? '11px' : '5px'),
+          titre: l ? (p.nom + ' livre cet enjeu') : (pr ? (p.nom + ' instruit cet enjeu sans le livrer') : ''),
+        };
+      }),
+    }));
+
+    // ---------- point de départ import ----------
+    const voie = s.voie || null;
+    const voies = [
+      { cle: 'modele', titre: 'Partir du modèle', texte: 'Douze colonnes, dont cinq obligatoires. Vous le remplissez, vous le déposez.', duree: 'modèle CSV prêt' },
+      { cle: 'ppm', titre: 'Reprendre votre PPM', texte: 'Un export de votre outil actuel suffit. La correspondance des champs est déjà écrite.', duree: SOURCES_PPM.length + ' outils couverts' },
+      { cle: 'manuel', titre: 'Saisir à la main', texte: 'Sous quinze projets, la saisie directe est plus rapide qu\u2019un fichier.', duree: '≈ 3 min par projet' },
+    ].map((v) => ({
+      titre: v.titre, texte: v.texte, duree: v.duree,
+      fond: voie === v.cle ? 'rgba(0,217,255,0.10)' : '#100A20',
+      bord: voie === v.cle ? CYAN : 'rgba(255,255,255,0.10)',
+      choisir: () => this.setState({ voie: voie === v.cle ? null : v.cle }),
+    }));
+    const colonnes = COLONNES_MODELE.map((c) => ({
+      col: c.col, format: c.format, exemple: c.exemple, regle: c.regle, niveau: c.niveau,
+      obligatoire: c.obl ? 'obligatoire' : 'optionnelle',
+      couleur: c.obl ? CYAN : 'rgba(255,255,255,0.45)',
+      filet: c.niveau === 'Socle' ? CYAN : (c.niveau === 'Pilotage' ? AMBER : '#9F7AEA'),
+    }));
+    const niveaux = NIVEAUX_MODELE.map((nv) => ({
+      nom: nv.nom, nb: nv.nb, ouvre: nv.ouvre, duree: nv.duree,
+      couleur: nv.nom === 'Socle' ? CYAN : (nv.nom === 'Pilotage' ? AMBER : '#9F7AEA'),
+    }));
+    const src = SOURCES_PPM.filter((x) => x.nom === (s.srcPPM || 'Microsoft Project'))[0] || SOURCES_PPM[0];
+    const sources = SOURCES_PPM.map((x) => ({
+      nom: x.nom,
+      bord: x.nom === src.nom ? CYAN : 'rgba(255,255,255,0.18)',
+      fond: x.nom === src.nom ? 'rgba(0,217,255,0.16)' : '#100A20',
+      poids: x.nom === src.nom ? 700 : 500,
+      texte: x.nom === src.nom ? '#FFFFFF' : 'rgba(255,255,255,0.72)',
+      point: x.nom === src.nom ? CYAN : 'rgba(255,255,255,0.28)',
+      pointFond: x.nom === src.nom ? CYAN : 'transparent',
+      choisir: () => this.setState({ srcPPM: x.nom }),
+    }));
+    const correspondances = src.champs.map((c) => ({ de: c[0], vers: c[1] }));
+    const etapesPPM = src.etapes.map((e, i2) => ({ num: '0' + (i2 + 1), texte: e }));
+    const verifs = src.verifs.map((v, i2) => {
+      const k = src.nom + '|' + i2;
+      const on = !!(s.verifPPM && s.verifPPM[k]);
+      return {
+        texte: v, marque: on ? '✓' : '',
+        bord: on ? GREEN : 'rgba(255,255,255,0.24)',
+        fond: on ? 'rgba(16,185,129,0.20)' : 'transparent',
+        couleur: on ? '#FFFFFF' : 'rgba(255,255,255,0.72)',
+        basculer: () => this.setState((st) => ({ verifPPM: Object.assign({}, st.verifPPM, { [k]: !(st.verifPPM && st.verifPPM[k]) }) })),
+      };
+    });
+    const nbVerifs = verifs.filter((v) => v.marque).length;
+    const pretPPM = nbVerifs === verifs.length;
+    const telecharger = () => {
+      try {
+        const entete = COLONNES_MODELE.map((c) => c.col).join(';');
+        const l1 = ['Bascule SAP S/4HANA — vague 1', 'Direction industrielle', 'Cutover', '5,4', '18/11/2026', '3,8', '1,6', '5,5', '9', '3,9', '2,4 · T2 2027', 'Clôturer les comptes en 5 jours'].join(';');
+        const l2 = ['Refonte SIRH — paie & temps', 'DRH', 'Recette', '3,1', '20/12/2026', '1,7', '1,4', '3,5', '7', '2,2', '1,1 · T4 2026', 'Une seule chaîne paie et temps'].join(';');
+        const csv = '\uFEFF' + [entete, l1, l2].join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = 'PMO-Lab_modele-portefeuille.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        this.confirmer('Modèle téléchargé', 'PMO-Lab_modele-portefeuille.csv', '12 colonnes · 2 lignes d\u2019exemple à remplacer');
+      } catch (e) { this.confirmer('Téléchargement indisponible', 'copiez les colonnes du tableau ci-dessous', 'l\u2019aperçu bloque les téléchargements'); }
+    };
+
+    // ---------- logo vivant ----------
+    const reporte = (p) => s.decisions[p.id] === 'Reporter' || estSorti(p.id);
+    const actifs = PROJETS.filter((p) => !reporte(p));
+    const parEtat = { 'Tenu': 0, 'Surveiller': 0, 'Dérive': 0 };
+    actifs.forEach((p) => { parEtat[p.etat] = (parEtat[p.etat] || 0) + 1; });
+    const pouls = PROJETS.map((p) => ({
+      largeur: (100 / PROJETS.length) + '%',
+      couleur: reporte(p) ? 'rgba(255,255,255,0.22)' : ETAT_COULEUR[p.etat],
+      opacite: reporte(p) ? 1 : (p.etat === 'Tenu' ? 0.5 : 1),
+      titre: p.nom + ' — ' + (estSorti(p.id) ? 'sorti — comité du 18.09' : (reporte(p) ? 'reporté au comité' : p.etat)),
+    }));
+    const teintePouls = parEtat['Dérive'] > 0 ? RED : (parEtat['Surveiller'] > 0 ? AMBER : GREEN);
+    const enAttente = NOTIFS_BASE.filter((n) => !s.notifsFaites[n.id]).length;
+    const alertePouls = parEtat['Dérive'] > 0 || enAttente > 0;
+    const etatLogo = parEtat['Dérive'] > 0
+      ? (parEtat['Dérive'] + ' en dérive · ' + actifs.length + ' projets')
+      : (parEtat['Surveiller'] > 0 ? (parEtat['Surveiller'] + ' à surveiller · ' + actifs.length + ' projets') : (actifs.length + ' projets tenus'));
+
+    // ---------- cadre client ----------
+    const cli = s.client || null;
+    const clientsEx = CLIENTS_EX.map((c) => ({
+      nom: c.nom, mono: c.mono, secteur: c.secteur, accent: c.accent,
+      bord: cli && cli.nom === c.nom ? c.accent : 'rgba(255,255,255,0.14)',
+      fond: cli && cli.nom === c.nom ? 'rgba(255,255,255,0.05)' : '#100A20',
+      choisir: () => { this.setState({ client: c }); this.tracer('Identité client appliquée : ' + c.nom); this.confirmer('Logo appliqué', c.nom, 'visible dans l\u2019interface, les exports et les comptes rendus'); },
+    }));
+    const retirerClient = () => { this.setState({ client: null }); this.tracer('Identité client retirée'); };
+    const identiteFaite = !!cli;
+    const portees = [
+      { ou: 'Interface', quoi: 'cobranding sous le logo PMO Lab, dans le rail', fait: identiteFaite },
+      { ou: 'Export PowerPoint', quoi: 'couverture et pied de chaque diapositive', fait: identiteFaite && !!s.gabarit },
+      { ou: 'Compte rendu PDF', quoi: 'en-tête, pied de page, page de garde', fait: identiteFaite },
+      { ou: 'Relances par courriel', quoi: 'signature et bandeau', fait: identiteFaite },
+    ].map((p) => ({ ou: p.ou, quoi: p.quoi, marque: p.fait ? '✓' : '—', couleur: p.fait ? GREEN : 'rgba(255,255,255,0.35)' }));
+
+    // ---------- gabarit PowerPoint ----------
+    const gab = !!s.gabarit;
+    const layouts = GABARIT_LAYOUTS.map((l) => ({
+      nom: l.nom, usage: l.usage, etat: l.etat,
+      couleur: l.etat === 'trouvé' ? GREEN : AMBER,
+      bord: l.etat === 'trouvé' ? 'rgba(255,255,255,0.06)' : AMBER,
+    }));
+    const manquants = GABARIT_LAYOUTS.filter((l) => l.etat === 'absent');
+    const chargerGabarit = () => { this.setState({ gabarit: true }); this.tracer('Gabarit PowerPoint groupe importé — 2 masques, 6 dispositions'); this.confirmer('Gabarit lu', GABARIT_THEME.masques + ' masques · ' + GABARIT_LAYOUTS.length + ' dispositions', 'les exports partiront désormais au format groupe'); };
+    const retirerGabarit = () => { this.setState({ gabarit: false }); this.tracer('Gabarit PowerPoint retiré'); };
+
+    // ---------- méthodologie ----------
+    const mFormat = s.methoFormat || 'excel';
+    const mf = METHO_FORMATS.filter((x) => x.cle === mFormat)[0] || METHO_FORMATS[0];
+    const formatsMetho = METHO_FORMATS.map((x) => ({
+      nom: x.nom, ext: x.ext,
+      bord: x.cle === mFormat ? CYAN : 'rgba(255,255,255,0.16)',
+      fond: x.cle === mFormat ? 'rgba(0,217,255,0.14)' : '#100A20',
+      texte: x.cle === mFormat ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
+      choisir: () => this.setState({ methoFormat: x.cle }),
+    }));
+    const methoLue = !!s.metho;
+    const lireMetho = () => { this.setState({ metho: mFormat }); this.tracer('Méthodologie client lue depuis un fichier ' + mf.nom + ' — 6 phases, 5 portes, 8 livrables'); this.confirmer('Méthodologie lue', mf.nom + ' · ' + METHO_DETECTE.phases.length + ' phases, ' + METHO_DETECTE.portes.length + ' portes', 'à appliquer une fois la reprise des projets tranchée'); };
+    const phasesMetho = METHO_DETECTE.phases.map((p, i) => ({ nom: p, num: '0' + (i + 1) }));
+    const portesMetho = METHO_DETECTE.portes.map((p) => ({ nom: p.nom, crit: p.crit + ' critères', instance: p.instance }));
+    const comitesMetho = METHO_DETECTE.comites;
+    const livrablesMetho = METHO_DETECTE.livrables.map((l) => ({
+      nom: l.nom, porte: l.porte,
+      statut: l.obligatoire ? 'obligatoire' : 'recommandé',
+      couleur: l.obligatoire ? CYAN : 'rgba(255,255,255,0.45)',
+    }));
+    const migration = METHO_MIGRATION.map((m) => ({
+      projet: m.projet, avant: m.avant, apres: m.sur ? m.apres : 'à trancher',
+      couleur: m.sur ? '#FFFFFF' : AMBER,
+      note: m.sur ? '' : 'aucune phase équivalente : ce projet n\u2019est pas un projet au sens du référentiel client',
+    }));
+    const aTrancher = METHO_MIGRATION.filter((m) => !m.sur).length;
+    const impacts = [
+      { ou: 'Portefeuille et fiche projet', quoi: 'les 6 phases client remplacent Cadrage / Build / Recette / Cutover' },
+      { ou: 'Demandes', quoi: 'les 5 portes J0 → J4 remplacent G1 → G4, avec leurs 21 critères' },
+      { ou: 'Comité', quoi: '3 instances, chacune avec son rythme, sa tranche de délégation et son quorum' },
+      { ou: 'Fiche projet', quoi: '8 livrables attendus, rattachés à leur porte — un livrable manquant bloque le passage' },
+      { ou: 'Journal', quoi: 'le changement de référentiel est daté et attribué : les décisions passées restent lues avec l\u2019ancien' },
+    ];
+    const appliquerMetho = () => { this.setState({ methoAppliquee: true }); this.tracer('Référentiel client appliqué — 6 phases, 5 portes, 3 instances, 8 livrables'); this.confirmer('Référentiel appliqué', '7 projets repris automatiquement · ' + aTrancher + ' à trancher', 'le changement est daté au journal'); };
+
+    // ---------- livrables de la fiche (référentiel client) ----------
+    const PORTE_DE_PHASE = { 'Opportunité': 'J0', 'Faisabilité': 'J1', 'Conception': 'J2', 'Réalisation': 'J2', 'Déploiement': 'J3', 'Bilan': 'J4' };
+    const FOURNIS = { 'Note de cadrage': true, 'Business case chiffré': true, 'Analyse de risques': true, 'Dossier d\u2019architecture': true, 'Plan de recette': true, 'PV de recette': false, 'Homologation sécurité': false, 'Bilan de bénéfices': false };
+    const porteFiche = PORTE_DE_PHASE[phaseDe(p0.phase)] || 'J1';
+    const rangPorte = ['J0', 'J1', 'J2', 'J3', 'J4'].indexOf(porteFiche);
+    const livrablesFiche = METHO_DETECTE.livrables
+      .filter((l) => ['J0', 'J1', 'J2', 'J3', 'J4'].indexOf(l.porte) <= rangPorte)
+      .map((l) => {
+        const ok = !!FOURNIS[l.nom];
+        return {
+          nom: l.nom, porte: l.porte,
+          etat: ok ? 'fourni' : (l.obligatoire ? 'manquant' : 'non requis à ce stade'),
+          couleur: ok ? GREEN : (l.obligatoire ? RED : 'rgba(255,255,255,0.42)'),
+          marque: ok ? '✓' : (l.obligatoire ? '!' : '—'),
+        };
+      });
+    const bloquants = livrablesFiche.filter((l) => l.etat === 'manquant').length;
+    const instanceFiche = instanceDe(parseFloat(p0.budget.replace(',', '.')));
+
+    // ---------- prise en main ----------
+    const faitM = s.mFait || {};
+    const nbFaites = MISSIONS.filter((m) => faitM[m.id]).length;
+    const missions = MISSIONS.map((m, i) => {
+      const ok = faitM[m.id];
+      const encours = !ok && MISSIONS.slice(0, i).every((x) => faitM[x.id]);
+      return {
+        num: '0' + (i + 1), titre: m.titre, geste: m.geste, pourquoi: m.pourquoi, regle: m.regle,
+        etat: ok ? 'Fait' : (encours ? 'À faire maintenant' : 'Ensuite'),
+        couleur: ok ? GREEN : (encours ? CYAN : 'rgba(255,255,255,0.4)'),
+        bord: ok ? 'rgba(16,185,129,0.4)' : (encours ? CYAN : 'rgba(255,255,255,0.10)'),
+        fond: ok ? 'rgba(16,185,129,0.06)' : (encours ? 'rgba(0,217,255,0.05)' : '#100A20'),
+        marque: ok ? '✓' : ('0' + (i + 1)),
+        ouvert: encours || ok,
+        aller: () => { this.aller(m.ecran); this.setState({ pemOuvert: false }); },
+      };
+    });
+    const pemFini = nbFaites === MISSIONS.length;
+
+    // ---------- rétrospective des décisions ----------
+    const retro = RETRO.map((r) => ({
+      date: r.date, sujet: r.sujet, promesse: r.promesse, reel: r.reel, qui: r.qui,
+      verdict: r.verdict, couleur: VERDICT_COULEUR[r.verdict],
+      ecart: r.ecart,
+      ecartCouleur: r.ecart.indexOf('+') === 0 ? GREEN : (r.ecart.indexOf('−') === 0 ? RED : AMBER),
+    }));
+    const tenues = RETRO.filter((r) => r.verdict === 'Tenue').length;
+    const retroKpis = [
+      { valeur: tenues + '/' + RETRO.length, libelle: 'décisions tenues', couleur: '#FFFFFF', filet: CYAN, source: 'décisions dont la promesse chiffrée a été constatée à l\u2019échéance' },
+      { valeur: Math.round((tenues / RETRO.length) * 100) + ' %', libelle: 'taux de tenue', couleur: tenues / RETRO.length >= 0.6 ? GREEN : AMBER, filet: AMBER, source: 'sur les 5 décisions arrivées à échéance de mesure' },
+      { valeur: '−1,33 M€', libelle: 'coût des décisions non tenues', couleur: RED, filet: RED, source: 'somme des écarts négatifs constatés sur les bénéfices promis' },
+      { valeur: '6 sem.', libelle: 'décalage causé par un refus', couleur: AMBER, filet: AMBER, source: 'jalon recette SIRH, renfort refusé au comité du 18.06' },
+    ];
+
+    // ---------- contestation ----------
+    const contest = s.contest;
+    const reponses = REPONSES.map((rp) => ({
+      nom: rp.nom, detail: rp.detail,
+      choisir: () => { this.setState({ contest: rp.cle }); this.tracer('Contestation de la direction commerciale — ' + rp.nom.toLowerCase()); this.confirmer('Contestation traitée', rp.nom, 'la direction commerciale et le COMEX sont notifiés'); },
+    }));
+    const reponseChoisie = REPONSES.filter((rp) => rp.cle === contest)[0];
+
+    const etroit = s.larg < 940;
+
+    return {
+      budgetKpis, budgetLignes, leviersBudget,
+      voirBudget: VIS('budget') && !s.chargement,
+      compteurBLeviers: nbBLeviers + ' levier(s) simulé(s) · CAPEX ' + me1(capexReel) + ' / OPEX ' + me1(opexReel),
+      titreBudget: budgetTenu ? 'L\u2019enveloppe 2026 est tenue' : 'L\u2019enveloppe 2026 est dépassée de ' + me(capexReel + opexReel - 18),
+      verdictBudget: budgetTenu
+        ? 'CAPEX et OPEX tiennent le plafond voté. Vérifiez tout de même la nature des leviers retenus : basculer du CAPEX vers l\u2019OPEX soulage l\u2019investissement mais alourdit le compte de résultat, chaque année, sans terme.'
+        : 'Le dépassement porte sur les deux natures : ' + me(ecartCapex) + ' de CAPEX et ' + me(ecartOpex) + ' d\u2019OPEX. Un report d\u2019achat déplace la charge sur 2027, une immobilisation la lisse sur cinq ans, un passage en cloud la rend perpétuelle : ce ne sont pas des économies équivalentes.',
+      bordBudget: budgetTenu ? GREEN : RED,
+      fondBudget: budgetTenu ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
+      detailCapex, detailOpex,
+      totalCapexL: me(totCapexL), totalOpexL: me(totOpexL),
+      amortiAnnuel: me(LIGNES_CAPEX.reduce((t, l) => t + l.montant / (parseInt(l.duree, 10) || 5), 0)),
+      recurrent2027: me(recurrent),
+      partRecurrent: Math.round((recurrent / totOpexL) * 100) + ' % de l\u2019OPEX 2026',
+      alerteRecurrent: 'Cette part se reconduit en 2027 sans nouvelle décision : elle est déjà engagée. Le seul moyen de la réduire est de sortir un service, pas de reporter un projet.',
+      colsBp, lignesBp,
+      voies, voirModele: voie === 'modele', voirPPM: voie === 'ppm', voirManuel: voie === 'manuel',
+      colonnes, niveaux, outilsPPM: sources, correspondances, telecharger,
+      etapesPPM, verifs, nomPPM: src.nom, piegePPM: src.piege,
+      dureePPM: src.duree, droitsPPM: src.droits,
+      compteurVerifs: nbVerifs + ' / ' + verifs.length + ' vérifié(s)',
+      pretPPM,
+      libellePPM: pretPPM ? 'Déposer le fichier exporté' : ('Encore ' + (verifs.length - nbVerifs) + ' point(s) à vérifier'),
+      fondPPM: pretPPM ? CYAN : 'transparent',
+      textePPM: pretPPM ? '#0C0618' : 'rgba(255,255,255,0.55)',
+      allerFichier: () => { if (pretPPM) { this.setState({ etapeImport: 1, voie: null }); this.confirmer('Reprise préparée', src.nom + ' · ' + verifs.length + ' points vérifiés', 'déposez maintenant le fichier exporté'); } },
+      pouls, etatLogo,
+      poulsCouleur: teintePouls,
+      poulsLueur: '0 0 6px ' + teintePouls + ', 0 0 16px ' + (alertePouls ? teintePouls : 'rgba(0,217,255,0.5)'),
+      poulsAnim: alertePouls ? 'app-pulse 2.4s ease-in-out infinite' : 'none',
+      lueurLogo: '0 0 18px ' + (alertePouls ? 'rgba(239,68,68,0.55)' : 'rgba(0,217,255,0.8)'),
+      allerAccueil: () => this.aller(autorise('journee') ? 'journee' : (ACCUEIL_PERSONA[s.persona] || 'journee')),
+      clientsEx, retirerClient, portees, identiteFaite, sansClient: !cli,
+      livrablesFiche, referentielOn: methoOn,
+      porteFiche: porteFiche + ' — ' + (METHO_DETECTE.portes[rangPorte] ? METHO_DETECTE.portes[rangPorte].nom.split(' — ')[1] : ''),
+      titreLivrables: bloquants > 0 ? (bloquants + ' livrable(s) obligatoire(s) manquant(s)') : 'Tous les livrables obligatoires sont fournis',
+      couleurLivrables: bloquants > 0 ? RED : GREEN,
+      texteLivrables: bloquants > 0
+        ? 'Le passage de porte est bloqué tant qu\u2019ils ne sont pas déposés. C\u2019est votre référentiel qui l\u2019exige, pas l\u2019outil.'
+        : 'Le projet peut être présenté à sa porte suivante.',
+      instanceFicheNom: instanceFiche ? instanceFiche.nom : '',
+      instanceFicheDetail: instanceFiche ? (instanceFiche.rythme + ' · ' + instanceFiche.tranche + ' · quorum : ' + instanceFiche.quorum) : '',
+      bordGabaritExport: gab ? GREEN : AMBER,
+      fondGabaritExport: gab ? 'rgba(16,185,129,0.08)' : 'rgba(245,158,11,0.07)',
+      titreGabaritExport: gab
+        ? ('Gabarit ' + (cli ? cli.nom : 'du groupe') + ' — 2 masques, 6 dispositions')
+        : 'Aucun gabarit client importé',
+      texteGabaritExport: gab
+        ? 'Le fichier partira sur vos masques, vos polices et vos couleurs. Les graphiques passent en image, faute de disposition dédiée dans le gabarit.'
+        : 'L\u2019export utilisera le gabarit PMO Lab. Pour qu\u2019il parte au format groupe et n\u2019ait pas à être remis en forme, importez le modèle depuis l\u2019écran Import.',
+      clientNom: cli ? cli.nom : '', clientMono: cli ? cli.mono : '', clientAccent: cli ? cli.accent : CYAN,
+      layouts, chargerGabarit, retirerGabarit, gabaritLu: gab, gabaritAbsent: !gab,
+      gabaritPolices: GABARIT_THEME.polices, gabaritCouleurs: GABARIT_THEME.couleurs.map((c) => ({ c: c })),
+      gabaritFormat: GABARIT_THEME.format, gabaritMasques: GABARIT_THEME.masques + ' masques · ' + GABARIT_LAYOUTS.length + ' dispositions',
+      gabaritManque: manquants.length > 0,
+      gabaritManqueTexte: manquants.length > 0 ? ('Aucune disposition « ' + manquants[0].nom + ' » dans le gabarit : les graphiques partiront en image sur une disposition « Titre et contenu ». Signalez-le à la direction de la communication, ou acceptez ce repli.') : '',
+      formatsMetho, methoLit: mf.lit, methoFiabilite: mf.fiabilite, methoCouleur: mf.couleur, methoSuite: mf.suite,
+      lireMetho, methoLue, methoAbsente: !methoLue,
+      phasesMetho, portesMetho, comitesMetho, livrablesMetho, migration, impacts, appliquerMetho,
+      methoAppliquee: !!s.methoAppliquee, methoNonAppliquee: !s.methoAppliquee,
+      compteurMigration: (METHO_MIGRATION.length - aTrancher) + ' projet(s) repris automatiquement · ' + aTrancher + ' à trancher',
+      missions, pemOuvert: !!s.pemOuvert, pemFini, pemEnCours: !pemFini,
+      pemCompte: nbFaites + ' / ' + MISSIONS.length,
+      pemJauge: Math.round((nbFaites / MISSIONS.length) * 100) + '%',
+      pemCouleur: pemFini ? GREEN : CYAN,
+      ouvrirPem: () => { this.pauseSiVisite(); this.setState((st) => ({ pemOuvert: !st.pemOuvert, journalOuvert: false, notifsOuvert: false })); },
+      fermerPem: () => this.setState({ pemOuvert: false }),
+      visLecon: LECONS[s.visChap] || '',
+      blueprint,
+      bpCompte: BLUEPRINT.length + ' enjeux · ' + (BLUEPRINT.length - nonCouverts) + ' en trajectoire',
+      bpAlerte: nonCouverts > 0,
+      bpTitre: nonCouverts + ' enjeu(x) que le portefeuille ne livre pas',
+      bpTexte: 'Un enjeu sans projet n\u2019est pas un enjeu : c\u2019est une intention. Tant que personne ne le porte, l\u2019état cible ne sera pas atteint — et aucun arbitrage de séance ne le rattrapera.',
+      horsBlueprint: horsBlueprint.map((p) => ({ nom: p.nom, budget: p.budget, owner: p.owner, ouvrir: () => this.aller('fiche', { fiche: p.id }) })),
+      bpHors: horsBlueprint.length > 0,
+      bpHorsTitre: horsBlueprint.length + ' projet(s) hors blueprint · ' + budgetHors.toFixed(1).replace('.', ',') + ' M€',
+      bpHorsTexte: 'Ces projets ne rapprochent d\u2019aucun état cible. Ce n\u2019est pas interdit — mais cela doit être un choix assumé en comité, pas un oubli de cadrage.',
+      retro, retroKpis, voirRetro: VIS('retro') && !s.chargement,
+      contesteQui: CONTESTE.qui, contesteQuand: CONTESTE.quand, contesteQuoi: CONTESTE.quoi,
+      reponses, contestOuvert: !contest, contestTraite: !!contest,
+      contestSuite: reponseChoisie ? reponseChoisie.suite : '',
+      visActive: s.visActive, visPause: !!s.visPause, visLecture: s.visActive && !s.visPause,
+      visTexte: etapeVis ? etapeVis.t : '', visChapTitre: chapCourant.titre, visChapSous: chapCourant.sous,
+      visCompte: (s.visEtape + 1) + ' / ' + chapCourant.steps.length,
+      visNum: '0' + (s.visChap + 1), jauge, pastilles, chapitres,
+      visChoix: s.visChoix,
+      libellePause: s.visPause ? 'Reprendre' : 'Pause',
+      basculerPause: () => this.basculerPause(),
+      etapeSuivante: () => { clearTimeout(this._tv); this.setState({ visPause: true }); this.suivante(); },
+      etapePrecedente: () => { clearTimeout(this._tv); this.setState({ visPause: true }); this.precedente(); },
+      lancerVisite: () => this.lancerVisite(0),
+      quitterVisite: () => this.quitterVisite(),
+      ouvrirChoix: () => { clearTimeout(this._tv); this.setState({ visPause: true, visChoix: true }); },
+      fermerChoix: () => this.setState({ visChoix: false }),
+      pauseSiVisite: () => this.pauseSiVisite(),
+      stopClic: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+
+      journalVues, nbJournal: String(s.journal.length),
+      journalOuvert: s.journalOuvert, journalVide: journalVues.length === 0,
+      ouvrirJournal: () => this.setState({ journalOuvert: true, notifsOuvert: false }),
+      fermerJournal: () => this.setState({ journalOuvert: false }),
+      notifs: notifsToutes, notifsOuvert: s.notifsOuvert,
+      nbNotifs: nbNotifs ? String(nbNotifs) : '',
+      notifBord: nbNotifs > 0 ? 'rgba(245,158,11,0.6)' : 'rgba(255,255,255,0.16)',
+      ouvrirNotifs: () => this.setState({ notifsOuvert: true, journalOuvert: false }),
+      fermerNotifs: () => this.setState({ notifsOuvert: false }),
+
+      recu: s.recu, recuVisible: !!s.recu,
+      recuTitre: s.recu ? s.recu.titre : '', recuDetail: s.recu ? s.recu.detail : '', recuPied: s.recu ? s.recu.pied : '',
+      fermerRecu: () => this.setState({ recu: null }),
+
+      douteuses, nbDouteuses: String(DOUTEUSES.length),
+      compteurDouteuses: nbTraitees + ' / ' + DOUTEUSES.length + ' tranchée(s)',
+      toutesTraitees, resteDouteuses: !toutesTraitees,
+      libelleImport: toutesTraitees ? 'Importer les 24 lignes' : ('Tranchez les ' + (DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s)'),
+      fondImport: toutesTraitees ? CYAN : 'transparent',
+      texteImport: toutesTraitees ? '#0C0618' : 'rgba(255,255,255,0.55)',
+      fiabilite: fiabilite + ' %',
+      fiabiliteCouleur: fiabilite >= 96 ? GREEN : (fiabilite >= 88 ? AMBER : RED),
+      rubanQualite: toutesTraitees
+        ? ('Données contrôlées · fiabilité ' + fiabilite + ' % · ' + nbBrutes + ' ligne(s) assumée(s) telle(s) quelle(s)')
+        : ((DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s) non tranchée(s) — le portefeuille affiche des chiffres qu\u2019il ne garantit pas'),
+      rubanCouleur: toutesTraitees ? GREEN : AMBER,
+      rubanFond: toutesTraitees ? 'rgba(16,185,129,0.07)' : 'rgba(245,158,11,0.07)',
+      allerImport: () => this.aller('import', { etapeImport: 3 }),
+
+      gestes, jalonsAmorce,
+      compteurAmorce: nbFaits + ' / ' + jalonsAmorce.length + ' fait(s)',
+      voirAmorcage: VIS('amorcage') && !s.chargement,
+      voirMobile: VIS('mobile') && !s.chargement,
+      telephones,
+
+      conflitVisible: !!cf,
+      conflitLigne: cf ? (cf.ligne + ' · ' + cf.col) : '', conflitQui: cf ? cf.qui : '', conflitQuand: cf ? cf.quand : '',
+      conflitMienne: cf ? (cf.mienne + ' %') : '', conflitSienne: cf ? (cf.sienne + ' %') : '',
+      conflitFusion: cf ? (Math.round((cf.mienne + cf.sienne) / 2) + ' %') : '',
+      garderMienne: resoudre('mienne'), prendreSienne: resoudre('sienne'), fusionner: resoudre('fusion'),
+
+      etroit, railLarge: !etroit, railCompact: etroit,
+      colonnes: etroit ? 'minmax(0,1fr)' : '206px minmax(0,1fr)',
+
+      L: LABELS, langue: s.langue,
+      estFr: s.langue !== 'en', estEn: s.langue === 'en',
+      codeLangue: s.langue === 'en' ? 'EN' : 'FR',
+      titreLangue: s.langue === 'en' ? 'Passer en français' : 'Switch to English',
+      basculerLangue: () => this.setState({ langue: s.langue === 'en' ? 'fr' : 'en' }),
+      filtreClair: 'none',
+      libelleClair: s.clair ? 'Sombre' : 'Clair',
+      titreClair: s.clair ? 'Revenir à l\u2019écran sombre' : 'Passer à l\u2019écran clair',
+      bordClair: s.clair ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.18)',
+      encreLune: s.clair ? '#00D9FF' : 'rgba(255,255,255,0.78)',
+      creuxLune: s.clair ? '#0A2B36' : '#100A20',
+      fondClair: s.clair ? '#0A2B36' : '#100A20',
+      basculerClair: () => { const v = !s.clair; try { document.body.setAttribute('data-clair', v ? '1' : '0'); } catch (e) {} this.setState({ clair: v }); },
+      menu, titreEcran: TITRES_GROUPE[groupeDe(ecran)] || titres[ecran], chargement: s.chargement,
+      onglets, ongletsVisibles,
+      explications: s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel,
+      explicationsEtat: (s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) ? 'affichées' : 'repliées',
+      bordExplications: (s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) ? 'rgba(0,217,255,0.45)' : 'rgba(255,255,255,0.18)',
+      basculerExplications: () => this.setState({ explicationsManuel: !(s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) }),
+      reglagesOuverts: s.reglagesOuverts,
+      bordReglages: s.reglagesOuverts ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.16)',
+      ouvrirReglages: () => this.setState({ reglagesOuverts: !s.reglagesOuverts }),
+      focusActif: !!s.focus && ['portefeuille', 'matrice', 'route', 'fiche', 'risques'].indexOf(ecran) !== -1,
+      focusNom: s.focus ? ((PROJETS.filter((p) => p.id === s.focus)[0] || {}).nom || '') : '',
+      retirerFocus: () => { this.setState({ focus: null }, () => this.majURL()); this.tracer('Périmètre de travail élargi à tout le portefeuille'); },
+      copierLien: () => {
+        const u = window.location.href;
+        try { if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {}
+        this.confirmer('Lien copié', (TITRES_GROUPE[groupeDe(ecran)] || titres[ecran] || ''), 'l\u2019écran, l\u2019onglet et le périmètre sont dans l\u2019adresse');
+      },
+      sepPilotage, sepEconomie,
+      sepCycle: rangSection('cycle'), sepJournee: rangSection('journee'),
+      sepBudget: rangSection('budget'), sepEvm: rangSection('evm'), sepBenefices: rangSection('benefices'),
+      suiteTexte, suiteCta, suiteAller,
+      voirJournee: VIS('journee') && !s.chargement,
+      voirCra: VIS('cra') && !s.chargement,
+      voirMatrice: VIS('matrice') && !s.chargement,
+      voirBenefices: VIS('benefices') && !s.chargement,
+      matrice, parQuadrant, benefices, beneficesKpis, regles, changements,
+      voirStrategie: VIS('strategie') && !s.chargement,
+      matriceRisques, risquesCotes, mitigations,
+      alerteMitigation: mitigEnRetard > 0 ? (mitigEnRetard + ' action(s) de mitigation en retard ou non décidée(s)') : 'toutes les mitigations sont sous contrôle',
+      alerteMitigCouleur: mitigEnRetard > 0 ? AMBER : GREEN,
+      axes, leviers: leviersVues,
+      nbLeviers: nbLeviers + ' levier(s) simulé(s)',
+      titreVerdictStrat: tousDansCible ? 'Les trois axes reviennent dans la cible' : (axesEnDerive + ' axe(s) encore en dérive'),
+      verdictStrat: tousDansCible
+        ? 'Avec les leviers retenus, budget, qualité et ressources tiennent la stratégie votée. Reste à faire acter les décisions correspondantes au comité — elles ne sont pas gratuites : relisez les notes de chaque levier.'
+        : 'Aucune combinaison de leviers retenue ne ramène encore les trois axes dans la cible. Cochez des leviers ci-dessous : l\u2019écart se recalcule à chaque clic, et vous verrez lesquels suffisent.',
+      bordVerdictStrat: tousDansCible ? GREEN : RED,
+      fondVerdictStrat: tousDansCible ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
+      exportOuvert: s.exportOuvert, exportFormat: s.exportFormat, formats, contenus,
+      exportVisible: !!((s.droits[ROLE_PERSONA[s.persona]] || {}).exporter),
+      ouvrirExport: () => this.setState({ exportOuvert: true, exportPret: false }),
+      fermerExport: () => this.setState({ exportOuvert: false }),
+      genererExport: () => { if (nbContenus > 0) this.setState((st) => ({ exportPret: true, mFait: Object.assign({}, st.mFait, { m5: true }) })); },
+      exportPret: s.exportPret, exportAttente: !s.exportPret,
+      libelleGenerer: nbContenus > 0 ? ('Générer le fichier ' + extension) : 'Choisissez au moins une section',
+      fondGenerer: nbContenus > 0 ? CYAN : 'transparent',
+      texteGenerer: nbContenus > 0 ? '#0C0618' : 'rgba(255,255,255,0.55)',
+      nomFichier: 'PMO-Lab_Comite_18-09-2026' + extension,
+      detailFichier: nbContenus + ' section(s) · ' + (s.exportFormat === 'PowerPoint' ? (nbContenus * 4 + ' planches') : (s.exportFormat === 'Excel' ? (nbContenus + ' feuilles') : (nbContenus * 3 + ' pages'))) + ' · relevé du 09.09.2026 14:20',
+      craGroupes, enteteJours, totauxJour, equipeCra, moisCraListe, craKpis, histoCra, motifsRenvoi,
+      histoVide: histoCra.length === 0,
+      texteHistoVide: EF('Aucun aller-retour sur ce mois : la feuille n\u2019a pas encore \u00e9t\u00e9 soumise. Chaque soumission, chaque renvoi et chaque validation viendra s\u2019inscrire ici, dat\u00e9 et attribu\u00e9.', 'No round-trip on this month: the sheet has not been submitted yet. Every submission, return and approval will be recorded here, dated and attributed.'),
+      grilleCra: vueSemaine ? ('220px repeat(' + joursVus.length + ', minmax(0,1fr)) 62px 68px') : ('220px repeat(' + joursVus.length + ', 40px) 56px 62px'),
+      largeurCra: vueSemaine ? '520px' : ((220 + joursVus.length * 43 + 140) + 'px'),
+      semStrip, vuesCra, rafLignes,
+      craVueSemaine: vueSemaine,
+      titrePeriodeGrille: vueSemaine ? EF('Semaine ' + semainesMois[semIdx].no + ' \u00b7 ' + semainesMois[semIdx].label, 'Week ' + semainesMois[semIdx].no + ' \u00b7 ' + semainesMois[semIdx].label) : EF('Mois complet \u00b7 ' + joursMois.length + ' jours ouvr\u00e9s', 'Full month \u00b7 ' + joursMois.length + ' working days'),
+      moisPrecedent: () => allerMois(-1), moisSuivant: () => allerMois(1),
+      aPrecedent: idxMois > 0, aSuivant: idxMois < MOIS_CRA.length - 1,
+      historiqueMois: EF(moisSaisis + ' mois de saisie disponibles \u2014 les mois clos restent consultables en lecture', moisSaisis + ' months of entries available \u2014 closed months stay readable'),
+      titreEquipeCra: EF('Feuilles de temps de l\u2019équipe · ' + moisCra.nom, 'Team timesheets · ' + moisCra.nom),
+      libelleMoisCra: s.persona === 'Contributeur' ? EF('Feuille de temps · ' + moisCra.nom, 'Timesheet · ' + moisCra.nom) : EF((/^[AEIOUY\u00c9\u00c8\u00c0]/i.test(craQui.nom) ? 'Feuille d\u2019' : 'Feuille de ') + craQui.nom + ' · ' + moisCra.nom, craQui.nom + '\u2019s timesheet · ' + moisCra.nom),
+      libelleSemaineCharge: 'Semaine du ' + libSem(s.semaine),
+      echeanceCra, echeanceCouleur, versionCra,
+      etatCra: etatCra,
+      etatCraCouleur: etatCra === 'Validé' ? GREEN : (etatCra === 'Soumis' ? AMBER : (etatCra === 'Renvoyé' ? RED : 'rgba(255,255,255,0.6)')),
+      craSoumettable: soumettable,
+      craValidable: peutValiderCra && etatCra === 'Soumis',
+      craRouvrable: peutValiderCra && etatCra === 'Validé',
+      craVerrouille: etatCra === 'Validé' && !peutValiderCra,
+      demanderReouverture: () => { this.tracer('Demande de r\u00e9ouverture de la feuille de temps ' + moisCra.nom + ' adress\u00e9e au manager'); this.confirmer('Demande envoy\u00e9e', moisCra.nom, 'seul le manager peut rouvrir une feuille valid\u00e9e'); },
+      craBloque: blocage !== '',
+      blocageCra: blocage,
+      fondSoumettre: blocage === '' ? CYAN : 'transparent',
+      texteSoumettre: blocage === '' ? '#0C0618' : 'rgba(255,255,255,0.45)',
+      bordSoumettre: blocage === '' ? CYAN : 'rgba(255,255,255,0.2)',
+      curseurSoumettre: blocage === '' ? 'pointer' : 'not-allowed',
+      correctionDemandee, craCorrige: correctionDemandee !== '',
+      renvoiOuvert: !!s.craRenvoi,
+      ouvrirRenvoi: () => this.setState({ craRenvoi: !s.craRenvoi }),
+      soumettreCra, validerCra,
+      rouvrirCra: () => { this.setState((st) => ({ craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Brouillon' }) })); this.tracer('Feuille de temps ' + moisCra.nom + ' rouverte par le manager — le consommé correspondant est retiré'); },
+      resumeEquipeCra: EF(enAttenteEquipe + ' feuille(s) en attente de votre validation · ' + manquantsEquipe + ' non soumise(s)', enAttenteEquipe + ' sheet(s) awaiting your approval · ' + manquantsEquipe + ' not submitted'),
+      consommePeriode: Math.round(CRA_PROJETS.reduce((t, id) => t + craKe(id), 0)) + ' k€',
+      attenteValidation: Math.round(CRA_PROJETS.reduce((t, id) => t + joursAttente(id), 0) * TJM / 1000) + ' k€',
+      runPeriode: fmtT(jRun) + ' j · ' + Math.round(jRun * TJM / 1000) + ' k€',
+      permissions, rolesMatrice, utilisateurs, audit: s.journal.filter((j) => (j.quoi || '').indexOf('Droit \u00ab') === 0).concat(AUDIT),
+      delegation: s.delegation,
+      basculerDelegation: () => this.setState({ delegation: !s.delegation }),
+      libelleDelegation: s.delegation ? 'Révoquer la délégation' : 'Déléguer l\u2019arbitrage',
+      etatDelegation: s.delegation ? 'Active jusqu\u2019au 30.09' : 'Aucune délégation en cours',
+      couleurDelegation: s.delegation ? AMBER : 'rgba(255,255,255,0.5)',
+
+      menuBas, reglagesVisibles: menuBas.length > 0, personas, contributeurs, contribVisible: s.persona === 'Contributeur', cycle: 'Cycle de septembre · J-9 avant le comité',
+      roleAffiche: s.persona === 'Contributeur' ? contribCourant.role : (s.persona === 'PMO' ? 'PMO · portefeuille DSI' : ((IDENTITES[s.persona] || {}).role || ROLE_PERSONA[s.persona] || '')),
+      nomMoiAffiche: nomMoi(s.persona, s.contrib),
+      initialesMoi: nomMoi(s.persona, s.contrib).split(' ').map((m) => m.charAt(0)).join('').slice(0, 2).toUpperCase(),
+      roleCouleur: s.persona === 'PMO' ? 'rgba(255,255,255,0.55)' : CYAN,
+      voirRefus: VIS('refus') && !s.chargement,
+      refusEcran: titres[s.refus] || s.refus || '',
+      refusDroit: NOM_DROIT[this.droitManquant(s.refus)] || '',
+      refusPourquoi: POURQUOI_DROIT[this.droitManquant(s.refus)] || '',
+      refusRole: ROLE_PERSONA[s.persona] || '',
+      refusQui: (UTILISATEURS.filter((u) => u.role === 'Administrateur')[0] || { nom: 'un administrateur' }).nom,
+      refusPeutAdmin: autorise('param'),
+      refusAllerParam: () => this.aller('param'),
+      refusRetour: () => this.aller(ACCUEIL_PERSONA[s.persona] || 'journee'),
+      refusPerimetre: perim ? ('Votre périmètre : ' + mesProjets.map((p) => p.nom).join(' · ')) : 'Votre périmètre couvre tout le portefeuille.',
+      refus: !!s.refus,
+      refusTexte: 'Droit manquant : cet écran exige « ' + (NOM_DROIT[this.droitManquant(s.refus)] || 'Lire') + ' ».',
+      focus,
+      allerStrategie: () => this.aller('strategie'),
+      allerArbitrage: () => this.aller('arbitrage'),
+      allerComex: () => this.aller('comex'),
+      actions: actionsVues, echeances, aucuneAction: actionsVues.length === 0,
+      resumeJournee: actionsVues.length > 0 ? (actionsVues.length + ' sujet(s) demandent une décision de votre part aujourd\u2019hui.') : 'Rien ne bloque : le portefeuille est à jour et le comité est prêt.',
+      sources: s.sources,
+      basculerSources: () => this.setState({ sources: !s.sources }),
+      libelleSources: s.sources ? 'Masquer les sources' : 'Afficher les sources',
+      bordSources: s.sources ? CYAN : 'rgba(0,217,255,0.45)',
+      fondSources: s.sources ? 'rgba(0,217,255,0.16)' : 'transparent',
+      paletteOuverte: s.paletteOuverte, paletteQ: s.paletteQ, resultats,
+      paletteVide: resultats.length === 0,
+      ouvrirPalette: () => this.setState({ paletteOuverte: true }),
+      fermerPalette: () => this.setState({ paletteOuverte: false, paletteQ: '' }),
+      setPaletteQ: (e) => this.setState({ paletteQ: e.target.value }),
+      etapesComite, minutes,
+      comitePrep: s.etapeComite <= 2, comiteCR: s.etapeComite === 3,
+      comiteEtape1: s.etapeComite === 1, comiteEtape2: s.etapeComite === 2,
+      boutonComite: s.etapeComite < 3,
+      actionComite: s.etapeComite === 1
+        ? () => this.setState({ etapeComite: 2 })
+        : () => { if (complet) this.setState({ etapeComite: 3, comiteClos: true }); },
+      voirDemandes: VIS('demandes') && !s.chargement,
+      voirDemandeFiche: VIS('demande') && !s.chargement && !!fd.nom,
+      fd: fd,
+      voirDepot: VIS('depot') && !s.chargement,
+      voirMesDemandes: VIS('mesdemandes') && !s.chargement,
+      groupesDepot, deposerDemande: deposer, depotPossible: deposable,
+      depotColonnes: s.larg >= 1100 ? 'minmax(0,1fr) 290px' : 'minmax(0,1fr)',
+      progDepot, etapesDepot, relecture, champDep, champVisible: !estRelecture, estRelecture,
+      libEtapeDepot: EF('Étape ', 'Step ') + (etapeDep + 1) + ' / ' + nbEtapesDep + ' · ' + (cDep ? nomGroupeDep(cDep.groupe) : EF('Relecture', 'Review')),
+      badgeDep: cDep ? (cDep.groupe === 0 ? EF('Obligatoire pour déposer', 'Required to file') : EF('Utile pour la porte G' + cDep.groupe + ' — peut attendre', 'Useful for gate G' + cDep.groupe + ' — can wait')) : (deposable ? EF('Recevable — prête à déposer', 'Admissible — ready to file') : EF('Pas encore recevable', 'Not yet admissible')),
+      badgeCouleurDep: cDep ? (cDep.groupe === 0 ? AMBER : 'rgba(255,255,255,0.5)') : (deposable ? GREEN : AMBER),
+      precedentVisible: etapeDep > 0, precedentDepot: () => allerEtape(etapeDep - 1),
+      suivantVisible: !estRelecture, suivantDepot: () => allerEtape(etapeDep + 1),
+      suivantNom: cDepRempli ? (etapeDep === ETAPES_DEP.length - 1 ? EF('Relire →', 'Review →') : EF('Suivant →', 'Next →')) : EF('Passer pour l\u2019instant →', 'Skip for now →'),
+      suivantBord: cDepRempli ? CYAN : 'rgba(255,255,255,0.24)', suivantFond: cDepRempli ? 'rgba(0,217,255,0.16)' : 'transparent', suivantCouleur: cDepRempli ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
+      doublonIci: !!doublon && (estRelecture || (!!cDep && cDep.cle === 'intitule')),
+      blocageDepotVisible: !deposable,
+      bordDeposer: deposable ? CYAN : 'rgba(255,255,255,0.18)',
+      fondDeposer: deposable ? 'rgba(0,217,255,0.16)' : 'transparent',
+      texteDeposer: deposable ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
+      curseurDeposer: deposable ? 'pointer' : 'not-allowed',
+      blocageDepot: deposable ? '' : (EF('Il manque : ', 'Missing: ') + nomsManquants),
+      moiDemandeur: identite.nom, serviceDemandeur: identite.service,
+      roleDemandeur: identite.role, contactDemandeur: identite.mail + ' · ' + identite.tel,
+      mesDemandes: mesDemandesVues, aucuneDemande: mesDemandesVues.length === 0,
+      compteurMesDemandes: mesDepots.length + EF(' demande(s) déposée(s)', ' request(s) filed') + ((s.brouillons || []).length ? ' · ' + (s.brouillons || []).length + EF(' brouillon(s)', ' draft(s)') : ''),
+      titreDepot: modeEdit ? (EF('Compléter « ', 'Complete “') + demEdit.nom + EF(' »', '”')) : (modeBrouillon ? EF('Reprise du brouillon — rien n\u2019est encore déposé', 'Resuming the draft — nothing is filed yet') : EF(LABELS.dp2, LABELS_EN.dp2)),
+      libelleDeposer: modeEdit ? EF('Enregistrer les compléments', 'Save the additions') : EF(LABELS.dp7, LABELS_EN.dp7),
+      brouillonVisible: !modeEdit, enregistrerBrouillon: enregistrerBrouillon, supprimerBrouillonVisible: modeBrouillon, supprimerBrouillon: supprimerBrouillon,
+      abandonVisible: modeEdit || modeBrouillon, abandonner: abandonner,
+      modeEditVisible: modeEdit,
+      noteEdit: modeEdit ? EF('Vous complétez une demande déjà déposée : ce qui est renseigné est repris tel quel, le PMO sera notifié des compléments et le renvoi éventuel sera levé.', 'You are completing a request already filed: what is filled in is carried over as is, the PMO will be notified of the additions and any send-back will be lifted.') : '',
+      piecesDepot: piecesDepot, joindre: joindre,
+      doublonVisible: !!doublon, doublonNom: doublon ? doublon.nom : '', doublonSous: doublon ? doublon.sous : '', doublonOuvrir: doublon ? doublon.ouvrir : null, doublonLien: !!(doublon && doublon.ouvrir),
+      voirRoute: VIS('route') && !s.chargement,
+      voirScenarios: VIS('scenarios') && !s.chargement,
+      voirEvm: VIS('evm') && !s.chargement,
+
+      portes, demandes: demandesVues, porteVide: demandesVues.length === 0,
+      porteOuverte: !!dPorte, critVues, critOk,
+      titreCrit: dPorte ? EF('Franchir la porte ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nom, 'Cross gate ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nom) : '',
+      demandeCrit: dPorte ? dPorte.nom : '',
+      compteurCrit: nbCrit + ' / ' + critVues.length + ' critère(s) rempli(s)' + (nbCritMain ? EF(' · ' + nbCritMain + ' à la main', ' · ' + nbCritMain + ' by hand') : ''),
+      libelleCrit: critOk ? ('Confirmer le passage en ' + (dPorte ? PORTES[gSuiv].code : '')) : 'Tous les critères doivent être remplis',
+      fondCrit: critOk ? CYAN : 'transparent',
+      texteCrit: critOk ? '#0C0618' : 'rgba(255,255,255,0.55)',
+      annulerPorte: () => this.setState({ porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }),
+      confirmerPorte: () => {
+        if (!critOk || !dPorte) return;
+        const id = dPorte.id, gn = gSuiv, bcx = bcDe(id);
+        const projet = gn === 4 ? { id: 'p_' + id, demande: id, nom: dPorte.nom, owner: dPorte.demandeur, phase: 'Cadrage', etat: 'Tenu', charge: 0, ecart: 0, budget: bcx.capex ? String(bcx.capex).replace('.', ',') + ' M€' : '—', cp: bcx.cp || '—', jalon: bcx.jalon || '—' } : null;
+        this.setState((st) => {
+          const gg = Object.assign({}, st.gates); gg[id] = gn;
+          const de = Object.assign({}, st.demEtats); delete de[id];
+          return { gates: gg, demEtats: de, porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '', projetsCrees: projet ? (st.projetsCrees || []).filter((p) => p.demande !== id).concat([projet]) : (st.projetsCrees || []) };
+        });
+        this.ajouterEtape(id, 'Porte ' + PORTES[gn].code + ' \u00b7 ' + PORTES[gn].nom + ' franchie \u2014 ' + critVues.length + ' crit\u00e8res v\u00e9rifi\u00e9s' + (nbCritMain ? ', ' + nbCritMain + ' \u00e0 la main' : '') + (gn === 4 ? ' \u2014 projet cr\u00e9\u00e9 au portefeuille' : ''));
+        this.tracer('Porte ' + PORTES[gn].code + ' franchie : ' + dPorte.nom + ' — ' + critVues.length + ' critères vérifiés' + (nbCritMain ? ' (' + nbCritMain + ' à la main)' : '') + (gn === 4 ? ' — projet créé au portefeuille, CP ' + (bcx.cp || '—') : ''));
+        this.notifier(pourDe(dPorte), identite.nom, EF('« ', '“') + dPorte.nom + EF(' » franchit la porte ', '” crosses gate ') + PORTES[gn].code + ' · ' + PORTES[gn].nom + (gn === 4 ? EF(' — la demande devient un projet du portefeuille', ' — the request becomes a portfolio project') : ''), 'validation', id);
+        this.confirmer('Porte ' + PORTES[gn].code + ' franchie', dPorte.nom, gn === 4 ? 'la demande devient un projet du portefeuille' : ('instruction attendue de ' + dPorte.demandeur));
+      },
+      issueRenvoi: s.porteIssue === 'renvoi', issueRefus: s.porteIssue === 'refus', motifVisible: !!s.porteIssue,
+      motifPorte: s.porteMotif || '', saisirMotif: (e) => this.setState({ porteMotif: e.target.value }),
+      choisirRenvoi: () => this.setState({ porteIssue: s.porteIssue === 'renvoi' ? null : 'renvoi' }),
+      choisirRefus: () => this.setState({ porteIssue: s.porteIssue === 'refus' ? null : 'refus' }),
+      bordRenvoi: s.porteIssue === 'renvoi' ? AMBER : 'rgba(245,158,11,0.45)', fondRenvoi: s.porteIssue === 'renvoi' ? 'rgba(245,158,11,0.16)' : 'transparent',
+      bordRefus: s.porteIssue === 'refus' ? RED : 'rgba(239,68,68,0.45)', fondRefus: s.porteIssue === 'refus' ? 'rgba(239,68,68,0.16)' : 'transparent',
+      titreMotif: s.porteIssue === 'refus' ? EF('Motif du refus — transmis au demandeur tel quel et inscrit au journal', 'Reason for refusal — sent to the requester as is and recorded in the log') : EF('Ce qui manque — transmis au demandeur tel quel ; la demande attend ses compléments', 'What is missing — sent to the requester as is; the request awaits its additions'),
+      libelleIssue: s.porteIssue === 'refus' ? EF('Confirmer le refus', 'Confirm the refusal') : EF('Confirmer le renvoi', 'Confirm the send-back'),
+      fondIssue: motifOk ? (s.porteIssue === 'refus' ? RED : AMBER) : 'transparent', texteIssue: motifOk ? '#0C0618' : 'rgba(255,255,255,0.55)', bordIssue: s.porteIssue === 'refus' ? RED : AMBER,
+      aideMotif: motifOk ? '' : EF('Dix caractères minimum : un motif vide n\u2019est pas un motif.', 'Ten characters minimum: an empty reason is not a reason.'),
+      confirmerIssue: () => {
+        if (!dPorte || !motifOk) return;
+        const id = dPorte.id, refus = s.porteIssue === 'refus', motif = String(s.porteMotif || '').trim();
+        this.setState((st) => ({ demEtats: Object.assign({}, st.demEtats, { [id]: { etat: refus ? 'refusee' : 'renvoyee', motif: motif, date: AUJOURDHUI } }), porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }));
+        this.ajouterEtape(id, (refus ? 'Demande refus\u00e9e par le PMO \u2014 motif : ' : 'Demande renvoy\u00e9e au demandeur \u2014 compl\u00e9ments attendus : ') + motif);
+        this.tracer((refus ? 'Demande refusée : ' : 'Demande renvoyée au demandeur : ') + dPorte.nom + ' — ' + motif);
+        this.notifier(pourDe(dPorte), identite.nom, EF('Votre demande « ', 'Your request “') + dPorte.nom + (refus ? EF(' » est refusée — ', '” is refused — ') : EF(' » est renvoyée pour compléments — ', '” is sent back for additions — ')) + motif, refus ? 'risque' : 'relance', id, refus ? EF('Lire le motif', 'Read the reason') : EF('Compléter la demande', 'Complete the request'));
+        this.confirmer(refus ? 'Demande refusée' : 'Demande renvoyée', dPorte.nom, refus ? 'motif transmis au demandeur et inscrit au journal' : 'le demandeur est notifié · la demande attend ses compléments');
+      },
+      titrePorte: s.porte === 'Toutes' ? EF('Toutes les portes', 'All gates') : EF('Porte ' + s.porte, 'Gate ' + s.porte),
+      compteurDemandes: EF(demandesVues.length + ' demande(s) · ' + enPorte + ' encore en instruction', demandesVues.length + ' request(s) · ' + enPorte + ' still under assessment'),
+
+      route, decale: s.decale,
+      basculerDecalage: () => this.setState({ decale: !s.decale }),
+      libelleDecalage: s.decale ? 'Annuler la simulation' : 'Simuler +4 semaines sur la vague 2',
+      bordDecalage: s.decale ? AMBER : 'rgba(0,217,255,0.45)',
+      fondDecalage: s.decale ? 'rgba(245,158,11,0.18)' : 'transparent',
+
+      scenarios, arbitrageScenario, capacite: CAPACITE_NETTE.toFixed(1).replace('.', ','),
+      SC: scenVals,
+      capaciteTexte: 'capacité brute ' + CAPACITE + ' ETP · disponibilité ' + Math.round(DISPO * 100) + ' % (congés, run, réunions, absences) · capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP',
+      titreVerdict: okCourant ? (serreCourant ? 'Ce scénario tient, sans marge' : 'Ce scénario tient') : ('Ce scénario ne tient pas encore — ' + jCourant.badge.toLowerCase()),
+      verdict: 'Charge crête à ' + cCourant.pct + ' % de la capacité nette, pour ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ et ' + cCourant.val + ' points de valeur. ' + jCourant.chemin + (okCourant ? '' : ' Une fois l\u2019écart couvert, le scénario se soumet au comité avec la liste de ce qui sort.'),
+      bordVerdict: jCourant.couleur,
+      fondVerdict: jCourant.niveau <= 0 ? 'rgba(16,185,129,0.08)' : (jCourant.niveau <= 2 ? 'rgba(245,158,11,0.08)' : (jCourant.niveau === 3 ? 'rgba(249,115,22,0.08)' : 'rgba(239,68,68,0.08)')),
+
+      evm, evmKpis,
+
+      voirPortefeuille: VIS('portefeuille') && !s.chargement,
+      voirFiche: VIS('fiche') && !s.chargement,
+      voirCharge: VIS('charge') && !s.chargement,
+      voirRisques: VIS('risques') && !s.chargement,
+      voirArbitrage: VIS('arbitrage') && !s.chargement,
+      P: this.pv(s, ecran),
+      voirComex: VIS('comex') && !s.chargement,
+      comexPrevu, comexReel, comexX, comexYPlan, comexYReel, comexEcart, comexLegende, comexDossiers, comexMois: 'SEPT',
+      comexXTexte: comexX + 22, comexYTexte: comexYReel - 17,
+      voirImport: VIS('import') && !s.chargement,
+      voirParam: VIS('param') && !s.chargement,
+
+      kpis, comexKpis, filtres, lignes: lignesVues, q: s.q,
+      setQ: (e) => this.setState({ q: e.target.value }),
+      trierNom: () => this.trier('nom'), trierCharge: () => this.trier('charge'), trierEcart: () => this.trier('ecart'),
+      flNom: fleche('nom'), flCharge: fleche('charge'), flEcart: fleche('ecart'),
+      aucunResultat: lignesVues.length === 0,
+      parNature, horsCible: horsCible > 0,
+      titreMix: horsCible > 0 ? (horsCible + ' nature(s) de dépense hors de la cible votée') : 'La composition du portefeuille tient la cible',
+      verdictMix: horsCible > 0
+        ? 'Un portefeuille ne se pilote pas projet par projet : c\u2019est sa composition qui engage la DSI. Un écart durable sur une nature de dépense se corrige à l\u2019entrée du pipeline, pas en séance d\u2019arbitrage.'
+        : 'Réglementaire, dette technique, efficacité et croissance restent dans les proportions votées. La composition n\u2019appelle pas d\u2019arbitrage.',
+      mixCouleur: horsCible > 0 ? AMBER : GREEN,
+      attenteMoy: attenteMoy + ' j', attenteMax: attenteMax + ' j',
+      compteur: lignesVues.length + ' projet(s) affiché(s) sur ' + PROJETS.length,
+      reinitialiser: () => this.setState({ q: '', etatFiltre: 'Tous' }),
+
+      fiche, retourPortefeuille: () => this.aller('portefeuille'), allerRisques: () => this.aller('risques'), allerCra: () => this.aller('cra'),
+      champsFiche, ficheProprio, ficheProprioCouleur, monRoleFiche, attributions,
+      resumeAttributions: EF(fichesIncompletes + ' fiche(s) sur ' + PROJETS.length + ' incompl\u00e8te(s) \u2014 une fiche incompl\u00e8te ne passe pas en comit\u00e9', fichesIncompletes + ' of ' + PROJETS.length + ' sheets incomplete \u2014 an incomplete sheet does not reach the committee'),
+
+      semaines, profils, alerteCharge,
+      planLignes, planColonnes, planProjets: PLAN_PROJETS,
+      planEtp: planEtp + ' ETP planifiés', planLibre: planLibre + ' ETP disponibles',
+      planLibreCouleur: (CAPACITE_NETTE - planTotal / 100) < 0 ? RED : GREEN,
+      alerteCouleur: surcharges > 0 ? AMBER : GREEN,
+
+      risques, filtresRisque,
+      compteurRisques: risques.length + ' risque(s) · ' + nbClos + ' clos',
+
+      arbitrage, pValeur: wV, pRisque: wR, pCout: wC,
+      flottaisonTexte: rangFlottaison >= aTrancherComite.length
+        ? 'Les ' + aTrancherComite.length + ' projets ' + (sortisArrete.length ? 'restant à trancher' : 'soumis') + ' tiennent dans la capacité nette' + (sortisArrete.length ? ' — le scénario arrêté a sorti ' + sortisArrete.length + ' projet(s), ils ne pèsent plus' : '') + '. Le classement peut être financé de bout en bout.'
+        : 'Capacité nette épuisée après ' + rangFlottaison + ' projet(s) finançable(s) : au-delà, financer revient à promettre sans capacité. Sortez un projet, obtenez des ETP, ou décalez — mais ne signez pas ' + ((aTrancherComite.length - rangFlottaison) === 1 ? 'le dernier' : ('les ' + (aTrancherComite.length - rangFlottaison) + ' derniers')) + ' en l\u2019état.',
+      flottaisonChiffre: 'capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP · ' + etpEngages.toFixed(1).replace('.', ',') + ' déjà engagés hors comité · ' + rangFlottaison + '/' + aTrancherComite.length + ' finançables' + (sortisArrete.length ? ' · ' + sortisArrete.length + ' sorti(s) par scénario' : ''),
+      flotCouleur: rangFlottaison >= aTrancherComite.length ? GREEN : AMBER,
+      pctValeur: pct(wV), pctRisque: pct(wR), pctCout: pct(wC),
+      setValeur: (e) => this.setState({ pValeur: Number(e.target.value) }),
+      setRisque: (e) => this.setState({ pRisque: Number(e.target.value) }),
+      setCout: (e) => this.setState({ pCout: Number(e.target.value) }),
+      compteurDecisions: nbDecisions + ' décision(s) prise(s)',
+      cloturer: () => { if (complet) this.setState({ comiteClos: true }); },
+      libelleCloture: s.etapeComite === 1 ? 'Ouvrir la séance' : (complet ? 'Passer au compte rendu' : 'Décidez les ' + aTrancherComite.length + ' projets'),
+      fondCloture: (s.etapeComite === 1 || complet) ? CYAN : 'transparent',
+      texteCloture: (s.etapeComite === 1 || complet) ? '#0C0618' : 'rgba(255,255,255,0.6)',
+      comiteClos: s.comiteClos,
+      resumeComite: compte('Financer') + ' financé(s) · ' + compte('Conditionner') + ' sous condition · ' + compte('Reporter') + ' reporté(s). Décisions horodatées et attribuées à ' + nomMoi(s.persona, s.contrib) + '.',
+
+      etapes,
+      import1: s.etapeImport === 1, import2: s.etapeImport === 2, import3: s.etapeImport === 3, import4: s.etapeImport === 4,
+      mappings,
+      deposer: () => this.setState({ etapeImport: 2 }),
+      controler: () => this.setState({ etapeImport: 3 }),
+      importer: () => { if (!toutesTraitees) return; this.setState({ etapeImport: 4, qualiteCorrigee: true }); this.tracer('Import de portefeuille : 24 projets, 2 lignes rejetées, ' + nbBrutes + ' importée(s) telle(s) quelle(s)'); this.confirmer('24 projets importés', 'fiabilité ' + fiabilite + ' %', 'les lignes rejetées restent dans le journal d\u2019import'); },
+      recommencer: () => this.setState({ etapeImport: 1 }),
+      allerPortefeuille: () => this.aller('portefeuille', { etapeImport: 1 }),
+
+      roles,
+    };
+  }
+}

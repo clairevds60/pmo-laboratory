@@ -33,28 +33,36 @@ export default function Nav() {
   }, []);
 
   return (
-    <div className={`${styles.nav} ${scrolled ? styles.navScrolled : ""}`}>
+    <header className={`${styles.nav} ${scrolled ? styles.navScrolled : ""}`}>
       <div className={styles.progress} style={{ width: `${progress}%` }} />
       <div className={`${styles.inner} ${scrolled ? styles.innerScrolled : ""}`}>
         <a href="/" className={styles.logo} aria-label="PMO Lab — accueil">
           <span className={styles.logoPmo}>PMO</span>
           <span className={styles.logoLab}>LAB</span>
         </a>
-        <div className={styles.links}>
+        <nav className={styles.links} aria-label="Navigation principale">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={`${styles.link} ${pathname === l.href ? styles.linkActive : ""}`}
+              aria-current={pathname === l.href ? "page" : undefined}
             >
               {l.label}
             </a>
           ))}
+          <a
+            href="/connexion"
+            className={`${styles.link} ${styles.connexion} ${pathname === "/connexion" ? styles.linkActive : ""}`}
+            aria-current={pathname === "/connexion" ? "page" : undefined}
+          >
+            Connexion
+          </a>
           <a href="/atelier#demo" className={styles.cta}>
             Demander une démo
           </a>
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }

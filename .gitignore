@@ -1,0 +1,6 @@
+# Identifiants et mots de passe de l'outil, en clair : restent sur cet ordinateur
+*.local.txt
+acces.local.txt
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
