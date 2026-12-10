@@ -4,12 +4,13 @@ Ces consignes complètent celles de Claire (répondre en français, simplement, 
 
 ## Ce que contient le dépôt
 - Le site **pmo-laboratory.com** : Next.js en export statique, dans `web/`.
-  Pages : accueil, `/outil` (présentation), `/tarifs`, `/ressources`, `/atelier`.
+  Pages : accueil, `/outil` (présentation), `/tarifs`, `/ressources`, `/atelier`,
+  `/mentions-legales`, `/confidentialite`.
 - L'outil PPM **PMO Lab**, accessible après connexion : `/connexion` puis `/app`.
 - Publication : à chaque envoi sur `main` (ou lancement manuel sur GitHub), GitHub Actions
   (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (Node 22)
   et publie le dossier `web/out` sur GitHub Pages. Le domaine vient de `web/public/CNAME`.
-- `outils/` : deux scripts (conversion de la maquette, gestion des comptes), voir plus bas.
+- `outils/` : trois scripts (conversion de la maquette, gestion des comptes, contrôle du site).
 - `LICENSE.md` : tous droits réservés, aucune licence libre. Ne pas la remplacer.
 
 ## Dépôt public : rien de secret
@@ -22,10 +23,15 @@ Les données affichées dans l'outil sont fictives (démonstration).
 - Toute modification passe par une **branche + pull request**. Jamais directement sur `main`.
 - Envoyer sur `main` (donc aussi fusionner une pull request) = **publier en production**.
   Demander à Claire avant.
-- Le dépôt n'a pas de suite de tests, et GitHub Actions ne contrôle rien sur une pull
-  request : il ne fait que construire et publier après un envoi sur `main`. Avant de
-  proposer une pull request : `npm run build` dans `web/`, puis vérifier le changement dans
-  l'aperçu local. Ne pas relancer toute une suite de contrôles « pour voir ».
+- Le dépôt n'a pas de suite de tests. Sur chaque pull request, GitHub Actions
+  (`.github/workflows/verification.yml`) construit le site puis lance
+  `outils/verifier-site.mjs` : liens et ancres, titres, adresse officielle de chaque page,
+  plan du site, aucun fichier privé publié. Une mention « à compléter » n'est qu'un
+  avertissement. Avant de proposer une pull request : `npm run build` puis
+  `npm run verifier` dans `web/`, et vérifier le changement dans l'aperçu local. Ne pas
+  relancer toute une suite de contrôles « pour voir ».
+- Nouvelle page publique : l'ajouter à `web/components/site.ts` (plan du site), avec un seul
+  `h1` et un `<main id="contenu">`. Le contrôle refuse l'oubli.
 - Écrire tout en français (voir « Langue » en bas).
 
 ## Lancer en local
@@ -88,6 +94,14 @@ Un script la convertit en composants React :
   de l'outil reste téléchargeable. Passer à une authentification côté serveur **avant** toute
   vraie donnée client.
 
+## Mentions légales et promesses commerciales
+- L'identité de l'éditrice vit dans un seul fichier, `web/components/editeur.ts`. Un champ
+  `null` s'affiche « à compléter ». Ne jamais inventer une valeur : la demander à Claire.
+- `/confidentialite` décrit ce que le code fait vraiment (stockage du navigateur, logos
+  chargés depuis clairevandesype.com, formulaire de démo). La relire dès que cela change.
+- Ne rien promettre que l'outil ou l'hébergement ne tient pas. Le site et l'outil sont
+  servis par GitHub Pages, aux États-Unis : ne pas écrire « hébergé en France ».
+
 ## Indexation (à vérifier au lancement)
 - `index.html` (racine) est l'ancienne page « Site en préparation ». Elle n'est **plus
   publiée** : `deploy.yml` ne publie que `web/out`. Elle reste dans le dépôt sans effet sur le
@@ -95,7 +109,9 @@ Un script la convertit en composants React :
   commentaire : retirer la balise quand le vrai site remplace la page, sinon il ne serait
   jamais indexé.
 - Le site Next (`web/app/layout.tsx`) n'a **pas** de noindex général : seules `/connexion` et
-  `/app` en ont un. Il n'y a ni `robots.txt` ni plan de site (sitemap) dans le dépôt.
+  `/app` en ont un. `robots.txt` et `sitemap.xml` sont produits par `web/app/robots.ts` et
+  `web/app/sitemap.ts`. Ne pas interdire `/connexion` ni `/app` dans `robots.txt` : un moteur
+  qui ne peut pas lire la page n'y verrait pas le noindex.
 - Au lancement : ouvrir le code source de la page d'accueil en ligne et chercher « robots »,
   puis regarder Search Console (message « exclue par une balise noindex »).
 - L'ancien site a déménagé vers clairevandesype.com ; ses pages en 404 se désindexent d'elles-mêmes,
