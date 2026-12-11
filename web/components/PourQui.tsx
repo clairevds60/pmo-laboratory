@@ -5,15 +5,15 @@ import SectionDivider from "./SectionDivider";
 const CARDS = [
   {
     title: "PMO",
-    text: "Vous tenez le portefeuille à jour à la main, et vous reconstruisez le reporting à chaque comité. L'outil garde la source unique et sort la vue COMEX en une page.",
+    text: "Vous tenez le portefeuille à jour à la main, et vous reconstruisez le reporting à chaque comité. L’outil garde la source unique et sort la vue COMEX en une page.",
   },
   {
     title: "Chefs de projet",
-    text: "Vous défendez des jalons devant des gens qui ne voient pas la charge. L'outil met votre plan et la capacité réelle de l'équipe côte à côte — avant l'engagement.",
+    text: "Vous défendez des jalons devant des gens qui ne voient pas la charge. L’outil met votre plan et la capacité réelle de l’équipe côte à côte — avant l’engagement.",
   },
   {
     title: "DSI",
-    text: "Vous arbitrez sous contrainte budgétaire, souvent sans grille. L'outil pose coût, charge et valeur sur les mêmes critères pondérés, et garde la trace de la décision.",
+    text: "Vous arbitrez sous contrainte budgétaire, souvent sans grille. L’outil pose coût, charge et valeur sur les mêmes critères pondérés, et garde la trace de la décision.",
   },
 ];
 

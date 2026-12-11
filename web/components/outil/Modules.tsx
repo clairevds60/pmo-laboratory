@@ -64,7 +64,7 @@ const PORTEFEUILLE: { nom: string; chips: Chip[] }[] = [
     nom: "Refonte SIRH — paie",
     chips: [
       { label: "Recette", color: CYAN },
-      { label: "À surveiller", color: AMBER },
+      { label: "Surveiller", color: AMBER },
     ],
   },
   {
@@ -95,6 +95,7 @@ const CHARGE: { profil: string; barre: string; couleur: string; pct: string; tex
 
 /* ---------------- 03 arbitrage ---------------- */
 
+/* cout : note de coût maîtrisé, comme dans l'outil (11 moins la note de coût) ; score = 40 % valeur + 35 % risque + 25 % coût maîtrisé */
 const ARBITRAGE: {
   nom: string;
   valeur: string;
@@ -103,10 +104,10 @@ const ARBITRAGE: {
   score: string;
   haut: boolean;
 }[] = [
-  { nom: "Bascule SAP", valeur: "9", risque: "8", cout: "7", score: "7,4", haut: true },
-  { nom: "Data centre", valeur: "8", risque: "6", cout: "8", score: "6,0", haut: true },
-  { nom: "Refonte SIRH", valeur: "7", risque: "5", cout: "6", score: "5,8", haut: true },
-  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "3", score: "5,0", haut: false },
+  { nom: "Bascule SAP", valeur: "9", risque: "8", cout: "4", score: "7,4", haut: true },
+  { nom: "Data centre", valeur: "8", risque: "6", cout: "3", score: "6,0", haut: true },
+  { nom: "Refonte SIRH", valeur: "7", risque: "5", cout: "5", score: "5,8", haut: true },
+  { nom: "Portail fourn.", valeur: "5", risque: "3", cout: "8", score: "5,0", haut: false },
 ];
 
 /* ---------------- 04 risques ---------------- */
@@ -140,7 +141,7 @@ export default function Modules() {
         num="01"
         label="Module portefeuille"
         title="La source unique"
-        text="Un projet, une ligne, un propriétaire, un état. Le fichier de la DSI, celui du métier et celui du COMEX cessent de se contredire parce qu'il n'y en a plus qu'un."
+        text="Un projet, une ligne, un propriétaire, un état. Le fichier de la DSI, celui du métier et celui du COMEX cessent de se contredire parce qu’il n’y en a plus qu’un."
         bullets={[
           "Un état de santé par projet, daté et signé",
           "Phases et jalons qui font autorité",
@@ -177,7 +178,7 @@ export default function Modules() {
         text="La surcharge se voit la semaine où vous êtes tenté de promettre un jalon — pas le jour où il saute. Par profil, par projet, par semaine."
         bullets={[
           "Capacité déclarée contre charge engagée",
-          "Alerte au-delà de 100 % avant l'engagement",
+          "Alerte au-delà de 100 % avant l’engagement",
           "Simulation : ce que coûte un jalon avancé",
         ]}
       >
@@ -201,7 +202,7 @@ export default function Modules() {
               </div>
             ))}
             <div className={`${styles.note} ${styles.chNote}`}>
-              Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n&apos;est pas tenable en l&apos;état.
+              Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n’est pas tenable en l’état.
             </div>
           </div>
         </div>
@@ -220,35 +221,38 @@ export default function Modules() {
         ]}
       >
         <div className={styles.panel}>
-          <div className={styles.panelHead}>Grille d&apos;arbitrage · comité du 18 sept.</div>
+          <div className={styles.panelHead}>Grille d’arbitrage · comité du 18 sept.</div>
           <div className={styles.arBody}>
-            <div className={styles.arHead}>
-              <div>Projet</div>
-              <div className={styles.arHeadRight}>Valeur</div>
-              <div className={styles.arHeadRight}>Risque</div>
-              <div className={styles.arHeadRight}>Coût</div>
-              <div className={styles.arHeadRight}>Score</div>
-            </div>
-            {ARBITRAGE.map((a) => (
-              <div key={a.nom} className={styles.arRow}>
-                <div className={styles.arName}>{a.nom}</div>
-                <div className={styles.arNum}>{a.valeur}</div>
-                <div className={styles.arNum}>{a.risque}</div>
-                <div className={styles.arNum}>{a.cout}</div>
-                <div
-                  className={styles.arScore}
-                  style={
-                    a.haut
-                      ? { color: CYAN, textShadow: "0 0 14px rgba(0,217,255,0.8)" }
-                      : { color: "rgba(255,255,255,0.7)" }
-                  }
-                >
-                  {a.score}
-                </div>
+            <div role="table" aria-label="Grille d’arbitrage">
+              <div className={styles.arHead} role="row">
+                <div role="columnheader">Projet</div>
+                <div className={styles.arHeadRight} role="columnheader">Valeur</div>
+                <div className={styles.arHeadRight} role="columnheader">Risque</div>
+                <div className={styles.arHeadRight} role="columnheader">Coût maît.</div>
+                <div className={styles.arHeadRight} role="columnheader">Score</div>
               </div>
-            ))}
+              {ARBITRAGE.map((a) => (
+                <div key={a.nom} className={styles.arRow} role="row">
+                  <div className={styles.arName} role="cell">{a.nom}</div>
+                  <div className={styles.arNum} role="cell">{a.valeur}</div>
+                  <div className={styles.arNum} role="cell">{a.risque}</div>
+                  <div className={styles.arNum} role="cell">{a.cout}</div>
+                  <div
+                    role="cell"
+                    className={styles.arScore}
+                    style={
+                      a.haut
+                        ? { color: CYAN, textShadow: "0 0 14px rgba(0,217,255,0.8)" }
+                        : { color: "rgba(255,255,255,0.7)" }
+                    }
+                  >
+                    {a.score}
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className={`${styles.note} ${styles.arNote}`}>
-              Pondération : valeur 40 % · risque 35 % · coût 25 %, un coût élevé fait baisser le score
+              Pondération : valeur 40 % · risque à ne pas faire 35 % · coût maîtrisé 25 %
             </div>
           </div>
         </div>

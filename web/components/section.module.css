@@ -38,6 +38,15 @@
   color: var(--cyan);
 }
 
+/* sur-titre posé sur un fond violet (en-têtes de page, bloc démo) : le cyan pur n'y atteint pas 4,5:1 */
+.eyebrowSurViolet {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--cyan-clair);
+}
+
 .heading {
   margin: 0;
   font-size: clamp(28px, 3.6vw, 42px);

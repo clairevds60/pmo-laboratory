@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import styles from "./Nav.module.css";
 
 const LINKS = [
-  { href: "/outil", label: "L'outil" },
+  { href: "/outil", label: "L’outil" },
   { href: "/tarifs", label: "Tarifs" },
   { href: "/ressources", label: "Ressources" },
-  { href: "/atelier", label: "L'atelier" },
+  { href: "/atelier", label: "L’atelier" },
 ];
 
 export default function Nav() {

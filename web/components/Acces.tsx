@@ -22,8 +22,8 @@ export default function Acces() {
         <div className={styles.eyebrow}>Démo</div>
         <h2 className={styles.title}>Trente minutes, votre fichier, notre écran</h2>
         <p className={styles.lead}>
-          On importe votre portefeuille pendant l&apos;appel et vous repartez avec sa vue COMEX — que vous
-          souscriviez ou non. Dites-nous d&apos;abord ce qui vous manque le plus.
+          On importe votre portefeuille pendant l’appel et vous repartez avec sa vue COMEX — que vous
+          souscriviez ou non. Dites-nous d’abord ce qui vous manque le plus.
         </p>
 
         <div className={styles.chips} role="group" aria-label="Ce qui vous manque le plus">

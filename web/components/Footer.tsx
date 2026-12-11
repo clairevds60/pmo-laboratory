@@ -11,19 +11,19 @@ export default function Footer() {
           </div>
           <div className={styles.rule} />
           <div className={styles.tagline}>
-            L&apos;outil PPM en ligne pour piloter un portefeuille — dans votre navigateur.
+            L’outil PPM en ligne pour piloter un portefeuille — dans votre navigateur.
           </div>
         </div>
         <nav className={styles.columns} aria-label="Pied de page">
           <div className={styles.column}>
-            <div className={styles.columnTitle}>L&apos;outil</div>
+            <div className={styles.columnTitle}>L’outil</div>
             <a href="/outil" className={styles.columnLink}>Les cinq modules</a>
             <a href="/tarifs" className={styles.columnLink}>Tarifs</a>
             <a href="/ressources" className={styles.columnLink}>Ressources</a>
             <a href="/connexion" className={styles.columnLink}>Connexion</a>
           </div>
           <div className={styles.column}>
-            <div className={styles.columnTitle}>L&apos;atelier</div>
+            <div className={styles.columnTitle}>L’atelier</div>
             <a href="/atelier" className={styles.columnLink}>Claire Van De Sype</a>
             <a href="https://clairevandesype.com/" className={styles.columnLink}>Modèles gratuits</a>
             <a href="https://www.linkedin.com/in/claire-vandesype" className={styles.columnLink}>LinkedIn</a>

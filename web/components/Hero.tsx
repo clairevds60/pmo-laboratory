@@ -8,10 +8,10 @@ const FEATURES = [
   },
   {
     title: "La charge avant la date",
-    text: "L'outil vous dit qui est en surcharge la semaine où vous promettez un jalon — avant que vous ne le promettiez.",
+    text: "L’outil vous dit qui est en surcharge la semaine où vous promettez un jalon — avant que vous ne le promettiez.",
   },
   {
-    title: "L'arbitrage, écrit",
+    title: "L’arbitrage, écrit",
     text: "Une grille, des critères pondérés, une trace. Les décisions ne se prennent plus dans les couloirs.",
   },
 ];
@@ -72,7 +72,7 @@ export default function Hero() {
 
         <MockApp />
         <div className={styles.caption}>
-          Démonstrateur — cliquez les onglets, déplacez les pondérations. Données d&apos;exemple.
+          Démonstrateur — cliquez les onglets, déplacez les pondérations. Données d’exemple.
         </div>
       </div>
     </div>

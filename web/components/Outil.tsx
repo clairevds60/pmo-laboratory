@@ -14,13 +14,13 @@ const FEATURES = [
   },
   {
     num: "03",
-    title: "La grille d'arbitrage",
+    title: "La grille d’arbitrage",
     text: "Des critères pondérés, une décision par projet, une trace datée. La même grille que celle installée en mission depuis douze ans.",
   },
   {
     num: "04",
     title: "La vue COMEX",
-    text: "Prévu, réalisé, reste à faire — et la décision attendue. Une page qu'un comité lit en deux minutes et sur laquelle il tranche.",
+    text: "Prévu, réalisé, reste à faire — et la décision attendue. Une page qu’un comité lit en deux minutes et sur laquelle il tranche.",
   },
 ];
 
@@ -32,7 +32,7 @@ export default function Outil() {
         <div className={`${section.headRow} reveal`}>
           <div className={section.headNum}>03</div>
           <div className={section.headBody}>
-            <div className={section.eyebrow}>Ce que fait l&apos;outil</div>
+            <div className={section.eyebrow}>Ce que fait l’outil</div>
             <h2 className={section.heading}>Quatre gestes de pilotage, outillés</h2>
             <a href="/outil" className={section.link}>
               Les cinq modules en détail →

@@ -82,6 +82,9 @@
 
 .linkActive {
   color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* Accès à l'outil : un filet le distingue des pages du site, sans concurrencer la démo */

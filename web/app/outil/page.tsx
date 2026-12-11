@@ -8,9 +8,9 @@ import NeFaitPas from "@/components/outil/NeFaitPas";
 import OutilCta from "@/components/outil/OutilCta";
 
 export const metadata: Metadata = {
-  title: "L'outil — cinq modules, un seul portefeuille | PMO Laboratory",
+  title: "L’outil — cinq modules, un seul portefeuille | PMO Laboratory",
   description:
-    "Portefeuille, charge, arbitrage, risques, budget : les cinq modules de l'outil PPM PMO Lab. Accessible depuis un navigateur, facturé à l'abonnement.",
+    "Portefeuille, charge, arbitrage, risques, budget : les cinq modules de l’outil PPM PMO Lab. Accessible depuis un navigateur, facturé à l’abonnement.",
 };
 
 export default function OutilPage() {

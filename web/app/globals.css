@@ -5,8 +5,10 @@
   --purple-deep: #341c72;
   --purple-dark: #120a26;
   --cyan: #00d9ff;
+  /* cyan éclairci : petits textes (sur-titres) posés sur les fonds violets, où le cyan pur
+     n'atteint pas le contraste de 4,5:1 demandé pour un texte de 12 px */
+  --cyan-clair: #e6fbff;
   --amber: #f59e0b;
-  --red: #ef4444;
   --green: #10b981;
   --panel: #100a20;
   --panel-head: #0d0719;
@@ -47,16 +49,6 @@ a {
 }
 a:hover {
   color: #fff;
-}
-
-@keyframes pmolab-breathe {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.68;
-  }
 }
 
 @keyframes pmolab-pulse {
@@ -134,6 +126,9 @@ a:hover {
 }
 .saut:focus {
   transform: none;
+}
+.saut:hover {
+  color: var(--bg);
 }
 
 .visuellement-cache {

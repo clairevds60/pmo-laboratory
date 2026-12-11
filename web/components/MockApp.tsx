@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import styles from "./MockApp.module.css";
 
 const AMBER = "#F59E0B";
@@ -91,8 +91,8 @@ const CHARGE = [
 
 const NOTES: Record<Vue, string> = {
   portefeuille: "Charge des équipes sur la semaine 38 — un projet au-delà de 100 %.",
-  charge: "Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n'est pas tenable en l'état.",
-  arbitrage: "Déplacez les pondérations : le classement se recalcule en direct. Un coût élevé fait baisser le score.",
+  charge: "Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n’est pas tenable en l’état.",
+  arbitrage: "Déplacez les pondérations : le classement se recalcule en direct. Plus le coût est maîtrisé, mieux le projet se classe.",
 };
 
 const TABS: { id: Vue; label: string }[] = [
@@ -106,6 +106,17 @@ export default function MockApp() {
   const [pValeur, setPValeur] = useState(40);
   const [pRisque, setPRisque] = useState(35);
   const [pCout, setPCout] = useState(25);
+  const onglets = useRef<Partial<Record<Vue, HTMLButtonElement | null>>>({});
+
+  // flèches gauche et droite : on passe d'un onglet au suivant et on y place le focus
+  function auClavier(e: KeyboardEvent<HTMLButtonElement>, i: number) {
+    const pas = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!pas) return;
+    e.preventDefault();
+    const cible = TABS[(i + pas + TABS.length) % TABS.length].id;
+    setVue(cible);
+    onglets.current[cible]?.focus();
+  }
 
   const somme = Math.max(1, pValeur + pRisque + pCout);
   const pct = (w: number) => Math.round((w / somme) * 100) + " %";
@@ -127,8 +138,8 @@ export default function MockApp() {
     }));
 
   return (
-    <div className={styles.panel}>
-      <div className={styles.titlebar}>
+    <div className={styles.panel} role="group" aria-label="Démonstrateur de l’outil, données d’exemple">
+      <div className={styles.titlebar} aria-hidden="true">
         <div className={styles.dots}>
           <span className={styles.dot} />
           <span className={styles.dot} />
@@ -138,7 +149,7 @@ export default function MockApp() {
       </div>
 
       <div className={styles.body}>
-        <div className={styles.sidebar}>
+        <div className={styles.sidebar} aria-hidden="true">
           <div className={styles.sidebarLogo}>
             <span className={styles.pmo}>PMO</span>
             <span className={styles.lab}>LAB</span>
@@ -181,13 +192,21 @@ export default function MockApp() {
             </div>
           </div>
 
-          <div className={styles.tabs}>
-            {TABS.map((t) => (
+          <div className={styles.tabs} role="tablist" aria-label="Vues du démonstrateur">
+            {TABS.map((t, i) => (
               <button
                 key={t.id}
                 type="button"
+                role="tab"
+                id={`demo-onglet-${t.id}`}
+                aria-selected={vue === t.id}
+                aria-controls="demo-vue"
+                tabIndex={vue === t.id ? 0 : -1}
+                ref={(el) => {
+                  onglets.current[t.id] = el;
+                }}
                 onClick={() => setVue(t.id)}
-                aria-pressed={vue === t.id}
+                onKeyDown={(e) => auClavier(e, i)}
                 className={`${styles.tab} ${vue === t.id ? styles.tabActive : ""}`}
               >
                 {t.label}
@@ -195,104 +214,119 @@ export default function MockApp() {
             ))}
           </div>
 
-          {vue === "arbitrage" && (
-            <>
-              <div className={styles.sliders}>
-                <SliderCol label="Valeur" value={pValeur} display={pct(pValeur)} onChange={setPValeur} />
-                <SliderCol label="Risque à ne pas faire" value={pRisque} display={pct(pRisque)} onChange={setPRisque} />
-                <SliderCol label="Coût" value={pCout} display={pct(pCout)} onChange={setPCout} />
-              </div>
-              <div className={styles.arbHeadRow}>
-                <div></div>
-                <div>Projet</div>
-                <div className={styles.right}>Val.</div>
-                <div className={styles.right}>Risq.</div>
-                <div className={styles.right}>Coût</div>
-                <div className={styles.right}>Score</div>
-                <div className={styles.right}>Décision</div>
-              </div>
-              {arbitrage.map((a) => (
-                <div key={a.nom} className={styles.arbRow}>
-                  <div className={styles.rank}>{a.rang}</div>
-                  <div className={styles.projName}>{a.nom}</div>
-                  <div className={styles.numCell}>{a.valeur}</div>
-                  <div className={styles.numCell}>{a.risque}</div>
-                  <div className={styles.numCell}>{a.cout}</div>
-                  <div className={styles.scoreCell} style={{ color: a.scoreColor, textShadow: a.scoreOmbre }}>
-                    {a.score}
-                  </div>
-                  <div className={styles.right}>
-                    <span className={styles.chip} style={{ color: a.chipColor }}>
-                      {a.decision}
-                    </span>
-                  </div>
+          <div id="demo-vue" role="tabpanel" aria-labelledby={`demo-onglet-${vue}`}>
+            {vue === "arbitrage" && (
+              <>
+                <div className={styles.sliders}>
+                  <SliderCol label="Valeur" value={pValeur} display={pct(pValeur)} onChange={setPValeur} />
+                  <SliderCol label="Risque à ne pas faire" value={pRisque} display={pct(pRisque)} onChange={setPRisque} />
+                  <SliderCol label="Coût maîtrisé" value={pCout} display={pct(pCout)} onChange={setPCout} />
                 </div>
-              ))}
-            </>
-          )}
-
-          {vue === "charge" && (
-            <div className={styles.chargeList}>
-              {CHARGE.map((c) => (
-                <div key={c.profil} className={styles.chargeRow}>
-                  <div className={styles.chargeProfil}>{c.profil}</div>
-                  <div className={styles.barTrack}>
-                    <div
-                      className={styles.barFill}
-                      style={{ width: c.barre, background: c.couleur, boxShadow: `0 0 10px ${c.couleur}` }}
-                    />
+                <div role="table" aria-label="Grille d’arbitrage">
+                  <div className={styles.arbHeadRow} role="row">
+                    <div role="columnheader">
+                      <span className="visuellement-cache">Rang</span>
+                    </div>
+                    <div role="columnheader">Projet</div>
+                    <div className={styles.right} role="columnheader">Val.</div>
+                    <div className={styles.right} role="columnheader">Risq.</div>
+                    <div className={styles.right} role="columnheader">Coût maît.</div>
+                    <div className={styles.right} role="columnheader">Score</div>
+                    <div className={styles.right} role="columnheader">Décision</div>
                   </div>
-                  <div className={styles.chargePct} style={{ color: c.texte }}>
-                    {c.pct}
-                  </div>
+                  {arbitrage.map((a) => (
+                    <div key={a.nom} className={styles.arbRow} role="row">
+                      <div className={styles.rank} role="cell">{a.rang}</div>
+                      <div className={styles.projName} role="cell">{a.nom}</div>
+                      <div className={styles.numCell} role="cell">{a.valeur}</div>
+                      <div className={styles.numCell} role="cell">{a.risque}</div>
+                      <div className={styles.numCell} role="cell">{11 - a.cout}</div>
+                      <div className={styles.scoreCell} role="cell" style={{ color: a.scoreColor, textShadow: a.scoreOmbre }}>
+                        {a.score}
+                      </div>
+                      <div className={styles.right} role="cell">
+                        <span className={styles.chip} style={{ color: a.chipColor }}>
+                          {a.decision}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
+              </>
+            )}
 
-          {vue === "portefeuille" && (
-            <>
-              <div className={styles.pfHeadRow}>
-                <div>Projet</div>
-                <div>Phase</div>
-                <div>Charge équipe</div>
-                <div className={styles.right}>Écart</div>
-                <div className={styles.right}>Décision</div>
-              </div>
-              {PROJETS.map((p) => (
-                <div key={p.nom} className={styles.pfRow}>
-                  <div>
-                    <div className={styles.pfName}>{p.nom}</div>
-                    <div className={styles.pfOwner}>{p.owner}</div>
-                  </div>
-                  <div className={styles.pfPhase}>{p.phase}</div>
-                  <div className={styles.pfChargeWrap}>
-                    <div className={styles.pfChargeTrack}>
+            {vue === "charge" && (
+              <div className={styles.chargeList}>
+                {CHARGE.map((c) => (
+                  <div key={c.profil} className={styles.chargeRow}>
+                    <div className={styles.chargeProfil}>{c.profil}</div>
+                    <div className={styles.barTrack}>
                       <div
                         className={styles.barFill}
-                        style={{ width: p.chargePct, background: p.chargeColor, boxShadow: `0 0 10px ${p.chargeColor}` }}
+                        style={{ width: c.barre, background: c.couleur, boxShadow: `0 0 10px ${c.couleur}` }}
                       />
                     </div>
-                    <div className={styles.pfChargeNum}>{p.charge}</div>
+                    <div className={styles.chargePct} style={{ color: c.texte }}>
+                      {c.pct}
+                    </div>
                   </div>
-                  <div className={styles.pfEcart} style={{ color: p.ecartColor }}>
-                    {p.ecart}
-                  </div>
-                  <div className={styles.right}>
-                    <span className={styles.chip} style={{ color: p.chipColor }}>
-                      {p.decision}
-                    </span>
-                  </div>
+                ))}
+              </div>
+            )}
+
+            {vue === "portefeuille" && (
+              <div role="table" aria-label="Portefeuille, cinq projets">
+                <div className={styles.pfHeadRow} role="row">
+                  <div role="columnheader">Projet</div>
+                  <div role="columnheader">Phase</div>
+                  <div role="columnheader">Charge équipe</div>
+                  <div className={styles.right} role="columnheader">Écart</div>
+                  <div className={styles.right} role="columnheader">Décision</div>
                 </div>
-              ))}
-            </>
-          )}
+                {PROJETS.map((p) => (
+                  <div key={p.nom} className={styles.pfRow} role="row">
+                    <div role="cell">
+                      <div className={styles.pfName}>{p.nom}</div>
+                      <div className={styles.pfOwner}>{p.owner}</div>
+                    </div>
+                    <div className={styles.pfPhase} role="cell">{p.phase}</div>
+                    <div className={styles.pfChargeWrap} role="cell">
+                      <div className={styles.pfChargeTrack}>
+                        <div
+                          className={styles.barFill}
+                          style={{ width: p.chargePct, background: p.chargeColor, boxShadow: `0 0 10px ${p.chargeColor}` }}
+                        />
+                      </div>
+                      <div className={styles.pfChargeNum}>{p.charge}</div>
+                    </div>
+                    <div className={styles.pfEcart} role="cell" style={{ color: p.ecartColor }}>
+                      {p.ecart}
+                    </div>
+                    <div className={styles.right} role="cell">
+                      <span className={styles.chip} style={{ color: p.chipColor }}>
+                        {p.decision}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className={styles.footerRow}>
             <div className={styles.footerNote}>{NOTES[vue]}</div>
-            <button type="button" className={styles.footerLink} onClick={() => setVue("arbitrage")}>
-              Ouvrir la grille d&apos;arbitrage →
-            </button>
+            {vue !== "arbitrage" && (
+              <button
+                type="button"
+                className={styles.footerLink}
+                onClick={() => {
+                  setVue("arbitrage");
+                  onglets.current.arbitrage?.focus();
+                }}
+              >
+                Ouvrir la grille d’arbitrage →
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -324,6 +358,7 @@ function SliderCol({
       <input
         type="range"
         aria-label={`Poids du critère ${label}`}
+        aria-valuetext={display}
         min={0}
         max={100}
         step={5}

@@ -96,7 +96,10 @@
 .logoImg {
   max-height: 30px;
   max-width: 112px;
-  width: auto;
   height: auto;
   display: block;
+  /* texte de remplacement lisible sur la plaque blanche si l'image ne se charge pas */
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
 }
