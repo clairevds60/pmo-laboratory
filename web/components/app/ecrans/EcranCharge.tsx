@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranCharge({ vm }: { vm: Vals }) {
   return (
@@ -25,7 +25,7 @@ export default function EcranCharge({ vm }: { vm: Vals }) {
                 </div>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px,1fr))", gap: "12px" }}>
-                <div className="pl-hl" onClick={vm.garderMienne} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
+                <div className="pl-hm" onClick={vm.garderMienne} role="button" tabIndex={vm.garderMienne ? 0 : -1} aria-disabled={vm.garderMienne ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
                   <div style={{ fontSize: "22px", fontWeight: "800", fontVariantNumeric: "tabular-nums", fontFeatureSettings: "'tnum','ss01'", letterSpacing: "-0.02em" }}>
                     {vm.conflitMienne}
                   </div>
@@ -34,7 +34,7 @@ export default function EcranCharge({ vm }: { vm: Vals }) {
                   </div>
                   <div style={{ fontSize: "11px", lineHeight: "1.45", color: "rgba(255,255,255,0.55)" }}>{vm.L.n40}</div>
                 </div>
-                <div className="pl-hl" onClick={vm.prendreSienne} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
+                <div className="pl-hm" onClick={vm.prendreSienne} role="button" tabIndex={vm.prendreSienne ? 0 : -1} aria-disabled={vm.prendreSienne ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
                   <div style={{ fontSize: "22px", fontWeight: "800", fontVariantNumeric: "tabular-nums", fontFeatureSettings: "'tnum','ss01'", letterSpacing: "-0.02em" }}>
                     {vm.conflitSienne}
                   </div>
@@ -43,7 +43,7 @@ export default function EcranCharge({ vm }: { vm: Vals }) {
                   </div>
                   <div style={{ fontSize: "11px", lineHeight: "1.45", color: "rgba(255,255,255,0.55)" }}>{vm.conflitQui}{" était sur le terrain"}</div>
                 </div>
-                <div className="pl-hm" onClick={vm.fusionner} style={{ padding: "16px 18px", background: "rgba(0,217,255,0.10)", border: "1px solid rgba(0,217,255,0.45)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
+                <div className="pl-hn" onClick={vm.fusionner} role="button" tabIndex={vm.fusionner ? 0 : -1} aria-disabled={vm.fusionner ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "rgba(0,217,255,0.10)", border: "1px solid rgba(0,217,255,0.45)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
                   <div style={{ fontSize: "22px", fontWeight: "800", fontVariantNumeric: "tabular-nums", fontFeatureSettings: "'tnum','ss01'", letterSpacing: "-0.02em", color: "#00D9FF" }}>
                     {vm.conflitFusion}
                   </div>
@@ -59,7 +59,7 @@ export default function EcranCharge({ vm }: { vm: Vals }) {
             <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
               {liste(vm.semaines).map((s, i_s) => (
                 <Fragment key={i_s}>
-                  <span onClick={s.choisir} style={sx({ padding: "9px 15px", border: `1px solid ${s.bord ?? ""}`, background: `${s.fond ?? ""}`, fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", fontWeight: "600", color: "#FFFFFF", cursor: "pointer" })}>
+                  <span onClick={s.choisir} role="button" tabIndex={s.choisir ? 0 : -1} aria-disabled={s.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 15px", border: `1px solid ${s.bord ?? ""}`, background: `${s.fond ?? ""}`, fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", fontWeight: "600", color: "#FFFFFF", cursor: "pointer" })}>
                     {s.nom}
                   </span>
                 </Fragment>
@@ -120,7 +120,7 @@ export default function EcranCharge({ vm }: { vm: Vals }) {
                     <div style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.3", minWidth: "0" }}>{pl.nom}</div>
                     {liste(pl.cellules).map((pc, i_pc) => (
                       <Fragment key={i_pc}>
-                        <input className="pl-fn" type="number" min="0" max="100" step="5" value={pc.valeur ?? ""} onChange={pc.set} style={{ width: "100%", boxSizing: "border-box", padding: "7px 4px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(255,255,255,0.12)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", outline: "none" }} />
+                        <input className="pl-fo" type="number" min="0" max="100" step="5" value={pc.valeur ?? ""} onChange={pc.set} style={{ width: "100%", boxSizing: "border-box", padding: "7px 4px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(255,255,255,0.12)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", outline: "none" }} />
                       </Fragment>
                     ))}
                     <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px", fontWeight: "800", textAlign: "center", color: `${pl.couleur ?? ""}` })}>

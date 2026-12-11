@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranImport({ vm }: { vm: Vals }) {
   return (
@@ -22,7 +22,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(258px,1fr))", gap: "12px" }}>
               {liste(vm.voies).map((vo, i_vo) => (
                 <Fragment key={i_vo}>
-                  <div className="pl-hr" onClick={vo.choisir} style={sx({ padding: "20px", background: `${vo.fond ?? ""}`, border: `1px solid ${vo.bord ?? ""}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "9px" })}>
+                  <div className="pl-hs" onClick={vo.choisir} role="button" tabIndex={vo.choisir ? 0 : -1} aria-disabled={vo.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "20px", background: `${vo.fond ?? ""}`, border: `1px solid ${vo.bord ?? ""}`, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "9px" })}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
                       <span style={{ fontSize: "14.5px", fontWeight: "800" }}>{vo.titre}</span>
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "#00D9FF", whiteSpace: "nowrap" }}>
@@ -40,7 +40,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                   {vm.explications ? (
                     <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.76)", maxWidth: "620px" }}>{vm.L.i2}</div>
                   ) : null}
-                  <span onClick={vm.telecharger} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                  <span onClick={vm.telecharger} role="button" tabIndex={vm.telecharger ? 0 : -1} aria-disabled={vm.telecharger ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                     {vm.L.i3}
                   </span>
                 </div>
@@ -103,7 +103,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                   <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
                     {liste(vm.outilsPPM).map((so, i_so) => (
                       <Fragment key={i_so}>
-                        <span className="pl-hs" onClick={so.choisir} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "10px 15px", border: `1px solid ${so.bord ?? ""}`, background: `${so.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${so.poids ?? ""}`, color: `${so.texte ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", transition: "border-color .15s linear, background .15s linear" })}>
+                        <span className="pl-ht" onClick={so.choisir} role="button" tabIndex={so.choisir ? 0 : -1} aria-disabled={so.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "10px 15px", border: `1px solid ${so.bord ?? ""}`, background: `${so.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${so.poids ?? ""}`, color: `${so.texte ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", transition: "border-color .15s linear, background .15s linear" })}>
                           <span style={sx({ width: "8px", height: "8px", border: `1px solid ${so.point ?? ""}`, background: `${so.pointFond ?? ""}` })} />
                           {so.nom}
                         </span>
@@ -157,7 +157,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                       </div>
                       {liste(vm.verifs).map((ve, i_ve) => (
                         <Fragment key={i_ve}>
-                          <div onClick={ve.basculer} style={{ display: "grid", gridTemplateColumns: "22px minmax(0,1fr)", gap: "12px", alignItems: "start", cursor: "pointer", padding: "3px 0" }}>
+                          <div onClick={ve.basculer} role="button" tabIndex={ve.basculer ? 0 : -1} aria-disabled={ve.basculer ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "22px minmax(0,1fr)", gap: "12px", alignItems: "start", cursor: "pointer", padding: "3px 0" }}>
                             <span style={sx({ width: "18px", height: "18px", border: `1px solid ${ve.bord ?? ""}`, background: `${ve.fond ?? ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: "800", color: "#FFFFFF" })}>
                               {ve.marque}
                             </span>
@@ -196,7 +196,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                   ) : null}
                 </div>
                 <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-                  <span onClick={vm.allerFichier} style={sx({ padding: "14px 24px", background: `${vm.fondPPM ?? ""}`, border: "1px solid #00D9FF", color: `${vm.textePPM ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                  <span onClick={vm.allerFichier} role="button" tabIndex={vm.allerFichier ? 0 : -1} aria-disabled={vm.allerFichier ? undefined : true} onKeyDown={clavier} style={sx({ padding: "14px 24px", background: `${vm.fondPPM ?? ""}`, border: "1px solid #00D9FF", color: `${vm.textePPM ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                     {vm.libellePPM}
                   </span>
                   <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.55)" }}>{vm.L.i19}</span>
@@ -231,7 +231,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px,1fr))", gap: "12px" }}>
                 {liste(vm.clientsEx).map((cx, i_cx) => (
                   <Fragment key={i_cx}>
-                    <div className="pl-ht" onClick={cx.choisir} style={sx({ display: "flex", alignItems: "center", gap: "13px", padding: "14px 16px", border: `1px solid ${cx.bord ?? ""}`, background: `${cx.fond ?? ""}`, cursor: "pointer" })}>
+                    <div className="pl-hu" onClick={cx.choisir} role="button" tabIndex={cx.choisir ? 0 : -1} aria-disabled={cx.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "13px", padding: "14px 16px", border: `1px solid ${cx.bord ?? ""}`, background: `${cx.fond ?? ""}`, cursor: "pointer" })}>
                       <span style={sx({ display: "flex", alignItems: "center", justifyContent: "center", width: "38px", height: "38px", flex: "none", background: `${cx.accent ?? ""}`, color: "#FFFFFF", fontSize: "14px", fontWeight: "800", letterSpacing: "0.5px" })}>
                         {cx.mono}
                       </span>
@@ -249,7 +249,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                     <span style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" }}>
                       {vm.L.c5}
                     </span>
-                    <span className="pl-h1" onClick={vm.retirerClient} style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.5)", cursor: "pointer", textDecoration: "underline" }}>
+                    <span className="pl-h1" onClick={vm.retirerClient} role="button" tabIndex={vm.retirerClient ? 0 : -1} aria-disabled={vm.retirerClient ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.5)", cursor: "pointer", textDecoration: "underline" }}>
                       {vm.L.c6}
                     </span>
                   </div>
@@ -279,7 +279,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                 <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.72)", maxWidth: "820px" }}>{vm.L.c10}</div>
               ) : null}
               {vm.gabaritAbsent ? (
-                <div className="pl-hu" onClick={vm.chargerGabarit} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", padding: "26px", border: "1px dashed rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.04)", cursor: "pointer" }}>
+                <div className="pl-hv" onClick={vm.chargerGabarit} role="button" tabIndex={vm.chargerGabarit ? 0 : -1} aria-disabled={vm.chargerGabarit ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", padding: "26px", border: "1px dashed rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.04)", cursor: "pointer" }}>
                   <span style={{ fontSize: "13px", fontWeight: "700", color: "#00D9FF" }}>{vm.L.c11}</span>
                 </div>
               ) : null}
@@ -315,7 +315,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                         ))}
                       </div>
                     </div>
-                    <span className="pl-h1" onClick={vm.retirerGabarit} style={{ marginLeft: "auto", fontSize: "11.5px", color: "rgba(255,255,255,0.5)", cursor: "pointer", textDecoration: "underline" }}>
+                    <span className="pl-h1" onClick={vm.retirerGabarit} role="button" tabIndex={vm.retirerGabarit ? 0 : -1} aria-disabled={vm.retirerGabarit ? undefined : true} onKeyDown={clavier} style={{ marginLeft: "auto", fontSize: "11.5px", color: "rgba(255,255,255,0.5)", cursor: "pointer", textDecoration: "underline" }}>
                       {vm.L.c6}
                     </span>
                   </div>
@@ -356,7 +356,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
               <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
                 {liste(vm.formatsMetho).map((fm, i_fm) => (
                   <Fragment key={i_fm}>
-                    <span className="pl-hs" onClick={fm.choisir} style={sx({ display: "flex", alignItems: "baseline", gap: "8px", padding: "10px 16px", border: `1px solid ${fm.bord ?? ""}`, background: `${fm.fond ?? ""}`, color: `${fm.texte ?? ""}`, fontSize: "12.5px", fontWeight: "600", cursor: "pointer" })}>
+                    <span className="pl-ht" onClick={fm.choisir} role="button" tabIndex={fm.choisir ? 0 : -1} aria-disabled={fm.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "baseline", gap: "8px", padding: "10px 16px", border: `1px solid ${fm.bord ?? ""}`, background: `${fm.fond ?? ""}`, color: `${fm.texte ?? ""}`, fontSize: "12.5px", fontWeight: "600", cursor: "pointer" })}>
                       {fm.nom}
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", opacity: "0.6" }}>{fm.ext}</span>
                     </span>
@@ -378,7 +378,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                 </div>
               </div>
               {vm.methoAbsente ? (
-                <div className="pl-hu" onClick={vm.lireMetho} style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", border: "1px dashed rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.04)", cursor: "pointer" }}>
+                <div className="pl-hv" onClick={vm.lireMetho} role="button" tabIndex={vm.lireMetho ? 0 : -1} aria-disabled={vm.lireMetho ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", border: "1px dashed rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.04)", cursor: "pointer" }}>
                   <span style={{ fontSize: "13px", fontWeight: "700", color: "#00D9FF" }}>{vm.L.c22}</span>
                 </div>
               ) : null}
@@ -491,7 +491,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                   </div>
                   {vm.methoNonAppliquee ? (
                     <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
-                      <span onClick={vm.appliquerMetho} style={{ padding: "14px 24px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                      <span onClick={vm.appliquerMetho} role="button" tabIndex={vm.appliquerMetho ? 0 : -1} aria-disabled={vm.appliquerMetho ? undefined : true} onKeyDown={clavier} style={{ padding: "14px 24px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                         {vm.L.c32}
                       </span>
                       <span style={{ fontSize: "12px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)", maxWidth: "520px" }}>{vm.L.c33}</span>
@@ -527,7 +527,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
               {vm.explications ? (
                 <div style={{ fontSize: "13.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", maxWidth: "420px" }}>{vm.L.n97}</div>
               ) : null}
-              <span onClick={vm.deposer} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", boxShadow: "0 0 22px rgba(0,217,255,0.55)" }}>
+              <span onClick={vm.deposer} role="button" tabIndex={vm.deposer ? 0 : -1} aria-disabled={vm.deposer ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", boxShadow: "0 0 22px rgba(0,217,255,0.55)" }}>
                 {vm.L.n98}
               </span>
               <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.5)" }}>{vm.L.n99}</div>
@@ -563,10 +563,10 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                 ))}
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                <span onClick={vm.controler} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                <span onClick={vm.controler} role="button" tabIndex={vm.controler ? 0 : -1} aria-disabled={vm.controler ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                   {vm.L.n104}
                 </span>
-                <span onClick={vm.recommencer} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                <span onClick={vm.recommencer} role="button" tabIndex={vm.recommencer ? 0 : -1} aria-disabled={vm.recommencer ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                   {vm.L.n105}
                 </span>
               </div>
@@ -617,10 +617,10 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                           </div>
                         </div>
                         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-                          <span onClick={dt.corriger} style={sx({ padding: "9px 13px", border: `1px solid ${dt.bordCorrige ?? ""}`, background: `${dt.fondCorrige ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                          <span onClick={dt.corriger} role="button" tabIndex={dt.corriger ? 0 : -1} aria-disabled={dt.corriger ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 13px", border: `1px solid ${dt.bordCorrige ?? ""}`, background: `${dt.fondCorrige ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                             {vm.L.n109}
                           </span>
-                          <span onClick={dt.garder} style={sx({ padding: "9px 13px", border: `1px solid ${dt.bordBrut ?? ""}`, background: `${dt.fondBrut ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                          <span onClick={dt.garder} role="button" tabIndex={dt.garder ? 0 : -1} aria-disabled={dt.garder ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 13px", border: `1px solid ${dt.bordBrut ?? ""}`, background: `${dt.fondBrut ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                             {vm.L.n110}
                           </span>
                         </div>
@@ -633,10 +633,10 @@ export default function EcranImport({ vm }: { vm: Vals }) {
                 ) : null}
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-                <span onClick={vm.importer} style={sx({ padding: "13px 22px", background: `${vm.fondImport ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteImport ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                <span onClick={vm.importer} role="button" tabIndex={vm.importer ? 0 : -1} aria-disabled={vm.importer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 22px", background: `${vm.fondImport ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteImport ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                   {vm.libelleImport}
                 </span>
-                <span onClick={vm.recommencer} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                <span onClick={vm.recommencer} role="button" tabIndex={vm.recommencer ? 0 : -1} aria-disabled={vm.recommencer ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                   {vm.L.n112}
                 </span>
                 <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: `${vm.fiabiliteCouleur ?? ""}` })}>
@@ -651,7 +651,7 @@ export default function EcranImport({ vm }: { vm: Vals }) {
               {vm.explications ? (
                 <div style={{ fontSize: "13.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)", maxWidth: "520px" }}>{vm.L.n114}</div>
               ) : null}
-              <span onClick={vm.allerPortefeuille} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+              <span onClick={vm.allerPortefeuille} role="button" tabIndex={vm.allerPortefeuille ? 0 : -1} aria-disabled={vm.allerPortefeuille ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", background: "#00D9FF", color: "#0C0618", fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                 {vm.L.n115}
               </span>
             </div>

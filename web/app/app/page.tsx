@@ -7,5 +7,13 @@ export const metadata: Metadata = {
 };
 
 export default function AppPage() {
-  return <EspaceOutil />;
+  return (
+    <>
+      <EspaceOutil />
+      {/* sans JavaScript, l'outil ne peut ni vérifier la session ni s'afficher : on le dit plutôt qu'une page vide */}
+      <noscript>
+        <p style={{ margin: 0, padding: 24 }}>PMO Lab a besoin de JavaScript pour s&apos;afficher.</p>
+      </noscript>
+    </>
+  );
 }

@@ -11,6 +11,7 @@ import "./outil.css";
 /** Ce que l'écran attend du moteur (moteur/moteur.js, issu de la maquette). */
 type MoteurOutil = {
   props: Record<string, unknown>;
+  state: { ecran?: string; visActive?: boolean };
   __hote: { redessiner(rappel?: () => void): void } | null;
   renderVals(): Vals;
   componentDidMount(): void;
@@ -35,6 +36,11 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   private moteur: MoteurOutil;
   /** Dernières valeurs d'affichage calculées sans erreur. */
   private dernierVm: Vals | null = null;
+  /** Écran affiché au dernier dessin : quand il change, la page remonte en haut. */
+  private dernierEcran: string | undefined;
+  /** Dessins ratés d'affilée (comptés une fois par état : en développement, React dessine deux fois le même). */
+  private echecs = 0;
+  private versionEchec = -1;
 
   constructor(props: Props) {
     super(props);
@@ -49,14 +55,33 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   componentDidMount() {
     this.moteur.__hote = this;
     this.moteur.componentDidMount();
+    this.dernierEcran = this.moteur.state.ecran;
+    window.addEventListener("keydown", this.toucheAvantVisite, { once: true });
+  }
+
+  /**
+   * Une touche du clavier avant le départ de la visite guidée l'annule, comme un clic (le moteur n'écoute
+   * que la souris). Une fois la visite partie, ses propres raccourcis prennent le relais : on n'y touche pas.
+   */
+  private toucheAvantVisite = () => {
+    if (!this.moteur.state.visActive) this.moteur._clicPrecoce?.();
+  };
+
+  componentDidUpdate() {
+    const ecran = this.moteur.state.ecran;
+    if (ecran !== this.dernierEcran) {
+      this.dernierEcran = ecran;
+      window.scrollTo(0, 0); // un nouvel écran s'ouvre en haut, pas à la hauteur où l'on avait défilé sur le précédent
+    }
   }
 
   componentWillUnmount() {
     const m = this.moteur;
     m.componentWillUnmount();
-    // la maquette ne retirait pas ces deux écouteurs : on nettoie en quittant l'outil
+    // la maquette ne retirait pas ces écouteurs : on nettoie en quittant l'outil
     if (m._clavier) window.removeEventListener("keydown", m._clavier);
     if (m._clicPrecoce) window.removeEventListener("pointerdown", m._clicPrecoce);
+    window.removeEventListener("keydown", this.toucheAvantVisite);
     clearTimeout(m._tv);
     document.body.removeAttribute("data-clair");
     m.__hote = null;
@@ -67,32 +92,35 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     try {
       vm = { ...this.moteur.props, ...this.moteur.renderVals() };
       this.dernierVm = vm;
+      this.echecs = 0;
     } catch (erreur) {
       // comme le moteur d'origine : une erreur de calcul ne vide pas l'écran, on garde le dernier affichage
       console.error("PMO Lab : calcul de l'écran impossible", erreur);
-      if (!this.dernierVm) throw erreur; // rien à montrer : la page d'erreur de /app prend le relais
+      if (this.versionEchec !== this.state.version) {
+        this.versionEchec = this.state.version;
+        this.echecs += 1;
+      }
+      // rien à montrer, ou la même panne à deux états de suite (l'outil resterait figé) : la page d'erreur
+      // de /app prend le relais, et son « Réessayer » repart d'un outil neuf
+      if (!this.dernierVm || this.echecs >= 2) throw erreur;
       vm = this.dernierVm;
     }
+    // <main> : la zone principale de la page pour les lecteurs d'écran ; lang : la langue choisie dans l'outil
     return (
-      <div className="pl-outil" style={{ display: "contents" }}>
+      <main className="pl-outil" lang={vm.estEn ? "en" : "fr"} style={{ display: "contents" }}>
         <Coquille vm={avecDeconnexion(vm, this.props.onDeconnexion)} />
-      </div>
+      </main>
     );
   }
 }
 
 /**
  * Ajoute « Se déconnecter » en bas du menu latéral, au style des autres entrées.
- * Le libellé est un vrai bouton : il prend le focus au clavier, et Entrée ou Espace
- * déclenchent un clic qui remonte jusqu'à l'entrée du menu (aller), comme à la souris.
+ * L'entrée est un bouton comme les autres : rôle, focus, Entrée et Espace sont posés par la conversion.
  */
 function avecDeconnexion(vm: Vals, deconnecter: () => void): Vals {
   const sortie = {
-    nom: (
-      <button type="button" className="pl-sortie">
-        {vm.estEn ? "Sign out" : "Se déconnecter"}
-      </button>
-    ),
+    nom: vm.estEn ? "Sign out" : "Se déconnecter",
     aller: deconnecter,
     actif: "false",
     poids: 500,

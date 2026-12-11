@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function TiroirAlertes({ vm }: { vm: Vals }) {
   return (
@@ -18,7 +18,9 @@ export default function TiroirAlertes({ vm }: { vm: Vals }) {
                   {vm.L.n280}
                 </div>
               </div>
-              <span onClick={vm.fermerNotifs} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>×</span>
+              <span onClick={vm.fermerNotifs} role="button" tabIndex={vm.fermerNotifs ? 0 : -1} aria-disabled={vm.fermerNotifs ? undefined : true} onKeyDown={clavier} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>
+                ×
+              </span>
             </div>
             <div style={{ overflowY: "auto", display: "flex", flexDirection: "column" }}>
               {liste(vm.notifs).map((no, i_no) => (
@@ -34,7 +36,7 @@ export default function TiroirAlertes({ vm }: { vm: Vals }) {
                     </div>
                     <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "#FFFFFF" }}>{no.quoi}</div>
                     <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.6)" }}>{no.qui}</div>
-                    <span className="pl-hb" onClick={no.agir} style={sx({ alignSelf: "flex-start", marginTop: "2px", padding: "9px 14px", border: `1px solid ${no.actionBord ?? ""}`, fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: `${no.actionCouleur ?? ""}`, cursor: "pointer" })}>
+                    <span className="pl-hc" onClick={no.agir} role="button" tabIndex={no.agir ? 0 : -1} aria-disabled={no.agir ? undefined : true} onKeyDown={clavier} style={sx({ alignSelf: "flex-start", marginTop: "2px", padding: "9px 14px", border: `1px solid ${no.actionBord ?? ""}`, fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: `${no.actionCouleur ?? ""}`, cursor: "pointer" })}>
                       {no.action}
                     </span>
                   </div>

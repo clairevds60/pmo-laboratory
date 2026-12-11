@@ -2,14 +2,14 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranFicheDemande({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.voirDemandeFiche ? (
         <div style={{ padding: "22px 26px 40px", display: "flex", flexDirection: "column", gap: "22px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
-          <div className="pl-h12" onClick={vm.fd?.retour} style={{ alignSelf: "flex-start", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", cursor: "pointer" }}>
+          <div className="pl-h13" onClick={vm.fd?.retour} role="button" tabIndex={vm.fd?.retour ? 0 : -1} aria-disabled={vm.fd?.retour ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", cursor: "pointer" }}>
             {vm.fd?.retourNom}
           </div>
           {vm.fd?.etatVisible ? (
@@ -19,7 +19,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 <span style={{ fontSize: "13px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)" }}>{vm.fd?.etatMotif}</span>
               </div>
               {vm.fd?.completerVisible ? (
-                <span onClick={vm.fd?.completer} style={{ padding: "12px 20px", border: "1px solid #F59E0B", background: "rgba(245,158,11,0.16)", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                <span onClick={vm.fd?.completer} role="button" tabIndex={vm.fd?.completer ? 0 : -1} aria-disabled={vm.fd?.completer ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 20px", border: "1px solid #F59E0B", background: "rgba(245,158,11,0.16)", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.L.gq1}
                 </span>
               ) : null}
@@ -33,7 +33,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                   {vm.fd?.projetCreeDetail}
                 </span>
               </div>
-              <span onClick={vm.fd?.allerPortefeuille} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#10B981", cursor: "pointer", borderBottom: "1px dotted rgba(16,185,129,0.6)", whiteSpace: "nowrap" }}>
+              <span onClick={vm.fd?.allerPortefeuille} role="button" tabIndex={vm.fd?.allerPortefeuille ? 0 : -1} aria-disabled={vm.fd?.allerPortefeuille ? undefined : true} onKeyDown={clavier} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#10B981", cursor: "pointer", borderBottom: "1px dotted rgba(16,185,129,0.6)", whiteSpace: "nowrap" }}>
                 {vm.L.gq36}
               </span>
             </div>
@@ -100,7 +100,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 {vm.L.gq10}
               </div>
               {vm.fd?.completerVisible ? (
-                <span onClick={vm.fd?.completer} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", borderBottom: "1px dotted rgba(0,217,255,0.5)" }}>
+                <span onClick={vm.fd?.completer} role="button" tabIndex={vm.fd?.completer ? 0 : -1} aria-disabled={vm.fd?.completer ? undefined : true} onKeyDown={clavier} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", borderBottom: "1px dotted rgba(0,217,255,0.5)" }}>
                   {vm.L.gq1}{" →"}
                 </span>
               ) : null}
@@ -175,7 +175,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 </div>
               ) : null}
               {vm.fd?.completerVisible ? (
-                <span className="pl-h7" onClick={vm.fd?.completer} style={{ alignSelf: "flex-start", marginTop: "6px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
+                <span className="pl-h7" onClick={vm.fd?.completer} role="button" tabIndex={vm.fd?.completer ? 0 : -1} aria-disabled={vm.fd?.completer ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", marginTop: "6px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                   {vm.L.gq1}
                 </span>
               ) : null}
@@ -248,7 +248,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 </div>
               </div>
               <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-                <span onClick={vm.fd?.enregistrerNotation} style={sx({ padding: "13px 22px", background: `${vm.fd?.fondNoter ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.texteNoter ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: `${vm.fd?.curseurNoter ?? ""}` })}>
+                <span onClick={vm.fd?.enregistrerNotation} role="button" tabIndex={vm.fd?.enregistrerNotation ? 0 : -1} aria-disabled={vm.fd?.enregistrerNotation ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 22px", background: `${vm.fd?.fondNoter ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.texteNoter ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: `${vm.fd?.curseurNoter ?? ""}` })}>
                   {vm.L.gq17}
                 </span>
                 <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.62)", maxWidth: "560px" }}>{vm.fd?.aideNoter}</span>
@@ -393,7 +393,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                     </Fragment>
                   ))}
                   {vm.fd?.promouvoirVisible ? (
-                    <span className="pl-h7" onClick={vm.fd?.promouvoir} style={{ alignSelf: "flex-start", marginTop: "4px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
+                    <span className="pl-h7" onClick={vm.fd?.promouvoir} role="button" tabIndex={vm.fd?.promouvoir ? 0 : -1} aria-disabled={vm.fd?.promouvoir ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", marginTop: "4px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                       {vm.L.fd24}
                     </span>
                   ) : null}
@@ -415,7 +415,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                 {liste(vm.fd?.engIssues).map((ei, i_ei) => (
                   <Fragment key={i_ei}>
-                    <span onClick={ei.choisir} style={sx({ padding: "11px 16px", border: `1px solid ${ei.bord ?? ""}`, background: `${ei.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${ei.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer" })}>
+                    <span onClick={ei.choisir} role="button" tabIndex={ei.choisir ? 0 : -1} aria-disabled={ei.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "11px 16px", border: `1px solid ${ei.bord ?? ""}`, background: `${ei.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${ei.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer" })}>
                       {ei.nom}
                     </span>
                   </Fragment>
@@ -425,7 +425,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)" }}>{vm.fd?.engMotifTitre}</div>
                 <textarea rows={2} value={vm.fd?.engMotif ?? ""} onChange={vm.fd?.saisirEngMotif} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.5", resize: "vertical" }} />
               </div>
-              <span onClick={vm.fd?.confirmerEngagement} style={sx({ alignSelf: "flex-start", padding: "13px 22px", background: `${vm.fd?.engFond ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.engTexte ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+              <span onClick={vm.fd?.confirmerEngagement} role="button" tabIndex={vm.fd?.confirmerEngagement ? 0 : -1} aria-disabled={vm.fd?.confirmerEngagement ? undefined : true} onKeyDown={clavier} style={sx({ alignSelf: "flex-start", padding: "13px 22px", background: `${vm.fd?.engFond ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.engTexte ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                 {vm.L.gq57}
               </span>
             </div>
@@ -533,7 +533,7 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
               ))}
               <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: "12px", alignItems: "end", padding: "14px 20px" }}>
                 <textarea rows={2} value={vm.fd?.message ?? ""} onChange={vm.fd?.saisirMessage} placeholder={vm.L.gq23} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.5", resize: "vertical" }} />
-                <span onClick={vm.fd?.envoyer} style={sx({ padding: "12px 20px", border: `1px solid ${vm.fd?.envoyerBord ?? ""}`, background: `${vm.fd?.envoyerFond ?? ""}`, color: `${vm.fd?.envoyerTexte ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
+                <span onClick={vm.fd?.envoyer} role="button" tabIndex={vm.fd?.envoyer ? 0 : -1} aria-disabled={vm.fd?.envoyer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "12px 20px", border: `1px solid ${vm.fd?.envoyerBord ?? ""}`, background: `${vm.fd?.envoyerFond ?? ""}`, color: `${vm.fd?.envoyerTexte ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
                   {vm.L.gq21}
                 </span>
               </div>

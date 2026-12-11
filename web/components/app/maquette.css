@@ -97,39 +97,39 @@ body[data-clair="1"] [style*="background: rgba(16, 10, 32, 0.72)"] { background-
 .pl-h7:hover { background:rgba(0,217,255,0.2) !important }
 .pl-h8:hover { background:rgba(0,217,255,0.14) !important }
 .pl-h9:hover { background:rgba(255,255,255,0.045) !important }
-.pl-ha:hover { background:rgba(0,217,255,0.08) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
-.pl-hb:hover { background:rgba(255,255,255,0.06) !important }
-.pl-hc:hover { border-color:#00D9FF !important; color:#FFFFFF !important }
-.pl-hd:hover { background:rgba(0,217,255,0.22) !important }
-.pl-he:hover { background:#16102A !important; border-color:rgba(0,217,255,0.4) !important }
-.pl-af::after { content:''; position:absolute; top:0; right:0; width:12px; height:12px; border-top:1px solid rgba(0,217,255,0.55); border-right:1px solid rgba(0,217,255,0.55); }
-.pl-hg:hover { background:rgba(255,255,255,0.04) !important; box-shadow:inset 3px 0 0 rgba(0,217,255,0.7) !important }
-.pl-hh:hover { border-color:#EF4444 !important }
-.pl-fi:focus { border-color:#00D9FF !important; box-shadow:0 0 0 3px rgba(0,217,255,0.16) !important }
-.pl-hj:hover { background:rgba(0,217,255,0.07) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
-.pl-hk:hover { border-color:#F59E0B !important; background:rgba(245,158,11,0.12) !important }
-.pl-hl:hover { border-color:#00D9FF !important }
-.pl-hm:hover { background:rgba(0,217,255,0.18) !important }
-.pl-fn:focus { border-color:#00D9FF !important; box-shadow:0 0 0 2px rgba(0,217,255,0.2) !important }
-.pl-ho:hover { background:rgba(16,185,129,0.16) !important }
-.pl-hp:hover { border-color:#00D9FF !important; background:#16102A !important }
-.pl-hq:hover { background:rgba(0,217,255,0.10) !important }
-.pl-hr:hover { border-color:rgba(0,217,255,0.45) !important }
-.pl-hs:hover { border-color:rgba(0,217,255,0.7) !important }
-.pl-ht:hover { border-color:rgba(255,255,255,0.4) !important }
-.pl-hu:hover { background:rgba(0,217,255,0.09) !important }
-.pl-hv:hover { background:rgba(0,217,255,0.04) !important }
-.pl-hw:hover { opacity:1 !important }
-.pl-hx:hover { border-color:#00D9FF !important; color:#00D9FF !important }
-.pl-hy:hover { background:rgba(239,68,68,0.1) !important }
-.pl-hz:hover { border-color:#EF4444 !important; background:rgba(239,68,68,0.12) !important }
-.pl-h10:hover { background:rgba(0,217,255,0.12) !important }
-.pl-h11:hover { background:rgba(0,217,255,0.05) !important }
-.pl-h12:hover { color:#00D9FF !important }
-.pl-h13:hover { color:#EF4444 !important }
-.pl-h14:hover { border-color:rgba(255,255,255,0.5) !important; color:#FFFFFF !important }
-.pl-h15:hover { background:rgba(255,255,255,0.05) !important }
-.pl-h16:hover { border-color:rgba(0,217,255,0.45) !important; background:#16102A !important }
-.pl-h17:hover { background:rgba(0,217,255,0.06) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
-.pl-a18::after { content:''; position:absolute; top:0; right:0; width:14px; height:14px; border-top:1px solid #00D9FF; border-right:1px solid #00D9FF; }
-.pl-h19:hover { background:rgba(0,217,255,0.16) !important }
+.pl-ha:hover { background:rgba(0,217,255,0.16) !important }
+.pl-hb:hover { background:rgba(0,217,255,0.08) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-hc:hover { background:rgba(255,255,255,0.06) !important }
+.pl-hd:hover { border-color:#00D9FF !important; color:#FFFFFF !important }
+.pl-he:hover { background:rgba(0,217,255,0.22) !important }
+.pl-hf:hover { background:#16102A !important; border-color:rgba(0,217,255,0.4) !important }
+.pl-ag::after { content:''; position:absolute; top:0; right:0; width:12px; height:12px; border-top:1px solid rgba(0,217,255,0.55); border-right:1px solid rgba(0,217,255,0.55); }
+.pl-hh:hover { background:rgba(255,255,255,0.04) !important; box-shadow:inset 3px 0 0 rgba(0,217,255,0.7) !important }
+.pl-hi:hover { border-color:#EF4444 !important }
+.pl-fj:focus { border-color:#00D9FF !important; box-shadow:0 0 0 3px rgba(0,217,255,0.16) !important }
+.pl-hk:hover { background:rgba(0,217,255,0.07) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-hl:hover { border-color:#F59E0B !important; background:rgba(245,158,11,0.12) !important }
+.pl-hm:hover { border-color:#00D9FF !important }
+.pl-hn:hover { background:rgba(0,217,255,0.18) !important }
+.pl-fo:focus { border-color:#00D9FF !important; box-shadow:0 0 0 2px rgba(0,217,255,0.2) !important }
+.pl-hp:hover { background:rgba(16,185,129,0.16) !important }
+.pl-hq:hover { border-color:#00D9FF !important; background:#16102A !important }
+.pl-hr:hover { background:rgba(0,217,255,0.10) !important }
+.pl-hs:hover { border-color:rgba(0,217,255,0.45) !important }
+.pl-ht:hover { border-color:rgba(0,217,255,0.7) !important }
+.pl-hu:hover { border-color:rgba(255,255,255,0.4) !important }
+.pl-hv:hover { background:rgba(0,217,255,0.09) !important }
+.pl-hw:hover { background:rgba(0,217,255,0.04) !important }
+.pl-hx:hover { opacity:1 !important }
+.pl-hy:hover { border-color:#00D9FF !important; color:#00D9FF !important }
+.pl-hz:hover { background:rgba(239,68,68,0.1) !important }
+.pl-h10:hover { border-color:#EF4444 !important; background:rgba(239,68,68,0.12) !important }
+.pl-h11:hover { background:rgba(0,217,255,0.12) !important }
+.pl-h12:hover { background:rgba(0,217,255,0.05) !important }
+.pl-h13:hover { color:#00D9FF !important }
+.pl-h14:hover { color:#EF4444 !important }
+.pl-h15:hover { border-color:rgba(255,255,255,0.5) !important; color:#FFFFFF !important }
+.pl-h16:hover { background:rgba(255,255,255,0.05) !important }
+.pl-h17:hover { border-color:rgba(0,217,255,0.45) !important; background:#16102A !important }
+.pl-h18:hover { background:rgba(0,217,255,0.06) !important; box-shadow:inset 3px 0 0 #00D9FF !important }
+.pl-a19::after { content:''; position:absolute; top:0; right:0; width:14px; height:14px; border-top:1px solid #00D9FF; border-right:1px solid #00D9FF; }

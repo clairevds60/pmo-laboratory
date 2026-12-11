@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
   return (
@@ -24,7 +24,7 @@ export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
                 {vm.L.n207}
               </span>
             </div>
-            <span onClick={vm.basculerDecalage} style={sx({ padding: "10px 18px", border: `1px solid ${vm.bordDecalage ?? ""}`, background: `${vm.fondDecalage ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+            <span onClick={vm.basculerDecalage} role="button" tabIndex={vm.basculerDecalage ? 0 : -1} aria-disabled={vm.basculerDecalage ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", border: `1px solid ${vm.bordDecalage ?? ""}`, background: `${vm.fondDecalage ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
               {vm.libelleDecalage}
             </span>
           </div>
@@ -59,7 +59,7 @@ export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.route).map((r, i_r) => (
                 <Fragment key={i_r}>
-                  <div className="pl-h11" onClick={r.ouvrir} title="Ouvrir la fiche projet" style={sx({ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: "0 16px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", opacity: `${r.opacite ?? ""}` })}>
+                  <div className="pl-h12" onClick={r.ouvrir} title="Ouvrir la fiche projet" role="button" tabIndex={r.ouvrir ? 0 : -1} aria-disabled={r.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: "0 16px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", opacity: `${r.opacite ?? ""}` })}>
                     <div style={{ minWidth: "0" }}>
                       <div style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.3", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {r.nom}

@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function TiroirJournal({ vm }: { vm: Vals }) {
   return (
@@ -18,7 +18,9 @@ export default function TiroirJournal({ vm }: { vm: Vals }) {
                   {vm.nbJournal}{" geste(s) tracé(s) pendant cette session"}
                 </div>
               </div>
-              <span onClick={vm.fermerJournal} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>×</span>
+              <span onClick={vm.fermerJournal} role="button" tabIndex={vm.fermerJournal ? 0 : -1} aria-disabled={vm.fermerJournal ? undefined : true} onKeyDown={clavier} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>
+                ×
+              </span>
             </div>
             <div style={{ overflowY: "auto", display: "flex", flexDirection: "column" }}>
               {liste(vm.journalVues).map((jl, i_jl) => (

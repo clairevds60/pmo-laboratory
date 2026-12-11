@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranRisques({ vm }: { vm: Vals }) {
   return (
@@ -13,7 +13,7 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
             <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
               {liste(vm.filtresRisque).map((fr, i_fr) => (
                 <Fragment key={i_fr}>
-                  <span onClick={fr.choisir} style={sx({ padding: "9px 14px", border: `1px solid ${fr.bord ?? ""}`, background: `${fr.fond ?? ""}`, fontSize: "12px", fontWeight: `${fr.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                  <span onClick={fr.choisir} role="button" tabIndex={fr.choisir ? 0 : -1} aria-disabled={fr.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 14px", border: `1px solid ${fr.bord ?? ""}`, background: `${fr.fond ?? ""}`, fontSize: "12px", fontWeight: `${fr.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                     {fr.nom}
                   </span>
                 </Fragment>
@@ -177,7 +177,7 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
                       </span>
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={r.basculer} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                      <span onClick={r.basculer} role="button" tabIndex={r.basculer ? 0 : -1} aria-disabled={r.basculer ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
                         {r.action}
                       </span>
                     </div>

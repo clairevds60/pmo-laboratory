@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranBudget({ vm }: { vm: Vals }) {
   return (
@@ -84,7 +84,7 @@ export default function EcranBudget({ vm }: { vm: Vals }) {
                 </div>
                 {liste(vm.budgetLignes).map((bl, i_bl) => (
                   <Fragment key={i_bl}>
-                    <div className="pl-h17" onClick={bl.ouvrir} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 88px 88px 106px 88px 80px 96px 84px", gap: "0 12px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
+                    <div className="pl-h18" onClick={bl.ouvrir} role="button" tabIndex={bl.ouvrir ? 0 : -1} aria-disabled={bl.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 88px 88px 106px 88px 80px 96px 84px", gap: "0 12px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
                       <div style={{ minWidth: "0" }}>
                         <div style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.3" }}>{bl.nom}</div>
                         <div style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.48)", marginTop: "3px" }}>{bl.nature}</div>
@@ -233,7 +233,7 @@ export default function EcranBudget({ vm }: { vm: Vals }) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px,1fr))", gap: "12px" }}>
               {liste(vm.leviersBudget).map((lb, i_lb) => (
                 <Fragment key={i_lb}>
-                  <div className="pl-hr" onClick={lb.basculer} style={sx({ padding: "18px 20px", background: `${lb.fond ?? ""}`, border: `1px solid ${lb.bord ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "11px" })}>
+                  <div className="pl-hs" onClick={lb.basculer} role="button" tabIndex={lb.basculer ? 0 : -1} aria-disabled={lb.basculer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "18px 20px", background: `${lb.fond ?? ""}`, border: `1px solid ${lb.bord ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "11px" })}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "14px" }}>
                       <div style={{ fontSize: "13.5px", fontWeight: "700", lineHeight: "1.4", minWidth: "0" }}>{lb.nom}</div>
                       <span style={sx({ fontSize: "10px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: `${lb.etatCouleur ?? ""}`, whiteSpace: "nowrap" })}>

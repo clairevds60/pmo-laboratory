@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranArbitrage({ vm }: { vm: Vals }) {
   return (
@@ -25,7 +25,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", gap: "0", flexWrap: "wrap", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
             {liste(vm.etapesComite).map((et, i_et) => (
               <Fragment key={i_et}>
-                <div onClick={et.aller} style={sx({ padding: "12px 24px 14px", borderBottom: `2px solid ${et.filet ?? ""}`, cursor: "pointer", display: "flex", alignItems: "baseline", gap: "11px" })}>
+                <div onClick={et.aller} role="button" tabIndex={et.aller ? 0 : -1} aria-disabled={et.aller ? undefined : true} onKeyDown={clavier} style={sx({ padding: "12px 24px 14px", borderBottom: `2px solid ${et.filet ?? ""}`, cursor: "pointer", display: "flex", alignItems: "baseline", gap: "11px" })}>
                   <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: `${et.numCouleur ?? ""}` })}>{et.num}</span>
                   <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                     <span style={sx({ fontSize: "12.5px", fontWeight: "700", color: `${et.couleur ?? ""}` })}>{et.nom}</span>
@@ -40,12 +40,12 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
               <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.72)" }}>
                 {"Comité du 18 septembre · 5 projets soumis · "}{vm.compteurDecisions}
               </div>
-              <span onClick={vm.allerComex} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
+              <span onClick={vm.allerComex} role="button" tabIndex={vm.allerComex ? 0 : -1} aria-disabled={vm.allerComex ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.L.n66}
               </span>
             </div>
             {vm.boutonComite ? (
-              <span onClick={vm.actionComite} style={sx({ padding: "10px 18px", background: `${vm.fondCloture ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCloture ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
+              <span onClick={vm.actionComite} role="button" tabIndex={vm.actionComite ? 0 : -1} aria-disabled={vm.actionComite ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", background: `${vm.fondCloture ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCloture ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
                 {vm.libelleCloture}
               </span>
             ) : null}
@@ -66,7 +66,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-end" }}>
                       {vm.SC?.scenComiteBouton ? (
-                        <span onClick={vm.SC?.arreterScenario} style={{ padding: "10px 18px", background: "#00D9FF", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                        <span onClick={vm.SC?.arreterScenario} role="button" tabIndex={vm.SC?.arreterScenario ? 0 : -1} aria-disabled={vm.SC?.arreterScenario ? undefined : true} onKeyDown={clavier} style={{ padding: "10px 18px", background: "#00D9FF", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                           {vm.SC?.scenComiteBoutonNom}
                         </span>
                       ) : null}
@@ -78,7 +78,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px,1fr))", gap: "2px", background: "#1A1230" }}>
                     {liste(vm.SC?.scenComiteSorties).map((so, i_so) => (
                       <Fragment key={i_so}>
-                        <div onClick={so.ouvrir} style={{ background: "#100A20", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px", cursor: "pointer" }}>
+                        <div onClick={so.ouvrir} role="button" tabIndex={so.ouvrir ? 0 : -1} aria-disabled={so.ouvrir ? undefined : true} onKeyDown={clavier} style={{ background: "#100A20", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px", cursor: "pointer" }}>
                           <span style={{ fontSize: "13px", fontWeight: "700" }}>{so.nom}</span>
                           <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.55)" }}>
                             {so.detail}
@@ -191,13 +191,13 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                             ) : null}
                             {a.nonSorti ? (
                               <>
-                                <span onClick={a.financer} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordFinance ?? ""}`, background: `${a.fondFinance ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                                <span onClick={a.financer} role="button" tabIndex={a.financer ? 0 : -1} aria-disabled={a.financer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordFinance ?? ""}`, background: `${a.fondFinance ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                                   {vm.L.n76}
                                 </span>
-                                <span onClick={a.conditionner} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordCond ?? ""}`, background: `${a.fondCond ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                                <span onClick={a.conditionner} role="button" tabIndex={a.conditionner ? 0 : -1} aria-disabled={a.conditionner ? undefined : true} onKeyDown={clavier} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordCond ?? ""}`, background: `${a.fondCond ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                                   {vm.L.n77}
                                 </span>
-                                <span onClick={a.reporter} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordRep ?? ""}`, background: `${a.fondRep ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                                <span onClick={a.reporter} role="button" tabIndex={a.reporter ? 0 : -1} aria-disabled={a.reporter ? undefined : true} onKeyDown={clavier} style={sx({ padding: "6px 11px", border: `1px solid ${a.bordRep ?? ""}`, background: `${a.fondRep ?? ""}`, fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                                   {vm.L.n78}
                                 </span>
                               </>
@@ -225,7 +225,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   <div style={{ fontSize: "17px", fontWeight: "800", marginBottom: "6px" }}>{vm.L.n79}</div>
                   <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)" }}>{vm.resumeComite}</div>
                 </div>
-                <span className="pl-ho" onClick={vm.ouvrirExport} style={{ padding: "11px 18px", border: "1px solid #10B981", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                <span className="pl-hp" onClick={vm.ouvrirExport} role="button" tabIndex={vm.ouvrirExport ? 0 : -1} aria-disabled={vm.ouvrirExport ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 18px", border: "1px solid #10B981", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.L.n80}
                 </span>
               </div>
@@ -267,7 +267,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px,1fr))", gap: "12px" }}>
                     {liste(vm.reponses).map((rp, i_rp) => (
                       <Fragment key={i_rp}>
-                        <div className="pl-hp" onClick={rp.choisir} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
+                        <div className="pl-hq" onClick={rp.choisir} role="button" tabIndex={rp.choisir ? 0 : -1} aria-disabled={rp.choisir ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
                           <div style={{ fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: "#FFFFFF" }}>
                             {rp.nom}
                           </div>

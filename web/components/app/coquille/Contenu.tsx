@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 import EcranAccesRefuse from "../ecrans/EcranAccesRefuse";
 import EcranArbitrage from "../ecrans/EcranArbitrage";
 import EcranBenefices from "../ecrans/EcranBenefices";
@@ -46,7 +46,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF" }}>
                 {vm.cycle}
               </span>
-              <span className="pl-h1" onClick={vm.copierLien} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.42)", cursor: "pointer", borderBottom: "1px dotted rgba(255,255,255,0.3)" }}>
+              <span className="pl-h1" onClick={vm.copierLien} role="button" tabIndex={vm.copierLien ? 0 : -1} aria-disabled={vm.copierLien ? undefined : true} onKeyDown={clavier} style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.42)", cursor: "pointer", borderBottom: "1px dotted rgba(255,255,255,0.3)" }}>
                 {vm.L.rg3}
               </span>
             </div>
@@ -56,7 +56,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                   {vm.L.rg4}
                 </span>
                 <span style={{ fontSize: "12px", fontWeight: "700", color: "#FFFFFF" }}>{vm.focusNom}</span>
-                <span className="pl-h1" onClick={vm.retirerFocus} title={vm.L.rg5} style={{ fontSize: "14px", lineHeight: "1", color: "rgba(255,255,255,0.6)", cursor: "pointer", padding: "0 2px" }}>
+                <span className="pl-h1" onClick={vm.retirerFocus} title={vm.L.rg5} role="button" tabIndex={vm.retirerFocus ? 0 : -1} aria-disabled={vm.retirerFocus ? undefined : true} onKeyDown={clavier} style={{ fontSize: "14px", lineHeight: "1", color: "rgba(255,255,255,0.6)", cursor: "pointer", padding: "0 2px" }}>
                   ×
                 </span>
               </div>
@@ -68,7 +68,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", gap: "7px", flexWrap: "wrap" }}>
             {liste(vm.personas).map((pe, i_pe) => (
               <Fragment key={i_pe}>
-                <span onClick={pe.choisir} style={sx({ padding: "7px 13px", border: `1px solid ${pe.bord ?? ""}`, background: `${pe.fond ?? ""}`, fontSize: "11.5px", fontWeight: `${pe.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                <span onClick={pe.choisir} role="button" tabIndex={pe.choisir ? 0 : -1} aria-disabled={pe.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "7px 13px", border: `1px solid ${pe.bord ?? ""}`, background: `${pe.fond ?? ""}`, fontSize: "11.5px", fontWeight: `${pe.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                   {pe.nom}
                 </span>
               </Fragment>
@@ -78,7 +78,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                 <span style={{ width: "1px", height: "22px", background: "rgba(255,255,255,0.14)", margin: "0 4px", alignSelf: "center" }} />
                 {liste(vm.contributeurs).map((co, i_co) => (
                   <Fragment key={i_co}>
-                    <span onClick={co.choisir} title={co.role} style={sx({ display: "inline-flex", alignItems: "center", gap: "8px", padding: "4px 11px 4px 5px", border: `1px solid ${co.bord ?? ""}`, background: `${co.fond ?? ""}`, fontSize: "11.5px", fontWeight: `${co.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                    <span onClick={co.choisir} title={co.role} role="button" tabIndex={co.choisir ? 0 : -1} aria-disabled={co.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-flex", alignItems: "center", gap: "8px", padding: "4px 11px 4px 5px", border: `1px solid ${co.bord ?? ""}`, background: `${co.fond ?? ""}`, fontSize: "11.5px", fontWeight: `${co.poids ?? ""}`, color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                       <span style={{ width: "22px", height: "22px", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", fontWeight: "700", background: "rgba(0,217,255,0.14)", color: "#00D9FF" }}>
                         {co.init}
                       </span>
@@ -91,24 +91,24 @@ export default function Contenu({ vm }: { vm: Vals }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
             <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.55)" }}>{vm.L.n7}</span>
-            <span className="pl-h2" onClick={vm.ouvrirPalette} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "7px 13px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", fontSize: "12px", color: "rgba(255,255,255,0.7)", cursor: "pointer" }}>
+            <span className="pl-h2" onClick={vm.ouvrirPalette} role="button" tabIndex={vm.ouvrirPalette ? 0 : -1} aria-disabled={vm.ouvrirPalette ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "7px 13px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", fontSize: "12px", color: "rgba(255,255,255,0.7)", cursor: "pointer" }}>
               {vm.L.n8}
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", padding: "2px 6px", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.6)" }}>
                 ⌘K
               </span>
             </span>
-            <span className="pl-h1" onClick={vm.ouvrirNotifs} style={sx({ display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", border: `1px solid ${vm.notifBord ?? ""}`, background: "#100A20", fontSize: "11.5px", color: "rgba(255,255,255,0.78)", cursor: "pointer" })}>
+            <span className="pl-h1" onClick={vm.ouvrirNotifs} role="button" tabIndex={vm.ouvrirNotifs ? 0 : -1} aria-disabled={vm.ouvrirNotifs ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", border: `1px solid ${vm.notifBord ?? ""}`, background: "#100A20", fontSize: "11.5px", color: "rgba(255,255,255,0.78)", cursor: "pointer" })}>
               {vm.L.n9}
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", fontWeight: "700", padding: "1px 6px", background: "#F59E0B", color: "#0C0618" }}>
                 {vm.nbNotifs}
               </span>
             </span>
-            <span className="pl-h2" onClick={vm.ouvrirJournal} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", fontSize: "11.5px", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
+            <span className="pl-h2" onClick={vm.ouvrirJournal} role="button" tabIndex={vm.ouvrirJournal ? 0 : -1} aria-disabled={vm.ouvrirJournal ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", fontSize: "11.5px", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
               {vm.L.n10}
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "#00D9FF" }}>{vm.nbJournal}</span>
             </span>
             <div data-reglages="1" style={{ position: "relative", flex: "none" }}>
-              <span className="pl-h2" onClick={vm.ouvrirReglages} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: `1px solid ${vm.bordReglages ?? ""}`, background: "#100A20", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)", cursor: "pointer", whiteSpace: "nowrap" })}>
+              <span className="pl-h2" onClick={vm.ouvrirReglages} role="button" tabIndex={vm.ouvrirReglages ? 0 : -1} aria-disabled={vm.ouvrirReglages ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: `1px solid ${vm.bordReglages ?? ""}`, background: "#100A20", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)", cursor: "pointer", whiteSpace: "nowrap" })}>
                 {vm.L.rg1}
                 <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: `${vm.pemCouleur ?? ""}` })}>
                   {vm.pemCompte}
@@ -119,17 +119,17 @@ export default function Contenu({ vm }: { vm: Vals }) {
                   <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.42)" }}>
                     {vm.L.rg2}
                   </div>
-                  <span className="pl-h3" onClick={vm.basculerExplications} style={sx({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "9px 12px", border: `1px solid ${vm.bordExplications ?? ""}`, background: "rgba(255,255,255,0.03)", fontSize: "11.5px", color: "#FFFFFF", cursor: "pointer" })}>
+                  <span className="pl-h3" onClick={vm.basculerExplications} role="button" tabIndex={vm.basculerExplications ? 0 : -1} aria-disabled={vm.basculerExplications ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "9px 12px", border: `1px solid ${vm.bordExplications ?? ""}`, background: "rgba(255,255,255,0.03)", fontSize: "11.5px", color: "#FFFFFF", cursor: "pointer" })}>
                     {vm.L.rg6}
                     <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(0,217,255,0.85)" }}>
                       {vm.explicationsEtat}
                     </span>
                   </span>
-                  <span onClick={vm.basculerSources} style={sx({ padding: "7px 13px", border: `1px solid ${vm.bordSources ?? ""}`, background: `${vm.fondSources ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" })}>
+                  <span onClick={vm.basculerSources} role="button" tabIndex={vm.basculerSources ? 0 : -1} aria-disabled={vm.basculerSources ? undefined : true} onKeyDown={clavier} style={sx({ padding: "7px 13px", border: `1px solid ${vm.bordSources ?? ""}`, background: `${vm.fondSources ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" })}>
                     {vm.libelleSources}
                   </span>
                   <div style={{ display: "flex", alignItems: "stretch", gap: "6px", flex: "none" }}>
-                    <span className="pl-h4" onClick={vm.basculerLangue} title={vm.titreLangue} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "7px 11px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", cursor: "pointer" }}>
+                    <span className="pl-h4" onClick={vm.basculerLangue} title={vm.titreLangue} role="button" tabIndex={vm.basculerLangue ? 0 : -1} aria-disabled={vm.basculerLangue ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "7px 11px", border: "1px solid rgba(255,255,255,0.16)", background: "#100A20", cursor: "pointer" }}>
                       {vm.estFr ? (
                         <span style={{ display: "flex", width: "21px", height: "14px", border: "1px solid rgba(255,255,255,0.25)", overflow: "hidden" }}>
                           <span style={{ flex: "1", background: "#002654" }} />
@@ -147,13 +147,13 @@ export default function Contenu({ vm }: { vm: Vals }) {
                         {vm.codeLangue}
                       </span>
                     </span>
-                    <span className="pl-h5" onClick={vm.basculerClair} title={vm.titreClair} style={sx({ display: "flex", alignItems: "center", justifyContent: "center", width: "32px", border: `1px solid ${vm.bordClair ?? ""}`, background: `${vm.fondClair ?? ""}`, cursor: "pointer", transition: "border-color .15s linear, background .15s linear" })}>
+                    <span className="pl-h5" onClick={vm.basculerClair} title={vm.titreClair} role="button" tabIndex={vm.basculerClair ? 0 : -1} aria-disabled={vm.basculerClair ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", justifyContent: "center", width: "32px", border: `1px solid ${vm.bordClair ?? ""}`, background: `${vm.fondClair ?? ""}`, cursor: "pointer", transition: "border-color .15s linear, background .15s linear" })}>
                       <span style={sx({ position: "relative", display: "block", width: "13px", height: "13px", borderRadius: "50%", background: `${vm.encreLune ?? ""}` })}>
                         <span style={sx({ position: "absolute", top: "-3.5px", left: "3.5px", width: "13px", height: "13px", borderRadius: "50%", background: `${vm.creuxLune ?? ""}` })} />
                       </span>
                     </span>
                   </div>
-                  <span className="pl-h6" onClick={vm.ouvrirPem} title={vm.L.p10} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: `1px solid ${vm.pemCouleur ?? ""}`, background: "rgba(255,255,255,0.03)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+                  <span className="pl-h6" onClick={vm.ouvrirPem} title={vm.L.p10} role="button" tabIndex={vm.ouvrirPem ? 0 : -1} aria-disabled={vm.ouvrirPem ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: `1px solid ${vm.pemCouleur ?? ""}`, background: "rgba(255,255,255,0.03)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
                     {vm.L.p11}
                     <span style={{ display: "flex", width: "34px", height: "4px", background: "rgba(255,255,255,0.14)" }}>
                       <span style={sx({ width: `${vm.pemJauge ?? ""}`, background: `${vm.pemCouleur ?? ""}` })} />
@@ -162,7 +162,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                       {vm.pemCompte}
                     </span>
                   </span>
-                  <span className="pl-h7" onClick={vm.lancerVisite} style={{ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                  <span className="pl-h7" onClick={vm.lancerVisite} role="button" tabIndex={vm.lancerVisite ? 0 : -1} aria-disabled={vm.lancerVisite ? undefined : true} onKeyDown={clavier} style={{ display: "flex", alignItems: "center", gap: "9px", padding: "7px 13px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
                     <span style={{ width: "0", height: "0", borderLeft: "7px solid #00D9FF", borderTop: "4.5px solid transparent", borderBottom: "4.5px solid transparent" }} />
                     {vm.L.n11}
                   </span>
@@ -170,7 +170,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
               ) : null}
             </div>
             {vm.exportVisible ? (
-              <span className="pl-h8" onClick={vm.ouvrirExport} style={{ padding: "7px 13px", border: "1px solid rgba(0,217,255,0.45)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
+              <span className="pl-h8" onClick={vm.ouvrirExport} role="button" tabIndex={vm.ouvrirExport ? 0 : -1} aria-disabled={vm.ouvrirExport ? undefined : true} onKeyDown={clavier} style={{ padding: "7px 13px", border: "1px solid rgba(0,217,255,0.45)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                 {vm.L.n12}
               </span>
             ) : null}
@@ -188,7 +188,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", alignItems: "stretch", gap: "2px", padding: "0 26px", borderBottom: "1px solid rgba(255,255,255,0.09)", background: "rgba(10,4,22,0.55)", overflowX: "auto" }}>
             {liste(vm.onglets).map((on, i_on) => (
               <Fragment key={i_on}>
-                <span className="pl-h9" onClick={on.choisir} style={sx({ display: "flex", flexDirection: "column", gap: "3px", padding: "13px 20px 11px", borderBottom: `2px solid ${on.filet ?? ""}`, background: `${on.fond ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", transition: "background .15s linear" })}>
+                <span className="pl-h9" onClick={on.choisir} role="button" tabIndex={on.choisir ? 0 : -1} aria-disabled={on.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", flexDirection: "column", gap: "3px", padding: "13px 20px 11px", borderBottom: `2px solid ${on.filet ?? ""}`, background: `${on.fond ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", transition: "background .15s linear" })}>
                   <span style={sx({ fontSize: "12.5px", fontWeight: `${on.poids ?? ""}`, color: `${on.couleur ?? ""}` })}>{on.nom}</span>
                   <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "0.8px", color: `${on.noteCouleur ?? ""}` })}>
                     {on.note}
@@ -226,6 +226,20 @@ export default function Contenu({ vm }: { vm: Vals }) {
         <EcranRetrospective vm={vm} />
         <EcranPremierJour vm={vm} />
         <EcranMobilite vm={vm} />
+        <div style={{ marginTop: "auto", borderTop: "1px solid rgba(0,217,255,0.18)", background: "linear-gradient(100deg, rgba(0,217,255,0.07), rgba(10,4,22,0.6))", padding: "20px 26px", display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
+            <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
+              {vm.L.n265}
+            </div>
+            <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)", maxWidth: "720px" }}>{vm.suiteTexte}</div>
+          </div>
+          <span className="pl-ha" onClick={vm.suiteAller} role="button" tabIndex={vm.suiteAller ? 0 : -1} aria-disabled={vm.suiteAller ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+            {vm.suiteCta}{" →"}
+          </span>
+        </div>
+        {vm.visActive ? (
+          <div style={{ height: "104px", flex: "none" }} />
+        ) : null}
       </div>
       {vm.pemOuvert ? (
         <>
@@ -237,7 +251,9 @@ export default function Contenu({ vm }: { vm: Vals }) {
                   <span style={{ fontSize: "16px", fontWeight: "800" }}>{vm.L.p11}</span>
                   <span style={{ fontSize: "12px", lineHeight: "1.55", color: "rgba(255,255,255,0.62)" }}>{vm.L.p12}</span>
                 </div>
-                <span onClick={vm.fermerPem} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>×</span>
+                <span onClick={vm.fermerPem} role="button" tabIndex={vm.fermerPem ? 0 : -1} aria-disabled={vm.fermerPem ? undefined : true} onKeyDown={clavier} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>
+                  ×
+                </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span style={{ flex: "1", height: "5px", background: "rgba(255,255,255,0.12)" }}>
@@ -274,7 +290,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                           {mi.regle}
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-                          <span className="pl-h8" onClick={mi.aller} style={{ padding: "9px 15px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
+                          <span className="pl-h8" onClick={mi.aller} role="button" tabIndex={mi.aller ? 0 : -1} aria-disabled={mi.aller ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 15px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                             {vm.L.p15}
                           </span>
                           <span style={sx({ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: `${mi.couleur ?? ""}` })}>
@@ -317,7 +333,9 @@ export default function Contenu({ vm }: { vm: Vals }) {
                   {vm.L.n267}
                 </div>
               </div>
-              <span onClick={vm.fermerExport} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>×</span>
+              <span onClick={vm.fermerExport} role="button" tabIndex={vm.fermerExport ? 0 : -1} aria-disabled={vm.fermerExport ? undefined : true} onKeyDown={clavier} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>
+                ×
+              </span>
             </div>
             <div style={{ padding: "22px 24px", display: "flex", flexDirection: "column", gap: "20px" }}>
               <div style={sx({ display: "flex", gap: "14px", alignItems: "flex-start", padding: "15px 17px", borderLeft: `3px solid ${vm.bordGabaritExport ?? ""}`, background: `${vm.fondGabaritExport ?? ""}` })}>
@@ -338,7 +356,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px,1fr))", gap: "10px" }}>
                   {liste(vm.formats).map((fo, i_fo) => (
                     <Fragment key={i_fo}>
-                      <div onClick={fo.choisir} style={sx({ padding: "14px 16px", border: `1px solid ${fo.bord ?? ""}`, background: `${fo.fond ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "6px" })}>
+                      <div onClick={fo.choisir} role="button" tabIndex={fo.choisir ? 0 : -1} aria-disabled={fo.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "14px 16px", border: `1px solid ${fo.bord ?? ""}`, background: `${fo.fond ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "6px" })}>
                         <div style={{ fontSize: "13.5px", fontWeight: "700" }}>{fo.nom}</div>
                         <div style={{ fontSize: "11px", lineHeight: "1.45", color: "rgba(255,255,255,0.62)" }}>{fo.detail}</div>
                       </div>
@@ -352,7 +370,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                 </div>
                 {liste(vm.contenus).map((ct, i_ct) => (
                   <Fragment key={i_ct}>
-                    <div onClick={ct.basculer} style={{ display: "grid", gridTemplateColumns: "22px minmax(0,1fr)", gap: "12px", alignItems: "center", padding: "9px 0", cursor: "pointer" }}>
+                    <div onClick={ct.basculer} role="button" tabIndex={ct.basculer ? 0 : -1} aria-disabled={ct.basculer ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "22px minmax(0,1fr)", gap: "12px", alignItems: "center", padding: "9px 0", cursor: "pointer" }}>
                       <span style={sx({ width: "20px", height: "20px", background: `${ct.fond ?? ""}`, border: `1px solid ${ct.bord ?? ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: "#00D9FF" })}>
                         {ct.marque}
                       </span>
@@ -362,7 +380,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
                 ))}
               </div>
               {vm.exportAttente ? (
-                <span onClick={vm.genererExport} style={sx({ padding: "15px 22px", background: `${vm.fondGenerer ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteGenerer ?? ""}`, textAlign: "center", fontSize: "12.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                <span onClick={vm.genererExport} role="button" tabIndex={vm.genererExport ? 0 : -1} aria-disabled={vm.genererExport ? undefined : true} onKeyDown={clavier} style={sx({ padding: "15px 22px", background: `${vm.fondGenerer ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteGenerer ?? ""}`, textAlign: "center", fontSize: "12.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                   {vm.libelleGenerer}
                 </span>
               ) : null}
@@ -375,10 +393,10 @@ export default function Contenu({ vm }: { vm: Vals }) {
                     {vm.detailFichier}
                   </div>
                   <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                    <span onClick={vm.telechargerExport} style={{ padding: "12px 20px", background: "#10B981", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                    <span onClick={vm.telechargerExport} role="button" tabIndex={vm.telechargerExport ? 0 : -1} aria-disabled={vm.telechargerExport ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 20px", background: "#10B981", color: "#0C0618", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                       {vm.L.n270}
                     </span>
-                    <span onClick={vm.envoyerExport} style={{ padding: "12px 20px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                    <span onClick={vm.envoyerExport} role="button" tabIndex={vm.envoyerExport ? 0 : -1} aria-disabled={vm.envoyerExport ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 20px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                       {vm.L.n271}
                     </span>
                   </div>
@@ -399,7 +417,7 @@ export default function Contenu({ vm }: { vm: Vals }) {
             <div style={{ maxHeight: "46vh", overflowY: "auto" }}>
               {liste(vm.resultats).map((res, i_res) => (
                 <Fragment key={i_res}>
-                  <div className="pl-ha" onClick={res.aller} style={{ display: "grid", gridTemplateColumns: "76px minmax(0,1fr)", gap: "14px", alignItems: "center", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.04)", cursor: "pointer" }}>
+                  <div className="pl-hb" onClick={res.aller} role="button" tabIndex={res.aller ? 0 : -1} aria-disabled={res.aller ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "76px minmax(0,1fr)", gap: "14px", alignItems: "center", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.04)", cursor: "pointer" }}>
                     <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: `${res.typeCouleur ?? ""}` })}>
                       {res.type}
                     </span>

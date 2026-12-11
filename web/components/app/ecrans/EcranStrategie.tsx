@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranStrategie({ vm }: { vm: Vals }) {
   return (
@@ -97,7 +97,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     </div>
                     {liste(bp.lignes).map((en, i_en) => (
                       <Fragment key={i_en}>
-                        <div className="pl-hv" onClick={en.aller} style={{ display: "flex", flexDirection: "column", gap: "7px", padding: "13px 0 14px", borderTop: "1px solid rgba(255,255,255,0.06)", cursor: "pointer" }}>
+                        <div className="pl-hw" onClick={en.aller} role="button" tabIndex={en.aller ? 0 : -1} aria-disabled={en.aller ? undefined : true} onKeyDown={clavier} style={{ display: "flex", flexDirection: "column", gap: "7px", padding: "13px 0 14px", borderTop: "1px solid rgba(255,255,255,0.06)", cursor: "pointer" }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
                             <span style={{ fontSize: "13.5px", fontWeight: "700", lineHeight: "1.35", minWidth: "0" }}>{en.enjeu}</span>
                             <span style={sx({ fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", whiteSpace: "nowrap", padding: "3px 8px", border: `1px solid ${en.couleur ?? ""}`, color: `${en.couleur ?? ""}` })}>
@@ -144,7 +144,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                   <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.8)" }}>{vm.bpHorsTexte}</div>
                   {liste(vm.horsBlueprint).map((hb, i_hb) => (
                     <Fragment key={i_hb}>
-                      <div onClick={hb.ouvrir} style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "baseline", paddingTop: "8px", borderTop: "1px solid rgba(255,255,255,0.08)", cursor: "pointer" }}>
+                      <div onClick={hb.ouvrir} role="button" tabIndex={hb.ouvrir ? 0 : -1} aria-disabled={hb.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "baseline", paddingTop: "8px", borderTop: "1px solid rgba(255,255,255,0.08)", cursor: "pointer" }}>
                         <span style={{ fontSize: "12.5px", fontWeight: "600" }}>{hb.nom}</span>
                         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: "#F59E0B", whiteSpace: "nowrap" }}>
                           {hb.budget}
@@ -274,7 +274,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     </div>
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{lv.delai}</div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={lv.basculer} style={sx({ display: "inline-block", padding: "6px 12px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer", color: `${lv.etatCouleur ?? ""}`, border: `1px solid ${lv.etatCouleur ?? ""}`, background: `${lv.etatFond ?? ""}` })}>
+                      <span onClick={lv.basculer} role="button" tabIndex={lv.basculer ? 0 : -1} aria-disabled={lv.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", padding: "6px 12px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer", color: `${lv.etatCouleur ?? ""}`, border: `1px solid ${lv.etatCouleur ?? ""}`, background: `${lv.etatFond ?? ""}` })}>
                         {lv.etat}
                       </span>
                     </div>
@@ -330,7 +330,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
               </div>
             </div>
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-              <div onClick={vm.allerArbitrage} style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
+              <div onClick={vm.allerArbitrage} role="button" tabIndex={vm.allerArbitrage ? 0 : -1} aria-disabled={vm.allerArbitrage ? undefined : true} onKeyDown={clavier} style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
                 {vm.L.n137}
               </div>
               <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{vm.L.n138}</div>
@@ -350,14 +350,14 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                       <div style={{ fontSize: "12px", lineHeight: "1.5", color: "rgba(255,255,255,0.66)", marginTop: "4px" }}>{rg.texte}</div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-                      <input className="pl-fn" type="number" step="0.05" value={rg.seuil ?? ""} onChange={rg.setSeuil} style={{ width: "100%", boxSizing: "border-box", padding: "8px 6px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(0,217,255,0.3)", color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12.5px", outline: "none" }} />
+                      <input className="pl-fo" type="number" step="0.05" value={rg.seuil ?? ""} onChange={rg.setSeuil} style={{ width: "100%", boxSizing: "border-box", padding: "8px 6px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(0,217,255,0.3)", color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12.5px", outline: "none" }} />
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.55)" }}>{rg.unite}</span>
                     </div>
                     <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", fontWeight: "600", color: `${rg.nbCouleur ?? ""}` })}>
                       {rg.nb}
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={rg.basculer} style={sx({ display: "inline-block", width: "34px", height: "18px", background: `${rg.fond ?? ""}`, border: `1px solid ${rg.bord ?? ""}`, position: "relative", cursor: "pointer" })}>
+                      <span onClick={rg.basculer} role="button" tabIndex={rg.basculer ? 0 : -1} aria-disabled={rg.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", width: "34px", height: "18px", background: `${rg.fond ?? ""}`, border: `1px solid ${rg.bord ?? ""}`, position: "relative", cursor: "pointer" })}>
                         <span style={sx({ position: "absolute", top: "2px", left: `${rg.pos ?? ""}`, width: "12px", height: "12px", background: `${rg.pion ?? ""}` })} />
                       </span>
                     </div>

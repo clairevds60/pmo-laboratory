@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranMobilite({ vm }: { vm: Vals }) {
   return (
@@ -23,7 +23,7 @@ export default function EcranMobilite({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", gap: "26px", flexWrap: "wrap" }}>
             {liste(vm.telephones).map((tp, i_tp) => (
               <Fragment key={i_tp}>
-                <div onClick={tp.choisir} style={{ display: "flex", flexDirection: "column", gap: "14px", width: "302px", cursor: "pointer" }}>
+                <div onClick={tp.choisir} role="button" tabIndex={tp.choisir ? 0 : -1} aria-disabled={tp.choisir ? undefined : true} onKeyDown={clavier} style={{ display: "flex", flexDirection: "column", gap: "14px", width: "302px", cursor: "pointer" }}>
                   <div style={sx({ border: `1px solid ${tp.bord ?? ""}`, borderRadius: "32px", background: "#0A0416", boxShadow: `${tp.ombre ?? ""}`, padding: "12px 10px", display: "flex", flexDirection: "column" })}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 14px 12px" }}>
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.8)" }}>
@@ -79,20 +79,6 @@ export default function EcranMobilite({ vm }: { vm: Vals }) {
             ))}
           </div>
         </div>
-      ) : null}
-      <div style={{ marginTop: "auto", borderTop: "1px solid rgba(0,217,255,0.18)", background: "linear-gradient(100deg, rgba(0,217,255,0.07), rgba(10,4,22,0.6))", padding: "20px 26px", display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
-          <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
-            {vm.L.n265}
-          </div>
-          <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)", maxWidth: "720px" }}>{vm.suiteTexte}</div>
-        </div>
-        <span className="pl-h19" onClick={vm.suiteAller} style={{ padding: "13px 22px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
-          {vm.suiteCta}{" →"}
-        </span>
-      </div>
-      {vm.visActive ? (
-        <div style={{ height: "104px", flex: "none" }} />
       ) : null}
     </>
   );

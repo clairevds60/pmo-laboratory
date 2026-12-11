@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranComex({ vm }: { vm: Vals }) {
   return (
@@ -21,14 +21,14 @@ export default function EcranComex({ vm }: { vm: Vals }) {
                     {vm.comexTitre}
                   </h1>
                 </div>
-                <span className="pl-h8" onClick={vm.ouvrirExport} style={{ padding: "10px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                <span className="pl-h8" onClick={vm.ouvrirExport} role="button" tabIndex={vm.ouvrirExport ? 0 : -1} aria-disabled={vm.ouvrirExport ? undefined : true} onKeyDown={clavier} style={{ padding: "10px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.L.n84}
                 </span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px,1fr))", gap: "2px", background: "#1A1230" }}>
                 {liste(vm.comexKpis).map((c, i_c) => (
                   <Fragment key={i_c}>
-                    <div className="pl-hq" onClick={c.aller} style={{ padding: "22px 20px", background: "rgba(16,10,32,0.72)", cursor: "pointer" }}>
+                    <div className="pl-hr" onClick={c.aller} role="button" tabIndex={c.aller ? 0 : -1} aria-disabled={c.aller ? undefined : true} onKeyDown={clavier} style={{ padding: "22px 20px", background: "rgba(16,10,32,0.72)", cursor: "pointer" }}>
                       <div style={sx({ fontSize: "30px", fontWeight: "800", fontVariantNumeric: "tabular-nums", fontFeatureSettings: "'tnum','ss01'", letterSpacing: "-0.02em", color: `${c.couleur ?? ""}`, textShadow: `${c.ombre ?? ""}` })}>
                         {c.valeur}
                       </div>
@@ -85,7 +85,7 @@ export default function EcranComex({ vm }: { vm: Vals }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px,1fr))", gap: "2px", background: "#1A1230" }}>
                 {liste(vm.comexDossiers).map((cd, i_cd) => (
                   <Fragment key={i_cd}>
-                    <div className="pl-hq" onClick={cd.ouvrir} style={{ padding: "20px", background: "rgba(16,10,32,0.72)", display: "flex", flexDirection: "column", gap: "8px", cursor: "pointer" }}>
+                    <div className="pl-hr" onClick={cd.ouvrir} role="button" tabIndex={cd.ouvrir ? 0 : -1} aria-disabled={cd.ouvrir ? undefined : true} onKeyDown={clavier} style={{ padding: "20px", background: "rgba(16,10,32,0.72)", display: "flex", flexDirection: "column", gap: "8px", cursor: "pointer" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
                         <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B" }}>
                           {cd.num}

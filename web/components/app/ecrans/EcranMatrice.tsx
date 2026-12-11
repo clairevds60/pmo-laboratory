@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranMatrice({ vm }: { vm: Vals }) {
   return (
@@ -66,7 +66,7 @@ export default function EcranMatrice({ vm }: { vm: Vals }) {
                 </div>
                 {liste(vm.matrice).map((mt, i_mt) => (
                   <Fragment key={i_mt}>
-                    <div className="pl-hw" onClick={mt.ouvrir} title={mt.nom} style={sx({ position: "absolute", left: `${mt.x ?? ""}`, top: `${mt.y ?? ""}`, width: `${mt.taille ?? ""}`, height: `${mt.taille ?? ""}`, marginLeft: `${mt.decalage ?? ""}`, marginTop: `${mt.decalage ?? ""}`, borderRadius: "50%", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 18px ${mt.couleur ?? ""}`, opacity: "0.82", cursor: "pointer" })} />
+                    <div className="pl-hx" onClick={mt.ouvrir} title={mt.nom} role="button" tabIndex={mt.ouvrir ? 0 : -1} aria-disabled={mt.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ position: "absolute", left: `${mt.x ?? ""}`, top: `${mt.y ?? ""}`, width: `${mt.taille ?? ""}`, height: `${mt.taille ?? ""}`, marginLeft: `${mt.decalage ?? ""}`, marginTop: `${mt.decalage ?? ""}`, borderRadius: "50%", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 18px ${mt.couleur ?? ""}`, opacity: "0.82", cursor: "pointer" })} />
                   </Fragment>
                 ))}
               </div>
@@ -89,7 +89,7 @@ export default function EcranMatrice({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.matrice).map((mt, i_mt) => (
                 <Fragment key={i_mt}>
-                  <div className="pl-hj" onClick={mt.ouvrir} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 200px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
+                  <div className="pl-hk" onClick={mt.ouvrir} role="button" tabIndex={mt.ouvrir ? 0 : -1} aria-disabled={mt.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 200px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "11px", minWidth: "0" }}>
                       <span style={sx({ width: "10px", height: "10px", borderRadius: "50%", flex: "none", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 8px ${mt.couleur ?? ""}` })} />
                       <span style={{ fontSize: "13.5px", fontWeight: "600", minWidth: "0" }}>{mt.nom}</span>

@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranScenarios({ vm }: { vm: Vals }) {
   return (
@@ -12,7 +12,7 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px,1fr))", gap: "2px", background: "#1A1230" }}>
             {liste(vm.scenarios).map((sc, i_sc) => (
               <Fragment key={i_sc}>
-                <div onClick={sc.choisir} style={sx({ padding: "22px 20px", background: `${sc.fond ?? ""}`, borderTop: `2px solid ${sc.filet ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "12px" })}>
+                <div onClick={sc.choisir} role="button" tabIndex={sc.choisir ? 0 : -1} aria-disabled={sc.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "22px 20px", background: `${sc.fond ?? ""}`, borderTop: `2px solid ${sc.filet ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "12px" })}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "10px" }}>
                     <span style={{ fontSize: "14px", fontWeight: "800" }}>{sc.nom}</span>
                     <span style={sx({ padding: "4px 9px", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", color: `${sc.faisCouleur ?? ""}`, border: `1px solid ${sc.faisCouleur ?? ""}` })}>
@@ -75,7 +75,7 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
               <div style={{ fontSize: "15px", fontWeight: "800", marginBottom: "6px" }}>{vm.titreVerdict}</div>
               <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)", maxWidth: "700px" }}>{vm.verdict}</div>
             </div>
-            <span className="pl-h8" onClick={vm.SC?.soumettreScenario} style={sx({ padding: "11px 18px", border: `1px solid ${vm.SC?.scenBoutonBord ?? ""}`, color: `${vm.SC?.scenBoutonCouleur ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
+            <span className="pl-h8" onClick={vm.SC?.soumettreScenario} role="button" tabIndex={vm.SC?.soumettreScenario ? 0 : -1} aria-disabled={vm.SC?.soumettreScenario ? undefined : true} onKeyDown={clavier} style={sx({ padding: "11px 18px", border: `1px solid ${vm.SC?.scenBoutonBord ?? ""}`, color: `${vm.SC?.scenBoutonCouleur ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
               {vm.SC?.scenBouton}
             </span>
           </div>
@@ -90,14 +90,14 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
                     {vm.SC?.scenSuiviTexte}
                   </span>
                 </div>
-                <span onClick={vm.SC?.scenSuiviAller} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                <span onClick={vm.SC?.scenSuiviAller} role="button" tabIndex={vm.SC?.scenSuiviAller ? 0 : -1} aria-disabled={vm.SC?.scenSuiviAller ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.SC?.scenSuiviLien}
                 </span>
               </div>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {liste(vm.SC?.scenSuiviLignes).map((sl, i_sl) => (
                   <Fragment key={i_sl}>
-                    <div onClick={sl.ouvrir} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: "14px", alignItems: "center", padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.06)", cursor: "pointer" }}>
+                    <div onClick={sl.ouvrir} role="button" tabIndex={sl.ouvrir ? 0 : -1} aria-disabled={sl.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: "14px", alignItems: "center", padding: "10px 0", borderTop: "1px solid rgba(255,255,255,0.06)", cursor: "pointer" }}>
                       <div style={{ minWidth: "0" }}>
                         <div style={{ fontSize: "13px", fontWeight: "600" }}>{sl.nom}</div>
                         <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>
@@ -148,7 +148,7 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
                       {x.valeur}
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={x.basculer} style={sx({ display: "inline-block", padding: "5px 11px", fontSize: "10px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer", color: `${x.couleur ?? ""}`, border: `1px solid ${x.couleur ?? ""}` })}>
+                      <span onClick={x.basculer} role="button" tabIndex={x.basculer ? 0 : -1} aria-disabled={x.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", padding: "5px 11px", fontSize: "10px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer", color: `${x.couleur ?? ""}`, border: `1px solid ${x.couleur ?? ""}` })}>
                         {x.etat}
                       </span>
                     </div>

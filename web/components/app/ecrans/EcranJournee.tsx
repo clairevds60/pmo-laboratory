@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranJournee({ vm }: { vm: Vals }) {
   return (
@@ -28,7 +28,7 @@ export default function EcranJournee({ vm }: { vm: Vals }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: "16px" }}>
             {liste(vm.actions).map((ac, i_ac) => (
               <Fragment key={i_ac}>
-                <div className="pl-he pl-af" onClick={ac.aller} style={sx({ position: "relative", padding: "26px 24px", background: "#100A20", border: "1px solid rgba(255,255,255,0.10)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", borderLeft: `3px solid ${ac.couleur ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "12px", opacity: `${ac.opacite ?? ""}` })}>
+                <div className="pl-hf pl-ag" onClick={ac.aller} role="button" tabIndex={ac.aller ? 0 : -1} aria-disabled={ac.aller ? undefined : true} onKeyDown={clavier} style={sx({ position: "relative", padding: "26px 24px", background: "#100A20", border: "1px solid rgba(255,255,255,0.10)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", borderLeft: `3px solid ${ac.couleur ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "12px", opacity: `${ac.opacite ?? ""}` })}>
                   {ac.prioritaire ? (
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9px", letterSpacing: "1.8px", textTransform: "uppercase", color: "#00D9FF" }}>
                       {ac.marqueStation}
@@ -57,7 +57,7 @@ export default function EcranJournee({ vm }: { vm: Vals }) {
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "auto", paddingTop: "4px" }}>
                       {liste(ac.gestes).map((ge, i_ge) => (
                         <Fragment key={i_ge}>
-                          <span className="pl-hd" onClick={ge.faire} style={sx({ padding: "9px 14px", border: `1px solid ${ge.bord ?? ""}`, background: `${ge.fond ?? ""}`, fontSize: "11px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" })}>
+                          <span className="pl-he" onClick={ge.faire} role="button" tabIndex={ge.faire ? 0 : -1} aria-disabled={ge.faire ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 14px", border: `1px solid ${ge.bord ?? ""}`, background: `${ge.fond ?? ""}`, fontSize: "11px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" })}>
                             {ge.nom}
                           </span>
                         </Fragment>

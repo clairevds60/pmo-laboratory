@@ -2,14 +2,14 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranDossierDecision({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.P?.voirDossier ? (
         <div style={{ padding: "22px 26px 40px", display: "flex", flexDirection: "column", gap: "18px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
-          <div onClick={vm.P?.retour} style={{ alignSelf: "flex-start", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", cursor: "pointer" }}>
+          <div onClick={vm.P?.retour} role="button" tabIndex={vm.P?.retour ? 0 : -1} aria-disabled={vm.P?.retour ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", cursor: "pointer" }}>
             ← Registre des décisions
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "22px", flexWrap: "wrap", alignItems: "flex-start", paddingBottom: "18px", borderBottom: "1px solid rgba(255,255,255,0.10)" }}>
@@ -305,13 +305,13 @@ export default function EcranDossierDecision({ vm }: { vm: Vals }) {
           </div>
           <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
             {vm.P?.aFiche ? (
-              <span onClick={vm.P?.ouvrirFiche} style={{ padding: "11px 17px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
+              <span onClick={vm.P?.ouvrirFiche} role="button" tabIndex={vm.P?.ouvrirFiche ? 0 : -1} aria-disabled={vm.P?.ouvrirFiche ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 17px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.10)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
                 {vm.P?.ficheNom}
               </span>
             ) : null}
             {liste(vm.P?.nav).map((nv, i_nv) => (
               <Fragment key={i_nv}>
-                <span onClick={nv.aller} style={{ padding: "11px 17px", border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", fontSize: "12.5px", fontWeight: "600", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
+                <span onClick={nv.aller} role="button" tabIndex={nv.aller ? 0 : -1} aria-disabled={nv.aller ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 17px", border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", fontSize: "12.5px", fontWeight: "600", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
                   {nv.nom}
                 </span>
               </Fragment>

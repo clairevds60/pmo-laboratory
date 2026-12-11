@@ -11,14 +11,36 @@
   box-sizing: revert;
 }
 
-/* « Se déconnecter » (ajouté par OutilPmoLab.tsx) : un bouton qui prend l'allure de l'entrée du menu. */
-.pl-sortie {
-  all: unset;
-  cursor: pointer;
-}
-.pl-sortie:focus-visible {
+/* Clavier : les éléments cliquables de la maquette deviennent des boutons à la conversion (role="button",
+   tabIndex, Entrée et Espace : voir l'aide « clavier » de outils.ts). Le contour montre où est le focus,
+   seulement quand on navigue au clavier. */
+.pl-outil [role="button"]:focus-visible {
   outline: 2px solid #00d9ff;
-  outline-offset: 4px;
+  outline-offset: 2px;
+}
+/* « Joindre un fichier » (dépôt d'une demande) : la maquette cache le sélecteur de fichier (display: none dans
+   son style), que le clavier ne peut donc pas atteindre. On le garde invisible, sans place dans la page, mais
+   atteignable : Tab s'y arrête, Entrée ou Espace ouvrent le choix du fichier, et son étiquette montre le focus. */
+.pl-outil label:has(> input[type="file"]) {
+  position: relative;
+}
+.pl-outil label > input[type="file"] {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.pl-outil label:has(> input[type="file"]:focus-visible) {
+  outline: 2px solid #00d9ff;
+  outline-offset: 2px;
+}
+/* Thème clair : le cyan ne ressort pas sur le blanc. */
+body[data-clair="1"] .pl-outil [role="button"]:focus-visible,
+body[data-clair="1"] .pl-outil label:has(> input[type="file"]:focus-visible) {
+  outline-color: #0a5f80;
 }
 
 /* Thème clair : la page entière passe en blanc, y compris au-delà des bords quand on fait défiler. */
@@ -98,5 +120,19 @@ html:has(body[data-clair="1"]) {
   /* Budget CAPEX / OPEX (Stratégie) : la légende passe sous la barre. */
   .pl-outil [style*="gap: 14px"][style*="padding: 9px 0px 0px"] {
     flex-wrap: wrap;
+  }
+}
+
+/* « Réduire les animations » demandé dans le système : les écrans n'arrivent plus en glissant, les tiroirs
+   non plus, les voyants ne clignotent plus. Les styles de la maquette sont écrits dans l'attribut « style » :
+   d'où les « !important ». */
+@media (prefers-reduced-motion: reduce) {
+  .pl-outil *,
+  .pl-outil *::before,
+  .pl-outil *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

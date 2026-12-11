@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranParametrage({ vm }: { vm: Vals }) {
   return (
@@ -17,7 +17,9 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
               {vm.L.n179}
               <strong style={{ color: "#FFFFFF", fontWeight: "700" }}>{vm.L.n180}</strong>
               {vm.L.n181}
-              <span onClick={vm.allerStrategie} style={{ color: "#00D9FF", cursor: "pointer", fontWeight: "700" }}>{vm.L.n182}</span>
+              <span onClick={vm.allerStrategie} role="button" tabIndex={vm.allerStrategie ? 0 : -1} aria-disabled={vm.allerStrategie ? undefined : true} onKeyDown={clavier} style={{ color: "#00D9FF", cursor: "pointer", fontWeight: "700" }}>
+                {vm.L.n182}
+              </span>
               {vm.L.n183}
             </div>
           </div>
@@ -55,7 +57,7 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
                       {liste(rm.cases).map((cs, i_cs) => (
                         <Fragment key={i_cs}>
                           <div style={{ display: "flex", justifyContent: "center" }}>
-                            <span onClick={cs.basculer} style={sx({ width: "22px", height: "22px", background: `${cs.fond ?? ""}`, border: `1px solid ${cs.bord ?? ""}`, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: `${cs.couleur ?? ""}` })}>
+                            <span onClick={cs.basculer} role="button" tabIndex={cs.basculer ? 0 : -1} aria-disabled={cs.basculer ? undefined : true} onKeyDown={clavier} style={sx({ width: "22px", height: "22px", background: `${cs.fond ?? ""}`, border: `1px solid ${cs.bord ?? ""}`, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: `${cs.couleur ?? ""}` })}>
                               {cs.marque}
                             </span>
                           </div>
@@ -84,7 +86,7 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.attributions).map((at, i_at) => (
                 <Fragment key={i_at}>
-                  <div className="pl-h11" onClick={at.ouvrir} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer" }}>
+                  <div className="pl-h12" onClick={at.ouvrir} role="button" tabIndex={at.ouvrir ? 0 : -1} aria-disabled={at.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer" }}>
                     <div style={{ fontSize: "12.5px", fontWeight: "600", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {at.nom}
                     </div>
@@ -151,7 +153,7 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
               {vm.explications ? (
                 <div style={{ fontSize: "13px", lineHeight: "1.65", color: "rgba(255,255,255,0.76)" }}>{vm.L.n194}</div>
               ) : null}
-              <span className="pl-h8" onClick={vm.basculerDelegation} style={{ alignSelf: "flex-start", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+              <span className="pl-h8" onClick={vm.basculerDelegation} role="button" tabIndex={vm.basculerDelegation ? 0 : -1} aria-disabled={vm.basculerDelegation ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.libelleDelegation}
               </span>
             </div>
