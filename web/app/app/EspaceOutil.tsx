@@ -17,14 +17,24 @@ export default function EspaceOutil() {
   const [connecte, setConnecte] = useState(false);
 
   useEffect(() => {
-    if (lireSession()) setConnecte(true);
-    else versConnexion();
+    let actif = true; // la vérification est asynchrone : rien à faire si le composant a disparu entre-temps
+    lireSession().then((s) => {
+      if (!actif) return;
+      if (s) setConnecte(true);
+      else versConnexion();
+    });
     // retour arrière après déconnexion : la page revient du cache, on revérifie
     const auRetour = (e: PageTransitionEvent) => {
-      if (e.persisted && !lireSession()) versConnexion();
+      if (!e.persisted) return;
+      lireSession().then((s) => {
+        if (!s) versConnexion();
+      });
     };
     window.addEventListener("pageshow", auRetour);
-    return () => window.removeEventListener("pageshow", auRetour);
+    return () => {
+      actif = false;
+      window.removeEventListener("pageshow", auRetour);
+    };
   }, []);
 
   if (!connecte) return null;

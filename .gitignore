@@ -2,5 +2,29 @@
 *.local.txt
 acces.local.txt
 
+# Toute variante du fichier des mots de passe : copie faite dans l'Explorateur
+# (« acces.local - Copie.txt »), sauvegarde d'éditeur (« acces.local.txt~ », « .bak »),
+# fichier provisoire de outils/compte.mjs (« .….provisoire.local »)
+*.local.*
+*.local
+*.local~
+/acces*
+
+# Secrets d'environnement : jamais dans un dépôt public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 # Réglages personnels de Claude Code
 .claude/settings.local.json
+
+# Copies de travail de Claude Code
+.claude/worktrees/
+
+# Consignes en anglais pour les assistants de code, réécrites par « next dev » à chaque lancement
+web/AGENTS.md
+
+# Maquette récupérée de Claude Design (1 Mo) : inutile dans le dépôt
+*.dc.html
