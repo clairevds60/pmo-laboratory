@@ -12,8 +12,8 @@
  * Le mot de passe est toujours tiré au hasard (16 caractères) : un mot de passe choisi
  * se casserait hors ligne contre l'empreinte publiée, et resterait dans l'historique du terminal.
  * Un nouvel identifiant reçoit aussi un suffixe tiré au hasard (environ 40 bits) : sans lui,
- * on retrouverait en quelques secondes, depuis l'empreinte publiée, un identifiant au nom d'un
- * client. L'empreinte de l'identifiant se calcule avec PBKDF2 (lent), ce qui rend la recherche
+ * on retrouverait vite, depuis l'empreinte publiée, un identifiant au nom d'un client (en quelques
+ * secondes avec l'ancien format, en SHA-256). L'empreinte de l'identifiant se calcule avec PBKDF2 (lent), ce qui rend la recherche
  * très longue sans la rendre impossible : ne jamais mettre le nom d'un client dans <nom>.
  * Identifiants : lettres minuscules, chiffres, point, tiret, soulignement (2 à 64 caractères).
  *
@@ -167,18 +167,27 @@ function enregistrer(comptes, identifiant, motDePasse) {
       if (f === NOTES) notesRemplacees = true;
     }
   } catch (e) {
-    for (const f of [NOTES, FICHIER]) fs.rmSync(provisoire(f), { force: true });
+    for (const f of [NOTES, FICHIER]) {
+      try {
+        fs.rmSync(provisoire(f), { force: true });
+      } catch {
+        // un fichier provisoire resté en place est sans effet (ignoré par git) : le rétablissement des notes continue
+      }
+    }
+    let retablies = true;
     if (notesRemplacees) {
       try {
         if (notesAvant) fs.writeFileSync(NOTES, notesAvant);
         else fs.rmSync(NOTES, { force: true });
       } catch {
+        retablies = false;
         console.error(`Attention : ${NOTES} a été modifié et n'a pas pu être rétabli.`);
       }
     }
     console.error(
       `Enregistrement impossible (${e.code ?? e.message}) : ${e.path ?? ""}\n` +
-        "Rien n'a été modifié. Fermer acces.local.txt et comptes.ts s'ils sont ouverts dans un autre programme, puis relancer la commande.",
+        (retablies ? "Rien n'a été modifié. " : "comptes.ts n'a pas été modifié, mais acces.local.txt l'a été (voir plus haut). ") +
+        "Fermer acces.local.txt et comptes.ts s'ils sont ouverts dans un autre programme, puis relancer la commande.",
     );
     process.exit(1);
   }

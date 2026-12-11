@@ -38,7 +38,7 @@ const HOTES = new Set(["pmo-laboratory.com", "www.pmo-laboratory.com"]);
 /** Pages sans contenu public : leurs liens sont contrôlés, pas leur référencement. */
 const HORS_REFERENCEMENT = new Set(["404.html", "_not-found.html", "app.html", "connexion.html"]);
 /** Sans eux le site est cassé, même si chaque page présente est correcte. */
-const INDISPENSABLES = ["index.html", "404.html", "app.html", "connexion.html", "robots.txt", "sitemap.xml", "CNAME"];
+const INDISPENSABLES = ["index.html", "404.html", "app.html", "connexion.html", "robots.txt", "sitemap.xml"];
 /** Ce qu'un export du site contient normalement. Tout autre fichier est signalé : l'ajouter ici s'il est voulu. */
 const EXTENSIONS = new Set(["html", "txt", "js", "css", "xml", "ico", "png", "jpg", "jpeg", "svg", "webp", "avif", "gif", "woff2", "pdf"]);
 const SANS_EXTENSION = new Set(["CNAME", ".nojekyll"]);
@@ -55,7 +55,7 @@ if (!fs.existsSync(SORTIE)) {
   process.exit(1);
 }
 
-const erreurs = new Set(); // un même défaut (lien du menu, présent sur chaque page) n'est écrit qu'une fois
+const erreurs = new Set(); // un même message (par exemple un lien du code, répété dans plusieurs fichiers JavaScript) n'est écrit qu'une fois
 const avertissements = new Set();
 const erreur = (texte) => erreurs.add(texte);
 
@@ -198,8 +198,10 @@ for (const f of fichiers.filter((x) => x.startsWith("_next/static/") && x.endsWi
 
 // Polices et images appelées depuis les feuilles de style.
 for (const f of fichiers.filter((x) => x.endsWith(".css"))) {
-  for (const [, ref] of lire(f).matchAll(/url\(\s*["']?([^"')]+?)["']?\s*\)/g)) {
-    if (/^([a-z][a-z\d+.-]*:|\/\/|#)/i.test(ref)) continue; // data:, https:, autre site, filtre SVG
+  // une image intégrée entre guillemets (« url("data:image/svg+xml,…") ») peut contenir ses propres url(…) : on l'écarte d'abord
+  const feuille = lire(f).replace(/url\(\s*(["'])\s*data:[\s\S]*?\1\s*\)/gi, "");
+  for (const [, ref] of feuille.matchAll(/url\(\s*["']?([^"')]+?)["']?\s*\)/g)) {
+    if (/^([a-z][a-z\d+.-]*:|\/\/|#|%23)/i.test(ref)) continue; // data:, https:, autre site, filtre SVG (#… ou %23…)
     const chemin = decoder(ref.split(/[?#]/)[0]);
     const cible = chemin == null ? null : chemin.startsWith("/") ? chemin.slice(1) : path.posix.normalize(path.posix.join(path.posix.dirname(f), chemin));
     if (!cible || !publies.has(cible)) erreur(`${f} : fichier introuvable, ${ref}`);

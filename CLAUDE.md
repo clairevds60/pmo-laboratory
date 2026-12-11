@@ -15,7 +15,16 @@ Ces consignes complètent celles de Claire (répondre en français, simplement, 
   (un simple avertissement ne bloque pas). Les droits sont donnés tâche par tâche : la
   construction peut seulement lire le dépôt, seule la mise en ligne peut publier.
 - Le domaine est réglé sur GitHub (Settings > Pages > Custom domain) : avec une publication
-  par GitHub Actions, GitHub ignore les fichiers `CNAME` du dépôt.
+  par GitHub Actions, GitHub ignore les fichiers `CNAME` du dépôt, et le contrôle
+  `outils/verifier-site.mjs` ne l'exige donc pas.
+- Une adresse terminée par « / » (par exemple `/tarifs/`) n'existe pas sur GitHub Pages : la
+  page 404 renvoie vers la même adresse sans la barre (`web/components/SansBarreFinale.tsx`).
+  Sans JavaScript, la 404 reste affichée.
+- Les chiffres et les logos de référence (accueil et `/atelier`) vivent dans un seul fichier,
+  `web/components/reperes.ts` ; le champ `accueil` d'un logo dit s'il figure aussi sur l'accueil.
+- Petits textes clairs (sur-titres) posés sur un fond violet : utiliser `--cyan-clair`
+  (`web/app/globals.css`) ou la classe `eyebrowSurViolet` (`web/components/section.module.css`) ;
+  sur le violet clair du dégradé, le cyan pur n'atteint pas le contraste de 4,5:1.
 - `outils/` : trois scripts (conversion de la maquette, gestion des comptes, contrôle du site).
 - `LICENSE.md` : tous droits réservés, aucune licence libre. Ne pas la remplacer.
 
@@ -24,6 +33,8 @@ Le dépôt GitHub est **PUBLIC**. Jamais de mot de passe, de clé, de jeton, de 
 ni de document confidentiel : ni dans le code, ni dans un message de commit, ni dans une
 pull request. Dans le doute, ne pas l'ajouter et demander à Claire.
 Les données affichées dans l'outil sont fictives (démonstration).
+`.gitignore` écarte aussi toute variante de `acces.local.txt` (copies, sauvegardes), les fichiers
+`.env*` (sauf `.env.example`), `*.pem`, `*.key`, la maquette `*.dc.html` et `.claude/worktrees/`.
 
 ## Règles de travail
 - Toute modification passe par une **branche + pull request**. Jamais directement sur `main`.
@@ -35,18 +46,29 @@ Les données affichées dans l'outil sont fictives (démonstration).
   fusionner une de ces propositions publie le site.
 - Le dépôt n'a pas de suite de tests. Sur chaque pull request, GitHub Actions
   (`.github/workflows/verification.yml`) construit le site puis lance
-  `outils/verifier-site.mjs` : liens et ancres, titres, adresse officielle de chaque page,
-  plan du site, aucun fichier privé publié. Une mention « à compléter » n'est qu'un
-  avertissement. Avant de proposer une pull request : `npm run build` puis
-  `npm run verifier` dans `web/`, et vérifier le changement dans l'aperçu local. Ne pas
-  relancer toute une suite de contrôles « pour voir ».
+  `outils/verifier-site.mjs` : pages indispensables, liens et ancres (majuscules comprises,
+  comme sur GitHub Pages), fichiers appelés par les pages (scripts, styles, polices, images,
+  image de partage), titres, adresse officielle de chaque page, `robots.txt`, plan du site,
+  aucun fichier privé ou inattendu publié (un nouveau type de fichier voulu s'ajoute à
+  `EXTENSIONS` dans le script). Une mention « à compléter » n'est qu'un avertissement.
+  Avant de proposer une pull request : `npm run build` puis `npm run verifier` dans `web/`,
+  et vérifier le changement dans l'aperçu local. Ne pas relancer toute une suite de contrôles
+  « pour voir ».
+- Avant une publication, à la main : `npm --prefix web run verifier -- --liens-externes`
+  vérifie en plus que les liens vers d'autres sites (logos et PDF de clairevandesype.com,
+  LinkedIn…) répondent encore. Il ne fait que prévenir et n'est jamais lancé sur les pull
+  requests.
 - Nouvelle page publique : l'ajouter à `web/components/site.ts` (plan du site), avec un seul
   `h1` et un `<main id="contenu">`. Le contrôle refuse l'oubli.
+- Ne pas commiter `web/AGENTS.md` : `next dev` le réécrit à chaque lancement (consignes en
+  anglais pour les assistants de code). Git l'ignore : ne pas l'ajouter de force.
 - Écrire tout en français (voir « Langue » en bas).
 
 ## Lancer en local
 - Aperçu **« site »** de `.claude/launch.json` (port 3000), ou `npm --prefix web run dev`.
 - Première fois sur un poste : `npm --prefix web ci`.
+- Contrôler les types sans construire : `node web/node_modules/typescript/bin/tsc --noEmit -p web`
+  depuis la racine du dépôt (`npx tsc` n'y trouve pas TypeScript, installé seulement dans `web/`).
 - La publication et le contrôle des pull requests utilisent Node 22 (écrit dans les deux
   fichiers de `.github/workflows/`), maintenu jusqu'au 30 avril 2027 : avant cette date,
   passer ces deux lignes à une version maintenue (et `@types/node` dans `web/package.json`).
@@ -72,9 +94,13 @@ Un script la convertit en composants React :
   `web/app/connexion/`, `web/components/connexion/session.ts` ; `comptes.ts`, dans le même
   dossier, est tenu par `outils/compte.mjs`).
 - `outil.css` recrée l'environnement du moteur d'origine : le site impose `box-sizing:
-  border-box` partout, la maquette suppose le réglage du navigateur.
-- Si le calcul d'un écran échoue, `OutilPmoLab` garde le dernier affichage ; si rien n'a pu
-  s'afficher, `web/app/app/error.tsx` montre un message.
+  border-box` partout, la maquette suppose le réglage du navigateur. Il porte aussi le contour
+  de focus au clavier, le sélecteur de fichier « Joindre » rendu atteignable, la règle « réduire
+  les animations » et les retouches pour téléphone.
+- Si le calcul d'un écran échoue une fois, `OutilPmoLab` garde le dernier affichage. Si rien
+  n'a pu s'afficher, ou si la même panne revient à l'état suivant, `web/app/app/error.tsx`
+  montre un message (« Réessayer » repart d'un outil neuf). `OutilPmoLab` remonte aussi la
+  page en haut à chaque changement d'écran.
 - Récupérer la maquette : avec l'outil `claude-artifacts`, `list_files` puis `read_file`
   (avec `paths`) sur le lien ci-dessus. Prendre le fichier placé directement dans `project/`
   (`project/PMO Lab App vN.dc.html`), pas une copie du même nom rangée dans un sous-dossier
@@ -87,8 +113,14 @@ Un script la convertit en composants React :
   l'outil et son affichage sur téléphone » ont été faites dans une copie corrigée de la
   maquette. Tant qu'elles ne sont pas reportées dans la maquette Claude Design elle-même,
   une conversion depuis l'artefact les efface.
-- La conversion s'arrête avec un message clair sur ce qu'elle ne sait pas traiter (par
-  exemple une donnée du script réaffectée par la logique).
+- La conversion s'arrête avec un message clair, sans rien écrire, sur ce qu'elle ne sait pas
+  traiter : fichier qui n'est pas une maquette, nom qui ne finit pas par `.dc.html` (copie
+  « (1) » du navigateur), gabarit mal formé (avec le numéro de ligne), réglages illisibles,
+  donnée du script réaffectée par la logique, dépendances du site non installées.
+- La conversion rend utilisables au clavier les éléments cliquables de la maquette :
+  `role="button"`, `tabIndex`, Entrée et Espace (aide `clavier` de `outils.ts`). Elle liste à
+  la fin ceux qu'elle laisse de côté (fonds de fenêtre, enveloppes) et signale un élément
+  cliquable qui contiendrait un champ ou un lien.
 - Les polices (Montserrat, IBM Plex Mono) passent par les variables `next/font` du site
   (`--font-montserrat`, `--font-plex-mono`, définies dans `web/app/layout.tsx`).
 - Après une conversion : `npm run build` dans `web/`, puis regarder `/app`.
@@ -98,21 +130,36 @@ Un script la convertit en composants React :
   vers `/connexion`. Les deux pages sont en `noindex`.
 - Comptes gérés par `outils/compte.mjs` :
   - `node outils/compte.mjs <nom>` : crée un compte. L'identifiant reçoit un suffixe tiré au
-    hasard (`<nom>-xxxxxxxx`) : sans lui, un identifiant au nom d'un client se retrouverait en
-    quelques secondes à partir de son empreinte publiée. Ne jamais mettre le nom d'un client
-    dans `<nom>` pour autant ;
-  - `node outils/compte.mjs <identifiant>` (identifiant existant, complet) : nouveau mot de passe ;
+    hasard (`<nom>-xxxxxxxx`), qui rend la recherche à partir de son empreinte publiée bien plus
+    longue ; l'empreinte lente (PBKDF2) des comptes « version 2 » la ralentit encore, sans la
+    rendre impossible : ne jamais mettre le nom d'un client dans `<nom>` ;
+  - `node outils/compte.mjs <identifiant>` (identifiant existant, complet) : nouveau mot de
+    passe. Un nom qui a la forme d'un identifiant complet (`…-xxxxxxxx`) mais n'existe pas est
+    refusé : c'est sans doute une faute de frappe. `node outils/compte.mjs --nouveau <nom>`
+    crée alors le compte quand même (il reçoit lui aussi son suffixe tiré au hasard) ;
   - le mot de passe est toujours tiré au hasard (16 caractères, écrits en quatre groupes
-    séparés par des tirets) et écrit dans `acces.local.txt`.
+    séparés par des tirets) et écrit dans `acces.local.txt` du **dossier principal**. Depuis une
+    copie de travail (`.claude/worktrees/…`, effacée en fin de session), le script retrouve seul
+    le dossier principal et affiche le chemin complet. Il rappelle aussi que `comptes.ts` n'a
+    changé que dans la copie : si la branche est abandonnée, relancer la commande depuis le
+    dossier principal.
     Le script refuse un mot de passe passé dans la commande : il resterait dans l'historique du
     terminal. Identifiants admis : lettres minuscules, chiffres, `.`, `-`, `_` (2 à 64) ;
   - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
   - `node outils/compte.mjs --liste` : nombre de comptes.
 - Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,
   tenu par le script : ne pas le modifier à la main. Ce fichier, lui, est publié.
+- Deux formats de compte coexistent (voir `web/components/connexion/session.ts`). Un compte
+  « version 2 » (écrit par le script) garde dans la session une preuve tirée du mot de passe :
+  on ne peut pas fabriquer une session avec les seules valeurs publiées. Un compte de l'**ancien
+  format** (sans `version`) reste accepté tel quel, mais ses valeurs publiées suffisent à
+  fabriquer une session. Lui donner un nouveau mot de passe (`node outils/compte.mjs
+  <identifiant>`) le passe en version 2 : le faire pour chaque ancien compte, en prévenant son
+  titulaire (le mot de passe change). Une version inconnue est refusée.
 - Les identifiants et mots de passe **en clair** vivent UNIQUEMENT dans `acces.local.txt`, à la
-  racine. Il est ignoré par git : ne jamais le commiter, ne jamais l'afficher ni en recopier
-  le contenu (réponse, commit, pull request).
+  racine du **dossier principal** (même quand on travaille dans une copie). Il est ignoré par
+  git : ne jamais le commiter, ne jamais l'afficher ni en recopier le contenu (réponse, commit,
+  pull request).
 - Un changement de comptes ne prend effet en ligne qu'après publication (voir règles de travail).
 - **Limite à rappeler** : la vérification se fait dans le navigateur (le site est statique, il
   n'y a pas de serveur). C'est une **porte d'entrée, pas une protection de données** : le code
@@ -124,6 +171,11 @@ Un script la convertit en composants React :
   `null` s'affiche « à compléter ». Ne jamais inventer une valeur : la demander à Claire.
 - `/confidentialite` décrit ce que le code fait vraiment (stockage du navigateur, logos
   chargés depuis clairevandesype.com, formulaire de démo). La relire dès que cela change.
+- Les prix du guide et du parcours, repris de clairevandesype.com, s'affichent en TTC comme à
+  leur source ; ceux de l'abonnement et de la formation, en HT. Ne pas convertir l'un en l'autre
+  tant que le statut de TVA n'est pas connu.
+- Les modèles PDF ne sont plus téléchargeables : `/ressources` les fait demander par e-mail, en
+  attendant la décision de Claire (gratuit ou sous licence).
 - Ne rien promettre que l'outil ou l'hébergement ne tient pas. Le site et l'outil sont
   servis par GitHub Pages, aux États-Unis : ne pas écrire « hébergé en France ».
 
@@ -131,8 +183,9 @@ Un script la convertit en composants React :
 - `index.html` et `CNAME` (racine) sont les restes de l'ancienne page « Site en préparation ».
   Ils ne sont **pas publiés** (`deploy.yml` ne publie que `web/out`) et n'ont aucun effet sur
   le site en ligne : inutile d'y toucher pour l'indexation ou le domaine. Le `noindex` de
-  cette ancienne page ne concerne pas le vrai site, qui n'en a pas ; `outils/verifier-site.mjs`
-  refuse tout `noindex` sur une page publique. Garder le réglage GitHub Pages sur « GitHub
+  cette ancienne page ne concerne pas le vrai site, qui n'en a pas sur ses pages publiques
+  (seules `/connexion` et `/app` en ont un, voir plus bas) ; `outils/verifier-site.mjs` refuse
+  tout `noindex` sur une page publique. Garder le réglage GitHub Pages sur « GitHub
   Actions » (Settings > Pages > Source) : sur « Deploy from a branch », GitHub publierait la
   racine du dépôt, donc cette ancienne page et son `noindex`, à la place du site.
 - Le site Next (`web/app/layout.tsx`) n'a **pas** de noindex général : seules `/connexion` et
@@ -141,11 +194,18 @@ Un script la convertit en composants React :
   qui ne peut pas lire la page n'y verrait pas le noindex.
 - Au lancement : ouvrir le code source de la page d'accueil en ligne et chercher « robots »,
   puis regarder Search Console (message « exclue par une balise noindex »).
-- L'ancien site a déménagé vers clairevandesype.com ; ses pages en 404 se désindexent d'elles-mêmes,
-  c'est voulu. Ne pas utiliser l'outil de suppression de Search Console sur ce domaine : il
-  le masquerait six mois, le nouveau site avec lui.
+- L'ancien site a déménagé vers clairevandesype.com ; ses pages en 404 se désindexent
+  d'elles-mêmes, c'est voulu. Ne pas utiliser l'outil de suppression de Search Console sur ce
+  domaine : il le masquerait six mois, le nouveau site avec lui.
 
 ## Langue
 Tout en français, comme le reste du dépôt : commentaires, noms de fichiers et de composants
 (`Coquille`, `EcranBudget`…), textes de l'interface, messages de commit, descriptions de
 pull request. Expliquer simplement, sans jargon inutile.
+
+Typographie des textes affichés : « e-mail » (jamais « email » ni « courriel »). Espace insécable
+(`\u00a0` dans une chaîne, `&nbsp;` dans le JSX) avant `:` `;` `?` `!`, à l'intérieur des « »,
+entre les milliers, entre un nombre et son unité (`€`, `%`, `h`…) et devant `HT` et `TTC`. Jamais
+dans une URL, un attribut technique (`href`, `className`, `id`), les `metadata` ni l'objet ou le
+corps d'un courriel préparé. Un texte lu par les lecteurs d'écran (`aria-label`, `aria-valuetext`)
+peut en avoir.
