@@ -27,7 +27,7 @@ const TRAITEMENTS: Traitement[] = [
         texte:
           "Sur l'accueil et sur la page L'atelier, les logos viennent de clairevandesype.com, notre autre site, hébergé lui aussi par GitHub. Votre adresse IP lui parvient.",
       },
-      { nom: "Base légale", texte: "Notre intérêt légitime : afficher le site et le protéger des attaques." },
+      { nom: "Base légale", texte: "Notre intérêt légitime\u00a0: afficher le site et le protéger des attaques." },
       { nom: "Durée", texte: "Fixée par GitHub." },
     ],
   },
@@ -37,17 +37,17 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Ce que vous choisissez de nous dire : nom, société, adresse électronique, nombre de projets, besoin, contexte.",
+          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte.",
       },
       {
         nom: "Comment",
         texte:
-          "Le formulaire n'envoie rien au site. Il prépare un message dans votre propre messagerie : vous le relisez, puis vous l'envoyez. Il arrive dans notre boîte, hébergée par Google.",
+          "Le formulaire n'envoie rien au site. Il prépare un message dans votre propre messagerie\u00a0: vous le relisez, puis vous l'envoyez. Il arrive dans notre boîte, hébergée par Google.",
       },
       { nom: "But", texte: "Vous répondre, préparer la démo, vous faire une proposition si vous la souhaitez." },
       {
         nom: "Base légale",
-        texte: "Les démarches que vous demandez avant un éventuel contrat ; à défaut, notre intérêt légitime à vous répondre.",
+        texte: "Les démarches que vous demandez avant un éventuel contrat\u00a0; à défaut, notre intérêt légitime à vous répondre.",
       },
       { nom: "Durée", texte: "Trois ans après notre dernier échange, si vous ne devenez pas client." },
     ],
@@ -58,8 +58,9 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Le lien « Réserver 30 minutes » ouvre le site de Calendly. C'est là que vous indiquez votre nom, votre adresse électronique et un créneau. Rien n'est transmis à Calendly si vous ne cliquez pas.",
+          "Les liens «\u00a0Réserver 30 minutes\u00a0» et «\u00a0choisissez un créneau\u00a0» ouvrent le site de Calendly. C'est là que vous indiquez votre nom, votre adresse e-mail et un créneau. Rien n'est transmis à Calendly si vous ne cliquez pas.",
       },
+      { nom: "But", texte: "Fixer le rendez-vous que vous demandez et le tenir avec vous." },
       { nom: "Base légale", texte: "Les démarches que vous demandez avant un éventuel contrat." },
       { nom: "Durée", texte: "Un an après le rendez-vous." },
     ],
@@ -70,18 +71,18 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Votre identifiant et une empreinte technique de votre compte, gardés dans votre navigateur seulement. Votre mot de passe est vérifié sur votre appareil : il n'est ni envoyé ni conservé.",
+          "Votre identifiant et une clé technique tirée de votre compte, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n'est ni envoyé ni conservé.",
       },
       {
         nom: "Ce que vous saisissez",
         texte:
-          "L'outil en ligne est une démonstration : ce que vous y tapez reste dans votre navigateur et disparaît quand vous fermez ou rechargez la page.",
+          "L'outil en ligne est une démonstration\u00a0: ce que vous y tapez reste dans votre navigateur et disparaît quand vous fermez ou rechargez la page.",
       },
-      { nom: "Base légale", texte: "L'exécution du service que vous demandez : rester connecté." },
+      { nom: "Base légale", texte: "L'exécution du service que vous demandez\u00a0: rester connecté." },
       {
         nom: "Durée",
         texte:
-          "Jusqu'à la fermeture de l'onglet ; trente jours si vous cochez « Rester connecté ». « Se déconnecter » efface tout de suite.",
+          "Jusqu'à la fermeture de l'onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s'efface à votre prochaine visite de la page de connexion ou de l'outil). «\u00a0Se déconnecter\u00a0» efface tout de suite.",
       },
     ],
   },
@@ -89,6 +90,7 @@ const TRAITEMENTS: Traitement[] = [
     titre: "Vous devenez client",
     lignes: [
       { nom: "Données", texte: "Vos coordonnées professionnelles, le contrat, les factures et nos échanges." },
+      { nom: "But", texte: "Exécuter le contrat, vous facturer, tenir notre comptabilité." },
       { nom: "Base légale", texte: "Le contrat, et nos obligations comptables." },
       {
         nom: "Durée",
@@ -100,10 +102,10 @@ const TRAITEMENTS: Traitement[] = [
 ];
 
 const DROITS = [
-  "obtenir une copie de vos données ;",
-  "les faire corriger ou effacer ;",
-  "vous opposer à leur utilisation, ou la faire limiter ;",
-  "récupérer celles que vous nous avez fournies, pour les confier à quelqu'un d'autre ;",
+  "obtenir une copie de vos données\u00a0;",
+  "les faire corriger ou effacer\u00a0;",
+  "vous opposer à leur utilisation, ou la faire limiter\u00a0;",
+  "récupérer celles que vous nous avez fournies, pour les confier à quelqu'un d'autre\u00a0;",
   "dire ce qu'elles doivent devenir après votre décès.",
 ];
 
@@ -119,12 +121,12 @@ export default function Confidentialite() {
             Pas de cookie, pas de mesure d&apos;audience, pas de publicité. Vous pouvez lire ce site sans nous dire qui
             vous êtes.
           </p>
-          <p className={styles.date}>Dernière mise à jour : 10 décembre 2026</p>
+          <p className={styles.date}>Dernière mise à jour&nbsp;: 11 décembre 2026</p>
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Qui est responsable</h2>
             <p>
-              {EDITEUR.nom}, sous le nom {EDITEUR.marque}. Pour toute question sur vos données :{" "}
+              {EDITEUR.nom}, sous le nom {EDITEUR.marque}. Pour toute question sur vos données&nbsp;:{" "}
               <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>. Les autres coordonnées sont dans les{" "}
               <a href="/mentions-legales">mentions légales</a>.
             </p>
@@ -154,9 +156,9 @@ export default function Confidentialite() {
               Le site ne dépose aucun cookie et n&apos;utilise aucun outil de statistiques. Les polices de caractères sont
               servies par le site lui-même.
             </p>
-            <p>Deux choses seulement peuvent être gardées dans votre navigateur, sans nous être transmises :</p>
+            <p>Deux choses seulement peuvent être gardées dans votre navigateur, sans nous être transmises&nbsp;:</p>
             <ul>
-              <li>votre session, si vous vous connectez à l&apos;outil, pour vous garder connecté ;</li>
+              <li>votre session, si vous vous connectez à l&apos;outil, pour vous garder connecté&nbsp;;</li>
               <li>
                 l&apos;adresse et le besoin saisis sur l&apos;accueil, le temps de les reprendre dans le formulaire de démo.
               </li>
@@ -169,10 +171,10 @@ export default function Confidentialite() {
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Qui d&apos;autre y a accès</h2>
-            <p>Vos données ne sont ni vendues ni louées. Trois prestataires peuvent en traiter une partie :</p>
+            <p>Vos données ne sont ni vendues ni louées. Trois prestataires peuvent en traiter une partie&nbsp;:</p>
             <ul>
-              <li>GitHub, qui héberge le site ;</li>
-              <li>Google, qui héberge notre messagerie ;</li>
+              <li>GitHub, qui héberge le site&nbsp;;</li>
+              <li>Google, qui héberge notre messagerie&nbsp;;</li>
               <li>Calendly, si vous réservez un rendez-vous en ligne.</li>
             </ul>
             <p>
@@ -184,7 +186,7 @@ export default function Confidentialite() {
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Vos droits</h2>
-            <p>Vous pouvez à tout moment :</p>
+            <p>Vous pouvez à tout moment&nbsp;:</p>
             <ul>
               {DROITS.map((d) => (
                 <li key={d}>{d}</li>
@@ -198,7 +200,7 @@ export default function Confidentialite() {
               . Nous répondons dans le mois. Aucune décision n&apos;est prise à votre sujet de façon automatique.
             </p>
             <p>
-              Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL :{" "}
+              Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL&nbsp;:{" "}
               <a href="https://www.cnil.fr/fr/plaintes">cnil.fr/fr/plaintes</a>, ou 3 place de Fontenoy, TSA 80715, 75334
               Paris Cedex 07.
             </p>

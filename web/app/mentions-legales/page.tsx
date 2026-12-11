@@ -24,7 +24,7 @@ export default function MentionsLegales() {
           <div className={styles.eyebrow}>Informations légales</div>
           <h1 className={styles.title}>Mentions légales</h1>
           <p className={styles.lead}>Qui édite ce site, qui l&apos;héberge, et comment nous joindre.</p>
-          <p className={styles.date}>Dernière mise à jour : 10 décembre 2026</p>
+          <p className={styles.date}>Dernière mise à jour&nbsp;: 10 décembre 2026</p>
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Éditrice du site</h2>
@@ -57,7 +57,7 @@ export default function MentionsLegales() {
               <dd>
                 <Valeur texte={EDITEUR.telephone} />
               </dd>
-              <dt>Courriel</dt>
+              <dt>E-mail</dt>
               <dd>
                 <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>
               </dd>
@@ -93,7 +93,7 @@ export default function MentionsLegales() {
             <h2 className={styles.h2}>Propriété intellectuelle</h2>
             <p>
               Les textes, les modèles, les écrans et le code de ce site sont l&apos;œuvre de {EDITEUR.nom}, sauf mention
-              contraire. Tous droits réservés : les copier, les rediffuser ou les revendre demande un accord écrit.
+              contraire. Tous droits réservés&nbsp;: les copier, les rediffuser ou les revendre demande un accord écrit.
               L&apos;accès au code sur GitHub ne vaut pas autorisation.
             </p>
             <p>
@@ -113,14 +113,14 @@ export default function MentionsLegales() {
           <section className={styles.section}>
             <h2 className={styles.h2}>Données personnelles</h2>
             <p>
-              Ce que le site fait de vos données, et vos droits : <a href="/confidentialite">page Confidentialité</a>.
+              Ce que le site fait de vos données, et vos droits&nbsp;: <a href="/confidentialite">page Confidentialité</a>.
             </p>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Signaler un problème</h2>
             <p>
-              Une erreur, un contenu qui vous concerne, une question : écrivez à{" "}
+              Une erreur, un contenu qui vous concerne, une question&nbsp;: écrivez à{" "}
               <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>. Le droit français s&apos;applique à ce site.
             </p>
           </section>

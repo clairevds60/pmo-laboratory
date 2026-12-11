@@ -238,14 +238,18 @@
   gap: 34px;
 }
 
+/* Le fond fait filet entre les cartes. En flex, les cartes de la dernière rangée s'étirent :
+   jamais de case vide teintée, quel que soit le nombre de colonnes. */
 .statGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
 
 .stat {
+  flex: 1 1 180px;
+  min-width: 0;
   padding: 28px 24px;
   background: var(--panel);
   display: flex;
@@ -302,6 +306,8 @@
 }
 
 .guideCardFeatured {
+  /* cible de l'ancre #formation (lien de /tarifs) : laisse voir le haut de la carte sous la barre fixe */
+  scroll-margin-top: 32px;
   padding: 34px 30px;
   background: linear-gradient(165deg, rgba(107, 70, 193, 0.42), var(--panel) 62%);
   border: 1px solid var(--cyan);
@@ -344,14 +350,24 @@
 }
 
 .guidePrice {
+  white-space: nowrap;
   font-size: 20px;
   font-weight: 800;
 }
 
 .guidePriceGlow {
+  white-space: nowrap;
   font-size: 20px;
   font-weight: 800;
   text-shadow: 0 0 22px rgba(0, 217, 255, 0.7);
+}
+
+/* HT ou TTC, comme le prix est publié à sa source */
+.guideUnit {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.66);
 }
 
 .guideTitle {

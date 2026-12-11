@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { EDITEUR } from "@/components/editeur";
 import SectionDivider from "@/components/SectionDivider";
 import section from "@/components/section.module.css";
 import styles from "./ressources.module.css";
@@ -8,43 +9,42 @@ import styles from "./ressources.module.css";
 export const metadata: Metadata = {
   title: "Ressources — PMO Laboratory",
   description:
-    "La boîte à outils du pilotage, gratuite et sans email : grille d'arbitrage, tableau de bord, registre des risques, grille de scénarios. Plus le relevé du marché des missions, les guides et la formation à l'outil PPM.",
+    "Les modèles du pilotage : grille d'arbitrage, tableau de bord, registre des risques, scénarios. Plus le relevé du marché et la formation à l'outil PPM.",
 };
 
 type KitItem = {
-  href: string;
   kicker: string;
   title: string;
   text: string;
 };
 
+// Les PDF ne sont plus téléchargeables en ligne : chaque carte prépare une demande par e-mail.
+function demande(titre: string) {
+  return `mailto:${EDITEUR.courriel}?subject=${encodeURIComponent(`Demande du modèle : ${titre}`)}`;
+}
+
 const KIT: KitItem[] = [
   {
-    href: "https://clairevandesype.com/kit/grille-arbitrage-fr.pdf",
     kicker: "Portefeuille",
     title: "La grille d'arbitrage",
     text: "Le modèle installé en mission — colonnes, règles de pondération, décisions.",
   },
   {
-    href: "https://clairevandesype.com/kit/tableau-de-bord-fr.pdf",
     kicker: "Portefeuille",
     title: "Le tableau de bord",
     text: "Prévu, réalisé, reste à faire — et la décision attendue du comité.",
   },
   {
-    href: "https://clairevandesype.com/kit/registre-risques-fr.pdf",
     kicker: "Programme",
     title: "Le registre des risques",
     text: "Propriétaires nommés, mitigations datées, quinze lignes maximum.",
   },
   {
-    href: "https://clairevandesype.com/kit/reprise-programme-fr.pdf",
     kicker: "Programme",
     title: "Reprendre un programme en dérive",
-    text: "Les dix premiers gestes, dans l'ordre. La méthode complète, offerte.",
+    text: "Les dix premiers gestes, dans l'ordre. La méthode complète.",
   },
   {
-    href: "https://clairevandesype.com/kit/grille-scenarios-fr.pdf",
     kicker: "Schéma directeur",
     title: "La grille de scénarios",
     text: "Six critères pondérés pour comparer des scénarios SDSI ou SIRH, et en arbitrer deux.",
@@ -58,11 +58,11 @@ type Stat = {
 };
 
 const STATS: Stat[] = [
-  { value: "3 068", label: "missions en ligne", note: "sur 23 plateformes suivies" },
-  { value: "550 €", label: "TJM médian affiché", note: "sur 1 295 annonces qui le publient" },
-  { value: "29 %", label: "disparaissent en 7 jours", note: "durée de vie réelle des annonces" },
-  { value: "9 %", label: "de full remote", note: "sur celles qui le précisent" },
-  { value: "750 €", label: "le rôle le mieux payé", note: "directeur de projet · 72 annonces" },
+  { value: "3\u00a0821", label: "missions en ligne", note: "sur 23 plateformes suivies" },
+  { value: "559\u00a0€", label: "TJM médian affiché", note: "sur 1\u00a0386 annonces qui le publient" },
+  { value: "37\u00a0%", label: "disparaissent en 7 jours", note: "durée de vie réelle des annonces" },
+  { value: "7\u00a0%", label: "de full remote", note: "sur celles qui le précisent" },
+  { value: "700\u00a0€", label: "le rôle le mieux payé", note: "directeur de projet · 110 annonces" },
 ];
 
 export default function Ressources() {
@@ -79,12 +79,11 @@ export default function Ressources() {
             <span className={section.eyebrow}>Ressources</span>
           </div>
           <h1 className={styles.heroTitle}>
-            La méthode est gratuite. L&apos;outil qui l&apos;exécute est payant.
+            La méthode d&apos;abord, l&apos;outil ensuite.
           </h1>
           <p className={styles.heroLead}>
-            Les modèles que nous installons en mission se téléchargent sans laisser d&apos;email.
-            Servez-vous : c&apos;est fait pour circuler — et pour que vous sachiez à quoi ressemble un
-            pilotage tenu avant de payer quoi que ce soit.
+            Les modèles que nous installons en mission se demandent par e-mail. Vous voyez ainsi à quoi
+            ressemble un pilotage tenu avant de vous équiper de l&apos;outil.
           </p>
         </div>
       </div>
@@ -93,16 +92,16 @@ export default function Ressources() {
         <SectionDivider />
         <div className={styles.wrap}>
           <div className={`${styles.kitHead} reveal`}>
-            <h2 className={styles.h2}>La boîte à outils — gratuite</h2>
-            <div className={styles.kitNote}>PDF · aucun email demandé</div>
+            <h2 className={styles.h2}>La boîte à outils du pilotage</h2>
+            <div className={styles.kitNote}>PDF · sur demande par e-mail</div>
           </div>
           <div className={`${styles.kitGrid} reveal`}>
             {KIT.map((k) => (
-              <a key={k.href} href={k.href} className={styles.kitCard}>
+              <a key={k.title} href={demande(k.title)} className={styles.kitCard}>
                 <div className={styles.kitKicker}>{k.kicker}</div>
                 <h3 className={styles.kitTitle}>{k.title}</h3>
                 <div className={styles.kitText}>{k.text}</div>
-                <div className={styles.kitDownload}>Télécharger ↓</div>
+                <div className={styles.kitDownload}>Demander le PDF →</div>
               </a>
             ))}
             <div className={styles.kitNext}>
@@ -127,8 +126,8 @@ export default function Ressources() {
             <h2 className={styles.h2Balance}>Un labo mesure. Voici ce que nous mesurons.</h2>
             <p className={styles.headLead}>
               Chaque jour, les annonces de missions de pilotage sont collectées et suivies jusqu&apos;à
-              leur disparition. Les chiffres sont publics, recalculés à chaque relevé, publiés avec leurs
-              limites.
+              leur disparition. Les chiffres ci-dessous sont ceux d&apos;un relevé daté&nbsp;; les chiffres à jour,
+              recalculés à chaque relevé, sont publiés avec leurs limites sur clairevandesype.com.
             </p>
           </div>
           <div className={`${styles.statGrid} reveal`}>
@@ -142,10 +141,10 @@ export default function Ressources() {
           </div>
           <div className={styles.releveFoot}>
             <div className={styles.releveFootNote}>
-              Mesuré le 9 septembre 2026 · 6 874 annonces suivies depuis leur parution.
+              Mesuré le 28 octobre 2026 · 16&nbsp;618 annonces suivies depuis leur parution.
             </div>
-            <a href="https://clairevandesype.com/releve/le-releve.pdf" className={section.link}>
-              Les 4 planches du jour, PDF ↓
+            <a href="https://clairevandesype.com/#releve" className={section.link}>
+              Voir les planches du dernier relevé →
             </a>
           </div>
         </div>
@@ -167,7 +166,7 @@ export default function Ressources() {
             <div className={styles.guideCard}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKicker}>Guide · disponible</div>
-                <div className={styles.guidePrice}>12 €</div>
+                <div className={styles.guidePrice}>12&nbsp;€ <span className={styles.guideUnit}>TTC</span></div>
               </div>
               <h3 className={styles.guideTitle}>Le marché du pilotage</h3>
               <div className={styles.guideText}>
@@ -175,19 +174,19 @@ export default function Ressources() {
                 missions. 27 pages, les fourchettes par rôle, la carte des bassins, et comment défendre
                 un chiffre.
               </div>
-              <a href="https://clairevandesype.com/" className={styles.guideLink}>
+              <a href="https://clairevandesype.com/#guides" className={styles.guideLink}>
                 Acheter le guide →
               </a>
             </div>
 
-            <div className={styles.guideCardFeatured}>
+            <div id="formation" className={styles.guideCardFeatured}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKicker}>Formation à l&apos;outil</div>
-                <div className={styles.guidePriceGlow}>890 €</div>
+                <div className={styles.guidePriceGlow}>890&nbsp;€ <span className={styles.guideUnit}>HT</span></div>
               </div>
               <h3 className={styles.guideTitle}>Prendre en main l&apos;outil PPM</h3>
               <div className={styles.guideTextBright}>
-                Une demi-journée, jusqu&apos;à six personnes : import de vos fichiers, paramétrage de la
+                Une demi-journée, jusqu&apos;à six personnes&nbsp;: import de vos fichiers, paramétrage de la
                 grille d&apos;arbitrage, premier comité préparé avec vous. Éligible OPCO.
               </div>
               <a href="/atelier#demo" className={styles.guideLink}>
@@ -198,13 +197,14 @@ export default function Ressources() {
             <div className={styles.guideCardMuted}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKickerMuted}>Parcours métier</div>
-                <div className={styles.guidePrice}>1 290 €</div>
+                <div className={styles.guidePrice}>1&nbsp;290&nbsp;€ <span className={styles.guideUnit}>TTC</span></div>
               </div>
               <h3 className={styles.guideTitle}>Piloter par la valeur</h3>
               <div className={styles.guideText}>
-                Apprendre le métier : quatre modules vidéo, les cahiers d&apos;exercices et leurs
-                corrigés, les modèles de la boîte à outils. 20 h, à votre rythme. Offre accompagnée à
-                1 680 €.
+                Apprendre le métier&nbsp;: quatre modules vidéo, les cahiers d&apos;exercices et leurs
+                corrigés, les modèles de la boîte à outils. 20&nbsp;h, à votre rythme. Offre accompagnée à
+                1&nbsp;680&nbsp;€&nbsp;TTC. Premiers modules en cours d&apos;enregistrement&nbsp;: pré-inscription sans
+                engagement.
               </div>
               <a href="https://clairevandesype.com/" className={styles.guideLink}>
                 Le programme →
@@ -219,7 +219,7 @@ export default function Ressources() {
             </div>
             <div className={styles.guideNote}>
               <strong>Déjà client de l&apos;outil —</strong> la formation à l&apos;outil est remisée de
-              30 % la première année d&apos;abonnement.
+              30&nbsp;% la première année d&apos;abonnement.
             </div>
           </div>
         </div>

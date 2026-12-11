@@ -1,39 +1,40 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { EDITEUR } from "@/components/editeur";
 import section from "@/components/section.module.css";
 import Formules from "./Formules";
 import styles from "./tarifs.module.css";
 
 export const metadata: Metadata = {
-  title: "Tarifs — PMO Laboratory | Outil PPM à partir de 39 € HT / mois",
+  title: "Tarifs : outil PPM à partir de 39 € HT / mois — PMO Laboratory",
   description:
-    "Les tarifs de l'outil PPM PMO Laboratory : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement.",
+    "Les tarifs de l'outil PPM PMO Lab : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement.",
 };
 
 const FAQ: { q: string; r: string }[] = [
   {
-    q: "Où vont nos données ?",
+    q: "Où vont nos données\u00a0?",
     r: "La démonstration ne contient que des données fictives. Avant d'y mettre vos projets, vous recevez par écrit le nom de l'hébergeur, le pays et la liste des sous-traitants.",
   },
   {
-    q: "On part de six fichiers Excel. Ça se reprend ?",
-    r: "Oui, c'est le cas le plus fréquent. L'import lit vos colonnes existantes ; la reprise est faite avec vous pendant la démo ou la formation.",
+    q: "On part de six fichiers Excel. Ça se reprend\u00a0?",
+    r: "Oui, c'est le cas le plus fréquent. L'import lit vos colonnes existantes\u00a0; la reprise est faite avec vous pendant la démo ou la formation.",
   },
   {
-    q: "Combien de temps avant le premier COMEX outillé ?",
+    q: "Combien de temps avant le premier COMEX outillé\u00a0?",
     r: "Une demi-journée pour un portefeuille de vingt projets, formation comprise. La grille d'arbitrage est paramétrée dans la même séance.",
   },
   {
-    q: "L'abonnement est-il engageant ?",
-    r: "Non. Mensuel résiliable à tout moment ; l'annuel offre deux mois et reste remboursable au prorata la première année.",
+    q: "L'abonnement est-il engageant\u00a0?",
+    r: "Non. Mensuel résiliable à tout moment\u00a0; l'annuel offre deux mois et reste remboursable au prorata la première année.",
   },
   {
-    q: "La formation passe-t-elle en OPCO ?",
+    q: "La formation passe-t-elle en OPCO\u00a0?",
     r: "Oui pour l'option formation, qui fait l'objet d'un contrat, d'un programme et d'une attestation. L'abonnement logiciel, lui, n'est pas finançable.",
   },
   {
-    q: "Que se passe-t-il si nous arrêtons ?",
+    q: "Que se passe-t-il si nous arrêtons\u00a0?",
     r: "Export complet de vos données en Excel et PDF, à tout moment et sans frais. Vos référentiels vous appartiennent.",
   },
 ];
@@ -66,18 +67,18 @@ export default function TarifsPage() {
             <div className={styles.optionEyebrow}>Option · formation</div>
             <h2 className={styles.optionTitle}>Prendre en main l&apos;outil PPM</h2>
             <div className={styles.optionText}>
-              Une demi-journée pour piloter votre portefeuille dedans, pas à côté : import de vos
+              Une demi-journée pour piloter votre portefeuille dedans, pas à côté&nbsp;: import de vos
               fichiers, paramétrage de la grille d&apos;arbitrage, premier comité préparé avec vous.
             </div>
           </div>
           <div className={styles.optionSide}>
             <div className={styles.priceRow}>
-              <span className={styles.optionPrice}>890 €</span>
+              <span className={styles.optionPrice}>890&nbsp;€</span>
               <span className={styles.optionPriceUnit}>HT · jusqu&apos;à 6 personnes</span>
             </div>
             <div className={styles.optionNote}>Éligible au financement OPCO</div>
-            <a href="/ressources" className={section.link}>
-              Le programme →
+            <a href="/ressources#formation" className={section.link}>
+              Voir la formation →
             </a>
           </div>
         </div>
@@ -89,10 +90,13 @@ export default function TarifsPage() {
             <div className={section.eyebrow}>Questions</div>
             <h2 className={styles.faqTitle}>Ce qu&apos;on nous demande avant de signer</h2>
             <p className={styles.faqLead}>
-              Une question qui n&apos;est pas là ? Écrivez — la réponse sera franche, y compris quand
-              elle est « non ».
+              Une question qui n&apos;est pas là&nbsp;? Écrivez — la réponse sera franche, y compris quand
+              elle est «&nbsp;non&nbsp;».
             </p>
-            <a href="/atelier#demo" className={section.link}>
+            <a
+              href={`mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Question avant abonnement")}`}
+              className={section.link}
+            >
               Poser la question →
             </a>
           </div>

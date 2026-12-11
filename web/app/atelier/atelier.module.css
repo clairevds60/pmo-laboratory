@@ -150,14 +150,18 @@
   text-wrap: balance;
 }
 
+/* Le fond fait filet entre les cartes. En flex, la dernière carte s'étire sur sa rangée :
+   jamais de case vide teintée. */
 .principeGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
 
 .principe {
+  flex: 1 1 290px;
+  min-width: 0;
   padding: 34px 30px;
   background: var(--panel);
   display: flex;
@@ -312,6 +316,7 @@
 }
 
 .quote {
+  margin: 0;
   padding: 28px 30px;
   background: var(--panel);
   border-left: 3px solid var(--cyan);
@@ -321,6 +326,7 @@
 }
 
 .quoteText {
+  margin: 0;
   font-size: 16px;
   line-height: 1.6;
   color: #ffffff;
@@ -398,7 +404,9 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-top: 6px;
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
 }
 
 .bullet {
@@ -494,7 +502,7 @@
   box-sizing: border-box;
   padding: 15px 16px;
   background: rgba(12, 6, 24, 0.8);
-  border: 1px solid rgba(0, 217, 255, 0.4);
+  border: 1px solid rgba(0, 217, 255, 0.6);
   color: #ffffff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 14px;
@@ -510,7 +518,7 @@
   box-sizing: border-box;
   padding: 15px 16px;
   background: rgba(12, 6, 24, 0.8);
-  border: 1px solid rgba(0, 217, 255, 0.4);
+  border: 1px solid rgba(0, 217, 255, 0.6);
   color: #ffffff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 14px;

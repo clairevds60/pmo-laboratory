@@ -21,8 +21,8 @@ const FORMULES: Formule[] = [
   {
     tier: "Solo",
     tagline: "Le PMO seul aux commandes",
-    mensuel: { montant: "39 €", unite: "/ mois HT", detail: "Sans engagement" },
-    annuel: { montant: "390 €", unite: "/ an HT", detail: "Soit 32,50 € par mois" },
+    mensuel: { montant: "39\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
+    annuel: { montant: "390\u00a0€", unite: "HT / an", detail: "Soit 32,50\u00a0€\u00a0HT par mois" },
     meta: "1 utilisateur · jusqu'à 20 projets",
     features: [
       "Portefeuille et vue COMEX",
@@ -31,17 +31,17 @@ const FORMULES: Formule[] = [
       "Import Excel",
       "Export PDF du reporting",
     ],
-    cta: "Commencer",
+    cta: "Demander une démo",
     featured: false,
   },
   {
     tier: "Équipe",
     tagline: "Un PMO et son portefeuille",
-    mensuel: { montant: "149 €", unite: "/ mois HT", detail: "Sans engagement" },
-    annuel: { montant: "1 490 €", unite: "/ an HT", detail: "Soit 124,17 € par mois" },
+    mensuel: { montant: "149\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
+    annuel: { montant: "1\u00a0490\u00a0€", unite: "HT / an", detail: "Soit 124,17\u00a0€\u00a0HT par mois" },
     meta: "Jusqu'à 10 utilisateurs · projets illimités",
     features: [
-      "Tout Solo, plus :",
+      "Tout Solo, plus\u00a0:",
       "Charge & capacité par profil",
       "Grille d'arbitrage pondérée",
       "Comptes rendus de comité",
@@ -58,7 +58,7 @@ const FORMULES: Formule[] = [
     annuel: { montant: "Sur devis" },
     meta: "Utilisateurs illimités · plusieurs entités",
     features: [
-      "Tout Équipe, plus :",
+      "Tout Équipe, plus\u00a0:",
       "SSO et annuaire d'entreprise",
       "Hébergement à convenir ensemble",
       "Consolidation multi-portefeuilles",
@@ -101,9 +101,16 @@ export default function Formules() {
           const prix = p[rythme];
           return (
             <div key={p.tier} className={p.featured ? `${styles.card} ${styles.cardFeatured}` : styles.card}>
-              {p.featured ? <div className={styles.ribbon}>Recommandé</div> : null}
+              {p.featured ? (
+                <div className={styles.ribbon} aria-hidden="true">
+                  Recommandé
+                </div>
+              ) : null}
               <div className={styles.cardHead}>
-                <h2 className={p.featured ? `${styles.tier} ${styles.tierFeatured}` : styles.tier}>{p.tier}</h2>
+                <h2 className={p.featured ? `${styles.tier} ${styles.tierFeatured}` : styles.tier}>
+                  {p.tier}
+                  {p.featured ? <span className="visuellement-cache"> — formule recommandée</span> : null}
+                </h2>
                 <div className={styles.tagline}>{p.tagline}</div>
               </div>
               <div>
@@ -124,11 +131,11 @@ export default function Formules() {
               </div>
               <div className={p.featured ? `${styles.meta} ${styles.metaFeatured}` : styles.meta}>{p.meta}</div>
               <div className={p.featured ? `${styles.rule} ${styles.ruleFeatured}` : styles.rule} />
-              <div className={p.featured ? `${styles.features} ${styles.featuresFeatured}` : styles.features}>
+              <ul role="list" className={p.featured ? `${styles.features} ${styles.featuresFeatured}` : styles.features}>
                 {p.features.map((f) => (
-                  <div key={f}>{f}</div>
+                  <li key={f}>{f}</li>
                 ))}
-              </div>
+              </ul>
               <a href="/atelier#demo" className={p.featured ? styles.ctaSolid : styles.ctaGhost}>
                 {p.cta}
               </a>
