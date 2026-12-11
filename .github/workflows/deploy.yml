@@ -1,46 +1,65 @@
-name: Deploy site to GitHub Pages
+# Publie le site sur GitHub Pages à chaque envoi sur main (ou à la demande, depuis l'onglet
+# Actions de GitHub). Le site est d'abord construit, puis contrôlé par outils/verifier-site.mjs :
+# si le contrôle trouve une erreur, rien n'est publié et le site en ligne reste tel qu'il est.
+# Une simple mention « à compléter » n'est qu'un avertissement : elle ne bloque pas.
+# Les droits sont donnés tâche par tâche : la construction, qui exécute le code des
+# dépendances npm, peut seulement lire le dépôt ; seule la mise en ligne peut publier.
+name: Publier le site
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Aucun droit par défaut : chaque tâche reçoit les siens plus bas.
+permissions: {}
 
+# Une seule publication à la fois ; celle qui a commencé va jusqu'au bout.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  construire:
+    name: Construire et contrôler le site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # lire le code du dépôt
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Récupérer le code
+        uses: actions/checkout@v7
         with:
-          node-version: 22
+          persist-credentials: false # rien n'est renvoyé vers le dépôt
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22 # même version que dans verification.yml
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Install dependencies
+      - name: Installer les dépendances
         run: npm ci
         working-directory: web
-      - name: Build static export
+      - name: Construire le site
         run: npm run build
         working-directory: web
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Contrôler le site construit
+        run: node outils/verifier-site.mjs
+      - name: Préparer l'envoi du site
+        uses: actions/upload-pages-artifact@v5
         with:
           path: web/out
 
-  deploy:
-    needs: build
+  publier:
+    name: Mettre le site en ligne
+    needs: construire
     runs-on: ubuntu-latest
+    permissions:
+      pages: write # publier sur GitHub Pages
+      id-token: write # prouver que la publication vient bien de ce dépôt
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

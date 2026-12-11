@@ -1,0 +1,15 @@
+# Propose chaque mois, en une seule pull request, la mise à jour des actions GitHub utilisées
+# par les deux fichiers de .github/workflows (récupérer le code, installer Node, publier).
+# Les dépendances npm ne sont pas listées ici : pour elles, Dependabot ne propose que les
+# correctifs de sécurité (réglage du dépôt).
+# Comme toute pull request, fusionner une de ces propositions publie le site : la relire.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-github:
+        patterns:
+          - "*"

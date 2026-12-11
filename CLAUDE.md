@@ -5,11 +5,17 @@ Ces consignes complètent celles de Claire (répondre en français, simplement, 
 ## Ce que contient le dépôt
 - Le site **pmo-laboratory.com** : Next.js en export statique, dans `web/`.
   Pages : accueil, `/outil` (présentation), `/tarifs`, `/ressources`, `/atelier`,
-  `/mentions-legales`, `/confidentialite`.
+  `/mentions-legales`, `/confidentialite`. `web/app/not-found.tsx` donne `404.html`, que
+  GitHub Pages sert pour toute adresse inconnue.
 - L'outil PPM **PMO Lab**, accessible après connexion : `/connexion` puis `/app`.
 - Publication : à chaque envoi sur `main` (ou lancement manuel sur GitHub), GitHub Actions
-  (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (Node 22)
-  et publie le dossier `web/out` sur GitHub Pages. Le domaine vient de `web/public/CNAME`.
+  (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (Node 22),
+  lance le contrôle `outils/verifier-site.mjs`, et ne publie le dossier `web/out` sur GitHub
+  Pages que si ce contrôle passe : sinon rien n'est publié et le site en ligne reste tel quel
+  (un simple avertissement ne bloque pas). Les droits sont donnés tâche par tâche : la
+  construction peut seulement lire le dépôt, seule la mise en ligne peut publier.
+- Le domaine est réglé sur GitHub (Settings > Pages > Custom domain) : avec une publication
+  par GitHub Actions, GitHub ignore les fichiers `CNAME` du dépôt.
 - `outils/` : trois scripts (conversion de la maquette, gestion des comptes, contrôle du site).
 - `LICENSE.md` : tous droits réservés, aucune licence libre. Ne pas la remplacer.
 
@@ -23,6 +29,10 @@ Les données affichées dans l'outil sont fictives (démonstration).
 - Toute modification passe par une **branche + pull request**. Jamais directement sur `main`.
 - Envoyer sur `main` (donc aussi fusionner une pull request) = **publier en production**.
   Demander à Claire avant.
+- Dependabot propose chaque mois, en une seule pull request, la mise à jour des actions
+  GitHub (`.github/dependabot.yml`) ; les correctifs de sécurité npm passent par le réglage
+  du dépôt. Leurs titres sont en anglais (écrits par GitHub). Comme toute pull request,
+  fusionner une de ces propositions publie le site.
 - Le dépôt n'a pas de suite de tests. Sur chaque pull request, GitHub Actions
   (`.github/workflows/verification.yml`) construit le site puis lance
   `outils/verifier-site.mjs` : liens et ancres, titres, adresse officielle de chaque page,
@@ -37,6 +47,11 @@ Les données affichées dans l'outil sont fictives (démonstration).
 ## Lancer en local
 - Aperçu **« site »** de `.claude/launch.json` (port 3000), ou `npm --prefix web run dev`.
 - Première fois sur un poste : `npm --prefix web ci`.
+- La publication et le contrôle des pull requests utilisent Node 22 (écrit dans les deux
+  fichiers de `.github/workflows/`), maintenu jusqu'au 30 avril 2027 : avant cette date,
+  passer ces deux lignes à une version maintenue (et `@types/node` dans `web/package.json`).
+  Le poste local peut avoir une version plus récente : c'est le contrôle de la pull request
+  qui fait foi.
 - Pour voir l'outil, se connecter sur `/connexion` avec un compte (voir « Connexion »).
 - `web/out`, `web/.next` et `web/node_modules` sont ignorés par git.
 
@@ -47,22 +62,31 @@ Un script la convertit en composants React :
 
     node outils/convertir-maquette.mjs "<chemin>/PMO Lab App vN.dc.html"
 
-- Fichiers **GÉNÉRÉS** (commentaire en tête) dans `web/components/app/` : `Coquille.tsx`,
+- Fichiers **GÉNÉRÉS** (commentaire en tête ; `reglages.json` n'en a pas, il porte le nom de la
+  maquette dans son champ `maquette`) dans `web/components/app/` : `Coquille.tsx`,
   `coquille/`, `ecrans/`, `moteur/donnees.js`, `moteur/moteur.js`, `moteur/reglages.json`,
   `maquette.css`. **Ne pas les retoucher à la main** : la prochaine conversion effacerait
   la retouche. Pour changer un écran : faire évoluer la maquette, la récupérer, relancer.
 - Fichiers **écrits à la main**, que la conversion ne touche pas : `OutilPmoLab.tsx`,
   `outils.ts`, `outil.css`, `moteur/base.js` (et, côté site, `web/app/app/`,
-  `web/app/connexion/`, `web/components/connexion/`).
+  `web/app/connexion/`, `web/components/connexion/session.ts` ; `comptes.ts`, dans le même
+  dossier, est tenu par `outils/compte.mjs`).
 - `outil.css` recrée l'environnement du moteur d'origine : le site impose `box-sizing:
   border-box` partout, la maquette suppose le réglage du navigateur.
 - Si le calcul d'un écran échoue, `OutilPmoLab` garde le dernier affichage ; si rien n'a pu
   s'afficher, `web/app/app/error.tsx` montre un message.
 - Récupérer la maquette : avec l'outil `claude-artifacts`, `list_files` puis `read_file`
-  (avec `paths`) sur le lien ci-dessus. Toujours repartir de l'artefact : une copie locale
-  du même nom peut être plus ancienne. Enregistrer le fichier `.dc.html` où l'on veut
-  (inutile de l'ajouter au dépôt), sous son nom d'origine : l'en-tête des fichiers générés
-  le reprend.
+  (avec `paths`) sur le lien ci-dessus. Prendre le fichier placé directement dans `project/`
+  (`project/PMO Lab App vN.dc.html`), pas une copie du même nom rangée dans un sous-dossier
+  (par exemple `project/uploads/`) : ce n'est pas forcément le même contenu, et l'en-tête des
+  fichiers générés dirait « vN » dans les deux cas, l'erreur ne se verrait pas. Toujours
+  repartir de l'artefact : une copie locale du même nom peut être plus ancienne. Enregistrer
+  le fichier `.dc.html` où l'on veut (inutile de l'ajouter au dépôt), sous son nom
+  d'origine : l'en-tête des fichiers générés le reprend.
+- **Avant de reconvertir** : les corrections de chiffres du commit « Corriger les chiffres de
+  l'outil et son affichage sur téléphone » ont été faites dans une copie corrigée de la
+  maquette. Tant qu'elles ne sont pas reportées dans la maquette Claude Design elle-même,
+  une conversion depuis l'artefact les efface.
 - La conversion s'arrête avec un message clair sur ce qu'elle ne sait pas traiter (par
   exemple une donnée du script réaffectée par la logique).
 - Les polices (Montserrat, IBM Plex Mono) passent par les variables `next/font` du site
@@ -78,7 +102,8 @@ Un script la convertit en composants React :
     quelques secondes à partir de son empreinte publiée. Ne jamais mettre le nom d'un client
     dans `<nom>` pour autant ;
   - `node outils/compte.mjs <identifiant>` (identifiant existant, complet) : nouveau mot de passe ;
-  - le mot de passe est toujours tiré au hasard (16 caractères) et écrit dans `acces.local.txt`.
+  - le mot de passe est toujours tiré au hasard (16 caractères, écrits en quatre groupes
+    séparés par des tirets) et écrit dans `acces.local.txt`.
     Le script refuse un mot de passe passé dans la commande : il resterait dans l'historique du
     terminal. Identifiants admis : lettres minuscules, chiffres, `.`, `-`, `_` (2 à 64) ;
   - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
@@ -103,11 +128,13 @@ Un script la convertit en composants React :
   servis par GitHub Pages, aux États-Unis : ne pas écrire « hébergé en France ».
 
 ## Indexation (à vérifier au lancement)
-- `index.html` (racine) est l'ancienne page « Site en préparation ». Elle n'est **plus
-  publiée** : `deploy.yml` ne publie que `web/out`. Elle reste dans le dépôt sans effet sur le
-  site en ligne. Elle porte un `noindex,nofollow` volontaire, avec un avertissement en
-  commentaire : retirer la balise quand le vrai site remplace la page, sinon il ne serait
-  jamais indexé.
+- `index.html` et `CNAME` (racine) sont les restes de l'ancienne page « Site en préparation ».
+  Ils ne sont **pas publiés** (`deploy.yml` ne publie que `web/out`) et n'ont aucun effet sur
+  le site en ligne : inutile d'y toucher pour l'indexation ou le domaine. Le `noindex` de
+  cette ancienne page ne concerne pas le vrai site, qui n'en a pas ; `outils/verifier-site.mjs`
+  refuse tout `noindex` sur une page publique. Garder le réglage GitHub Pages sur « GitHub
+  Actions » (Settings > Pages > Source) : sur « Deploy from a branch », GitHub publierait la
+  racine du dépôt, donc cette ancienne page et son `noindex`, à la place du site.
 - Le site Next (`web/app/layout.tsx`) n'a **pas** de noindex général : seules `/connexion` et
   `/app` en ont un. `robots.txt` et `sitemap.xml` sont produits par `web/app/robots.ts` et
   `web/app/sitemap.ts`. Ne pas interdire `/connexion` ni `/app` dans `robots.txt` : un moteur
