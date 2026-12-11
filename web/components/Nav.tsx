@@ -75,28 +75,36 @@ export default function Nav() {
             className={`${styles.links} ${ouvert ? styles.linksOuvert : ""}`}
             aria-label="Navigation principale"
           >
-            {LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={fermer}
-                className={`${styles.link} ${pathname === l.href ? styles.linkActive : ""}`}
-                aria-current={pathname === l.href ? "page" : undefined}
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="/connexion"
-              onClick={fermer}
-              className={`${styles.link} ${styles.connexion} ${pathname === "/connexion" ? styles.linkActive : ""}`}
-              aria-current={pathname === "/connexion" ? "page" : undefined}
-            >
-              Connexion
-            </a>
-            <a href="/atelier#demo" onClick={fermer} className={styles.cta}>
-              Demander une démo
-            </a>
+            {/* une vraie liste, annoncée comme telle (role="list" : Safari l'oublie sans puces) */}
+            <ul role="list" className={styles.liste}>
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    onClick={fermer}
+                    className={`${styles.link} ${pathname === l.href ? styles.linkActive : ""}`}
+                    aria-current={pathname === l.href ? "page" : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/connexion"
+                  onClick={fermer}
+                  className={`${styles.link} ${styles.connexion} ${pathname === "/connexion" ? styles.linkActive : ""}`}
+                  aria-current={pathname === "/connexion" ? "page" : undefined}
+                >
+                  Connexion
+                </a>
+              </li>
+              <li>
+                <a href="/atelier#demo" onClick={fermer} className={styles.cta}>
+                  Demander une démo
+                </a>
+              </li>
+            </ul>
           </nav>
         </div>
       </header>

@@ -105,7 +105,8 @@
   box-sizing: border-box;
   padding: 18px 20px;
   background: rgba(12, 6, 24, 0.66);
-  border: 1px solid rgba(0, 217, 255, 0.45);
+  /* bordure à 3:1 au moins contre le fond violet : c'est elle qui fait voir le champ */
+  border: 1px solid rgba(0, 217, 255, 0.7);
   color: #fff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 15px;

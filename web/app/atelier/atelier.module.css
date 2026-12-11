@@ -242,9 +242,12 @@
 .logoImg {
   max-height: 30px;
   max-width: min(112px, 100%);
-  width: auto;
   height: auto;
   display: block;
+  /* texte de remplacement lisible sur la plaque blanche si l'image ne se charge pas */
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .missionGrid {
@@ -486,10 +489,22 @@
   background: rgba(0, 217, 255, 0.14);
 }
 
+/* pastille choisie : fond plein, nettement différent d'une pastille survolée */
 .chipActive {
   border: 1px solid var(--cyan);
-  background: rgba(0, 217, 255, 0.16);
+  background: var(--cyan);
+  color: var(--bg);
   font-weight: 700;
+}
+
+/* contrastes élevés de Windows : les fonds disparaissent, l'état choisi passe par les couleurs du système */
+@media (forced-colors: active) {
+  .chipActive {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
 }
 
 .inputRow {
@@ -573,6 +588,11 @@ button.submit {
 .suite p {
   margin: 0;
   overflow-wrap: anywhere;
+}
+/* liens au milieu d'une phrase : soulignés, la couleur seule ne suffit pas à les repérer */
+.suite a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .suite .textarea {
   width: 100%;

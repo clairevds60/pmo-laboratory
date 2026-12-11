@@ -5,6 +5,7 @@ import SectionDivider from "@/components/SectionDivider";
 import section from "@/components/section.module.css";
 import { AGENDA } from "@/components/demande";
 import { EDITEUR } from "@/components/editeur";
+import { LOGOS, STATS } from "@/components/reperes";
 import styles from "./atelier.module.css";
 import DemoPanel from "./DemoPanel";
 
@@ -13,13 +14,6 @@ export const metadata: Metadata = {
   description:
     "L'atelier de Claire Van De Sype : douze ans de pilotage, 150 M€ de budgets IT, 500+ projets. Le terrain qui a écrit la méthode, et la démo de l'outil PPM.",
 };
-
-const STATS = [
-  { num: "12\u00a0ans", label: "de pilotage" },
-  { num: "150\u00a0M€", label: "de budgets IT gérés" },
-  { num: "500+", label: "projets pilotés" },
-  { num: "10+", label: "secteurs" },
-];
 
 const PRINCIPES = [
   {
@@ -37,19 +31,6 @@ const PRINCIPES = [
     title: "Dire non assez tôt",
     text: "Tenir une date, ou annoncer la nouvelle suffisamment tôt pour qu'elle reste tenable. C'est exactement ce que fait le module charge\u00a0: il vous donne l'argument avant l'engagement, pas après.",
   },
-];
-
-const LOGOS = [
-  { src: "https://clairevandesype.com/marques/gsk.png", alt: "GSK" },
-  { src: "https://clairevandesype.com/marques/thales.png", alt: "Thales" },
-  { src: "https://clairevandesype.com/marques/chanel.png", alt: "Chanel" },
-  { src: "https://clairevandesype.com/marques/la-poste.png", alt: "La Poste Groupe" },
-  { src: "https://clairevandesype.com/marques/sgd-pharma.png", alt: "SGD Pharma" },
-  { src: "https://clairevandesype.com/marques/invivo.png", alt: "Groupe InVivo" },
-  { src: "https://clairevandesype.com/marques/bpifrance.png", alt: "Bpifrance" },
-  { src: "https://clairevandesype.com/marques/rexel.png", alt: "Rexel" },
-  { src: "https://clairevandesype.com/marques/coface.png", alt: "Coface" },
-  { src: "https://clairevandesype.com/marques/henner.png", alt: "Groupe Henner" },
 ];
 
 const MISSION_STATS = [
@@ -88,7 +69,7 @@ export default function Atelier() {
           <div className={`${styles.heroCopy} reveal`}>
             <div className={styles.eyebrowRow}>
               <span className={styles.eyebrowDash} />
-              <span className={section.eyebrow}>L&apos;atelier</span>
+              <span className={section.eyebrowSurViolet}>L&apos;atelier</span>
             </div>
             <h1 className={styles.heroTitle}>Un outil écrit par quelqu&apos;un qui a tenu les délais</h1>
             <p className={styles.heroLead}>
@@ -144,8 +125,15 @@ export default function Atelier() {
           <div className={styles.logoRow}>
             {LOGOS.map((l) => (
               <div key={l.alt} className={styles.logoPlate}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt={l.alt} className={styles.logoImg} loading="lazy" decoding="async" />
+                <img
+                  src={l.src}
+                  alt={l.alt}
+                  width={l.l}
+                  height={l.h}
+                  className={styles.logoImg}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             ))}
           </div>

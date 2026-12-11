@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { EDITEUR } from "@/components/editeur";
 import FormulaireConnexion from "./FormulaireConnexion";
 import styles from "./connexion.module.css";
 
@@ -24,11 +25,11 @@ export default function ConnexionPage() {
           <FormulaireConnexion />
           <div className={styles.aide}>
             <span>
-              Pas encore de compte ? <a href="/atelier#demo">Demander une démo</a>
+              Pas encore de compte&nbsp;? <a href="/atelier#demo">Demander une démo</a>
             </span>
             <span>
-              Identifiant ou mot de passe perdu ?{" "}
-              <a href="mailto:claire.vandesype@pmo-laboratory.com?subject=Acc%C3%A8s%20%C3%A0%20l%27outil%20PMO%20Lab">
+              Identifiant ou mot de passe perdu&nbsp;?{" "}
+              <a href={`mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Accès à l'outil PMO Lab")}`}>
                 Écrivez-nous
               </a>
             </span>

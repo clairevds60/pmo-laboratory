@@ -76,7 +76,7 @@ export default function Ressources() {
         <div className={styles.heroContent}>
           <div className={styles.eyebrowRow}>
             <span className={styles.eyebrowDash} />
-            <span className={section.eyebrow}>Ressources</span>
+            <span className={section.eyebrowSurViolet}>Ressources</span>
           </div>
           <h1 className={styles.heroTitle}>
             La méthode d&apos;abord, l&apos;outil ensuite.
@@ -166,7 +166,7 @@ export default function Ressources() {
             <div className={styles.guideCard}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKicker}>Guide · disponible</div>
-                <div className={styles.guidePrice}>12&nbsp;€ <span className={styles.guideUnit}>TTC</span></div>
+                <div className={styles.guidePrice}>12&nbsp;€&nbsp;<span className={styles.guideUnit}>TTC</span></div>
               </div>
               <h3 className={styles.guideTitle}>Le marché du pilotage</h3>
               <div className={styles.guideText}>
@@ -182,7 +182,7 @@ export default function Ressources() {
             <div id="formation" className={styles.guideCardFeatured}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKicker}>Formation à l&apos;outil</div>
-                <div className={styles.guidePriceGlow}>890&nbsp;€ <span className={styles.guideUnit}>HT</span></div>
+                <div className={styles.guidePriceGlow}>890&nbsp;€&nbsp;<span className={styles.guideUnit}>HT</span></div>
               </div>
               <h3 className={styles.guideTitle}>Prendre en main l&apos;outil PPM</h3>
               <div className={styles.guideTextBright}>
@@ -197,7 +197,7 @@ export default function Ressources() {
             <div className={styles.guideCardMuted}>
               <div className={styles.guideTop}>
                 <div className={styles.guideKickerMuted}>Parcours métier</div>
-                <div className={styles.guidePrice}>1&nbsp;290&nbsp;€ <span className={styles.guideUnit}>TTC</span></div>
+                <div className={styles.guidePrice}>1&nbsp;290&nbsp;€&nbsp;<span className={styles.guideUnit}>TTC</span></div>
               </div>
               <h3 className={styles.guideTitle}>Piloter par la valeur</h3>
               <div className={styles.guideText}>

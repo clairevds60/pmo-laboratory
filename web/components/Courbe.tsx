@@ -47,7 +47,8 @@ export default function Courbe() {
             <svg
               viewBox="0 0 1000 340"
               className={styles.svg}
-              style={{ fontFamily: "var(--font-plex-mono), monospace" }}
+              // overflow visible : sur tablette, « 100 % » agrandi déborde un peu à gauche du dessin ; il passe dans la marge au lieu d'être coupé
+              style={{ fontFamily: "var(--font-plex-mono), monospace", overflow: "visible" }}
               role="img"
               aria-label="Courbe d’avancement cumulé : prévu 68 % contre réalisé 52 % en juillet, soit un écart de 16 points."
             >
@@ -56,10 +57,10 @@ export default function Courbe() {
               <line x1="52" y1="164" x2="960" y2="164" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
               <line x1="52" y1="236" x2="960" y2="236" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
               <line x1="52" y1="308" x2="960" y2="308" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
-              <text x="40" y="24" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">100%</text>
-              <text x="40" y="96" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">75%</text>
-              <text x="40" y="168" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">50%</text>
-              <text x="40" y="240" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">25%</text>
+              <text x="40" y="24" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">100&nbsp;%</text>
+              <text x="40" y="96" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">75&nbsp;%</text>
+              <text x="40" y="168" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">50&nbsp;%</text>
+              <text x="40" y="240" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">25&nbsp;%</text>
               <text x="40" y="312" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="11">0</text>
               <polyline
                 points="70,304 151,293 232,269 313,235 394,194 475,151 556,113 637,81 718,55 799,37 880,26 942,20"
@@ -83,7 +84,7 @@ export default function Courbe() {
                 style={{ filter: "drop-shadow(0 0 6px #00D9FF) drop-shadow(0 0 22px rgba(0,217,255,0.75))" }}
               />
               <circle cx="556" cy="159" r="7" fill="#00D9FF" style={{ filter: "drop-shadow(0 0 10px #00D9FF)" }} />
-              <text x="578" y="140" fill="#F59E0B" fontSize="15" fontWeight="600">−16 pts</text>
+              <text x="578" y="140" fill="#F59E0B" fontSize="15" fontWeight="600">−16&nbsp;pts</text>
               <text x="578" y="176" fill="rgba(255,255,255,0.62)" fontSize="12">relevé de juillet</text>
               <text x="70" y="330" fill="rgba(255,255,255,0.5)" fontSize="11">JAN</text>
               <text x="313" y="330" fill="rgba(255,255,255,0.5)" fontSize="11">AVR</text>
@@ -94,7 +95,7 @@ export default function Courbe() {
           </div>
           <div className={styles.chartFoot}>
             <div className={styles.chartFootText}>
-              Seize points de retard en juillet : au rythme constaté, la cible de décembre tombe en février. La
+              Seize points de retard en juillet&nbsp;: au rythme constaté, la cible de décembre tombe en février. La
               décision est due maintenant, pas en novembre.
             </div>
             <div className={styles.chartFootMono}>recalculé à chaque saisie</div>

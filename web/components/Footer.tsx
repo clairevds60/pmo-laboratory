@@ -1,5 +1,33 @@
 import styles from "./Footer.module.css";
 
+const COLONNES = [
+  {
+    titre: "L’outil",
+    liens: [
+      { href: "/outil", texte: "Les cinq modules" },
+      { href: "/tarifs", texte: "Tarifs" },
+      { href: "/ressources", texte: "Ressources" },
+      { href: "/connexion", texte: "Connexion" },
+    ],
+  },
+  {
+    titre: "L’atelier",
+    liens: [
+      { href: "/atelier", texte: "Claire Van De Sype" },
+      // la boîte à outils de l'autre site : modèles et guides sous licence, sur demande
+      { href: "https://clairevandesype.com/#kit", texte: "Modèles et guides" },
+      { href: "https://www.linkedin.com/in/claire-vandesype", texte: "LinkedIn" },
+    ],
+  },
+  {
+    titre: "Informations",
+    liens: [
+      { href: "/mentions-legales", texte: "Mentions légales" },
+      { href: "/confidentialite", texte: "Confidentialité" },
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <footer id="pied" className={styles.footer}>
@@ -15,24 +43,21 @@ export default function Footer() {
           </div>
         </div>
         <nav className={styles.columns} aria-label="Pied de page">
-          <div className={styles.column}>
-            <div className={styles.columnTitle}>L’outil</div>
-            <a href="/outil" className={styles.columnLink}>Les cinq modules</a>
-            <a href="/tarifs" className={styles.columnLink}>Tarifs</a>
-            <a href="/ressources" className={styles.columnLink}>Ressources</a>
-            <a href="/connexion" className={styles.columnLink}>Connexion</a>
-          </div>
-          <div className={styles.column}>
-            <div className={styles.columnTitle}>L’atelier</div>
-            <a href="/atelier" className={styles.columnLink}>Claire Van De Sype</a>
-            <a href="https://clairevandesype.com/" className={styles.columnLink}>Modèles gratuits</a>
-            <a href="https://www.linkedin.com/in/claire-vandesype" className={styles.columnLink}>LinkedIn</a>
-          </div>
-          <div className={styles.column}>
-            <div className={styles.columnTitle}>Informations</div>
-            <a href="/mentions-legales" className={styles.columnLink}>Mentions légales</a>
-            <a href="/confidentialite" className={styles.columnLink}>Confidentialité</a>
-          </div>
+          {COLONNES.map((c) => (
+            <div key={c.titre} className={styles.column}>
+              <div className={styles.columnTitle}>{c.titre}</div>
+              {/* une vraie liste, annoncée comme telle (role="list" : Safari l'oublie sans puces) */}
+              <ul role="list" className={`${styles.column} liste-liens`}>
+                {c.liens.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className={styles.columnLink}>
+                      {l.texte}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
       <div className={styles.bottom}>PMO Laboratory · pmo-laboratory.com</div>

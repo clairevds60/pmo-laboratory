@@ -63,14 +63,25 @@
 }
 
 .links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+}
+
+/* la liste des liens : sans puces ni retrait, sur une ligne */
+.liste {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* chaque lien garde la boîte qu'il avait avant d'être mis en liste */
+.liste > li {
+  display: flex;
 }
 
 .link {
@@ -143,9 +154,6 @@
     right: 0;
     max-height: calc(100dvh - 65px);
     overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
     padding: 8px var(--gouttiere) 24px;
     background: var(--bg-alt);
     border-top: 1px solid rgba(0, 217, 255, 0.16);
@@ -153,7 +161,16 @@
     font-size: 15px;
   }
   .linksOuvert {
-    display: flex;
+    display: block;
+  }
+
+  .liste {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .liste > li {
+    flex-direction: column;
   }
 
   .link {

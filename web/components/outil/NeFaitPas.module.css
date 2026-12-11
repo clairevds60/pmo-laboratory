@@ -32,10 +32,14 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* role="list" dans le code : sans puces, Safari n'annoncerait plus la liste */
 .list {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   background: rgba(255, 255, 255, 0.08);
 }
 

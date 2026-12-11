@@ -71,7 +71,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Votre identifiant et une clé technique tirée de votre compte, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n'est ni envoyé ni conservé.",
+          "Votre identifiant et une clé technique calculée à partir de votre mot de passe, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n'est ni envoyé ni conservé.",
       },
       {
         nom: "Ce que vous saisissez",

@@ -58,7 +58,7 @@ export default function Acces() {
             Demander une démo
           </button>
         </form>
-        <div className={styles.fine}>Essai de 14 jours · sans engagement · export de vos données à tout moment</div>
+        <div className={styles.fine}>Essai de 14&nbsp;jours · sans engagement · export de vos données à tout moment</div>
       </div>
     </div>
   );

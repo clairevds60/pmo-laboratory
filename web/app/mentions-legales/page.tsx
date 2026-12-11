@@ -98,7 +98,7 @@ export default function MentionsLegales() {
             </p>
             <p>
               Les noms et les logos d&apos;entreprises cités appartiennent à leurs propriétaires. Ils illustrent le parcours
-              de {EDITEUR.nom} ; ils n&apos;indiquent ni partenariat, ni recommandation de l&apos;outil.
+              de {EDITEUR.nom}&nbsp;; ils n&apos;indiquent ni partenariat, ni recommandation de l&apos;outil.
             </p>
           </section>
 

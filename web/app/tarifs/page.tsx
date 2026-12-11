@@ -48,7 +48,7 @@ export default function TarifsPage() {
       <div className={styles.hero}>
         <div className={styles.heroPulse} />
         <div className={styles.heroContent}>
-          <div className={section.eyebrow}>Tarifs · abonnement SaaS</div>
+          <div className={section.eyebrowSurViolet}>Tarifs · abonnement SaaS</div>
           <h1 className={styles.heroTitle}>
             Le prix d&apos;un outil, pas d&apos;un projet d&apos;intégration
           </h1>

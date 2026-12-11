@@ -36,14 +36,14 @@ function ModuleRow({
         <h2 className={styles.title}>{title}</h2>
         <div className={styles.rule} />
         <p className={styles.text}>{text}</p>
-        <div className={styles.bullets}>
+        <ul role="list" className={styles.bullets}>
           {bullets.map((b) => (
-            <div key={b} className={styles.bullet}>
+            <li key={b} className={styles.bullet}>
               <span className={styles.bulletDot} />
               <span>{b}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
       {children}
     </div>
@@ -86,11 +86,11 @@ const PORTEFEUILLE: { nom: string; chips: Chip[] }[] = [
 /* ---------------- 02 charge ---------------- */
 
 const CHARGE: { profil: string; barre: string; couleur: string; pct: string; texte: string }[] = [
-  { profil: "Chef de projet A", barre: "100%", couleur: RED, pct: "112 %", texte: RED },
-  { profil: "Business analyst", barre: "96%", couleur: AMBER, pct: "96 %", texte: AMBER },
-  { profil: "Architecte SI", barre: "74%", couleur: CYAN, pct: "74 %", texte: "rgba(255,255,255,0.82)" },
-  { profil: "PMO", barre: "61%", couleur: CYAN, pct: "61 %", texte: "rgba(255,255,255,0.82)" },
-  { profil: "Recette métier", barre: "38%", couleur: CYAN, pct: "38 %", texte: "rgba(255,255,255,0.82)" },
+  { profil: "Chef de projet A", barre: "100%", couleur: RED, pct: "112\u00a0%", texte: RED },
+  { profil: "Business analyst", barre: "96%", couleur: AMBER, pct: "96\u00a0%", texte: AMBER },
+  { profil: "Architecte SI", barre: "74%", couleur: CYAN, pct: "74\u00a0%", texte: "rgba(255,255,255,0.82)" },
+  { profil: "PMO", barre: "61%", couleur: CYAN, pct: "61\u00a0%", texte: "rgba(255,255,255,0.82)" },
+  { profil: "Recette métier", barre: "38%", couleur: CYAN, pct: "38\u00a0%", texte: "rgba(255,255,255,0.82)" },
 ];
 
 /* ---------------- 03 arbitrage ---------------- */
@@ -122,15 +122,15 @@ const RISQUES: { nom: string; niveau: Chip; meta: string }[] = [
 /* ---------------- 05 budget ---------------- */
 
 const BUDGET_STATS: { valeur: string; label: string; color?: string; shadow?: string }[] = [
-  { valeur: "18,4 M€", label: "engagé" },
-  { valeur: "11,2 M€", label: "consommé", color: CYAN, shadow: "0 0 18px rgba(0,217,255,0.7)" },
-  { valeur: "7,2 M€", label: "reste à faire" },
-  { valeur: "+4 %", label: "écart budget", color: AMBER },
+  { valeur: "18,4\u00a0M€", label: "engagé" },
+  { valeur: "11,2\u00a0M€", label: "consommé", color: CYAN, shadow: "0 0 18px rgba(0,217,255,0.7)" },
+  { valeur: "7,2\u00a0M€", label: "reste à faire" },
+  { valeur: "+4\u00a0%", label: "écart budget", color: AMBER },
 ];
 
 const BUDGET_BARS: { label: string; barre: string; couleur: string; shadow: string; valeur: string }[] = [
-  { label: "CAPEX", barre: "64%", couleur: CYAN, shadow: "0 0 12px #00D9FF", valeur: "11,8 M€" },
-  { label: "OPEX", barre: "36%", couleur: PURPLE, shadow: "none", valeur: "6,6 M€" },
+  { label: "CAPEX", barre: "64%", couleur: CYAN, shadow: "0 0 12px #00D9FF", valeur: "11,8\u00a0M€" },
+  { label: "OPEX", barre: "36%", couleur: PURPLE, shadow: "none", valeur: "6,6\u00a0M€" },
 ];
 
 export default function Modules() {
@@ -178,8 +178,8 @@ export default function Modules() {
         text="La surcharge se voit la semaine où vous êtes tenté de promettre un jalon — pas le jour où il saute. Par profil, par projet, par semaine."
         bullets={[
           "Capacité déclarée contre charge engagée",
-          "Alerte au-delà de 100 % avant l’engagement",
-          "Simulation : ce que coûte un jalon avancé",
+          "Alerte au-delà de 100\u00a0% avant l’engagement",
+          "Simulation\u00a0: ce que coûte un jalon avancé",
         ]}
       >
         <div className={styles.panel}>
@@ -202,7 +202,7 @@ export default function Modules() {
               </div>
             ))}
             <div className={`${styles.note} ${styles.chNote}`}>
-              Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n’est pas tenable en l’état.
+              Un profil au-delà de sa capacité, un autre à la limite&nbsp;: le jalon du 30/09 n’est pas tenable en l’état.
             </div>
           </div>
         </div>
@@ -252,7 +252,7 @@ export default function Modules() {
               ))}
             </div>
             <div className={`${styles.note} ${styles.arNote}`}>
-              Pondération : valeur 40 % · risque à ne pas faire 35 % · coût maîtrisé 25 %
+              Pondération&nbsp;: valeur 40&nbsp;% · risque à ne pas faire 35&nbsp;% · coût maîtrisé 25&nbsp;%
             </div>
           </div>
         </div>
@@ -263,7 +263,7 @@ export default function Modules() {
         num="04"
         label="Module risques"
         title="Quinze lignes, des propriétaires nommés"
-        text="Un registre qui tient sur un écran : au-delà de quinze risques, personne ne les traite. Chaque ligne a un propriétaire et une date de revue."
+        text="Un registre qui tient sur un écran&nbsp;: au-delà de quinze risques, personne ne les traite. Chaque ligne a un propriétaire et une date de revue."
         bullets={[
           "Criticité, propriétaire, mitigation datée",
           "Revue automatique des lignes en retard",

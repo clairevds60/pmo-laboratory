@@ -15,10 +15,10 @@ const PROJETS = [
     nom: "Bascule SAP S/4HANA — vague 1",
     owner: "Direction industrielle",
     phase: "Cutover",
-    charge: "112 %",
+    charge: "112\u00a0%",
     chargePct: "100%",
     chargeColor: RED,
-    ecart: "+14 j",
+    ecart: "+14\u00a0j",
     ecartColor: RED,
     decision: "Arbitrer",
     chipColor: AMBER,
@@ -27,10 +27,10 @@ const PROJETS = [
     nom: "Refonte SIRH — paie & temps",
     owner: "DRH",
     phase: "Recette",
-    charge: "94 %",
+    charge: "94\u00a0%",
     chargePct: "94%",
     chargeColor: AMBER,
-    ecart: "+3 j",
+    ecart: "+3\u00a0j",
     ecartColor: AMBER,
     decision: "Surveiller",
     chipColor: AMBER,
@@ -39,10 +39,10 @@ const PROJETS = [
     nom: "Portail fournisseurs",
     owner: "Achats",
     phase: "Build",
-    charge: "68 %",
+    charge: "68\u00a0%",
     chargePct: "68%",
     chargeColor: CYAN,
-    ecart: "0 j",
+    ecart: "0\u00a0j",
     ecartColor: GREEN,
     decision: "Tenu",
     chipColor: GREEN,
@@ -51,10 +51,10 @@ const PROJETS = [
     nom: "Migration data centre",
     owner: "DSI Infrastructure",
     phase: "Cadrage",
-    charge: "41 %",
+    charge: "41\u00a0%",
     chargePct: "41%",
     chargeColor: CYAN,
-    ecart: "−2 j",
+    ecart: "−2\u00a0j",
     ecartColor: GREEN,
     decision: "Tenu",
     chipColor: GREEN,
@@ -63,10 +63,10 @@ const PROJETS = [
     nom: "Schéma directeur SI 2027-2030",
     owner: "COMEX",
     phase: "Scénarios",
-    charge: "77 %",
+    charge: "77\u00a0%",
     chargePct: "77%",
     chargeColor: CYAN,
-    ecart: "+6 j",
+    ecart: "+6\u00a0j",
     ecartColor: AMBER,
     decision: "Arbitrer",
     chipColor: AMBER,
@@ -82,18 +82,21 @@ const ARBITRAGE_BASE = [
 ];
 
 const CHARGE = [
-  { profil: "Chef de projet A", pct: "112 %", barre: "100%", couleur: RED, texte: RED },
-  { profil: "Business analyst", pct: "96 %", barre: "96%", couleur: AMBER, texte: AMBER },
-  { profil: "Architecte SI", pct: "74 %", barre: "74%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
-  { profil: "PMO", pct: "61 %", barre: "61%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
-  { profil: "Recette métier", pct: "38 %", barre: "38%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
+  { profil: "Chef de projet A", pct: "112\u00a0%", barre: "100%", couleur: RED, texte: RED },
+  { profil: "Business analyst", pct: "96\u00a0%", barre: "96%", couleur: AMBER, texte: AMBER },
+  { profil: "Architecte SI", pct: "74\u00a0%", barre: "74%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
+  { profil: "PMO", pct: "61\u00a0%", barre: "61%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
+  { profil: "Recette métier", pct: "38\u00a0%", barre: "38%", couleur: CYAN, texte: "rgba(255,255,255,0.86)" },
 ];
 
 const NOTES: Record<Vue, string> = {
-  portefeuille: "Charge des équipes sur la semaine 38 — un projet au-delà de 100 %.",
-  charge: "Un profil au-delà de sa capacité, un autre à la limite : le jalon du 30/09 n’est pas tenable en l’état.",
-  arbitrage: "Déplacez les pondérations : le classement se recalcule en direct. Plus le coût est maîtrisé, mieux le projet se classe.",
+  portefeuille: "Charge des équipes sur la semaine 38 — un projet au-delà de 100\u00a0%.",
+  charge: "Un profil au-delà de sa capacité, un autre à la limite\u00a0: le jalon du 30/09 n’est pas tenable en l’état.",
+  arbitrage: "Déplacez les pondérations\u00a0: le classement se recalcule en direct. Plus le coût est maîtrisé, mieux le projet se classe.",
 };
+
+/** Nombre de projets du portefeuille de démonstration de l’outil (PROJETS dans app/moteur/donnees.js). */
+const NB_PROJETS = 8;
 
 const TABS: { id: Vue; label: string }[] = [
   { id: "portefeuille", label: "Portefeuille" },
@@ -119,7 +122,7 @@ export default function MockApp() {
   }
 
   const somme = Math.max(1, pValeur + pRisque + pCout);
-  const pct = (w: number) => Math.round((w / somme) * 100) + " %";
+  const pct = (w: number) => Math.round((w / somme) * 100) + "\u00a0%";
 
   const arbitrage = ARBITRAGE_BASE.map((p) => ({
     ...p,
@@ -162,7 +165,7 @@ export default function MockApp() {
           <div className={styles.sidebarFooter}>
             RELEVÉ 08.09.2026
             <br />
-            source unique · 24 projets
+            source unique · {NB_PROJETS} projets
           </div>
         </div>
 
@@ -174,7 +177,7 @@ export default function MockApp() {
             </div>
             <div className={styles.stats}>
               <div>
-                <div className={styles.statNum}>24</div>
+                <div className={styles.statNum}>{NB_PROJETS}</div>
                 <div className={styles.statLabel}>projets</div>
               </div>
               <div>
@@ -182,7 +185,7 @@ export default function MockApp() {
                 <div className={styles.statLabel}>en dérive</div>
               </div>
               <div>
-                <div className={styles.statNum}>18,4 M€</div>
+                <div className={styles.statNum}>18,4&nbsp;M€</div>
                 <div className={styles.statLabel}>engagés</div>
               </div>
               <div>

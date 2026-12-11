@@ -37,7 +37,7 @@ export default function Home() {
     <div>
       <script
         type="application/ld+json"
-        // « < » écrit en < : le texte ne peut pas fermer la balise
+        // « < » remplacé par \u003c : le texte ne peut pas fermer la balise (une apostrophe ou un chevron dans une donnée ne casse pas la page)
         dangerouslySetInnerHTML={{ __html: JSON.stringify(DONNEES_STRUCTUREES).replace(/</g, "\\u003c") }}
       />
       <Nav />

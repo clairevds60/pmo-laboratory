@@ -99,6 +99,16 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
+/* contrastes élevés de Windows : les fonds disparaissent, le rythme choisi passe par les couleurs du système */
+@media (forced-colors: active) {
+  .billingOn {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
 /* ---------- Plans ---------- */
 
 .plansWrap {

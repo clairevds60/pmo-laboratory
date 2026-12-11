@@ -70,11 +70,14 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* liste à puces dessinées : role="list" dans le code, sinon Safari ne l'annonce plus */
 .bullets {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding-top: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 0;
 }
 
 .bullet {
