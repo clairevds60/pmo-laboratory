@@ -1,6 +1,6 @@
 "use client";
 
-import { Component } from "react";
+import { Component, createRef } from "react";
 import Coquille from "./Coquille";
 import { Moteur } from "./moteur/moteur";
 import maquette from "./moteur/reglages.json";
@@ -11,7 +11,7 @@ import "./outil.css";
 /** Ce que l'écran attend du moteur (moteur/moteur.js, issu de la maquette). */
 type MoteurOutil = {
   props: Record<string, unknown>;
-  state: { ecran?: string; visActive?: boolean };
+  state: { ecran?: string; visActive?: boolean; paletteOuverte?: boolean };
   __hote: { redessiner(rappel?: () => void): void } | null;
   renderVals(): Vals;
   componentDidMount(): void;
@@ -41,6 +41,10 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   /** Dessins ratés d'affilée (comptés une fois par état : en développement, React dessine deux fois le même). */
   private echecs = 0;
   private versionEchec = -1;
+  /** Zone de l'outil : sert à retrouver le champ de la palette de recherche (écrit par la conversion, sans ref). */
+  private racine = createRef<HTMLElement>();
+  /** La palette de recherche (⌘K ou Ctrl+K) était ouverte au dernier dessin : le focus se pose à l'ouverture seulement. */
+  private paletteVue = false;
 
   constructor(props: Props) {
     super(props);
@@ -73,6 +77,14 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
       this.dernierEcran = ecran;
       window.scrollTo(0, 0); // un nouvel écran s'ouvre en haut, pas à la hauteur où l'on avait défilé sur le précédent
     }
+    // À l'ouverture de la palette, le focus va dans son champ : sinon la frappe reste sur la page, et les lettres
+    // déclenchent les raccourcis du moteur (« a » ouvre les alertes, « j » le journal…) au lieu d'être saisies.
+    // Le champ est le seul « input » d'un panneau posé au-dessus de la page (z-index 101).
+    const palette = !!this.moteur.state.paletteOuverte;
+    if (palette && !this.paletteVue) {
+      this.racine.current?.querySelector<HTMLInputElement>('[style*="z-index: 101"] > input[type="text"]')?.focus();
+    }
+    this.paletteVue = palette;
   }
 
   componentWillUnmount() {
@@ -107,7 +119,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     }
     // <main> : la zone principale de la page pour les lecteurs d'écran ; lang : la langue choisie dans l'outil
     return (
-      <main className="pl-outil" lang={vm.estEn ? "en" : "fr"} style={{ display: "contents" }}>
+      <main ref={this.racine} className="pl-outil" lang={vm.estEn ? "en" : "fr"} style={{ display: "contents" }}>
         <Coquille vm={avecDeconnexion(vm, this.props.onDeconnexion)} />
       </main>
     );

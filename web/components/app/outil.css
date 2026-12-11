@@ -18,6 +18,13 @@
   outline: 2px solid #00d9ff;
   outline-offset: 2px;
 }
+/* Menu latéral large : ses entrées (et le logo) touchent le bord gauche de la fenêtre et la bordure du menu,
+   le contour posé à l'extérieur serait rogné à gauche. On le trace donc à l'intérieur de l'entrée. Le menu est
+   le premier bloc de la page, repéré par sa bordure de droite : le bandeau du téléphone (bordure du bas) a ses
+   marges et garde le contour à l'extérieur. */
+.pl-outil > div > div:first-child[style*="border-right"] [role="button"]:focus-visible {
+  outline-offset: -2px;
+}
 /* « Joindre un fichier » (dépôt d'une demande) : la maquette cache le sélecteur de fichier (display: none dans
    son style), que le clavier ne peut donc pas atteindre. On le garde invisible, sans place dans la page, mais
    atteignable : Tab s'y arrête, Entrée ou Espace ouvrent le choix du fichier, et son étiquette montre le focus. */

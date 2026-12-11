@@ -39,5 +39,5 @@ export function clavier(e: KeyboardEvent<HTMLElement>) {
   if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
   e.preventDefault();
   e.stopPropagation();
-  e.currentTarget.click();
+  if (!e.repeat) e.currentTarget.click(); // une touche maintenue enfoncée ne clique qu'une fois
 }

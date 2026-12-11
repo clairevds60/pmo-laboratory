@@ -11,7 +11,7 @@
  *   web/components/app/ecrans/*.tsx         un composant par écran de la maquette
  *   web/components/app/moteur/donnees.js    les données et fonctions de la maquette
  *   web/components/app/moteur/moteur.js     la logique (état, actions, valeurs d'affichage)
- *   web/components/app/moteur/reglages.json les réglages par défaut de la maquette
+ *   web/components/app/moteur/reglages.json le nom de la maquette, son aperçu et ses réglages
  *   web/components/app/maquette.css         styles globaux, thème clair, survols
  *
  * La conversion reproduit le comportement du moteur de Claude Design (support.js) :
@@ -22,7 +22,7 @@
  *   - un trou dans un texte mêlé, sous un parent flex ou grille, garde son <span> :
  *     la mise en page (gap entre éléments) reste celle de la maquette.
  * Ajouté par la conversion (la maquette ne le prévoit pas) : un élément cliquable qui n'est pas un contrôle
- * natif et dont le style donne un curseur devient un bouton pour le clavier et les lecteurs d'écran
+ * natif et dont le style donne un curseur main (pointer ou calculé) devient un bouton pour le clavier et les lecteurs d'écran
  * (role, tabIndex, Entrée et Espace) ; ceux qu'elle laisse de côté sont listés à la fin de la conversion.
  * Les polices Montserrat et IBM Plex Mono passent par les variables de next/font du site.
  */
@@ -375,7 +375,8 @@ const ATTR_REACT = {
  * Clavier. Une balise qui n'est pas déjà un contrôle natif, qui réagit au clic et qui se présente comme cliquable
  * (curseur dans son style) devient un bouton pour le clavier et les lecteurs d'écran : role="button", tabIndex
  * (0, ou -1 quand le geste est vide), Entrée et Espace font le même clic que la souris (aide « clavier » de
- * outils.ts). Sans curseur (fonds de fenêtre, enveloppes qui arrêtent le clic), l'élément reste tel quel.
+ * outils.ts). Sans curseur main (fonds de fenêtre, enveloppes qui arrêtent le clic, curseur default ou
+ * not-allowed), l'élément reste tel quel.
  */
 const NATIFS = new Set(["button", "input", "select", "textarea", "summary", "option"]);
 const CHAMPS = new Set(["button", "input", "select", "textarea", "summary", "a", "label"]);
@@ -582,7 +583,8 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
   // déjà prévu par la maquette (rôle, tabulation ou touches) : on n'y touche pas
   if (clic && !NATIFS.has(tag) && !lien && !props.some((p) => /^(role|tabIndex|onKeyDown)=/.test(p))) {
     const gestionnaire = clic.slice("onClick={".length, -1);
-    if (dansSvg || !/(^|;)\s*cursor\s*:/.test(attr("style") || "")) {
+    // seul un curseur « pointer » (ou calculé) désigne un élément cliquable : « default » ou « not-allowed » non
+    if (dansSvg || !/(^|;)\s*cursor\s*:\s*(pointer|\{\{)/.test(attr("style") || "")) {
       sansClavier.push(`<${tag} onClick={${gestionnaire}}>`); // fond de fenêtre, enveloppe qui arrête le clic, dessin
     } else if (tag === "label" || el.enfants.some(contientChamp)) {
       // role="button" serait faux : un bouton ne contient ni champ ni lien
@@ -811,6 +813,6 @@ if (sansClavier.length) {
   const fois = new Map();
   for (const s of sansClavier) fois.set(s, (fois.get(s) || 0) + 1);
   const detail = [...fois].map(([s, n]) => (n > 1 ? `${s} x${n}` : s)).join(" ; ");
-  console.log(`Clavier : ${sansClavier.length} élément(s) cliquable(s) laissé(s) sans rôle de bouton (sans curseur : fonds de fenêtre, enveloppes ; ou signalé(s) plus haut) : ${detail}`);
+  console.log(`Clavier : ${sansClavier.length} élément(s) cliquable(s) laissé(s) sans rôle de bouton (sans curseur main : fonds de fenêtre, enveloppes, curseur default ou not-allowed ; ou signalé(s) plus haut) : ${detail}`);
 }
 console.log(`Maquette « ${NOM_MAQUETTE} » convertie : ${composants.length + 1} composants, ${pseudos.size} classes de survol, ${noms.length} données.`);
