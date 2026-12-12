@@ -78,7 +78,7 @@ const FICHIER_DEMO = path.join(RACINE, "web/components/connexion/demo.ts");
 
 /** Durée d'un accès de démonstration, lue dans le site : les pages et les comptes disent ainsi la même chose. */
 function joursDemo() {
-  const m = fs.existsSync(FICHIER_DEMO) ? fs.readFileSync(FICHIER_DEMO, "utf8").match(/JOURS_DEMO = (\d+);/) : null;
+  const m = fs.existsSync(FICHIER_DEMO) ? fs.readFileSync(FICHIER_DEMO, "utf8").match(/^export const JOURS_DEMO = (\d+);/m) : null;
   const jours = m ? Number(m[1]) : NaN;
   if (!Number.isInteger(jours) || jours < 1 || jours > 366) {
     console.error("Durée de l'accès de démonstration illisible dans web/components/connexion/demo.ts (attendu : « JOURS_DEMO = 14; ») : rien n'a été modifié.");
@@ -199,12 +199,12 @@ function contenuNotes(identifiant, motDePasse, demo) {
   // on compare l'identifiant exact (premier champ) : « acme » ne doit pas effacer la ligne de « acme-pmo »
   const lignes = avant.split(/\r?\n/);
   const sans = lignes.filter((l) => l.split(" · ")[0] !== identifiant).join("\n").replace(/\n*$/, "\n");
-  const date = new Date().toISOString().slice(0, 10);
+  const date = dansJours(0); // à l'heure de ce poste, comme la date butoir
   const fin = demo ? " · " + mentionDemo(demo) : "";
   if (motDePasse === GARDER) {
-    // la dernière ligne de ce compte, sans son ancienne date butoir
+    // la dernière ligne de ce compte, sans son ancienne date butoir (ce qui aurait été noté à la main après reste)
     const ancienne = lignes.filter((l) => l.split(" · ")[0] === identifiant).at(-1);
-    const debut = ancienne ? ancienne.replace(/ · démonstration : .*$/, "") : `${identifiant} · mot de passe : inchangé (non retrouvé dans ces notes) · ${date}`;
+    const debut = ancienne ? ancienne.replace(/ · démonstration : ouvert jusqu'au \d{4}-\d{2}-\d{2} inclus/, "") : `${identifiant} · mot de passe : inchangé (non retrouvé dans ces notes) · ${date}`;
     return sans + debut + fin + "\n";
   }
   return sans + (motDePasse ? `${identifiant} · mot de passe : ${motDePasse} · ${date}${fin}\n` : "");
@@ -274,8 +274,10 @@ const nouveau = modes.has("--nouveau");
 const demo = modes.has("--demo");
 const [a, b] = args;
 
-if (!a || (a.startsWith("-") && !(modes.size ? [] : ["--liste", "--retirer"]).includes(a))) {
-  if (a) console.error(`Option inconnue : « ${a} ».`);
+const SEULES = ["--liste", "--retirer"];
+if (!a || (a.startsWith("-") && (modes.size || !SEULES.includes(a)))) {
+  if (a && modes.size && SEULES.includes(a)) console.error(`« ${a} » s'emploie seul, sans ${[...modes].join(" ni ")}.`);
+  else if (a) console.error(`Option inconnue : « ${a} ».`);
   console.error("Usage : node outils/compte.mjs <nom> | <identifiant> | --nouveau <nom> | --demo <nom> | --demo <identifiant> | --retirer <identifiant> | --liste");
   process.exit(1);
 }
@@ -285,7 +287,7 @@ if (a === "--liste") {
   const demos = comptes.filter((c) => c.demo);
   const fermes = demos.filter((c) => c.demo.limite < dansJours(0)).length;
   const detail = demos.length
-    ? `, dont ${demos.length} accès de démonstration (${fermes} fermé(s)${fermes ? " : leur date est dans les notes, les retirer avec --retirer" : ""})`
+    ? `, dont ${demos.length} accès de démonstration (${fermes} fermé(s)${fermes ? " : leur date est dans les notes ; une fois retiré avec --retirer, un accès n'est plus reconnu par la page de connexion, qui ne propose alors plus d'effacer les saisies" : ""})`
     : "";
   console.log(`${comptes.length} compte(s) enregistré(s)${detail}. Les identifiants en clair sont dans ${NOTES}.`);
 } else if (a === "--retirer") {
@@ -296,7 +298,12 @@ if (a === "--liste") {
   console.log(`Compte « ${id} » retiré.`);
   rappelCopieDeTravail();
 } else {
-  if (b) { console.error("Le mot de passe est tiré au hasard : ne pas le passer en argument."); process.exit(1); }
+  if (b) {
+    // on ne répète jamais « b » tel quel : ce pourrait être un mot de passe
+    if (["--demo", "--nouveau"].includes(b)) console.error(`Option mal placée : « ${b} » s'écrit avant le nom (node outils/compte.mjs ${b} <nom>).`);
+    else console.error("Le mot de passe est tiré au hasard : ne pas le passer en argument.");
+    process.exit(1);
+  }
   const saisi = identifiantValide(a);
   // compte existant : nouveau mot de passe ; sinon nouveau compte, avec un suffixe tiré au hasard
   const existant = nouveau ? undefined : trouver(comptes, saisi);
@@ -346,6 +353,8 @@ if (a === "--liste") {
       `Il est ouvert jusqu'au ${butoir.limite} inclus : ${periode.jours} jours, aujourd'hui compris (et non à partir de la première connexion). ` +
         "À publier aujourd'hui, avant de donner l'accès : il ne fonctionne en ligne qu'une fois le site publié.",
     );
+  } else if (butoir && butoir.limite < dansJours(0)) {
+    console.log(`Attention : cet accès est fermé (son dernier jour était le ${butoir.limite}) : ce nouveau mot de passe n'ouvre rien. Pour le rouvrir : node outils/compte.mjs --demo ${id}`);
   } else if (butoir) {
     console.log(`Sa date ne change pas : ouvert jusqu'au ${butoir.limite} inclus. Pour la repousser : node outils/compte.mjs --demo ${id}`);
   }

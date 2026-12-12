@@ -112,8 +112,10 @@ function finDuJour(date: unknown): number {
   const m = typeof date === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
   if (!m) return NaN;
   const [annee, mois, jour] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const d = new Date(annee, mois - 1, jour, 23, 59, 59, 999);
-  return d.getFullYear() === annee && d.getMonth() === mois - 1 && d.getDate() === jour ? d.getTime() : NaN;
+  const d = new Date(annee, mois - 1, jour);
+  if (!(d.getFullYear() === annee && d.getMonth() === mois - 1 && d.getDate() === jour)) return NaN;
+  // le début du lendemain, moins une milliseconde : reste juste là où l'heure change autour de minuit
+  return new Date(annee, mois - 1, jour + 1).getTime() - 1;
 }
 
 /**
@@ -236,6 +238,18 @@ export function fermerSession() {
       stock.removeItem(CLE);
     } catch {
       // stockage indisponible : rien à effacer
+    }
+  }
+}
+
+/** Retire la session de ce compte, et elle seule : celle d'un autre compte ouverte dans le même navigateur reste. */
+export function oublierSession(identifiant: string) {
+  for (const stock of stockages()) {
+    try {
+      const s = JSON.parse(stock.getItem(CLE) || "null") as Partial<Session> | null;
+      if (s && s.identifiant === identifiant) stock.removeItem(CLE);
+    } catch {
+      // session illisible ou stockage indisponible : lireSession() s'en charge
     }
   }
 }

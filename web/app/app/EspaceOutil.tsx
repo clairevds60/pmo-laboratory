@@ -40,20 +40,24 @@ export default function EspaceOutil() {
 
   useEffect(() => {
     let actif = true; // la vérification est asynchrone : rien à faire si le composant a disparu entre-temps
+    let ouvert: string | null = null; // le compte pour lequel l'outil est ouvert dans cet onglet
     lireSession().then(async (s) => {
       if (!actif) return;
       if (!s) {
         versConnexion();
         return;
       }
+      ouvert = s.identifiant;
       const enregistrement = await magasinNavigateur.lire(s.identifiant);
       if (actif) setOuverture({ compte: s.identifiant, enregistrement, finAcces: finAcces(s) });
     });
     // la session peut tomber pendant que l'outil est ouvert (accès de démonstration arrivé à sa date,
-    // « Rester connecté » expiré) : en partant, l'outil enregistre ce qui attendait (pagehide)
+    // « Rester connecté » expiré) : en partant, l'outil enregistre ce qui attendait (pagehide).
+    // Si la session relue est celle d'un autre compte (ouverte dans un autre onglet avec « Rester connecté »),
+    // cet onglet ne reste pas ouvert non plus sur le premier compte : la connexion le mène à l'outil du second.
     const reverifier = () => {
       lireSession().then((s) => {
-        if (actif && !s) versConnexion();
+        if (actif && (!s || (ouvert !== null && s.identifiant !== ouvert))) versConnexion();
       });
     };
     // retour arrière après déconnexion : la page revient du cache, on revérifie

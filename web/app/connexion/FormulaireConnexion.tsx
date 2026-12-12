@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { EDITEUR } from "@/components/editeur";
 import {
   accesTermine,
   demoTerminee,
-  fermerSession,
   finDemo,
   lireSession,
   normaliser,
+  oublierSession,
   ouvrirSession,
   suiteValide,
   verificationPossible,
@@ -17,13 +17,15 @@ import {
 } from "@/components/connexion/session";
 import styles from "./connexion.module.css";
 
-type Etat = "saisie" | "verification" | "refus" | "impossible";
+type Etat = "saisie" | "verification" | "refus" | "impossible" | "termine";
 
 const MESSAGES: Record<Etat, string> = {
   saisie: "",
   verification: "",
   refus: "Identifiant ou mot de passe incorrect.",
   impossible: "Connexion impossible depuis ce navigateur. Utilisez un navigateur à jour, avec le stockage du site autorisé.",
+  // dit aussi sous le bouton : l'encadré qui l'explique s'insère au-dessus du formulaire
+  termine: "Votre accès à la démonstration a pris fin\u00a0: voir l’encadré au-dessus du formulaire.",
 };
 
 /** Où en est l'effacement des saisies, proposé quand un accès de démonstration est terminé. */
@@ -31,8 +33,9 @@ type Effacement = "propose" | "fait" | "echec";
 
 const SUITE = `mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Suite de mon accès à la démonstration PMO Lab")}`;
 
+/** « 25 décembre 2026 » ; le premier du mois s'écrit « 1er ». */
 const jourEnClair = (instant: number) =>
-  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(instant);
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(instant).replace(/^1(?=\s)/, "1er");
 
 /** L'outil, sur l'écran demandé avant la connexion s'il y en avait un. */
 const versOutil = () => window.location.replace("/app" + suiteValide(new URLSearchParams(window.location.search).get("suite")));
@@ -45,6 +48,9 @@ export default function FormulaireConnexion() {
   /** Un accès de démonstration terminé : celui de la session restée dans ce navigateur, ou celui qu'on vient de saisir. */
   const [fin, setFin] = useState<FinAcces | null>(null);
   const [effacement, setEffacement] = useState<Effacement>("propose");
+  const encadre = useRef<HTMLDivElement>(null);
+  /** Vrai entre l'envoi du formulaire et l'affichage de l'encadré qui en résulte. */
+  const aMontrer = useRef(false);
 
   // déjà connecté : on va droit à l'outil ; accès de démonstration terminé : on l'explique
   useEffect(() => {
@@ -62,6 +68,14 @@ export default function FormulaireConnexion() {
     };
   }, []);
 
+  // après un envoi, l'encadré s'insère au-dessus du formulaire, parfois hors de l'écran : on y porte le focus
+  // pour qu'il vienne sous les yeux et soit lu (pas à l'arrivée sur la page, où il est déjà visible)
+  useEffect(() => {
+    if (!aMontrer.current || !encadre.current) return;
+    aMontrer.current = false;
+    encadre.current.focus();
+  }, [fin]);
+
   async function envoyer(e: FormEvent) {
     e.preventDefault();
     if (etat === "verification") return;
@@ -78,10 +92,11 @@ export default function FormulaireConnexion() {
       }
       if (demoTerminee(acces.compte)) {
         // bon mot de passe, mais la date butoir de l'accès est passée : on le dit, sans ouvrir de session
+        aMontrer.current = true;
         setFin({ fin: finDemo(acces.compte) ?? 0, identifiant: normaliser(identifiant) });
         setEffacement("propose");
         setMotDePasse("");
-        setEtat("saisie");
+        setEtat("termine");
         return;
       }
       if (!ouvrirSession(identifiant, acces, rester)) {
@@ -95,7 +110,7 @@ export default function FormulaireConnexion() {
     }
   }
 
-  /** Efface de ce navigateur ce que la personne avait saisi dans l'outil, et sa session restée en place. */
+  /** Efface de ce navigateur ce que la personne avait saisi dans l'outil, et la session de cet accès restée en place. */
   async function effacerSaisies() {
     if (!fin) return;
     if (!window.confirm("Effacer tout ce que vous avez saisi dans l’outil sur ce navigateur\u00a0? Cette action est définitive.")) return;
@@ -103,7 +118,8 @@ export default function FormulaireConnexion() {
       // le code de l'enregistrement n'est chargé qu'à ce moment : la page de connexion reste légère
       const { magasinNavigateur } = await import("@/components/app/enregistrement");
       await magasinNavigateur.effacer(fin.identifiant);
-      fermerSession();
+      // la session de cet accès seulement : celle d'un autre compte, ouverte entre-temps dans un autre onglet, reste
+      oublierSession(fin.identifiant);
       setEffacement("fait");
     } catch {
       setEffacement("echec");
@@ -113,20 +129,26 @@ export default function FormulaireConnexion() {
   return (
     <>
       {fin ? (
-        <div className={styles.fin} role="status">
+        <div ref={encadre} className={styles.fin} role="status" tabIndex={-1}>
           <p className={styles.finTitre}>
             {fin.fin > 0
               ? `Votre accès à la démonstration a pris fin le ${jourEnClair(fin.fin)}.`
               : "Votre accès à la démonstration a pris fin."}
           </p>
           <p>
-            Pour le prolonger ou parler de la suite, <a href={SUITE}>écrivez-nous</a>.
+            Pour parler de la suite, <a href={SUITE}>écrivez-nous</a>.
           </p>
           {effacement === "fait" ? (
-            <p>Ce que vous aviez saisi dans l’outil est effacé de ce navigateur.</p>
+            <p>
+              Ce que vous aviez saisi dans l’outil est effacé de ce navigateur. Dans un autre navigateur où vous avez
+              utilisé l’outil, saisissez votre accès sur cette page pour retrouver ce bouton.
+            </p>
           ) : (
             <>
-              <p>Ce que vous avez saisi dans l’outil est resté dans ce navigateur, et nulle part ailleurs.</p>
+              <p>
+                Ce que vous avez saisi dans l’outil n’a été envoyé nulle part&nbsp;: cela reste dans chaque navigateur
+                où vous l’avez utilisé. Le bouton ci-dessous l’efface de ce navigateur-ci.
+              </p>
               <button type="button" className={styles.secondaire} onClick={effacerSaisies}>
                 Effacer ce que j’ai saisi
               </button>

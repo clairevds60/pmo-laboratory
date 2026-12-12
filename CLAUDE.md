@@ -111,8 +111,9 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   n'a pu s'afficher, ou si la même panne revient à l'état suivant, `web/app/app/error.tsx`
   montre un message (« Réessayer » repart d'un outil neuf). `OutilPmoLab` remonte aussi la
   page en haut à chaque changement d'écran, et d'une fiche projet ou de demande à une autre.
-- **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab` et
-  `web/app/app/EspaceOutil.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
+- **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab`,
+  `web/app/app/EspaceOutil.tsx` et, pour le bouton « Effacer ce que j'ai saisi » de la fin d'un
+  accès de démonstration, `web/app/connexion/FormulaireConnexion.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
   par-dessus la démonstration) est enregistré une demi-seconde après chaque modification, et
   quand on quitte la page, sauf ce qui relève de la navigation (liste `NAVIGATION` : écran,
   panneaux, filtres, visite guidée). Il est remis en place à l'ouverture suivante ; quelqu'un
@@ -125,7 +126,7 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   changements sont gardés) ; rien n'est partagé entre postes ni entre collègues ; deux onglets
   du même compte, le dernier qui écrit l'emporte. Le jour où l'outil a son serveur, un autre
   `Magasin` (même contrat : `lire`, `ecrire`, `effacer`, `ecarter`) remplace
-  `magasinNavigateur` dans `EspaceOutil`.
+  `magasinNavigateur` dans `EspaceOutil` et dans `FormulaireConnexion`.
   Pendant la visite guidée, c'est l'état mis de côté par le moteur (`_avantVisite`) qui est
   enregistré, jamais la copie de démonstration.
   Une nouvelle clé d'état venue d'une maquette est enregistrée d'office : si elle ne relève que
@@ -198,15 +199,20 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   - `node outils/compte.mjs --demo <identifiant>` (accès de démonstration existant) le **rouvre** :
     même mot de passe, nouvelle date (`JOURS_DEMO` jours, aujourd'hui compris), à publier. Un nouveau mot de
     passe (`node outils/compte.mjs <identifiant>`) ne change pas la date. Un compte permanent ne
-    devient jamais un accès de démonstration, ni l'inverse : le retirer, puis en créer un autre ;
+    devient jamais un accès de démonstration, ni l'inverse : le retirer, puis en créer un autre.
+    Rouvrir un accès est une exception que Claire décide (accès donné trop tard, personne
+    empêchée) : le site, lui, n'invite pas à prolonger (« Pour parler de la suite, écrivez-nous ») ;
   - passé la date, `/connexion` l'explique, propose d'écrire pour la suite et d'effacer ce qui a
     été saisi dans ce navigateur (rien n'est effacé d'office : si l'accès est rouvert, la personne
-    retrouve son travail). La session reste alors dans le navigateur, sans rien ouvrir, le temps
+    retrouve son travail ; les saisies faites dans un autre navigateur y restent, le bouton
+    s'y retrouve en saisissant l'accès sur `/connexion`). La session reste alors dans le navigateur, sans rien ouvrir, le temps
     prévu pour toute session : elle reprend d'elle-même si l'accès est rouvert. Dans l'outil,
     l'entrée « Accès jusqu'au … » en bas du menu ouvre une fenêtre qui rappelle la date (styles
     dans `outil.css`), et `/app` revérifie la session quand l'onglet revient au premier plan et
     une fois par heure ;
-  - un accès fermé reste dans `comptes.ts` tant qu'on ne le retire pas (`--retirer`) ;
+  - un accès fermé reste dans `comptes.ts` tant qu'on ne le retire pas (`--retirer`). Une fois
+    retiré, `/connexion` ne le reconnaît plus (« Identifiant ou mot de passe incorrect ») et ne
+    propose plus d'effacer les saisies : le laisser quelque temps après sa date ;
   - comme le reste de la connexion, la date se lit à l'horloge de l'appareil : elle écarte, elle
     ne protège pas.
 - Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,

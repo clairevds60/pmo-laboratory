@@ -258,7 +258,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
             <h2 id="pl-acces-titre">{en ? "Demo access" : "Accès à la démonstration"}</h2>
             <p>{en ? `Open until ${jourDe(finAcces, en, true)} inclusive.` : `Ouvert jusqu’au ${jourDe(finAcces, en, true)} inclus.`}</p>
             <p>
-              {en ? "To extend it or talk about what comes next, " : "Pour le prolonger ou parler de la suite, "}
+              {en ? "To talk about what comes next, " : "Pour parler de la suite, "}
               <a href={suiteAcces(en)}>{en ? "write to us" : "écrivez-nous"}</a>.
             </p>
             <form method="dialog">
@@ -271,9 +271,13 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   }
 }
 
-/** Le jour d'un horodatage, dans la langue de l'outil : « 25 décembre », avec l'année si on la demande. */
+/**
+ * Le jour d'un horodatage, dans la langue de l'outil : « 25 décembre », avec l'année si on la demande.
+ * En français, le premier du mois s'écrit « 1er ».
+ */
 function jourDe(instant: number, en: boolean, annee = false): string {
-  return new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", ...(annee ? { year: "numeric" } : {}) }).format(instant);
+  const jour = new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", ...(annee ? { year: "numeric" } : {}) }).format(instant);
+  return en ? jour : jour.replace(/^1(?=\s)/, "1er");
 }
 
 /** Le courriel préparé pour demander la suite d'un accès de démonstration. */
