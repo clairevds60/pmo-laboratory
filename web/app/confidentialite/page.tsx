@@ -37,7 +37,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte. La démo se fait sur un portefeuille d’exemple : aucun fichier à nous envoyer.",
+          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte. La démo se fait sur un portefeuille d’exemple\u00a0: aucun fichier à nous envoyer.",
       },
       {
         nom: "Comment",
