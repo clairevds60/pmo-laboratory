@@ -176,18 +176,18 @@ export default function DemoPanel() {
           <div className={styles.suite}>
             {tropLong ? (
               <p>
-                <strong>Votre demande est trop longue pour s&apos;ouvrir toute seule dans votre messagerie.</strong>{" "}
+                <strong>Votre demande est trop longue pour s’ouvrir toute seule dans votre messagerie.</strong>{" "}
                 Copiez-la, puis collez-la dans un message à <a href={`mailto:${DESTINATAIRE}`}>{DESTINATAIRE}</a>,
                 ou <a href={AGENDA}>choisissez un créneau</a>.
               </p>
             ) : (
               <>
                 <p>
-                  <strong>Votre messagerie s&apos;ouvre avec la demande prête.</strong> Relisez-la, puis envoyez-la&nbsp;:
-                  c&apos;est ce dernier clic qui nous la transmet.
+                  <strong>Votre messagerie s’ouvre avec la demande prête.</strong> Relisez-la, puis envoyez-la&nbsp;:
+                  c’est ce dernier clic qui nous la transmet.
                 </p>
                 <p>
-                  Rien ne s&apos;est ouvert&nbsp;? Copiez la demande et collez-la dans un message à{" "}
+                  Rien ne s’est ouvert&nbsp;? Copiez la demande et collez-la dans un message à{" "}
                   <a href={`mailto:${DESTINATAIRE}`}>{DESTINATAIRE}</a>, ou <a href={AGENDA}>choisissez un créneau</a>.
                 </p>
               </>
@@ -201,7 +201,7 @@ export default function DemoPanel() {
           </div>
         ) : (
           <div className={styles.fine}>
-            Rien n&apos;est envoyé au site&nbsp;: votre messagerie s&apos;ouvre, vous relisez et vous envoyez vous-même.
+            Rien n’est envoyé au site&nbsp;: votre messagerie s’ouvre, vous relisez et vous envoyez vous-même.
           </div>
         )}
       </div>
