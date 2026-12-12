@@ -121,7 +121,7 @@ export default function Confidentialite() {
             Pas de cookie, pas de mesure d’audience, pas de publicité. Vous pouvez lire ce site sans nous dire qui
             vous êtes.
           </p>
-          <p className={styles.date}>Dernière mise à jour&nbsp;: 11 décembre 2026</p>
+          <p className={styles.date}>Dernière mise à jour&nbsp;: 12 décembre 2026</p>
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Qui est responsable</h2>
