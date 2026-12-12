@@ -31,7 +31,7 @@ const FAQ: { q: string; r: string }[] = [
   },
   {
     q: "La formation passe-t-elle en OPCO\u00a0?",
-    r: "Oui pour l’option formation, qui fait l’objet d’un contrat, d’un programme et d’une attestation. L’abonnement logiciel, lui, n’est pas finançable.",
+    r: "Pas pour le moment. La formation fait l’objet d’un contrat, d’un programme et d’une attestation, mais elle n’est pas finançable par un OPCO aujourd’hui. L’abonnement logiciel ne l’est pas non plus.",
   },
   {
     q: "Que se passe-t-il si nous arrêtons\u00a0?",
@@ -76,7 +76,6 @@ export default function TarifsPage() {
               <span className={styles.optionPrice}>890&nbsp;€</span>
               <span className={styles.optionPriceUnit}>HT · jusqu’à 6 personnes</span>
             </div>
-            <div className={styles.optionNote}>Éligible au financement OPCO</div>
             <a href="/ressources#formation" className={section.link}>
               Voir la formation →
             </a>

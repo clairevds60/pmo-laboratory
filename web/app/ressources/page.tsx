@@ -188,7 +188,7 @@ export default function Ressources() {
               <h3 className={styles.guideTitle}>Prendre en main l’outil PPM</h3>
               <div className={styles.guideTextBright}>
                 Une demi-journée, jusqu’à six personnes&nbsp;: import de vos fichiers, paramétrage de la
-                grille d’arbitrage, premier comité préparé avec vous. Éligible OPCO.
+                grille d’arbitrage, premier comité préparé avec vous.
               </div>
               <a href="/atelier#demo" className={styles.guideLink}>
                 Demander une date →
