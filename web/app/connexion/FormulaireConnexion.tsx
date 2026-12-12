@@ -48,7 +48,8 @@ export default function FormulaireConnexion() {
   /** Un accès de démonstration terminé : celui de la session restée dans ce navigateur, ou celui qu'on vient de saisir. */
   const [fin, setFin] = useState<FinAcces | null>(null);
   const [effacement, setEffacement] = useState<Effacement>("propose");
-  const encadre = useRef<HTMLDivElement>(null);
+  /** Le titre de l'encadré : c'est lui qui reçoit le focus, pas la zone role="status" elle-même. */
+  const encadre = useRef<HTMLParagraphElement>(null);
   /** Vrai entre l'envoi du formulaire et l'affichage de l'encadré qui en résulte. */
   const aMontrer = useRef(false);
 
@@ -129,8 +130,8 @@ export default function FormulaireConnexion() {
   return (
     <>
       {fin ? (
-        <div ref={encadre} className={styles.fin} role="status" tabIndex={-1}>
-          <p className={styles.finTitre}>
+        <div className={styles.fin} role="status">
+          <p ref={encadre} className={styles.finTitre} tabIndex={-1}>
             {fin.fin > 0
               ? `Votre accès à la démonstration a pris fin le ${jourEnClair(fin.fin)}.`
               : "Votre accès à la démonstration a pris fin."}
@@ -141,7 +142,8 @@ export default function FormulaireConnexion() {
           {effacement === "fait" ? (
             <p>
               Ce que vous aviez saisi dans l’outil est effacé de ce navigateur. Dans un autre navigateur où vous avez
-              utilisé l’outil, saisissez votre accès sur cette page pour retrouver ce bouton.
+              utilisé l’outil, saisissez votre accès sur cette page pour retrouver ce bouton&nbsp;; si votre accès n’y
+              est plus reconnu, effacez les données du site dans les réglages de ce navigateur.
             </p>
           ) : (
             <>

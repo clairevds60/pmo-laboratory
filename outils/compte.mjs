@@ -81,7 +81,7 @@ function joursDemo() {
   const m = fs.existsSync(FICHIER_DEMO) ? fs.readFileSync(FICHIER_DEMO, "utf8").match(/^export const JOURS_DEMO = (\d+);/m) : null;
   const jours = m ? Number(m[1]) : NaN;
   if (!Number.isInteger(jours) || jours < 1 || jours > 366) {
-    console.error("Durée de l'accès de démonstration illisible dans web/components/connexion/demo.ts (attendu : « JOURS_DEMO = 14; ») : rien n'a été modifié.");
+    console.error("Durée de l'accès de démonstration illisible dans web/components/connexion/demo.ts (attendu : une ligne « export const JOURS_DEMO = 14; ») : rien n'a été modifié.");
     process.exit(1);
   }
   return jours;
@@ -204,7 +204,7 @@ function contenuNotes(identifiant, motDePasse, demo) {
   if (motDePasse === GARDER) {
     // la dernière ligne de ce compte, sans son ancienne date butoir (ce qui aurait été noté à la main après reste)
     const ancienne = lignes.filter((l) => l.split(" · ")[0] === identifiant).at(-1);
-    const debut = ancienne ? ancienne.replace(/ · démonstration : ouvert jusqu'au \d{4}-\d{2}-\d{2} inclus/, "") : `${identifiant} · mot de passe : inchangé (non retrouvé dans ces notes) · ${date}`;
+    const debut = ancienne ? ancienne.replace(/ · démonstration : ouvert jusqu'au \d{4}-\d{2}-\d{2} inclus/g, "") : `${identifiant} · mot de passe : inchangé (non retrouvé dans ces notes) · ${date}`;
     return sans + debut + fin + "\n";
   }
   return sans + (motDePasse ? `${identifiant} · mot de passe : ${motDePasse} · ${date}${fin}\n` : "");
@@ -299,8 +299,12 @@ if (a === "--liste") {
   rappelCopieDeTravail();
 } else {
   if (b) {
-    // on ne répète jamais « b » tel quel : ce pourrait être un mot de passe
-    if (["--demo", "--nouveau"].includes(b)) console.error(`Option mal placée : « ${b} » s'écrit avant le nom (node outils/compte.mjs ${b} <nom>).`);
+    // on ne répète jamais « b » tel quel : ce pourrait être un mot de passe. La commande proposée reprend
+    // toutes les options de la ligne : « --demo essai --nouveau » ne doit pas mener à un compte permanent.
+    const voulues = ["--demo", "--nouveau"].filter((o) => modes.has(o) || args.slice(1).includes(o)).join(" ");
+    if (["--demo", "--nouveau"].includes(b)) console.error(`Option mal placée : « ${b} » s'écrit avant le nom (node outils/compte.mjs ${voulues} <nom>).`);
+    else if (b === "--retirer") console.error("Option mal placée : « --retirer » s'écrit avant l'identifiant (node outils/compte.mjs --retirer <identifiant>).");
+    else if (b === "--liste") console.error("« --liste » s'emploie seul.");
     else console.error("Le mot de passe est tiré au hasard : ne pas le passer en argument.");
     process.exit(1);
   }
