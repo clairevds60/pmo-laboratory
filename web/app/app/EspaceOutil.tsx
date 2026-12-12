@@ -12,7 +12,7 @@ function Attente() {
       role="status"
       style={{ margin: 0, padding: "40vh 24px 0", textAlign: "center", color: "rgba(255, 255, 255, 0.7)" }}
     >
-      Chargement de l&apos;outil…
+      Chargement de l’outil…
     </p>
   );
 }

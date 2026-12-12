@@ -8,7 +8,7 @@ import styles from "@/components/legal.module.css";
 export const metadata: Metadata = {
   title: "Confidentialité — PMO Laboratory",
   description:
-    "Vos données sur pmo-laboratory.com : pas de cookie, pas de mesure d'audience. Ce qui est traité, pourquoi, combien de temps, et comment exercer vos droits.",
+    "Vos données sur pmo-laboratory.com : pas de cookie, pas de mesure d’audience. Ce qui est traité, pourquoi, combien de temps, et comment exercer vos droits.",
 };
 
 type Traitement = { titre: string; lignes: { nom: string; texte: string }[] };
@@ -20,12 +20,12 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Votre adresse IP, que notre hébergeur GitHub enregistre pour la sécurité. Nous n'avons pas accès à ces journaux.",
+          "Votre adresse IP, que notre hébergeur GitHub enregistre pour la sécurité. Nous n’avons pas accès à ces journaux.",
       },
       {
         nom: "Autre site appelé",
         texte:
-          "Sur l'accueil et sur la page L'atelier, les logos viennent de clairevandesype.com, notre autre site, hébergé lui aussi par GitHub. Votre adresse IP lui parvient.",
+          "Sur l’accueil et sur la page L’atelier, les logos viennent de clairevandesype.com, notre autre site, hébergé lui aussi par GitHub. Votre adresse IP lui parvient.",
       },
       { nom: "Base légale", texte: "Notre intérêt légitime\u00a0: afficher le site et le protéger des attaques." },
       { nom: "Durée", texte: "Fixée par GitHub." },
@@ -42,7 +42,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Comment",
         texte:
-          "Le formulaire n'envoie rien au site. Il prépare un message dans votre propre messagerie\u00a0: vous le relisez, puis vous l'envoyez. Il arrive dans notre boîte, hébergée par Google.",
+          "Le formulaire n’envoie rien au site. Il prépare un message dans votre propre messagerie\u00a0: vous le relisez, puis vous l’envoyez. Il arrive dans notre boîte, hébergée par Google.",
       },
       { nom: "But", texte: "Vous répondre, préparer la démo, vous faire une proposition si vous la souhaitez." },
       {
@@ -58,7 +58,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Les liens «\u00a0Réserver 30 minutes\u00a0» et «\u00a0choisissez un créneau\u00a0» ouvrent le site de Calendly. C'est là que vous indiquez votre nom, votre adresse e-mail et un créneau. Rien n'est transmis à Calendly si vous ne cliquez pas.",
+          "Les liens «\u00a0Réserver 30 minutes\u00a0» et «\u00a0choisissez un créneau\u00a0» ouvrent le site de Calendly. C’est là que vous indiquez votre nom, votre adresse e-mail et un créneau. Rien n’est transmis à Calendly si vous ne cliquez pas.",
       },
       { nom: "But", texte: "Fixer le rendez-vous que vous demandez et le tenir avec vous." },
       { nom: "Base légale", texte: "Les démarches que vous demandez avant un éventuel contrat." },
@@ -66,23 +66,23 @@ const TRAITEMENTS: Traitement[] = [
     ],
   },
   {
-    titre: "Vous vous connectez à l'outil",
+    titre: "Vous vous connectez à l’outil",
     lignes: [
       {
         nom: "Données",
         texte:
-          "Votre identifiant et une clé technique calculée à partir de votre mot de passe, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n'est ni envoyé ni conservé.",
+          "Votre identifiant et une clé technique calculée à partir de votre mot de passe, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n’est ni envoyé ni conservé.",
       },
       {
         nom: "Ce que vous saisissez",
         texte:
-          "Ce que vous changez dans l'outil est enregistré dans votre navigateur seulement, à part pour chaque compte, pour le retrouver à votre prochaine visite\u00a0: rien ne nous est transmis. L'outil en ligne reste une démonstration\u00a0: n'y saisissez pas de données confidentielles.",
+          "Ce que vous changez dans l’outil est enregistré dans votre navigateur seulement, à part pour chaque compte, pour le retrouver à votre prochaine visite\u00a0: rien ne nous est transmis. L’outil en ligne reste une démonstration\u00a0: n’y saisissez pas de données confidentielles.",
       },
-      { nom: "Base légale", texte: "L'exécution du service que vous demandez\u00a0: rester connecté." },
+      { nom: "Base légale", texte: "L’exécution du service que vous demandez\u00a0: rester connecté." },
       {
         nom: "Durée",
         texte:
-          "Votre session\u00a0: jusqu'à la fermeture de l'onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s'efface à votre prochaine visite de la page de connexion ou de l'outil). «\u00a0Se déconnecter\u00a0» l'efface tout de suite. Ce que vous saisissez dans l'outil\u00a0: jusqu'à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l'outil, ou que vous effaciez les données du site dans votre navigateur.",
+          "Votre session\u00a0: jusqu’à la fermeture de l’onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s’efface à votre prochaine visite de la page de connexion ou de l’outil). «\u00a0Se déconnecter\u00a0» l’efface tout de suite. Ce que vous saisissez dans l’outil\u00a0: jusqu’à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l’outil, ou que vous effaciez les données du site dans votre navigateur.",
       },
     ],
   },
@@ -105,8 +105,8 @@ const DROITS = [
   "obtenir une copie de vos données\u00a0;",
   "les faire corriger ou effacer\u00a0;",
   "vous opposer à leur utilisation, ou la faire limiter\u00a0;",
-  "récupérer celles que vous nous avez fournies, pour les confier à quelqu'un d'autre\u00a0;",
-  "dire ce qu'elles doivent devenir après votre décès.",
+  "récupérer celles que vous nous avez fournies, pour les confier à quelqu’un d’autre\u00a0;",
+  "dire ce qu’elles doivent devenir après votre décès.",
 ];
 
 export default function Confidentialite() {
@@ -118,7 +118,7 @@ export default function Confidentialite() {
           <div className={styles.eyebrow}>Vos données</div>
           <h1 className={styles.title}>Confidentialité</h1>
           <p className={styles.lead}>
-            Pas de cookie, pas de mesure d&apos;audience, pas de publicité. Vous pouvez lire ce site sans nous dire qui
+            Pas de cookie, pas de mesure d’audience, pas de publicité. Vous pouvez lire ce site sans nous dire qui
             vous êtes.
           </p>
           <p className={styles.date}>Dernière mise à jour&nbsp;: 11 décembre 2026</p>
@@ -134,7 +134,7 @@ export default function Confidentialite() {
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Ce qui est traité, et pourquoi</h2>
-            <p>Aucune de ces informations n&apos;est obligatoire pour consulter le site.</p>
+            <p>Aucune de ces informations n’est obligatoire pour consulter le site.</p>
             {TRAITEMENTS.map((t) => (
               <div key={t.titre} className={styles.carte}>
                 <h3 className={styles.h3}>{t.titre}</h3>
@@ -153,25 +153,25 @@ export default function Confidentialite() {
           <section className={styles.section}>
             <h2 className={styles.h2}>Cookies et stockage dans votre navigateur</h2>
             <p>
-              Le site ne dépose aucun cookie et n&apos;utilise aucun outil de statistiques. Les polices de caractères sont
+              Le site ne dépose aucun cookie et n’utilise aucun outil de statistiques. Les polices de caractères sont
               servies par le site lui-même.
             </p>
             <p>Trois choses seulement peuvent être gardées dans votre navigateur, sans nous être transmises&nbsp;:</p>
             <ul>
-              <li>votre session, si vous vous connectez à l&apos;outil, pour vous garder connecté&nbsp;;</li>
-              <li>ce que vous changez dans l&apos;outil, pour le retrouver à votre prochaine visite&nbsp;;</li>
+              <li>votre session, si vous vous connectez à l’outil, pour vous garder connecté&nbsp;;</li>
+              <li>ce que vous changez dans l’outil, pour le retrouver à votre prochaine visite&nbsp;;</li>
               <li>
-                l&apos;adresse et le besoin saisis sur l&apos;accueil, le temps de les reprendre dans le formulaire de démo.
+                l’adresse et le besoin saisis sur l’accueil, le temps de les reprendre dans le formulaire de démo.
               </li>
             </ul>
             <p>
-              Toutes trois sont indispensables à ce que vous demandez. C&apos;est pourquoi aucun bandeau de consentement
-              ne s&apos;affiche.
+              Toutes trois sont indispensables à ce que vous demandez. C’est pourquoi aucun bandeau de consentement
+              ne s’affiche.
             </p>
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.h2}>Qui d&apos;autre y a accès</h2>
+            <h2 className={styles.h2}>Qui d’autre y a accès</h2>
             <p>Vos données ne sont ni vendues ni louées. Trois prestataires peuvent en traiter une partie&nbsp;:</p>
             <ul>
               <li>GitHub, qui héberge le site&nbsp;;</li>
@@ -180,7 +180,7 @@ export default function Confidentialite() {
             </ul>
             <p>
               Ces sociétés sont américaines et peuvent traiter des données aux États-Unis. Elles déclarent adhérer au cadre
-              de protection des données entre l&apos;Union européenne et les États-Unis (<em>Data Privacy Framework</em>),
+              de protection des données entre l’Union européenne et les États-Unis (<em>Data Privacy Framework</em>),
               que la Commission européenne a reconnu en 2023.
             </p>
           </section>
@@ -198,7 +198,7 @@ export default function Confidentialite() {
               <a href={`mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Mes données personnelles")}`}>
                 {EDITEUR.courriel}
               </a>
-              . Nous répondons dans le mois. Aucune décision n&apos;est prise à votre sujet de façon automatique.
+              . Nous répondons dans le mois. Aucune décision n’est prise à votre sujet de façon automatique.
             </p>
             <p>
               Si notre réponse ne vous convient pas, vous pouvez saisir la CNIL&nbsp;:{" "}
