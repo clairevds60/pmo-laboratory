@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { magasinNavigateur } from "@/components/app/enregistrement";
 import { fermerSession, lireSession } from "@/components/connexion/session";
 
 /** Affiché pendant que le code de l'outil arrive : sur une connexion lente, on sait que la page travaille. */
@@ -25,15 +26,22 @@ function versConnexion() {
   window.location.replace("/connexion" + (suite ? "?suite=" + encodeURIComponent(suite) : ""));
 }
 
+/** Le compte connecté, et ce qui était enregistré pour lui (voir components/app/enregistrement.ts). */
+type Ouverture = { compte: string; enregistrement: string | null };
+
 export default function EspaceOutil() {
-  const [connecte, setConnecte] = useState(false);
+  const [ouverture, setOuverture] = useState<Ouverture | null>(null);
 
   useEffect(() => {
     let actif = true; // la vérification est asynchrone : rien à faire si le composant a disparu entre-temps
-    lireSession().then((s) => {
+    lireSession().then(async (s) => {
       if (!actif) return;
-      if (s) setConnecte(true);
-      else versConnexion();
+      if (!s) {
+        versConnexion();
+        return;
+      }
+      const enregistrement = await magasinNavigateur.lire(s.identifiant);
+      if (actif) setOuverture({ compte: s.identifiant, enregistrement });
     });
     // retour arrière après déconnexion : la page revient du cache, on revérifie
     const auRetour = (e: PageTransitionEvent) => {
@@ -49,9 +57,12 @@ export default function EspaceOutil() {
     };
   }, []);
 
-  if (!connecte) return null;
+  if (!ouverture) return null;
   return (
     <OutilPmoLab
+      compte={ouverture.compte}
+      magasin={magasinNavigateur}
+      enregistrement={ouverture.enregistrement}
       onDeconnexion={() => {
         fermerSession();
         window.location.replace("/connexion");

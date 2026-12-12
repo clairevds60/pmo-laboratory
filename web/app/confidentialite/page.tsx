@@ -76,13 +76,13 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Ce que vous saisissez",
         texte:
-          "L'outil en ligne est une démonstration\u00a0: ce que vous y tapez reste dans votre navigateur et disparaît quand vous fermez ou rechargez la page.",
+          "Ce que vous changez dans l'outil est enregistré dans votre navigateur seulement, à part pour chaque compte, pour le retrouver à votre prochaine visite\u00a0: rien ne nous est transmis. L'outil en ligne reste une démonstration\u00a0: n'y saisissez pas de données confidentielles.",
       },
       { nom: "Base légale", texte: "L'exécution du service que vous demandez\u00a0: rester connecté." },
       {
         nom: "Durée",
         texte:
-          "Jusqu'à la fermeture de l'onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s'efface à votre prochaine visite de la page de connexion ou de l'outil). «\u00a0Se déconnecter\u00a0» efface tout de suite.",
+          "Votre session\u00a0: jusqu'à la fermeture de l'onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s'efface à votre prochaine visite de la page de connexion ou de l'outil). «\u00a0Se déconnecter\u00a0» l'efface tout de suite. Ce que vous saisissez dans l'outil\u00a0: jusqu'à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l'outil, ou que vous effaciez les données du site dans votre navigateur.",
       },
     ],
   },
@@ -156,16 +156,17 @@ export default function Confidentialite() {
               Le site ne dépose aucun cookie et n&apos;utilise aucun outil de statistiques. Les polices de caractères sont
               servies par le site lui-même.
             </p>
-            <p>Deux choses seulement peuvent être gardées dans votre navigateur, sans nous être transmises&nbsp;:</p>
+            <p>Trois choses seulement peuvent être gardées dans votre navigateur, sans nous être transmises&nbsp;:</p>
             <ul>
               <li>votre session, si vous vous connectez à l&apos;outil, pour vous garder connecté&nbsp;;</li>
+              <li>ce que vous changez dans l&apos;outil, pour le retrouver à votre prochaine visite&nbsp;;</li>
               <li>
                 l&apos;adresse et le besoin saisis sur l&apos;accueil, le temps de les reprendre dans le formulaire de démo.
               </li>
             </ul>
             <p>
-              L&apos;une et l&apos;autre sont indispensables à ce que vous demandez. C&apos;est pourquoi aucun bandeau de
-              consentement ne s&apos;affiche.
+              Toutes trois sont indispensables à ce que vous demandez. C&apos;est pourquoi aucun bandeau de consentement
+              ne s&apos;affiche.
             </p>
           </section>
 

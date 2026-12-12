@@ -90,7 +90,7 @@ Un script la convertit en composants React :
   `maquette.css`. **Ne pas les retoucher à la main** : la prochaine conversion effacerait
   la retouche. Pour changer un écran : faire évoluer la maquette, la récupérer, relancer.
 - Fichiers **écrits à la main**, que la conversion ne touche pas : `OutilPmoLab.tsx`,
-  `outils.ts`, `outil.css`, `moteur/base.js` (et, côté site, `web/app/app/`,
+  `enregistrement.ts`, `outils.ts`, `outil.css`, `moteur/base.js` (et, côté site, `web/app/app/`,
   `web/app/connexion/`, `web/components/connexion/session.ts` ; `comptes.ts`, dans le même
   dossier, est tenu par `outils/compte.mjs`).
 - `outil.css` recrée l'environnement du moteur d'origine : le site impose `box-sizing:
@@ -101,6 +101,28 @@ Un script la convertit en composants React :
   n'a pu s'afficher, ou si la même panne revient à l'état suivant, `web/app/app/error.tsx`
   montre un message (« Réessayer » repart d'un outil neuf). `OutilPmoLab` remonte aussi la
   page en haut à chaque changement d'écran.
+- **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab` et
+  `web/app/app/EspaceOutil.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
+  par-dessus la démonstration) est enregistré une demi-seconde après chaque modification, et
+  quand on quitte la page, sauf ce qui relève de la navigation (liste `NAVIGATION` : écran,
+  panneaux, filtres, visite guidée). Il est remis en place à l'ouverture suivante ; quelqu'un
+  qui revient ne voit plus la visite guidée démarrer seule. Rangement : le navigateur
+  (`localStorage`, clé `pmolab.donnees.v1.<identifiant>`), rien n'est envoyé. Un enregistrement
+  illisible, d'un autre format, ou qui empêche l'écran de se calculer, est mis de côté
+  (`….ecarte`) et l'outil repart de la démonstration. En bas du menu, « Repartir de la
+  démonstration » efface l'enregistrement du compte, après confirmation.
+  Limites voulues à ce stade : le portefeuille de base reste la démonstration (seuls les
+  changements sont gardés) ; rien n'est partagé entre postes ni entre collègues ; deux onglets
+  du même compte, le dernier qui écrit l'emporte. Le jour où l'outil a son serveur, un autre
+  `Magasin` (même contrat : `lire`, `ecrire`, `effacer`, `ecarter`) remplace
+  `magasinNavigateur` dans `EspaceOutil`.
+  Une nouvelle clé d'état venue d'une maquette est enregistrée d'office : si elle ne relève que
+  de l'affichage, l'ajouter à `NAVIGATION`. Une clé dont la valeur change de forme (liste devenue
+  objet…) est laissée de côté à la reprise ; si son sens change, monter `FORMAT`.
+- **Tests de bout en bout** : gardés hors du dépôt, sur le poste de Claire (`.claude/banc/`,
+  banc Playwright, et `.claude/workflows/e2e-pmo-lab.js`, parcours confiés à des agents, dont
+  un sur l'enregistrement), exclus de git par `.git/info/exclude`. Les relancer après un
+  changement de l'outil ou de son enregistrement.
 - Récupérer la maquette : avec l'outil `claude-artifacts`, `list_files` puis `read_file`
   (avec `paths`) sur le lien ci-dessus. Prendre le fichier placé directement dans `project/`
   (`project/PMO Lab App vN.dc.html`), pas une copie du même nom rangée dans un sous-dossier
@@ -163,8 +185,10 @@ Un script la convertit en composants React :
 - Un changement de comptes ne prend effet en ligne qu'après publication (voir règles de travail).
 - **Limite à rappeler** : la vérification se fait dans le navigateur (le site est statique, il
   n'y a pas de serveur). C'est une **porte d'entrée, pas une protection de données** : le code
-  de l'outil reste téléchargeable. Passer à une authentification côté serveur **avant** toute
-  vraie donnée client.
+  de l'outil reste téléchargeable. Ce qu'on saisit dans l'outil est enregistré en clair dans le
+  navigateur (voir « Enregistrement des données ») : lisible par quiconque utilise le même poste.
+  Passer à une authentification et à un enregistrement côté serveur **avant** toute vraie
+  donnée client.
 
 ## Mentions légales et promesses commerciales
 - L'identité de l'éditrice vit dans un seul fichier, `web/components/editeur.ts`. Un champ
