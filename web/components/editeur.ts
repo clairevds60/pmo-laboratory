@@ -12,7 +12,6 @@
 export type Editeur = {
   nom: string;
   marque: string;
-  site: string;
   courriel: string;
   /** Statut juridique. Entreprise individuelle : la mention « EI » est obligatoire, ex. "Entrepreneur individuel (EI)". */
   statut: string | null;
@@ -30,7 +29,6 @@ export type Editeur = {
 export const EDITEUR: Editeur = {
   nom: "Claire Van De Sype",
   marque: "PMO Laboratory",
-  site: "pmo-laboratory.com",
   courriel: "claire.vandesype@pmo-laboratory.com",
   statut: null,
   siren: null,

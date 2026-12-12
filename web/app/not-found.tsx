@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "Cette page n’existe pas ou n’existe plus.",
   // une page d'erreur n'a pas d'adresse officielle (sinon elle hérite de « /_not-found »)
   alternates: { canonical: null },
+  // ni d'adresse de partage : sans « url », la balise og:url n'est pas écrite
+  openGraph: { type: "website", locale: "fr_FR", siteName: "PMO Laboratory" },
 };
 
 /** Page 404 : GitHub Pages l'affiche pour toute adresse inconnue. */

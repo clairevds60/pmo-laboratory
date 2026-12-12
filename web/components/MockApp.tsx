@@ -181,7 +181,7 @@ export default function MockApp() {
                 <div className={styles.statLabel}>projets</div>
               </div>
               <div>
-                <div className={styles.statNum} style={{ color: AMBER }}>3</div>
+                <div className={styles.statNum} style={{ color: AMBER }}>2</div>
                 <div className={styles.statLabel}>en dérive</div>
               </div>
               <div>
@@ -189,7 +189,7 @@ export default function MockApp() {
                 <div className={styles.statLabel}>engagés</div>
               </div>
               <div>
-                <div className={styles.statNum} style={{ color: CYAN }}>4</div>
+                <div className={styles.statNum} style={{ color: CYAN }}>5</div>
                 <div className={styles.statLabel}>à arbitrer</div>
               </div>
             </div>
