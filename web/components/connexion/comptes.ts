@@ -1,8 +1,8 @@
 // Comptes de connexion à l'outil — empreintes seulement, jamais de mot de passe (voir session.ts).
 // Fichier tenu par outils/compte.mjs : ne pas modifier à la main.
 
-export type Compte = { empreinte: string; sel: string; iterations: number; verif: string };
+export type Compte = { empreinte: string; sel: string; iterations: number; verif: string; version?: number };
 
 export const COMPTES: Compte[] = [
-  {"empreinte":"47bd97ccb511521d4507fed974015e5be50a3fb23624de477346b3f910cfc764","sel":"EWM0ADLHkLIqPlgph+SnMw==","iterations":210000,"verif":"Pxl5b7u9rzH95tqEriBlM5yR0O5LUpRY9ywa9uiphmI="},
+  {"empreinte":"90b14d3f044050898aafd6489271f4be48f6655a70f87a0a6fab145187952712","sel":"WZOvtGoaJoR6Bg7XkGb1AQ==","iterations":210000,"verif":"6d2d769ce02f54b731d3ce037aeb8447e05c2838003dd4b423f5f2f5e1587491","version":2},
 ];
