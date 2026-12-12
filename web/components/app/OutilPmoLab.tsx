@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, createRef } from "react";
+import { EDITEUR } from "@/components/editeur";
 import Coquille from "./Coquille";
 import { etatAEnregistrer, envelopper, relire, restaurer, type Magasin } from "./enregistrement";
 import { Moteur } from "./moteur/moteur";
@@ -43,6 +44,11 @@ type Props = {
   magasin: Magasin;
   /** Ce qui était enregistré pour ce compte à l'ouverture (texte brut), ou null. */
   enregistrement: string | null;
+  /**
+   * Accès de démonstration : son dernier instant (horodatage), rappelé en bas du menu ; null ou absent pour un
+   * compte permanent. Reste une prop : dans l'état du moteur, elle serait enregistrée avec les données.
+   */
+  finAcces?: number | null;
 };
 
 /** Délai entre la dernière modification et son enregistrement : une saisie au clavier n'écrit pas à chaque lettre. */
@@ -74,6 +80,8 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   private racine = createRef<HTMLElement>();
   /** La palette de recherche (⌘K ou Ctrl+K) était ouverte au dernier dessin : le focus se pose à l'ouverture seulement. */
   private paletteVue = false;
+  /** Fenêtre « Accès à la démonstration » : c'est le navigateur qui tient son état (ouverte ou non), pas le moteur. */
+  private rappelAcces = createRef<HTMLDialogElement>();
 
   constructor(props: Props) {
     super(props);
@@ -143,6 +151,14 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     this.enregistrementArrete = true;
     clearTimeout(this.minuterieEnregistrement);
     void this.props.magasin.effacer(this.props.compte).finally(() => window.location.reload());
+  };
+
+  /** Entrée « Accès jusqu'au … » du menu : ouvre la fenêtre, le focus sur « Fermer » (Échap la ferme aussi). */
+  private ouvrirRappelAcces = () => {
+    const fenetre = this.rappelAcces.current;
+    if (!fenetre || fenetre.open) return;
+    fenetre.showModal();
+    fenetre.querySelector("button")?.focus();
   };
 
   componentDidMount() {
@@ -223,21 +239,61 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
       if (!this.dernierVm || this.echecs >= 2) throw erreur;
       vm = this.dernierVm;
     }
+    const finAcces = this.props.finAcces ?? null;
+    const en = !!vm.estEn;
     // <main> : la zone principale de la page pour les lecteurs d'écran ; lang : la langue choisie dans l'outil
     return (
-      <main ref={this.racine} className="pl-outil" lang={vm.estEn ? "en" : "fr"} style={{ display: "contents" }}>
-        <Coquille vm={avecEntreesDuSite(vm, this.repartirDeLaDemo, this.props.onDeconnexion)} />
+      <main ref={this.racine} className="pl-outil" lang={en ? "en" : "fr"} style={{ display: "contents" }}>
+        <Coquille
+          vm={avecEntreesDuSite(
+            vm,
+            this.repartirDeLaDemo,
+            this.props.onDeconnexion,
+            finAcces === null ? null : { fin: finAcces, rappeler: this.ouvrirRappelAcces },
+          )}
+        />
+        {finAcces === null ? null : (
+          // les touches frappées dans la fenêtre ne remontent pas jusqu'aux raccourcis du moteur (« a », « j »…)
+          <dialog ref={this.rappelAcces} className="pl-acces" aria-labelledby="pl-acces-titre" onKeyDown={(e) => e.stopPropagation()}>
+            <h2 id="pl-acces-titre">{en ? "Demo access" : "Accès à la démonstration"}</h2>
+            <p>{en ? `Open until ${jourDe(finAcces, en, true)} inclusive.` : `Ouvert jusqu’au ${jourDe(finAcces, en, true)} inclus.`}</p>
+            <p>
+              {en ? "To extend it or talk about what comes next, " : "Pour le prolonger ou parler de la suite, "}
+              <a href={suiteAcces(en)}>{en ? "write to us" : "écrivez-nous"}</a>.
+            </p>
+            <form method="dialog">
+              <button type="submit">{en ? "Close" : "Fermer"}</button>
+            </form>
+          </dialog>
+        )}
       </main>
     );
   }
 }
 
+/** Le jour d'un horodatage, dans la langue de l'outil : « 25 décembre », avec l'année si on la demande. */
+function jourDe(instant: number, en: boolean, annee = false): string {
+  return new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", ...(annee ? { year: "numeric" } : {}) }).format(instant);
+}
+
+/** Le courriel préparé pour demander la suite d'un accès de démonstration. */
+function suiteAcces(en: boolean): string {
+  const objet = en ? "Next steps after my PMO Lab demo access" : "Suite de mon accès à la démonstration PMO Lab";
+  return `mailto:${EDITEUR.courriel}?subject=${encodeURIComponent(objet)}`;
+}
+
 /**
- * Ajoute en bas du menu latéral les deux entrées propres au site, au style des autres entrées :
- * « Repartir de la démonstration » puis « Se déconnecter ».
+ * Ajoute en bas du menu latéral les entrées propres au site, au style des autres entrées : pour un accès de
+ * démonstration, « Accès jusqu'au … » (ouvre la fenêtre qui donne la date entière et à qui écrire), puis
+ * « Repartir de la démonstration » et « Se déconnecter ».
  * Ce sont des boutons comme les autres : rôle, focus, Entrée et Espace sont posés par la conversion.
  */
-function avecEntreesDuSite(vm: Vals, repartir: () => void, deconnecter: () => void): Vals {
+function avecEntreesDuSite(
+  vm: Vals,
+  repartir: () => void,
+  deconnecter: () => void,
+  acces: { fin: number; rappeler: () => void } | null,
+): Vals {
   const entree = (nom: string, aller: () => void) => ({
     nom,
     aller,
@@ -248,7 +304,9 @@ function avecEntreesDuSite(vm: Vals, repartir: () => void, deconnecter: () => vo
     filet: "transparent",
     ombre: "none",
   });
+  const en = !!vm.estEn;
   const entrees = [
+    ...(acces ? [entree(en ? `Access until ${jourDe(acces.fin, en)}` : `Accès jusqu’au ${jourDe(acces.fin, en)}`, acces.rappeler)] : []),
     entree(vm.estEn ? "Reset to demo data" : "Repartir de la démonstration", repartir),
     entree(vm.estEn ? "Sign out" : "Se déconnecter", deconnecter),
   ];

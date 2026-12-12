@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import { BESOINS, deposerDemande } from "./demande";
 import styles from "./Acces.module.css";
 
@@ -58,7 +59,9 @@ export default function Acces() {
             Préparer ma demande
           </button>
         </form>
-        <div className={styles.fine}>Aucun fichier à nous envoyer · accès à la démonstration ouvert après l’appel</div>
+        <div className={styles.fine}>
+          Aucun fichier à nous envoyer · après l’appel, accès à la démonstration pendant {JOURS_DEMO}&nbsp;jours
+        </div>
       </div>
     </div>
   );

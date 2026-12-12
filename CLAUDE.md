@@ -181,7 +181,34 @@ corrections vont directement sur le site). Un script convertit la maquette en co
     Le script refuse un mot de passe passé dans la commande : il resterait dans l'historique du
     terminal. Identifiants admis : lettres minuscules, chiffres, `.`, `-`, `_` (2 à 64) ;
   - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
-  - `node outils/compte.mjs --liste` : nombre de comptes.
+  - `node outils/compte.mjs --liste` : nombre de comptes, dont les accès de démonstration et ceux
+    qui sont fermés.
+- **Accès de démonstration** (demande de Claire du 12/12/2026 : chaque prospect reçoit un accès
+  de 14 jours ; plusieurs navigateurs permis, jamais plus de 14 jours en tout) :
+  - `node outils/compte.mjs --demo <nom>` crée un compte « version 2 » qui porte en plus
+    `demo: { limite: "AAAA-MM-JJ" }` dans `comptes.ts` : la date butoir, ce jour compris. L'accès
+    dure `JOURS_DEMO` jours (`web/components/connexion/demo.ts`, seule source du chiffre : les
+    pages du site l'affichent, le script le lit), le jour de la création compris, jamais plus :
+    créé le 12, il s'ouvre jusqu'au 25 au soir. Un compte sans `demo` est permanent ;
+  - les jours se comptent **à partir de la création de l'accès, pas de la première connexion** :
+    sans serveur, un navigateur ne peut pas savoir quand la personne s'est connectée ailleurs, et
+    seule une date publiée vaut dans tous les navigateurs. Créer l'accès le jour où on le donne,
+    de préférence le matin, et publier aussitôt (il ne fonctionne en ligne qu'une fois le site
+    publié). Le décompte à partir de la première connexion viendra avec le serveur ;
+  - `node outils/compte.mjs --demo <identifiant>` (accès de démonstration existant) le **rouvre** :
+    même mot de passe, nouvelle date (`JOURS_DEMO` jours, aujourd'hui compris), à publier. Un nouveau mot de
+    passe (`node outils/compte.mjs <identifiant>`) ne change pas la date. Un compte permanent ne
+    devient jamais un accès de démonstration, ni l'inverse : le retirer, puis en créer un autre ;
+  - passé la date, `/connexion` l'explique, propose d'écrire pour la suite et d'effacer ce qui a
+    été saisi dans ce navigateur (rien n'est effacé d'office : si l'accès est rouvert, la personne
+    retrouve son travail). La session reste alors dans le navigateur, sans rien ouvrir, le temps
+    prévu pour toute session : elle reprend d'elle-même si l'accès est rouvert. Dans l'outil,
+    l'entrée « Accès jusqu'au … » en bas du menu ouvre une fenêtre qui rappelle la date (styles
+    dans `outil.css`), et `/app` revérifie la session quand l'onglet revient au premier plan et
+    une fois par heure ;
+  - un accès fermé reste dans `comptes.ts` tant qu'on ne le retire pas (`--retirer`) ;
+  - comme le reste de la connexion, la date se lit à l'horloge de l'appareil : elle écarte, elle
+    ne protège pas.
 - Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,
   tenu par le script : ne pas le modifier à la main. Ce fichier, lui, est publié.
 - Deux formats de compte coexistent (voir `web/components/connexion/session.ts`). Un compte
@@ -234,8 +261,11 @@ corrections vont directement sur le site). Un script convertit la maquette en co
     « pas de frais de mise en service » : aucun contrat d'abonnement n'existe. Ces conditions
     s'écriront quand Claire les aura fixées ;
   - la démo se fait à notre écran, sur un portefeuille d'exemple : aucun fichier demandé au
-    prospect. « Accès à la démonstration ouvert après l'appel » veut dire créer un compte
-    (voir « Connexion ») puis publier le site ;
+    prospect. Après l'appel, il reçoit un **accès à la démonstration pendant 14 jours** (voir
+    « Accès de démonstration » dans « Connexion » : créer l'accès, puis publier le site). Écrire
+    ce chiffre avec `JOURS_DEMO` (`web/components/connexion/demo.ts`). Les jours partent du jour
+    où l'accès est créé : ne pas écrire « à partir de votre première connexion », ni « essai »,
+    ni « gratuit » ;
   - une fonction annoncée que la démonstration n'a pas encore (import Excel, export PDF,
     plusieurs utilisateurs, rôles et droits, toute la formule Entreprise) reste visible, suivie
     de l'étiquette « à venir » : classe `aVenir` de `web/components/section.module.css` ; dans

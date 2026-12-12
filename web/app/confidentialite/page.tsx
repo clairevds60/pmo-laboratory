@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { EDITEUR } from "@/components/editeur";
 import styles from "@/components/legal.module.css";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 
 export const metadata: Metadata = {
   title: "Confidentialité — PMO Laboratory",
@@ -86,7 +87,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Durée",
         texte:
-          "Votre session\u00a0: jusqu’à la fermeture de l’onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s’efface à votre prochaine visite de la page de connexion ou de l’outil). «\u00a0Se déconnecter\u00a0» l’efface tout de suite. Ce que vous saisissez dans l’outil\u00a0: jusqu’à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l’outil, ou que vous effaciez les données du site dans votre navigateur.",
+          `Votre session\u00a0: jusqu’à la fermeture de l’onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s’efface à votre prochaine visite de la page de connexion ou de l’outil). «\u00a0Se déconnecter\u00a0» l’efface tout de suite. Ce que vous saisissez dans l’outil\u00a0: jusqu’à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l’outil, ou que vous effaciez les données du site dans votre navigateur. Un accès de démonstration dure ${JOURS_DEMO}\u00a0jours à partir du jour où il est ouvert, quel que soit le navigateur\u00a0; sa date de fin est rappelée en bas du menu de l’outil. Passé cette date, ce que vous avez saisi n’est pas effacé\u00a0: la page de connexion vous propose de l’effacer, y compris si vous vous y reconnectez avec cet accès.`,
       },
     ],
   },

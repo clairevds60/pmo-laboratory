@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import { EDITEUR } from "@/components/editeur";
 import section from "@/components/section.module.css";
 import Formules from "./Formules";
@@ -16,6 +17,10 @@ const FAQ: { q: string; r: string }[] = [
   {
     q: "Où vont nos données\u00a0?",
     r: "Aujourd’hui, nulle part\u00a0: l’outil en ligne est une démonstration, sur un portefeuille d’exemple, et ce que vous y changez reste dans votre navigateur. N’y saisissez pas de données confidentielles. Avant d’ouvrir l’outil à vos vrais projets, vous recevrez par écrit le nom de l’hébergeur, le pays et la liste des sous-traitants.",
+  },
+  {
+    q: "Peut-on manipuler l’outil soi-même\u00a0?",
+    r: `Oui, après la démo\u00a0: nous vous ouvrons un accès à la démonstration pendant ${JOURS_DEMO}\u00a0jours. Vous y travaillez sur un portefeuille d’exemple, à votre rythme\u00a0; ce que vous y changez reste dans votre navigateur.`,
   },
   {
     q: "On part de six fichiers Excel. Ça se reprend\u00a0?",
@@ -118,7 +123,7 @@ export default function TarifsPage() {
             Demander une démo
           </a>
           <div className={styles.ctaFine}>
-            Accès à la démonstration ouvert après l’appel
+            Après l’appel, accès à la démonstration pendant {JOURS_DEMO}&nbsp;jours
           </div>
         </div>
       </div>

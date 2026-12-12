@@ -5,8 +5,20 @@
  *   node outils/compte.mjs <nom>                        crée un compte : identifiant « <nom>-xxxxxxxx »
  *   node outils/compte.mjs <identifiant>               donne un nouveau mot de passe à un compte existant
  *   node outils/compte.mjs --nouveau <nom>              crée un compte même si <nom> ressemble à un identifiant complet
+ *   node outils/compte.mjs --demo <nom>                 crée un accès de démonstration (voir plus bas)
+ *   node outils/compte.mjs --demo <identifiant>         rouvre un accès de démonstration : même mot de passe, nouvelle date
  *   node outils/compte.mjs --retirer <identifiant>      supprime le compte
  *   node outils/compte.mjs --liste                      nombre de comptes enregistrés
+ *
+ * Accès de démonstration : il s'ouvre jusqu'à une date butoir (« limite », ce jour compris), fixée à sa création.
+ * Il dure JOURS_DEMO jours (web/components/connexion/demo.ts), le jour de la création compris, jamais plus :
+ * créé le 12, il s'ouvre jusqu'au 25 au soir pour 14 jours. Les jours se comptent donc à partir de la création,
+ * pas de la première connexion : le site n'a pas de serveur, un navigateur ne peut pas savoir quand la personne
+ * s'est connectée ailleurs, et seule une date publiée vaut dans tous les navigateurs. Créer l'accès le jour où
+ * on le donne, de préférence le matin, et publier aussitôt. Rouvrir un accès repart d'aujourd'hui, avec le
+ * même mot de passe.
+ * Un compte sans « demo » est permanent. Un compte permanent ne devient jamais un accès de démonstration,
+ * et l'inverse non plus : retirer le compte, puis en créer un autre.
  *
  * Le dépôt est public : seules des empreintes vont dans web/components/connexion/comptes.ts.
  * Le mot de passe est toujours tiré au hasard (16 caractères) : un mot de passe choisi
@@ -62,6 +74,38 @@ function dossierPrincipal() {
 const PRINCIPAL = dossierPrincipal();
 const NOTES = path.join(PRINCIPAL, "acces.local.txt");
 const ITERATIONS = 210000;
+const FICHIER_DEMO = path.join(RACINE, "web/components/connexion/demo.ts");
+
+/** Durée d'un accès de démonstration, lue dans le site : les pages et les comptes disent ainsi la même chose. */
+function joursDemo() {
+  const m = fs.existsSync(FICHIER_DEMO) ? fs.readFileSync(FICHIER_DEMO, "utf8").match(/JOURS_DEMO = (\d+);/) : null;
+  const jours = m ? Number(m[1]) : NaN;
+  if (!Number.isInteger(jours) || jours < 1 || jours > 366) {
+    console.error("Durée de l'accès de démonstration illisible dans web/components/connexion/demo.ts (attendu : « JOURS_DEMO = 14; ») : rien n'a été modifié.");
+    process.exit(1);
+  }
+  return jours;
+}
+
+/** Le jour « AAAA-MM-JJ » dans n jours, à l'heure de ce poste. */
+function dansJours(n, depuis = new Date()) {
+  const d = new Date(depuis.getFullYear(), depuis.getMonth(), depuis.getDate() + n);
+  const deux = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+}
+/** Vrai si « demo » a la forme attendue par session.ts : une date butoir « AAAA-MM-JJ » qui existe. */
+function demoValide(d) {
+  if (!d || typeof d !== "object" || typeof d.limite !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.limite)) return false;
+  const [annee, mois, jour] = d.limite.split("-").map(Number);
+  return dansJours(0, new Date(annee, mois - 1, jour)) === d.limite;
+}
+/** Une période neuve : aujourd'hui est le premier jour, la date butoir (comprise) le dernier. Jamais plus que la durée. */
+function nouvelleDemo() {
+  const jours = joursDemo();
+  return { jours, demo: { limite: dansJours(jours - 1) } };
+}
+/** Ce que les notes disent d'un accès de démonstration, pour pouvoir l'annoncer à la personne. */
+const mentionDemo = (demo) => `démonstration : ouvert jusqu'au ${demo.limite} inclus`;
 
 const normaliser = (id) => id.trim().toLowerCase();
 const MOTIF = /^[a-z0-9][a-z0-9._-]{1,63}$/;
@@ -107,7 +151,8 @@ function lire() {
     const comptes = JSON.parse(m[1].replace(/,(\s*\])$/, "$1")); // virgule finale du fichier TS
     const complet = (c) =>
       c && typeof c.empreinte === "string" && typeof c.sel === "string" && typeof c.verif === "string" &&
-      Number.isInteger(c.iterations) && (c.version === undefined || Number.isInteger(c.version));
+      Number.isInteger(c.iterations) && (c.version === undefined || Number.isInteger(c.version)) &&
+      (c.demo === undefined || demoValide(c.demo));
     if (!Array.isArray(comptes) || !comptes.every(complet)) throw new Error("forme inattendue");
     return comptes;
   } catch {
@@ -125,7 +170,8 @@ function contenuComptes(comptes) {
   return (
     "// Comptes de connexion à l'outil — empreintes seulement, jamais de mot de passe (voir session.ts).\n" +
     "// Fichier tenu par outils/compte.mjs : ne pas modifier à la main.\n\n" +
-    "export type Compte = { empreinte: string; sel: string; iterations: number; verif: string; version?: number };\n\n" +
+    "// « demo » : accès de démonstration, qui ne s'ouvre plus après « limite » (AAAA-MM-JJ, ce jour compris).\n" +
+    "export type Compte = { empreinte: string; sel: string; iterations: number; verif: string; version?: number; demo?: { limite: string } };\n\n" +
     "export const COMPTES: Compte[] = [\n" + lignes + (lignes ? "\n" : "") + "];\n"
   );
 }
@@ -141,12 +187,27 @@ function motDePasseAleatoire() {
   return groupes.join("-");
 }
 
-function contenuNotes(identifiant, motDePasse) {
+/** Pour contenuNotes : l'accès de démonstration est rouvert, sa ligne garde le mot de passe déjà noté. */
+const GARDER = Symbol("mot de passe inchangé");
+
+/**
+ * Les notes après le changement. « motDePasse » : le nouveau mot de passe, null si le compte est retiré,
+ * ou GARDER. « demo » : la date butoir à noter au bout de la ligne, pour un accès de démonstration.
+ */
+function contenuNotes(identifiant, motDePasse, demo) {
   const avant = fs.existsSync(NOTES) ? fs.readFileSync(NOTES, "utf8") : "Accès à l'outil PMO Lab (pmo-laboratory.com/connexion)\nFichier local, ignoré par git : ne pas le partager.\n\n";
   // on compare l'identifiant exact (premier champ) : « acme » ne doit pas effacer la ligne de « acme-pmo »
-  const sans = avant.split(/\r?\n/).filter((l) => l.split(" · ")[0] !== identifiant).join("\n").replace(/\n*$/, "\n");
+  const lignes = avant.split(/\r?\n/);
+  const sans = lignes.filter((l) => l.split(" · ")[0] !== identifiant).join("\n").replace(/\n*$/, "\n");
   const date = new Date().toISOString().slice(0, 10);
-  return sans + (motDePasse ? `${identifiant} · mot de passe : ${motDePasse} · ${date}\n` : "");
+  const fin = demo ? " · " + mentionDemo(demo) : "";
+  if (motDePasse === GARDER) {
+    // la dernière ligne de ce compte, sans son ancienne date butoir
+    const ancienne = lignes.filter((l) => l.split(" · ")[0] === identifiant).at(-1);
+    const debut = ancienne ? ancienne.replace(/ · démonstration : .*$/, "") : `${identifiant} · mot de passe : inchangé (non retrouvé dans ces notes) · ${date}`;
+    return sans + debut + fin + "\n";
+  }
+  return sans + (motDePasse ? `${identifiant} · mot de passe : ${motDePasse} · ${date}${fin}\n` : "");
 }
 
 /**
@@ -155,7 +216,7 @@ function contenuNotes(identifiant, motDePasse) {
  * dont le mot de passe ne serait noté nulle part. Si le second renommage échoue, les notes
  * reprennent leur contenu d'avant.
  */
-function enregistrer(comptes, identifiant, motDePasse) {
+function enregistrer(comptes, identifiant, motDePasse, demo) {
   // le nom provisoire finit par « .local.txt » : ignoré par git comme acces.local.txt, même par l'ancien
   // .gitignore d'un dossier principal resté sur une branche plus ancienne
   const provisoire = (f) => path.join(path.dirname(f), "." + path.basename(f) + ".provisoire.local.txt");
@@ -163,7 +224,7 @@ function enregistrer(comptes, identifiant, motDePasse) {
   let notesRemplacees = false;
   try {
     if (fs.existsSync(NOTES)) notesAvant = fs.readFileSync(NOTES);
-    const taches = [[NOTES, contenuNotes(identifiant, motDePasse)], [FICHIER, contenuComptes(comptes)]];
+    const taches = [[NOTES, contenuNotes(identifiant, motDePasse, demo)], [FICHIER, contenuComptes(comptes)]];
     for (const [f, contenu] of taches) fs.writeFileSync(provisoire(f), contenu);
     for (const [f] of taches) {
       fs.renameSync(provisoire(f), f);
@@ -206,19 +267,27 @@ function rappelCopieDeTravail() {
 }
 
 const args = process.argv.slice(2);
-const nouveau = args[0] === "--nouveau"; // création voulue, même si le nom ressemble à un identifiant complet
-if (nouveau) args.shift();
+// « --nouveau » : création voulue, même si le nom ressemble à un identifiant complet ; « --demo » : accès de démonstration
+const modes = new Set();
+while (["--nouveau", "--demo"].includes(args[0])) modes.add(args.shift());
+const nouveau = modes.has("--nouveau");
+const demo = modes.has("--demo");
 const [a, b] = args;
 
-if (!a || (a.startsWith("-") && !(nouveau ? [] : ["--liste", "--retirer"]).includes(a))) {
+if (!a || (a.startsWith("-") && !(modes.size ? [] : ["--liste", "--retirer"]).includes(a))) {
   if (a) console.error(`Option inconnue : « ${a} ».`);
-  console.error("Usage : node outils/compte.mjs <nom> | <identifiant> | --nouveau <nom> | --retirer <identifiant> | --liste");
+  console.error("Usage : node outils/compte.mjs <nom> | <identifiant> | --nouveau <nom> | --demo <nom> | --demo <identifiant> | --retirer <identifiant> | --liste");
   process.exit(1);
 }
 const comptes = lire();
 
 if (a === "--liste") {
-  console.log(`${comptes.length} compte(s) enregistré(s). Les identifiants en clair sont dans ${NOTES}.`);
+  const demos = comptes.filter((c) => c.demo);
+  const fermes = demos.filter((c) => c.demo.limite < dansJours(0)).length;
+  const detail = demos.length
+    ? `, dont ${demos.length} accès de démonstration (${fermes} fermé(s)${fermes ? " : leur date est dans les notes, les retirer avec --retirer" : ""})`
+    : "";
+  console.log(`${comptes.length} compte(s) enregistré(s)${detail}. Les identifiants en clair sont dans ${NOTES}.`);
 } else if (a === "--retirer") {
   const id = identifiantValide(b);
   const compte = trouver(comptes, id);
@@ -234,19 +303,52 @@ if (a === "--liste") {
   if (!existant && !nouveau && SUFFIXE.test(saisi)) {
     // un nom qui a la forme d'un identifiant complet mais n'existe pas : sans doute une faute de frappe
     console.error(
-      `Aucun compte « ${saisi} ». Pour changer un mot de passe, recopier l'identifiant exact noté dans acces.local.txt.\n` +
-        `Pour créer un compte qui porte vraiment ce nom : node outils/compte.mjs --nouveau ${saisi}`,
+      `Aucun compte « ${saisi} ». Pour changer un mot de passe ou rouvrir un accès, recopier l'identifiant exact noté dans acces.local.txt.\n` +
+        `Pour créer un compte qui porte vraiment ce nom : node outils/compte.mjs ${demo ? "--demo " : ""}--nouveau ${saisi}`,
     );
     process.exit(1);
+  }
+  if (demo && existant) {
+    // rouvrir un accès de démonstration : mêmes identifiant et mot de passe, la durée repart d'aujourd'hui
+    if (!existant.demo) {
+      console.error(
+        `Le compte « ${saisi} » est permanent : il ne devient pas un accès de démonstration. Rien n'a été modifié.\n` +
+          "Pour un accès de démonstration, en créer un : node outils/compte.mjs --demo <nom>",
+      );
+      process.exit(1);
+    }
+    const periode = nouvelleDemo();
+    enregistrer(comptes.map((c) => (c === existant ? { ...existant, demo: periode.demo } : c)), saisi, GARDER, periode.demo);
+    console.log(
+      `Accès de démonstration « ${saisi} » rouvert, avec le même mot de passe : ouvert jusqu'au ${periode.demo.limite} inclus ` +
+        `(${periode.jours} jours, aujourd'hui compris). Noté dans ${NOTES}.`,
+    );
+    console.log("À publier aujourd'hui : en ligne, l'accès reste fermé (ou à son ancienne date) jusqu'à la publication.");
+    rappelCopieDeTravail();
+    process.exit(0);
   }
   let id = saisi;
   if (!existant) do id = identifiantValide(saisi.slice(0, 55) + "-" + suffixeAleatoire()); while (trouver(comptes, id));
   const motDePasse = motDePasseAleatoire();
   const sel = crypto.randomBytes(16);
   const preuve = crypto.pbkdf2Sync(motDePasse, sel, ITERATIONS, 32, "sha256").toString("base64");
-  const compte = { empreinte: empreinteLente(id), sel: sel.toString("base64"), iterations: ITERATIONS, verif: sceller(preuve), version: 2 };
-  enregistrer(existant ? comptes.map((c) => (c === existant ? compte : c)) : [...comptes, compte], id, motDePasse);
-  console.log(`Compte « ${id} » ${existant ? "mis à jour" : "créé"}. Identifiant et mot de passe notés dans ${NOTES}.`);
+  // un nouveau mot de passe ne change pas la nature du compte : un accès de démonstration garde sa date butoir
+  const periode = !existant && demo ? nouvelleDemo() : null;
+  const butoir = existant ? existant.demo : periode?.demo;
+  const compte = {
+    empreinte: empreinteLente(id), sel: sel.toString("base64"), iterations: ITERATIONS, verif: sceller(preuve), version: 2,
+    ...(butoir ? { demo: butoir } : {}),
+  };
+  enregistrer(existant ? comptes.map((c) => (c === existant ? compte : c)) : [...comptes, compte], id, motDePasse, butoir);
+  console.log(`${butoir ? "Accès de démonstration" : "Compte"} « ${id} » ${existant ? "mis à jour" : "créé"}. Identifiant et mot de passe notés dans ${NOTES}.`);
+  if (periode) {
+    console.log(
+      `Il est ouvert jusqu'au ${butoir.limite} inclus : ${periode.jours} jours, aujourd'hui compris (et non à partir de la première connexion). ` +
+        "À publier aujourd'hui, avant de donner l'accès : il ne fonctionne en ligne qu'une fois le site publié.",
+    );
+  } else if (butoir) {
+    console.log(`Sa date ne change pas : ouvert jusqu'au ${butoir.limite} inclus. Pour la repousser : node outils/compte.mjs --demo ${id}`);
+  }
   if (existant) {
     console.log(
       "Attention : jusqu'à la publication, le site en ligne ne reconnaît que l'ancien mot de passe, qui n'est plus noté. " +

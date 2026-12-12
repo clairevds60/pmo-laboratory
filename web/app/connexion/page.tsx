@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import { EDITEUR } from "@/components/editeur";
 import FormulaireConnexion from "./FormulaireConnexion";
 import styles from "./connexion.module.css";
@@ -29,7 +30,8 @@ export default function ConnexionPage() {
           <FormulaireConnexion />
           <div className={styles.aide}>
             <span>
-              Pas encore d’accès&nbsp;? <a href="/atelier#demo">Demander une démo</a>
+              Pas encore d’accès&nbsp;? <a href="/atelier#demo">Demander une démo</a>&nbsp;: l’accès est ouvert après
+              l’appel, pour {JOURS_DEMO}&nbsp;jours.
             </span>
             <span>
               Identifiant ou mot de passe perdu&nbsp;?{" "}

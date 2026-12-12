@@ -19,6 +19,13 @@ import { COMPTES as PUBLIES, type Compte as CompteBrut } from "./comptes";
  *    (node outils/compte.mjs <identifiant>), ce qui le passe en version 2.
  * Un compte d'une autre version (inconnue ici) est refusé.
  *
+ * Accès de démonstration (champ « demo » du compte, écrit par « node outils/compte.mjs --demo ») : le compte
+ * porte une date butoir publiée, « limite ». Passé ce jour, il ne s'ouvre plus, dans aucun navigateur.
+ * Une seule date pour tous les navigateurs, fixée à la création de l'accès : sans serveur, un navigateur ne
+ * peut pas savoir quand la personne s'est connectée ailleurs, et un décompte « à partir de la première
+ * connexion » recommencerait dans chaque navigateur. Un compte sans « demo » est permanent.
+ * La date est lue à l'horloge de l'appareil : comme le reste de cette porte, elle écarte, elle ne protège pas.
+ *
  * ⚠ Cette porte écarte les visiteurs ; elle ne protège pas des données : le code de
  * l'outil reste téléchargeable. Avant d'y mettre de vraies données client, passer
  * à une authentification côté serveur.
@@ -28,8 +35,10 @@ const CLE = "pmolab.session";
 const DUREE_SOUVENIR = 30 * 24 * 3600 * 1000; // « Rester connecté » : 30 jours
 const ITERATIONS = 210000;
 
-/** Un compte de comptes.ts ; « version » manque aux comptes de l'ancien format. */
-export type Compte = CompteBrut & { version?: number };
+/** Accès de démonstration : le compte ne s'ouvre plus après « limite » (AAAA-MM-JJ, ce jour compris). */
+export type Demo = { limite: string };
+/** Un compte de comptes.ts ; « version » manque aux comptes de l'ancien format, « demo » aux comptes permanents. */
+export type Compte = CompteBrut & { version?: number; demo?: Demo };
 const COMPTES: Compte[] = PUBLIES;
 
 const estAncien = (c: Compte) => c.version === undefined;
@@ -98,6 +107,31 @@ export async function verifier(identifiant: string, motDePasse: string): Promise
   return estAncien(compte) && derive === compte.verif ? { compte } : null;
 }
 
+/** Dernier instant du jour « AAAA-MM-JJ », à l'heure de l'appareil ; NaN si la date est mal écrite ou n'existe pas. */
+function finDuJour(date: unknown): number {
+  const m = typeof date === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
+  if (!m) return NaN;
+  const [annee, mois, jour] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const d = new Date(annee, mois - 1, jour, 23, 59, 59, 999);
+  return d.getFullYear() === annee && d.getMonth() === mois - 1 && d.getDate() === jour ? d.getTime() : NaN;
+}
+
+/**
+ * Dernier instant où un accès de démonstration s'ouvre encore (horodatage) ; null pour un compte permanent.
+ * Une date butoir mal écrite ferme l'accès (0), plutôt que de le rendre permanent par erreur.
+ */
+export function finDemo(compte: Compte): number | null {
+  if (compte.demo === undefined) return null;
+  const fin = finDuJour(compte.demo?.limite);
+  return Number.isFinite(fin) ? fin : 0;
+}
+
+/** Vrai si le compte est un accès de démonstration dont la date butoir est passée. */
+export function demoTerminee(compte: Compte, maintenant = Date.now()): boolean {
+  const fin = finDemo(compte);
+  return fin !== null && maintenant > fin;
+}
+
 function stockages(): Storage[] {
   try {
     return [sessionStorage, localStorage];
@@ -106,8 +140,10 @@ function stockages(): Storage[] {
   }
 }
 
+/** Ouvre la session. Un accès de démonstration terminé n'ouvre rien : l'appelant le sait par demoTerminee(). */
 export function ouvrirSession(identifiant: string, acces: Acces, resterConnecte: boolean): boolean {
   const { compte, preuve } = acces;
+  if (demoTerminee(compte)) return false;
   const session: Session = {
     identifiant: normaliser(identifiant),
     empreinte: compte.empreinte,
@@ -124,26 +160,40 @@ export function ouvrirSession(identifiant: string, acces: Acces, resterConnecte:
   }
 }
 
-/** Vrai si la session stockée correspond encore à un compte de comptes.ts (et n'a pas expiré). */
-async function valide(s: Partial<Session>): Promise<boolean> {
-  if (s.expire !== null && !(typeof s.expire === "number" && s.expire > Date.now())) return false;
+/**
+ * Ce que vaut la session stockée :
+ *  - « valable » : elle correspond encore à un compte de comptes.ts et n'a pas expiré ;
+ *  - « terminee » : tout est bon, mais l'accès de démonstration du compte a passé sa date butoir ;
+ *  - « refusee » : périmée, fabriquée, ou d'un compte retiré.
+ */
+async function juger(s: Partial<Session>): Promise<{ verdict: "valable" | "terminee" | "refusee"; compte?: Compte }> {
+  const refusee = { verdict: "refusee" } as const;
+  if (s.expire !== null && !(typeof s.expire === "number" && s.expire > Date.now())) return refusee;
   const compte = COMPTES.find((c) => c.empreinte === s.empreinte);
-  if (!compte) return false;
+  if (!compte) return refusee;
   if (estV2(compte)) {
     // le format de la session est imposé par le compte : une session « à l'ancienne » ne passe pas
-    return typeof s.preuve === "string" && verificationPossible() && (await sceller(s.preuve)) === compte.verif;
+    if (!(typeof s.preuve === "string" && verificationPossible() && (await sceller(s.preuve)) === compte.verif)) return refusee;
+  } else if (!(estAncien(compte) && typeof s.verif === "string" && s.verif === compte.verif)) {
+    return refusee;
   }
-  return estAncien(compte) && typeof s.verif === "string" && s.verif === compte.verif;
+  return { verdict: demoTerminee(compte) ? "terminee" : "valable", compte };
 }
 
-/** La session en cours si elle est encore valable ; une session périmée ou fabriquée est effacée. */
+/**
+ * La session en cours si elle est encore valable ; une session périmée ou fabriquée est effacée.
+ * Celle d'un accès de démonstration terminé n'ouvre plus rien mais reste en place (jusqu'à la fermeture de
+ * l'onglet, ou trente jours avec « Rester connecté ») : la page de connexion s'en sert pour l'expliquer
+ * (accesTermine), et elle reprend d'elle-même si l'accès est rouvert.
+ */
 export async function lireSession(): Promise<Session | null> {
   for (const stock of stockages()) {
     try {
       const s = JSON.parse(stock.getItem(CLE) || "null") as Partial<Session> | null;
       if (!s) continue;
-      if (await valide(s)) return s as Session;
-      stock.removeItem(CLE);
+      const { verdict } = await juger(s);
+      if (verdict === "valable") return s as Session;
+      if (verdict === "refusee") stock.removeItem(CLE);
     } catch {
       try {
         stock.removeItem(CLE);
@@ -153,6 +203,31 @@ export async function lireSession(): Promise<Session | null> {
     }
   }
   return null;
+}
+
+/** Un accès de démonstration terminé : quand, et pour quel compte (la page de connexion propose d'effacer ses saisies). */
+export type FinAcces = { fin: number; identifiant: string };
+
+/** L'accès de démonstration terminé dont la session est restée dans ce navigateur, s'il y en a un. */
+export async function accesTermine(): Promise<FinAcces | null> {
+  for (const stock of stockages()) {
+    try {
+      const s = JSON.parse(stock.getItem(CLE) || "null") as Partial<Session> | null;
+      if (!s || typeof s.identifiant !== "string" || !s.identifiant) continue;
+      const { verdict, compte } = await juger(s);
+      const fin = verdict === "terminee" && compte ? finDemo(compte) : null;
+      if (fin !== null) return { fin, identifiant: s.identifiant };
+    } catch {
+      // session illisible : lireSession() s'en charge
+    }
+  }
+  return null;
+}
+
+/** Fin de l'accès de démonstration de cette session (horodatage), ou null pour un compte permanent. */
+export function finAcces(s: Session): number | null {
+  const compte = COMPTES.find((c) => c.empreinte === s.empreinte);
+  return compte ? finDemo(compte) : null;
 }
 
 export function fermerSession() {

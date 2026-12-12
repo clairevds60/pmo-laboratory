@@ -1,3 +1,4 @@
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import styles from "./OutilCta.module.css";
 
 export default function OutilCta() {
@@ -7,8 +8,8 @@ export default function OutilCta() {
       <div className={styles.content}>
         <h2 className={styles.title}>Voyez-le tourner sur un portefeuille d’exemple</h2>
         <p className={styles.lead}>
-          Trente minutes, notre écran, vos questions. Aucun fichier à nous envoyer, aucune préparation — et un
-          accès à la démonstration ouvert après l’appel.
+          Trente minutes, notre écran, vos questions. Aucun fichier à nous envoyer, aucune préparation — et, après
+          l’appel, un accès à la démonstration pendant {JOURS_DEMO}&nbsp;jours.
         </p>
         <div className={styles.actions}>
           <a href="/atelier#demo" className={styles.btnPrimary}>

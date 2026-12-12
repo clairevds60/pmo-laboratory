@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import SectionDivider from "@/components/SectionDivider";
 import section from "@/components/section.module.css";
 import { AGENDA } from "@/components/demande";
@@ -52,7 +53,7 @@ const QUOTES = [
 
 const BULLETS = [
   "Aucune préparation, aucun fichier à nous envoyer.",
-  "Accès à la démonstration ouvert après l’appel, si vous le souhaitez.",
+  `Après l’appel, accès à la démonstration pendant ${JOURS_DEMO}\u00a0jours, si vous le souhaitez.`,
   "L’outil\u00a0: démonstration en ligne, abonnement à venir.",
 ];
 
