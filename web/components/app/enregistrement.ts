@@ -29,13 +29,15 @@ export interface Magasin {
   lire(compte: string): Promise<string | null>;
   /** Remplace l'enregistrement du compte. Échoue si le stockage est plein ou interdit. */
   ecrire(compte: string, texte: string): Promise<void>;
-  /** Efface l'enregistrement du compte (« Repartir de la démonstration »). */
+  /** Efface l'enregistrement du compte ET sa copie mise de côté (« Repartir de la démonstration ») : plus rien ne reste. */
   effacer(compte: string): Promise<void>;
-  /** Range à part un enregistrement que l'outil n'a pas pu reprendre : il n'est jamais effacé sans le dire. */
+  /** Range à part un enregistrement que l'outil n'a pas pu reprendre : seul effacer() le supprime, après confirmation. */
   ecarter(compte: string, texte: string): Promise<void>;
 }
 
 const cle = (compte: string) => `pmolab.donnees.v${FORMAT}.${compte}`;
+/** Copie mise de côté d'un enregistrement illisible ou d'un autre format. */
+const cleEcartee = (compte: string) => cle(compte) + ".ecarte";
 
 /** Le navigateur : localStorage, une clé par compte. Rien n'est envoyé sur le réseau. */
 export const magasinNavigateur: Magasin = {
@@ -50,15 +52,18 @@ export const magasinNavigateur: Magasin = {
     localStorage.setItem(cle(compte), texte);
   },
   async effacer(compte) {
-    try {
-      localStorage.removeItem(cle(compte));
-    } catch {
-      // stockage interdit : il n'y avait rien à effacer
+    // l'un après l'autre : si l'un échoue, l'autre est quand même effacé
+    for (const c of [cle(compte), cleEcartee(compte)]) {
+      try {
+        localStorage.removeItem(c);
+      } catch {
+        // stockage interdit : il n'y avait rien à effacer
+      }
     }
   },
   async ecarter(compte, texte) {
     try {
-      localStorage.setItem(cle(compte) + ".ecarte", texte);
+      localStorage.setItem(cleEcartee(compte), texte);
     } catch {
       // stockage plein ou interdit : l'enregistrement d'origine reste en place, rien n'est perdu
     }
