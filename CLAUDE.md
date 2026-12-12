@@ -206,13 +206,21 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   donnée client.
 
 ## Mentions légales et promesses commerciales
-- L'identité de l'éditrice vit dans un seul fichier, `web/components/editeur.ts`. Un champ
-  `null` s'affiche « à compléter ». Ne jamais inventer une valeur : la demander à Claire.
+- L'éditeur du site est la société **PMO BI**, présidée par Claire (sa réponse du 12/12/2026).
+  Son identité vit dans un seul fichier, `web/components/editeur.ts`, et reprend l'article 1
+  des conditions de vente de clairevandesype.com (`cgv.html`) et le téléphone affiché sur ce
+  site : si la société change (siège, capital, présidence, téléphone), corriger les deux sites
+  ensemble. Un champ `null` s'affiche « à compléter ». Ne jamais inventer une valeur : la
+  demander à Claire.
+- Dans ce fichier, `nom` est la société (éditeur, responsable des données sur
+  `/confidentialite`) et `dirigeante` la personne (présidente, directrice de la publication,
+  autrice des contenus) : ne pas les confondre dans un texte.
 - `/confidentialite` décrit ce que le code fait vraiment (stockage du navigateur, logos
   chargés depuis clairevandesype.com, formulaire de démo). La relire dès que cela change.
 - Les prix du guide et du parcours, repris de clairevandesype.com, s'affichent en TTC comme à
-  leur source ; ceux de l'abonnement et de la formation, en HT. Ne pas convertir l'un en l'autre
-  tant que le statut de TVA n'est pas connu.
+  leur source ; ceux de l'abonnement et de la formation, en HT. Ne pas convertir l'un en l'autre :
+  c'est à Claire de donner le prix dans l'autre base (PMO BI a un numéro de TVA, mais le taux
+  dépend de l'offre).
 - Les modèles PDF ne sont plus téléchargeables : `/ressources` les fait demander par e-mail, en
   attendant la décision de Claire (gratuit ou sous licence).
 - Ne rien promettre que l'outil ou l'hébergement ne tient pas. Le site et l'outil sont

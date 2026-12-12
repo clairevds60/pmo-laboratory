@@ -119,7 +119,7 @@
   line-height: 1.65;
 }
 
-/* information que l'éditrice doit encore fournir (components/editeur.ts) */
+/* information que Claire doit encore fournir (components/editeur.ts) */
 .manque {
   display: inline-block;
   padding: 1px 10px;

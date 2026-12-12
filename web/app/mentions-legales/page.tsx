@@ -24,18 +24,28 @@ export default function MentionsLegales() {
           <div className={styles.eyebrow}>Informations légales</div>
           <h1 className={styles.title}>Mentions légales</h1>
           <p className={styles.lead}>Qui édite ce site, qui l’héberge, et comment nous joindre.</p>
-          <p className={styles.date}>Dernière mise à jour&nbsp;: 10 décembre 2026</p>
+          <p className={styles.date}>Dernière mise à jour&nbsp;: 12 décembre 2026</p>
 
           <section className={styles.section}>
-            <h2 className={styles.h2}>Éditrice du site</h2>
+            <h2 className={styles.h2}>Éditeur du site</h2>
+            <p>
+              Le site pmo-laboratory.com et l’outil PMO Lab sont édités par la société {EDITEUR.nom}, sous le nom{" "}
+              {EDITEUR.marque}.
+            </p>
             <dl className={styles.fiche}>
-              <dt>Nom</dt>
+              <dt>Dénomination sociale</dt>
               <dd>{EDITEUR.nom}</dd>
-              <dt>Nom commercial</dt>
-              <dd>{EDITEUR.marque}</dd>
-              <dt>Statut</dt>
+              <dt>Forme juridique</dt>
               <dd>
                 <Valeur texte={EDITEUR.statut} />
+              </dd>
+              <dt>Capital social</dt>
+              <dd>
+                <Valeur texte={EDITEUR.capital} />
+              </dd>
+              <dt>Siège social</dt>
+              <dd>
+                <Valeur texte={EDITEUR.adresse} />
               </dd>
               <dt>SIREN</dt>
               <dd>
@@ -45,24 +55,26 @@ export default function MentionsLegales() {
               <dd>
                 <Valeur texte={EDITEUR.registre} />
               </dd>
-              <dt>TVA</dt>
+              <dt>TVA intracommunautaire</dt>
               <dd>
                 <Valeur texte={EDITEUR.tva} />
               </dd>
-              <dt>Adresse</dt>
-              <dd>
-                <Valeur texte={EDITEUR.adresse} />
-              </dd>
+              <dt>Représentante légale</dt>
+              <dd>{EDITEUR.dirigeante}, présidente</dd>
+              <dt>Directrice de la publication</dt>
+              <dd>{EDITEUR.dirigeante}</dd>
               <dt>Téléphone</dt>
               <dd>
-                <Valeur texte={EDITEUR.telephone} />
+                {EDITEUR.telephone ? (
+                  <a href={`tel:${EDITEUR.telephone.replace(/[^\d+]/g, "")}`}>{EDITEUR.telephone}</a>
+                ) : (
+                  <Valeur texte={null} />
+                )}
               </dd>
               <dt>E-mail</dt>
               <dd>
                 <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>
               </dd>
-              <dt>Directrice de la publication</dt>
-              <dd>{EDITEUR.nom}</dd>
             </dl>
           </section>
 
@@ -74,6 +86,8 @@ export default function MentionsLegales() {
               <dd>GitHub, Inc.</dd>
               <dt>Adresse</dt>
               <dd>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</dd>
+              <dt>Téléphone</dt>
+              <dd>Non communiqué&nbsp;: GitHub n’assure pas d’assistance par téléphone.</dd>
               <dt>Contact</dt>
               <dd>
                 <a href="https://support.github.com/">support.github.com</a>
@@ -92,13 +106,14 @@ export default function MentionsLegales() {
           <section className={styles.section}>
             <h2 className={styles.h2}>Propriété intellectuelle</h2>
             <p>
-              Les textes, les modèles, les écrans et le code de ce site sont l’œuvre de {EDITEUR.nom}, sauf mention
-              contraire. Tous droits réservés&nbsp;: les copier, les rediffuser ou les revendre demande un accord écrit.
+              Les textes, les modèles, les écrans et le code de ce site sont l’œuvre de {EDITEUR.dirigeante}, sauf mention
+              contraire. Tous droits réservés&nbsp;: les copier, les rediffuser ou les revendre demande un accord écrit, à demander à{" "}
+              <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>.
               L’accès au code sur GitHub ne vaut pas autorisation.
             </p>
             <p>
               Les noms et les logos d’entreprises cités appartiennent à leurs propriétaires. Ils illustrent le parcours
-              de {EDITEUR.nom}&nbsp;; ils n’indiquent ni partenariat, ni recommandation de l’outil.
+              de {EDITEUR.dirigeante}&nbsp;; ils n’indiquent ni partenariat, ni recommandation de l’outil.
             </p>
           </section>
 
