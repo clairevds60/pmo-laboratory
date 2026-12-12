@@ -6,7 +6,7 @@
 .top {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 52px 32px;
+  padding: 52px var(--gouttiere);
   display: flex;
   flex-wrap: wrap;
   gap: 40px;
@@ -82,7 +82,7 @@
 .bottom {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 32px 44px;
+  padding: 0 var(--gouttiere) 44px;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.62);
 }

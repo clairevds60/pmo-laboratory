@@ -24,7 +24,9 @@ export default function FormulaireConnexion() {
 
   // déjà connecté : on va droit à l'outil
   useEffect(() => {
-    if (lireSession()) versOutil();
+    lireSession().then((s) => {
+      if (s) versOutil();
+    });
   }, []);
 
   async function envoyer(e: FormEvent) {
@@ -36,12 +38,12 @@ export default function FormulaireConnexion() {
     }
     setEtat("verification");
     try {
-      const compte = await verifier(identifiant, motDePasse);
-      if (!compte) {
+      const acces = await verifier(identifiant, motDePasse);
+      if (!acces) {
         setEtat("refus");
         return;
       }
-      if (!ouvrirSession(identifiant, compte, rester)) {
+      if (!ouvrirSession(identifiant, acces, rester)) {
         setEtat("impossible");
         return;
       }

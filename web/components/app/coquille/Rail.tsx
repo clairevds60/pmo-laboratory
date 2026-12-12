@@ -2,14 +2,14 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function Rail({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.railLarge ? (
         <div style={{ background: "#0A0416", borderRight: "1px solid rgba(0,217,255,0.14)", display: "flex", flexDirection: "column", padding: "20px 0" }}>
-          <div onClick={vm.allerAccueil} title={vm.etatLogo} style={{ padding: "0 18px 20px", display: "flex", flexDirection: "column", gap: "9px", cursor: "pointer" }}>
+          <div onClick={vm.allerAccueil} title={vm.etatLogo} role="button" tabIndex={vm.allerAccueil ? 0 : -1} aria-disabled={vm.allerAccueil ? undefined : true} onKeyDown={clavier} style={{ padding: "0 18px 20px", display: "flex", flexDirection: "column", gap: "9px", cursor: "pointer" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "9px" }}>
               <span style={sx({ fontSize: "19px", fontWeight: "800", letterSpacing: "1px", textShadow: `${vm.lueurLogo ?? ""}` })}>{vm.L.n1}</span>
               <span style={{ fontSize: "19px", fontWeight: "300", letterSpacing: "6px", marginRight: "-6px" }}>{vm.L.n2}</span>
@@ -40,7 +40,7 @@ export default function Rail({ vm }: { vm: Vals }) {
               </div>
               {liste(g.items).map((it, i_it) => (
                 <Fragment key={i_it}>
-                  <div className="pl-h0" onClick={it.aller} style={sx({ padding: "10px 18px", fontSize: "13px", fontWeight: `${it.poids ?? ""}`, color: `${it.couleur ?? ""}`, background: `${it.fond ?? ""}`, borderLeft: `3px solid ${it.filet ?? ""}`, boxShadow: `${it.ombre ?? ""}`, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", transition: "color .15s linear, background .15s linear" })}>
+                  <div className="pl-h0" onClick={it.aller} role="button" tabIndex={it.aller ? 0 : -1} aria-disabled={it.aller ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", fontSize: "13px", fontWeight: `${it.poids ?? ""}`, color: `${it.couleur ?? ""}`, background: `${it.fond ?? ""}`, borderLeft: `3px solid ${it.filet ?? ""}`, boxShadow: `${it.ombre ?? ""}`, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", transition: "color .15s linear, background .15s linear" })}>
                     <span>{it.nom}</span>
                     <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: `${it.badgeCouleur ?? ""}` })}>
                       {it.badge}
@@ -58,7 +58,7 @@ export default function Rail({ vm }: { vm: Vals }) {
             ) : null}
             {liste(vm.menuBas).map((mb, i_mb) => (
               <Fragment key={i_mb}>
-                <div className="pl-h1" onClick={mb.aller} style={sx({ padding: "9px 18px", fontSize: "12.5px", fontWeight: `${mb.poids ?? ""}`, color: `${mb.couleur ?? ""}`, background: `${mb.fond ?? ""}`, borderLeft: `3px solid ${mb.filet ?? ""}`, cursor: "pointer" })}>
+                <div className="pl-h1" onClick={mb.aller} role="button" tabIndex={mb.aller ? 0 : -1} aria-disabled={mb.aller ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 18px", fontSize: "12.5px", fontWeight: `${mb.poids ?? ""}`, color: `${mb.couleur ?? ""}`, background: `${mb.fond ?? ""}`, borderLeft: `3px solid ${mb.filet ?? ""}`, cursor: "pointer" })}>
                   {mb.nom}
                 </div>
               </Fragment>
@@ -79,7 +79,7 @@ export default function Rail({ vm }: { vm: Vals }) {
       ) : null}
       {vm.railCompact ? (
         <div style={{ background: "#0A0416", borderBottom: "1px solid rgba(0,217,255,0.14)", display: "flex", alignItems: "center", gap: "14px", padding: "11px 14px", overflowX: "auto", scrollbarWidth: "thin", scrollSnapType: "x proximity", "WebkitOverflowScrolling": "touch", maskImage: "linear-gradient(90deg,#000 0,#000 calc(100% - 36px),transparent 100%)", "WebkitMaskImage": "linear-gradient(90deg,#000 0,#000 calc(100% - 36px),transparent 100%)" }}>
-          <div onClick={vm.allerAccueil} title={vm.etatLogo} style={{ display: "flex", flexDirection: "column", gap: "5px", flex: "none", cursor: "pointer" }}>
+          <div onClick={vm.allerAccueil} title={vm.etatLogo} role="button" tabIndex={vm.allerAccueil ? 0 : -1} aria-disabled={vm.allerAccueil ? undefined : true} onKeyDown={clavier} style={{ display: "flex", flexDirection: "column", gap: "5px", flex: "none", cursor: "pointer" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "7px" }}>
               <span style={sx({ fontSize: "15px", fontWeight: "800", letterSpacing: "1px", textShadow: `${vm.lueurLogo ?? ""}` })}>{vm.L.n1}</span>
               <span style={{ fontSize: "15px", fontWeight: "300", letterSpacing: "5px", marginRight: "-5px" }}>{vm.L.n2}</span>
@@ -97,7 +97,7 @@ export default function Rail({ vm }: { vm: Vals }) {
               <Fragment key={i_g}>
                 {liste(g.items).map((it, i_it) => (
                   <Fragment key={i_it}>
-                    <span onClick={it.aller} data-nav-actif={it.actif} style={sx({ padding: "10px 12px", border: `1px solid ${it.filet ?? ""}`, background: `${it.fond ?? ""}`, fontSize: "12px", fontWeight: `${it.poids ?? ""}`, color: `${it.couleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", scrollSnapAlign: "start" })}>
+                    <span onClick={it.aller} data-nav-actif={it.actif} role="button" tabIndex={it.aller ? 0 : -1} aria-disabled={it.aller ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 12px", border: `1px solid ${it.filet ?? ""}`, background: `${it.fond ?? ""}`, fontSize: "12px", fontWeight: `${it.poids ?? ""}`, color: `${it.couleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", scrollSnapAlign: "start" })}>
                       {it.nom}
                     </span>
                   </Fragment>
@@ -107,7 +107,7 @@ export default function Rail({ vm }: { vm: Vals }) {
             <span style={{ width: "1px", alignSelf: "stretch", background: "rgba(255,255,255,0.12)", flex: "none" }} />
             {liste(vm.menuBas).map((mb, i_mb) => (
               <Fragment key={i_mb}>
-                <span onClick={mb.aller} style={sx({ padding: "10px 12px", border: `1px solid ${mb.filet ?? ""}`, background: `${mb.fond ?? ""}`, fontSize: "12px", fontWeight: `${mb.poids ?? ""}`, color: `${mb.couleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", scrollSnapAlign: "start" })}>
+                <span onClick={mb.aller} role="button" tabIndex={mb.aller ? 0 : -1} aria-disabled={mb.aller ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 12px", border: `1px solid ${mb.filet ?? ""}`, background: `${mb.fond ?? ""}`, fontSize: "12px", fontWeight: `${mb.poids ?? ""}`, color: `${mb.couleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", flex: "none", scrollSnapAlign: "start" })}>
                   {mb.nom}
                 </span>
               </Fragment>

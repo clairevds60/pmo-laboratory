@@ -11,6 +11,7 @@
  *   web/components/app/ecrans/*.tsx         un composant par écran de la maquette
  *   web/components/app/moteur/donnees.js    les données et fonctions de la maquette
  *   web/components/app/moteur/moteur.js     la logique (état, actions, valeurs d'affichage)
+ *   web/components/app/moteur/reglages.json le nom de la maquette, son aperçu et ses réglages
  *   web/components/app/maquette.css         styles globaux, thème clair, survols
  *
  * La conversion reproduit le comportement du moteur de Claude Design (support.js) :
@@ -20,6 +21,9 @@
  *   - style-hover / style-focus / style-after deviennent des classes CSS (!important) ;
  *   - un trou dans un texte mêlé, sous un parent flex ou grille, garde son <span> :
  *     la mise en page (gap entre éléments) reste celle de la maquette.
+ * Ajouté par la conversion (la maquette ne le prévoit pas) : un élément cliquable qui n'est pas un contrôle
+ * natif et dont le style donne un curseur main (pointer ou calculé) devient un bouton pour le clavier et les lecteurs d'écran
+ * (role, tabIndex, Entrée et Espace) ; ceux qu'elle laisse de côté sont listés à la fin de la conversion.
  * Les polices Montserrat et IBM Plex Mono passent par les variables de next/font du site.
  */
 import fs from "node:fs";
@@ -28,12 +32,30 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ts = createRequire(path.join(RACINE, "web/package.json"))("typescript");
+
+/** Arrêt net, avec un message lisible plutôt qu'une pile d'appels. Rien n'a encore été écrit. */
+function arreter(message) {
+  console.error("Conversion arrêtée, aucun fichier modifié.\n" + message);
+  process.exit(1);
+}
 
 const source = process.argv[2];
-if (!source || !fs.existsSync(source)) {
+if (!source || !fs.existsSync(source) || !fs.statSync(source).isFile()) {
   console.error('Usage : node outils/convertir-maquette.mjs "<chemin>/PMO Lab App vN.dc.html"');
   process.exit(1);
+}
+// TypeScript vient de web/node_modules : sans « npm --prefix web ci », message clair au lieu d'une pile d'appels
+let ts;
+try {
+  ts = createRequire(path.join(RACINE, "web/package.json"))("typescript");
+} catch (e) {
+  if (e?.code !== "MODULE_NOT_FOUND") throw e;
+  arreter("Les dépendances du site ne sont pas installées dans ce dossier : lancer d'abord « npm --prefix web ci ».");
+}
+// le nom du fichier est repris dans l'en-tête de tous les fichiers générés : une copie renommée par le navigateur
+// (« … .dc (1).html ») les changerait tous
+if (!/\.dc\.html$/.test(path.basename(source))) {
+  arreter(`« ${path.basename(source)} » : le nom doit finir par « .dc.html ». Redonner à la maquette son nom d'origine.`);
 }
 const SORTIE = path.join(RACINE, "web/components/app");
 const NOM_MAQUETTE = path.basename(source).replace(/\.dc\.html$/, "");
@@ -48,15 +70,23 @@ const ENTETE = (quoi) =>
  * ------------------------------------------------------------------ */
 const debutHelmet = brut.indexOf("<helmet>");
 const finHelmet = brut.indexOf("</helmet>");
+const debutStyle = brut.indexOf("<style>", debutHelmet);
+const ouvertureScript = brut.match(/<script type="text\/x-dc" data-dc-script[^>]*>/);
+for (const [repere, trouve] of [
+  ["<helmet>", debutHelmet >= 0],
+  ["</helmet>", finHelmet > debutHelmet],
+  ["<style> … </style> dans le <helmet>", debutStyle > debutHelmet && debutStyle < finHelmet && brut.lastIndexOf("</style>", finHelmet) > debutStyle],
+  ["</x-dc>", brut.lastIndexOf("</x-dc>") > finHelmet],
+  ['<script type="text/x-dc" data-dc-script …>', ouvertureScript !== null],
+  ["</script>", ouvertureScript !== null && brut.lastIndexOf("</script>") > ouvertureScript.index],
+]) {
+  if (!trouve) arreter(`« ${path.basename(source)} » n'a pas la forme d'une maquette Claude Design (.dc.html) : repère ${repere} introuvable ou mal placé.`);
+}
 const helmet = brut.slice(debutHelmet, finHelmet);
 const cssHelmet = helmet.slice(helmet.indexOf("<style>") + 7, helmet.lastIndexOf("</style>"));
 const gabarit = brut.slice(finHelmet + "</helmet>".length, brut.lastIndexOf("</x-dc>"));
-const ouvertureScript = brut.match(/<script type="text\/x-dc" data-dc-script[^>]*>/);
 const script = brut.slice(ouvertureScript.index + ouvertureScript[0].length, brut.lastIndexOf("</script>"));
-const dataProps = JSON.parse(
-  (ouvertureScript[0].match(/data-props="([^"]*)"/) || [, "{}"])[1]
-    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"),
-);
+const texteProps = (ouvertureScript[0].match(/data-props="([^"]*)"/) || [, "{}"])[1]; // décodé plus bas, avec decoder
 
 /* ------------------------------------------------------------------ *
  * 2. Lecture du gabarit en arbre (sans les corrections d'un parseur   *
@@ -85,6 +115,13 @@ const decoder = (s) =>
     return ENTITES[e] ?? m;
   });
 
+let dataProps;
+try {
+  dataProps = JSON.parse(decoder(texteProps));
+} catch (e) {
+  arreter("Réglages de la maquette illisibles (attribut data-props du script) : " + e.message);
+}
+
 const VIDES = new Set(["input", "br", "img", "hr", "meta", "link", "area", "col", "source", "wbr"]);
 
 function lireArbre(html) {
@@ -92,21 +129,23 @@ function lireArbre(html) {
   const pile = [racine];
   let i = 0;
   const haut = () => pile[pile.length - 1];
+  const ligne = (pos) => brut.slice(0, brut.indexOf(html) + pos).split("\n").length;
+  const malForme = (pos, quoi) => arreter(`Gabarit mal formé, ligne ${ligne(pos)} de la maquette : ${quoi}.`);
   while (i < html.length) {
     if (html.startsWith("<!--", i)) {
       const f = html.indexOf("-->", i);
+      if (f < 0) malForme(i, "commentaire <!-- jamais fermé");
       haut().enfants.push({ type: "commentaire", texte: html.slice(i + 4, f).trim() });
       i = f + 3;
       continue;
     }
     if (html[i] === "<" && html[i + 1] === "/") {
       const f = html.indexOf(">", i);
+      if (f < 0) malForme(i, "balise fermante sans « > »");
       const nom = html.slice(i + 2, f).trim();
-      while (pile.length > 1 && haut().tag !== nom) {
-        console.warn(`! balise <${haut().tag}> fermée implicitement par </${nom}>`);
-        pile.pop();
-      }
-      if (pile.length > 1) pile.pop();
+      if (!pile.some((p, rang) => rang > 0 && p.tag === nom)) malForme(i, `</${nom}> ne ferme aucune balise ouverte`);
+      if (haut().tag !== nom) malForme(i, `<${haut().tag}> n'est pas fermée avant </${nom}>`);
+      pile.pop();
       i = f + 1;
       continue;
     }
@@ -116,11 +155,13 @@ function lireArbre(html) {
       const el = { type: "el", tag: html.slice(i + 1, j), attrs: [], enfants: [] };
       let autoFerme = false;
       for (;;) {
-        while (/\s/.test(html[j])) j++;
+        while (/\s/.test(html[j] ?? "")) j++;
+        if (j >= html.length) malForme(i, `balise <${el.tag}> jamais fermée par « > »`);
         if (html[j] === ">") { j++; break; }
         if (html[j] === "/" && html[j + 1] === ">") { autoFerme = true; j += 2; break; }
         let k = j;
         while (k < html.length && /[^\s=/>]/.test(html[k])) k++;
+        if (k === j) malForme(j, `caractère « ${html[j]} » inattendu dans la balise <${el.tag}>`);
         const nom = html.slice(j, k);
         j = k;
         while (/\s/.test(html[j])) j++;
@@ -131,6 +172,7 @@ function lireArbre(html) {
           const q = html[j];
           if (q === '"' || q === "'") {
             const f = html.indexOf(q, j + 1);
+            if (f < 0) malForme(j, `valeur de l'attribut ${nom} sans guillemet fermant`);
             valeur = html.slice(j + 1, f);
             j = f + 1;
           } else {
@@ -152,7 +194,7 @@ function lireArbre(html) {
     haut().enfants.push({ type: "texte", texte: decoder(html.slice(i, f)) });
     i = f;
   }
-  if (pile.length > 1) console.warn(`! ${pile.length - 1} balise(s) non fermée(s) en fin de gabarit`);
+  if (pile.length > 1) malForme(html.length, `${pile.length - 1} balise(s) jamais fermée(s), dont <${haut().tag}>`);
   return racine;
 }
 
@@ -160,7 +202,8 @@ const arbre = lireArbre(gabarit);
 
 /* ------------------------------------------------------------------ *
  * 3. Sections : chaque commentaire « ---- NOM ---- » ouvre un         *
- *    composant qui court jusqu'au commentaire suivant.                *
+ *    composant qui court jusqu'au commentaire suivant (pour un écran, *
+ *    seulement jusqu'à la fin de son premier bloc).                   *
  * ------------------------------------------------------------------ */
 const NOMS = {
   "RAIL": ["coquille", "Rail"],
@@ -215,7 +258,7 @@ function extraireSections(noeud) {
       const [dossier, nom] = NOMS[m[1]] || ["ecrans", nomAuto(m[1])];
       const cle = dossier + "/" + nom;
       if (fichiersSections.has(cle)) {
-        throw new Error(`Deux sections produiraient le même fichier ${cle}.tsx : « ${fichiersSections.get(cle)} » et « ${m[1]} ». Renommer l'une des deux dans la maquette (ou ajuster NOMS).`);
+        arreter(`Deux sections produiraient le même fichier ${cle}.tsx : « ${fichiersSections.get(cle)} » et « ${m[1]} ». Renommer l'une des deux dans la maquette (ou ajuster NOMS).`);
       }
       fichiersSections.set(cle, m[1]);
       courant = { dossier, nom, titre: m[1], noeuds: [] };
@@ -224,7 +267,11 @@ function extraireSections(noeud) {
       continue;
     }
     if (n.type === "commentaire") continue;
-    (courant ? courant.noeuds : sortie).push(n);
+    if (!courant) { sortie.push(n); continue; }
+    courant.noeuds.push(n);
+    // un écran tient en un seul bloc : ce qui le suit (bandeau « et ensuite ? », cale de la visite guidée
+    // après le dernier écran) revient au parent. L'affichage est le même, le code est là où on le cherche.
+    if (courant.dossier === "ecrans" && !(n.type === "texte" && !n.texte.trim())) courant = null;
   }
   noeud.enfants = sortie;
   for (const n of sortie) if (n.type === "el") extraireSections(n);
@@ -237,7 +284,7 @@ extraireSections(arbre);
  * ------------------------------------------------------------------ */
 // mots réservés du langage, et noms que le code généré utilise lui-même (une variable de boucle les masquerait)
 const RESERVES = new Set(("do in if for new var let try case else enum void with break catch class const super throw while yield delete export import return switch typeof default extends finally package private continue debugger function arguments interface protected implements instanceof static public" +
-  " vm liste sx cssDe Fragment React undefined").split(" "));
+  " vm liste sx cssDe clavier Fragment React undefined").split(" "));
 const POLICES = [
   [/'Montserrat',\s*sans-serif/g, "var(--font-montserrat), sans-serif"],
   [/'IBM Plex Mono',\s*monospace/g, "var(--font-plex-mono), monospace"],
@@ -259,7 +306,7 @@ function expr(src, portee) {
   if (/^(true|false|null|undefined)$/.test(e) || /^-?\d+(\.\d+)?$/.test(e)) return e;
   if (/^(['"]).*\1$/.test(e)) return JSON.stringify(e.slice(1, -1));
   if (e[0] === "!") return "!(" + expr(e.slice(1), portee) + ")";
-  if (!/^[A-Za-z_$][\w$]*(\.[\w$]+)*$/.test(e)) throw new Error("Trou non pris en charge : {{ " + e + " }}");
+  if (!/^[A-Za-z_$][\w$]*(\.[\w$]+)*$/.test(e)) arreter("Trou non pris en charge : {{ " + e + " }}");
   const [tete, ...suite] = e.split(".");
   let base, sur;
   if (tete === "$index") { base = portee.index; sur = 0; }
@@ -324,6 +371,19 @@ const ATTR_REACT = {
   autoplay: "autoPlay", playsinline: "playsInline", referrerpolicy: "referrerPolicy", "accept-charset": "acceptCharset",
   "http-equiv": "httpEquiv", usemap: "useMap", frameborder: "frameBorder", allowfullscreen: "allowFullScreen",
 };
+/**
+ * Clavier. Une balise qui n'est pas déjà un contrôle natif, qui réagit au clic et qui se présente comme cliquable
+ * (curseur dans son style) devient un bouton pour le clavier et les lecteurs d'écran : role="button", tabIndex
+ * (0, ou -1 quand le geste est vide), Entrée et Espace font le même clic que la souris (aide « clavier » de
+ * outils.ts). Sans curseur main (fonds de fenêtre, enveloppes qui arrêtent le clic, curseur default ou
+ * not-allowed), l'élément reste tel quel.
+ */
+const NATIFS = new Set(["button", "input", "select", "textarea", "summary", "option"]);
+const CHAMPS = new Set(["button", "input", "select", "textarea", "summary", "a", "label"]);
+/** Le nœud, ou l'un de ses descendants, est un champ ou un lien (un bouton ne doit pas en contenir). */
+const contientChamp = (n) => n.type === "el" && (CHAMPS.has(n.tag.toLowerCase()) || n.enfants.some(contientChamp));
+/** Éléments cliquables laissés sans clavier : listés à la fin de la conversion. */
+const sansClavier = [];
 /** Événements DOM (en minuscules) → props React. */
 const EVENEMENTS = Object.fromEntries([
   "Click", "DoubleClick", "ContextMenu", "MouseDown", "MouseUp", "MouseEnter", "MouseLeave", "MouseOver", "MouseOut", "MouseMove",
@@ -491,7 +551,7 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
     if (nom.startsWith("hint-")) continue;
     if (nom.startsWith("style-")) {
       if ((valeur || "").includes("{{")) {
-        throw new Error(`Attribut ${nom} calculé ({{ … }}) sur <${tag}> : une classe CSS ne peut pas dépendre d'une valeur. Le remplacer dans la maquette par un style en ligne calculé.`);
+        arreter(`Attribut ${nom} calculé ({{ … }}) sur <${tag}> : une classe CSS ne peut pas dépendre d'une valeur. Le remplacer dans la maquette par un style en ligne calculé.`);
       }
       classes.push(classePseudo(nom.slice(6), valeur));
       continue;
@@ -518,6 +578,27 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
       props.push(/["\\{}]/.test(valeur) ? cle + "={" + JSON.stringify(valeur) + "}" : cle + '="' + valeur + '"');
     }
   }
+  const clic = props.find((p) => p.startsWith("onClick={"));
+  const lien = tag === "a" && el.attrs.some((a) => a.nom === "href");
+  // déjà prévu par la maquette (rôle, tabulation ou touches) : on n'y touche pas
+  if (clic && !NATIFS.has(tag) && !lien && !props.some((p) => /^(role|tabIndex|onKeyDown)=/.test(p))) {
+    const gestionnaire = clic.slice("onClick={".length, -1);
+    // seul un curseur « pointer » (ou calculé) désigne un élément cliquable : « default » ou « not-allowed » non
+    if (dansSvg || !/(^|;)\s*cursor\s*:\s*(pointer|\{\{)/.test(attr("style") || "")) {
+      sansClavier.push(`<${tag} onClick={${gestionnaire}}>`); // fond de fenêtre, enveloppe qui arrête le clic, dessin
+    } else if (tag === "label" || el.enfants.some(contientChamp)) {
+      // role="button" serait faux : un bouton ne contient ni champ ni lien
+      console.warn(`! <${tag} onClick={${gestionnaire}}> contient un champ ou un lien : laissé sans rôle de bouton, à revoir dans la maquette.`);
+      sansClavier.push(`<${tag} onClick={${gestionnaire}}>`);
+    } else {
+      // geste vide (case verrouillée, action indisponible) : pas d'arrêt de tabulation, et l'élément se dit désactivé
+      const simple = /^[\w$.?]+$/.test(gestionnaire);
+      props.push('role="button"', simple ? `tabIndex={${gestionnaire} ? 0 : -1}` : "tabIndex={0}");
+      if (simple) props.push(`aria-disabled={${gestionnaire} ? undefined : true}`);
+      props.push("onKeyDown={clavier}");
+      besoins.aides.add("clavier");
+    }
+  }
   if (classes.length) {
     const c = classes.join(" ");
     props.unshift(c.includes("{{") ? "className={" + gabaritLitteral(c, portee) + "}" : 'className="' + c + '"');
@@ -529,7 +610,14 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
     props.push("style={" + s.code + "}");
   }
   const ouverture = "<" + tag + (props.length ? " " + props.join(" ") : "");
-  const sousPortee = { ...portee, svg: dansSvg, pre: preDe(el, portee.pre) };
+  // bouton natif, prévu par la maquette ou ajouté ci-dessus : ce qu'il contient ne devrait pas devenir un bouton à son tour
+  const estBouton = tag.toLowerCase() === "button" || props.includes('role="button"');
+  // un bouton dans un bouton : le clavier marche, mais un lecteur d'écran peut ne pas annoncer celui du dedans
+  if (estBouton && portee.bouton) {
+    console.warn(`! <${tag}${clic ? " " + clic : ""}> est placé dans un autre bouton, ${portee.bouton} : deux boutons imbriqués, à revoir dans la maquette (par exemple, porter le clic de la carte sur son titre plutôt que sur toute la carte).`);
+  }
+  const bouton = estBouton ? `<${tag}${clic ? " " + clic : ""}>` : portee.bouton;
+  const sousPortee = { ...portee, svg: dansSvg, pre: preDe(el, portee.pre), bouton };
   const enfants = jsxEnfants(el.enfants, sousPortee, el, ind + "  ", besoins).flat();
   if (!enfants.length) return [ind + ouverture + " />"];
   if (enfants.length === 1 && ind.length + ouverture.length + enfants[0].trim().length < 150 && !/^\s*</.test(enfants[0]) && !/^\s*\{(liste|.*\? \()/.test(enfants[0])) {
@@ -578,10 +666,22 @@ for (const c of composants) {
 /* ------------------------------------------------------------------ *
  * 5. Styles : <helmet> + classes de survol / focus / ::after.         *
  * ------------------------------------------------------------------ */
+// même découpage que les styles en ligne (parenthèses et guillemets respectés : « url(data:…;base64,…) »)
 const important = (css) =>
-  css.split(";").map((d) => d.trim()).filter(Boolean).map((d) => (/!\s*important$/i.test(d) ? d : d + " !important")).join("; ");
+  declarations(css).map((d) => (/!\s*important$/i.test(d) ? d : d + " !important")).join("; ");
 let css = "/* " + ENTETE("styles").replace(/^\/\/ /gm, "").trim().replace(/\n/g, "\n   ") + " */\n\n";
-css += polices(cssHelmet.trim()).replace(/^body \{ margin:0; background:#0C0618; \}\n/m, "") + "\n\n";
+// La règle « body { … } » de la maquette ne doit pas s'appliquer au <body> du site : on la retire, quelle que soit son écriture
+// (fins de ligne Windows, espaces, plusieurs lignes). Si elle n'est plus celle de la v7, on le dit.
+const REGLE_BODY = /^body\s*\{([^}]*)\}[ \t]*\r?\n?/m;
+let cssMaquette = polices(cssHelmet.trim());
+const regleBody = cssMaquette.match(REGLE_BODY);
+if (regleBody) {
+  if (regleBody[1].replace(/\s+/g, "").replace(/;$/, "").toLowerCase() !== "margin:0;background:#0c0618") {
+    console.warn(`Attention : la règle « body { ${regleBody[1].trim()} } » de la maquette a changé ; elle n'est pas reprise (le site gère son propre <body>). Voir si outil.css doit en reprendre une partie.`);
+  }
+  cssMaquette = cssMaquette.replace(REGLE_BODY, "");
+}
+css += cssMaquette + "\n\n";
 css += "/* Survols, focus et filets (attributs style-hover / style-focus / style-after de la maquette) */\n";
 for (const [k, cls] of pseudos) {
   const [pseudo, decl] = [k.slice(0, k.indexOf("|")), k.slice(k.indexOf("|") + 1)];
@@ -598,33 +698,82 @@ const noms = [];
 let classe = null;
 for (const st of sf.statements) {
   if (ts.isClassDeclaration(st) && st.name?.text === "Component") { classe = st; continue; }
+  if (ts.isClassDeclaration(st) && st.name) noms.push(st.name.text); // classe d'aide : exportée comme une donnée
   if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) {
-    if (!ts.isIdentifier(d.name)) throw new Error("Déclaration par décomposition non prise en charge en tête du script (ligne " + (sf.getLineAndCharacterOfPosition(d.getStart()).line + 1) + ") : la réécrire en déclarations simples dans la maquette.");
+    if (!ts.isIdentifier(d.name)) arreter("Déclaration par décomposition non prise en charge en tête du script (ligne " + (sf.getLineAndCharacterOfPosition(d.getStart()).line + 1) + ") : la réécrire en déclarations simples dans la maquette.");
     noms.push(d.name.text);
   }
   if (ts.isFunctionDeclaration(st) && st.name) noms.push(st.name.text);
 }
-if (!classe) throw new Error("Classe Component introuvable dans le script de la maquette");
+if (!classe) arreter("Classe Component introuvable dans le script de la maquette");
 // Les données deviennent des imports, en lecture seule : la logique ne doit pas les réaffecter.
 {
   const exportes = new Set(noms);
   const affectees = new Set();
   const OPS = new Set([ts.SyntaxKind.EqualsToken, ts.SyntaxKind.PlusEqualsToken, ts.SyntaxKind.MinusEqualsToken, ts.SyntaxKind.AsteriskEqualsToken,
     ts.SyntaxKind.SlashEqualsToken, ts.SyntaxKind.PercentEqualsToken, ts.SyntaxKind.BarBarEqualsToken, ts.SyntaxKind.AmpersandAmpersandEqualsToken,
-    ts.SyntaxKind.QuestionQuestionEqualsToken, ts.SyntaxKind.BarEqualsToken, ts.SyntaxKind.AmpersandEqualsToken]);
+    ts.SyntaxKind.QuestionQuestionEqualsToken, ts.SyntaxKind.BarEqualsToken, ts.SyntaxKind.AmpersandEqualsToken,
+    ts.SyntaxKind.CaretEqualsToken, ts.SyntaxKind.AsteriskAsteriskEqualsToken, ts.SyntaxKind.LessThanLessThanEqualsToken,
+    ts.SyntaxKind.GreaterThanGreaterThanEqualsToken, ts.SyntaxKind.GreaterThanGreaterThanGreaterThanEqualsToken]);
+  /** Noms déclarés par une déclaration (y compris par décomposition). */
+  const nomsDe = (nom, acc = []) => {
+    if (ts.isIdentifier(nom)) acc.push(nom.text);
+    else for (const e of nom.elements) if (!ts.isOmittedExpression(e)) nomsDe(e.name, acc);
+    return acc;
+  };
+  const declare = (liste, nom) => liste.some((d) => nomsDe(d.name).includes(nom));
+  const blocLexical = (liste) => (liste.flags & ts.NodeFlags.BlockScoped) !== 0; // let ou const (sinon var)
+  /** Ce bloc, cette fonction, ce catch ou cette boucle déclare-t-il « nom » pour lui-même ? */
+  const declareIci = (p, nom) => {
+    if (ts.isFunctionLike(p) && p.parameters.some((q) => nomsDe(q.name).includes(nom))) return true;
+    if (ts.isCatchClause(p) && p.variableDeclaration && nomsDe(p.variableDeclaration.name).includes(nom)) return true;
+    if ((ts.isForStatement(p) || ts.isForOfStatement(p) || ts.isForInStatement(p)) && p.initializer && ts.isVariableDeclarationList(p.initializer) &&
+      declare(p.initializer.declarations, nom)) return true;
+    // let, const, class et function écrits directement dans ce bloc (pas dans un bloc plus profond)
+    const lots = ts.isBlock(p) ? [p.statements] : ts.isCaseBlock(p) ? p.clauses.map((c) => c.statements) : [];
+    for (const st of lots.flat()) {
+      if (ts.isVariableStatement(st) && blocLexical(st.declarationList) && declare(st.declarationList.declarations, nom)) return true;
+      if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name?.text === nom) return true;
+    }
+    if (ts.isFunctionLike(p)) { // var : visible dans toute la fonction, blocs compris (pas dans les fonctions imbriquées)
+      let trouve = false;
+      const chercher = (n) => {
+        if (trouve || (n !== p && ts.isFunctionLike(n))) return;
+        if (ts.isVariableDeclarationList(n) && !blocLexical(n) && declare(n.declarations, nom)) { trouve = true; return; }
+        ts.forEachChild(n, chercher);
+      };
+      chercher(p);
+      if (trouve) return true;
+    }
+    return false;
+  };
+  /** Le nom est-il déclaré dans la logique elle-même, autour de l'endroit où il est modifié (variable locale, paramètre) ? */
+  const local = (noeud, nom) => {
+    for (let p = noeud.parent; p && p !== classe.parent; p = p.parent) if (declareIci(p, nom)) return true;
+    return false;
+  };
+  /** Note les données du script visées par une affectation (nom seul, décomposition, valeur par défaut). */
+  const noter = (cible) => {
+    if (ts.isIdentifier(cible)) { if (exportes.has(cible.text) && !local(cible, cible.text)) affectees.add(cible.text); }
+    else if (ts.isArrayLiteralExpression(cible)) cible.elements.forEach(noter);
+    else if (ts.isObjectLiteralExpression(cible)) cible.properties.forEach((p) => noter(ts.isShorthandPropertyAssignment(p) ? p.name : p.initializer ?? p.expression));
+    else if (ts.isSpreadElement(cible) || ts.isParenthesizedExpression(cible)) noter(cible.expression);
+    else if (ts.isBinaryExpression(cible) && cible.operatorToken.kind === ts.SyntaxKind.EqualsToken) noter(cible.left); // valeur par défaut
+  };
   const visiter = (n) => {
-    if (ts.isBinaryExpression(n) && OPS.has(n.operatorToken.kind) && ts.isIdentifier(n.left) && exportes.has(n.left.text)) affectees.add(n.left.text);
-    if ((ts.isPrefixUnaryExpression(n) || ts.isPostfixUnaryExpression(n)) && ts.isIdentifier(n.operand) && exportes.has(n.operand.text) &&
-      (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) affectees.add(n.operand.text);
+    if (ts.isBinaryExpression(n) && OPS.has(n.operatorToken.kind)) noter(n.left);
+    if ((ts.isPrefixUnaryExpression(n) || ts.isPostfixUnaryExpression(n)) &&
+      (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) noter(n.operand);
+    if ((ts.isForOfStatement(n) || ts.isForInStatement(n)) && !ts.isVariableDeclarationList(n.initializer)) noter(n.initializer);
     ts.forEachChild(n, visiter);
   };
   visiter(classe);
-  if (affectees.size) throw new Error("La logique réaffecte des données du script (" + [...affectees].join(", ") + ") : impossible une fois en import. Les ranger dans l'état ou dans un objet.");
+  if (affectees.size) arreter("La logique réaffecte des données du script (" + [...affectees].join(", ") + ") : impossible une fois en import. Les ranger dans l'état ou dans un objet.");
 }
 const debutClasse = classe.getFullStart();
 const donnees = script.slice(0, debutClasse).trim();
 const suiteClasse = script.slice(classe.getEnd()).trim();
-if (suiteClasse) throw new Error("Code inattendu après la classe Component : " + suiteClasse.slice(0, 80));
+if (suiteClasse) arreter("Code inattendu après la classe Component : " + suiteClasse.slice(0, 80));
 const coupe = (liste, n) => liste.reduce((acc, x, i) => (i % n ? acc[acc.length - 1].push(x) : acc.push([x]), acc), []);
 const listeNoms = coupe(noms, 8).map((l) => "  " + l.join(", ") + ",").join("\n");
 
@@ -635,8 +784,14 @@ preparer(
   ENTETE("données et fonctions") + "/* eslint-disable */\n\n" + importReact(donnees) + (importReact(donnees) ? "\n" : "") +
     donnees + "\n\nexport {\n" + listeNoms + "\n};\n",
 );
-const corpsClasse = script.slice(classe.getStart(), classe.getEnd())
-  .replace(/^class Component extends DCLogic \{/, "export class Moteur extends LogiqueBase {");
+// l'en-tête de la classe est réécrit d'après l'arbre du script, pas d'après son écriture exacte (espaces, retours à la ligne)
+const parente = classe.heritageClauses?.find((h) => h.token === ts.SyntaxKind.ExtendsKeyword)?.types[0]?.expression;
+if (!parente || !ts.isIdentifier(parente) || parente.text !== "DCLogic") {
+  arreter("La classe Component du script doit hériter de DCLogic (« class Component extends DCLogic { »).");
+}
+const accolade = classe.members.pos - 1; // l'accolade ouvrante du corps de la classe
+if (script[accolade] !== "{") arreter("En-tête de la classe Component illisible : accolade ouvrante introuvable.");
+const corpsClasse = "export class Moteur extends LogiqueBase {" + script.slice(accolade + 1, classe.getEnd());
 preparer(
   "moteur/moteur.js",
   ENTETE("logique : état, actions, valeurs d'affichage") + "/* eslint-disable */\n\n" + importReact(corpsClasse) +
@@ -660,5 +815,11 @@ for (const [relatif, contenu] of aEcrire) {
 }
 if (entitesInconnues.size) {
   console.warn(`Attention : entité(s) HTML inconnue(s), laissée(s) telle(s) quelle(s) : ${[...entitesInconnues].join(" ")}. Les ajouter à ENTITES.`);
+}
+if (sansClavier.length) {
+  const fois = new Map();
+  for (const s of sansClavier) fois.set(s, (fois.get(s) || 0) + 1);
+  const detail = [...fois].map(([s, n]) => (n > 1 ? `${s} x${n}` : s)).join(" ; ");
+  console.log(`Clavier : ${sansClavier.length} élément(s) cliquable(s) laissé(s) sans rôle de bouton (sans curseur main : fonds de fenêtre, enveloppes, curseur default ou not-allowed ; ou signalé(s) plus haut) : ${detail}`);
 }
 console.log(`Maquette « ${NOM_MAQUETTE} » convertie : ${composants.length + 1} composants, ${pseudos.size} classes de survol, ${noms.length} données.`);

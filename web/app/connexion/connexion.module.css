@@ -40,12 +40,13 @@
   gap: 26px;
 }
 
+/* sur le fond violet, le cyan pur n'atteint pas 4,5:1 pour un texte de 12 px */
 .eyebrow {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--cyan-clair);
 }
 
 .title {
@@ -62,6 +63,15 @@
   font-size: 16px;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.82);
+}
+/* lien dans la phrase (page 404) : souligné, la couleur seule ne suffit pas à le repérer */
+.lead a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lead a:hover {
+  color: var(--cyan);
 }
 
 .panel {

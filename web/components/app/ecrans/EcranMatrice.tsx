@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranMatrice({ vm }: { vm: Vals }) {
   return (
@@ -49,24 +49,24 @@ export default function EcranMatrice({ vm }: { vm: Vals }) {
                   {vm.L.n145}
                 </div>
               </div>
-              <div style={{ position: "relative", height: "420px", borderLeft: "1px solid rgba(255,255,255,0.18)", borderBottom: "1px solid rgba(255,255,255,0.18)", background: "linear-gradient(90deg, transparent 74.9%, rgba(239,68,68,0.06) 75%), linear-gradient(0deg, transparent 29.9%, rgba(0,217,255,0.04) 30%)" }}>
+              <div style={{ position: "relative", height: "420px", borderLeft: "1px solid rgba(255,255,255,0.18)", borderBottom: "1px solid rgba(255,255,255,0.18)", background: "linear-gradient(90deg, transparent 74.9%, rgba(239,68,68,0.06) 75%), linear-gradient(180deg, rgba(0,217,255,0.04) 29.9%, transparent 30%)" }}>
                 <div style={{ position: "absolute", left: "0", right: "0", top: "30%", height: "1px", background: "rgba(255,255,255,0.1)" }} />
                 <div style={{ position: "absolute", top: "0", bottom: "0", left: "75%", width: "1px", background: "rgba(255,255,255,0.1)" }} />
-                <div style={{ position: "absolute", left: "12px", top: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(16,185,129,0.8)" }}>
+                <div style={{ position: "absolute", left: "12px", top: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(16,185,129,0.8)" }}>
                   {vm.L.n146}
                 </div>
-                <div style={{ position: "absolute", right: "12px", top: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(245,158,11,0.85)", textAlign: "right" }}>
+                <div style={{ position: "absolute", right: "12px", top: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(245,158,11,0.85)", textAlign: "right" }}>
                   {vm.L.n147}
                 </div>
-                <div style={{ position: "absolute", left: "12px", bottom: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
+                <div style={{ position: "absolute", left: "12px", bottom: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
                   {vm.L.n148}
                 </div>
-                <div style={{ position: "absolute", right: "12px", bottom: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(239,68,68,0.85)", textAlign: "right" }}>
+                <div style={{ position: "absolute", right: "12px", bottom: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(239,68,68,0.85)", textAlign: "right" }}>
                   {vm.L.n149}
                 </div>
                 {liste(vm.matrice).map((mt, i_mt) => (
                   <Fragment key={i_mt}>
-                    <div className="pl-hw" onClick={mt.ouvrir} title={mt.nom} style={sx({ position: "absolute", left: `${mt.x ?? ""}`, top: `${mt.y ?? ""}`, width: `${mt.taille ?? ""}`, height: `${mt.taille ?? ""}`, marginLeft: `${mt.decalage ?? ""}`, marginTop: `${mt.decalage ?? ""}`, borderRadius: "50%", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 18px ${mt.couleur ?? ""}`, opacity: "0.82", cursor: "pointer" })} />
+                    <div className="pl-hx" onClick={mt.ouvrir} title={mt.nom} role="button" tabIndex={mt.ouvrir ? 0 : -1} aria-disabled={mt.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ position: "absolute", left: `${mt.x ?? ""}`, top: `${mt.y ?? ""}`, width: `${mt.taille ?? ""}`, height: `${mt.taille ?? ""}`, marginLeft: `${mt.decalage ?? ""}`, marginTop: `${mt.decalage ?? ""}`, borderRadius: "50%", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 18px ${mt.couleur ?? ""}`, opacity: "0.82", cursor: "pointer" })} />
                   </Fragment>
                 ))}
               </div>
@@ -89,7 +89,7 @@ export default function EcranMatrice({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.matrice).map((mt, i_mt) => (
                 <Fragment key={i_mt}>
-                  <div className="pl-hj" onClick={mt.ouvrir} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 200px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
+                  <div className="pl-hk" onClick={mt.ouvrir} role="button" tabIndex={mt.ouvrir ? 0 : -1} aria-disabled={mt.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 200px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", transition: "background .14s linear, box-shadow .14s linear" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "11px", minWidth: "0" }}>
                       <span style={sx({ width: "10px", height: "10px", borderRadius: "50%", flex: "none", background: `${mt.couleur ?? ""}`, boxShadow: `0 0 8px ${mt.couleur ?? ""}` })} />
                       <span style={{ fontSize: "13.5px", fontWeight: "600", minWidth: "0" }}>{mt.nom}</span>

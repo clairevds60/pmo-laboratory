@@ -6,7 +6,7 @@
 
 .headGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 48px;
   align-items: end;
 }
@@ -95,4 +95,83 @@
   font-family: var(--font-plex-mono), monospace;
   font-size: 11.5px;
   color: rgba(255, 255, 255, 0.6);
+}
+
+/* téléphone : la courbe entière, avec des textes et des traits regrossis (l'image est réduite d'un tiers) */
+@media (max-width: 760px) {
+  .chartBody {
+    padding: 34px 22px 26px 30px;
+  }
+  .svg {
+    overflow: visible;
+  }
+  .svg text {
+    font-size: 34px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 46px;
+  }
+  /* les mois passent sous l'axe */
+  .svg text[y="330"] {
+    transform: translateY(20px);
+  }
+  .svg polyline:first-of-type {
+    stroke-width: 5px;
+    stroke-dasharray: 14 12;
+  }
+  .svg polyline:last-of-type {
+    stroke-width: 9px;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 760px) {
+  .svg text {
+    font-size: 20px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 28px;
+  }
+}
+
+/* tablette : le dessin est encore réduit (de 651 à 990 px de large), les textes de 11 unités tombaient à 7 px */
+@media (min-width: 761px) and (max-width: 900px) {
+  .svg text {
+    font-size: 16px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .svg text {
+    font-size: 13px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 18px;
+  }
+}
+
+/* petit téléphone (moins de 390 px) : le dessin fait moins de 300 px de large, on regrossit encore un peu */
+@media (max-width: 389px) {
+  .svg text {
+    font-size: 40px;
+  }
+}
+
+/* téléphone : « relevé de juillet » descend un peu pour ne pas toucher le « p » de « −16 pts », juste au-dessus */
+@media (max-width: 520px) {
+  .svg text[y="176"] {
+    transform: translateY(12px);
+  }
+}
+
+/* grand téléphone couché, petite tablette (521 à 620 px) : 20 unités ne donnaient que 8,5 à 10 px */
+@media (min-width: 521px) and (max-width: 620px) {
+  .svg text {
+    font-size: 26px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 34px;
+  }
 }

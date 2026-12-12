@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranRegistreDecisions({ vm }: { vm: Vals }) {
   return (
@@ -61,7 +61,7 @@ export default function EcranRegistreDecisions({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             {liste(vm.P?.filtres).map((bf, i_bf) => (
               <Fragment key={i_bf}>
-                <span onClick={bf.choisir} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "9px 14px", border: `1px solid ${bf.bord ?? ""}`, background: `${bf.fond ?? ""}`, cursor: "pointer" })}>
+                <span onClick={bf.choisir} role="button" tabIndex={bf.choisir ? 0 : -1} aria-disabled={bf.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "flex", alignItems: "center", gap: "9px", padding: "9px 14px", border: `1px solid ${bf.bord ?? ""}`, background: `${bf.fond ?? ""}`, cursor: "pointer" })}>
                   <span style={sx({ width: "7px", height: "7px", flex: "none", background: `${bf.pastille ?? ""}` })} />
                   <span style={sx({ fontSize: "12px", fontWeight: `${bf.poids ?? ""}`, color: "#FFFFFF" })}>{bf.nom}</span>
                   <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.5)" }}>{bf.nb}</span>
@@ -79,7 +79,7 @@ export default function EcranRegistreDecisions({ vm }: { vm: Vals }) {
             </div>
             {liste(vm.P?.liste).map((do_, i_do_) => (
               <Fragment key={i_do_}>
-                <div onClick={do_.ouvrir} style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 124px 100px 126px 86px", gap: "0 16px", padding: "14px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", borderLeft: `3px solid ${do_.etatCouleur ?? ""}` })}>
+                <div onClick={do_.ouvrir} role="button" tabIndex={do_.ouvrir ? 0 : -1} aria-disabled={do_.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 124px 100px 126px 86px", gap: "0 16px", padding: "14px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", borderLeft: `3px solid ${do_.etatCouleur ?? ""}` })}>
                   <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "4px" }}>
                     <div style={{ display: "flex", alignItems: "baseline", gap: "10px", minWidth: "0" }}>
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", color: "rgba(255,255,255,0.4)", flex: "none" }}>

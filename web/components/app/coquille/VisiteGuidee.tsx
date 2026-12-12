@@ -2,15 +2,15 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function VisiteGuidee({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.visActive ? (
-        <div onClick={vm.stopClic} style={{ position: "fixed", left: "0", right: "0", bottom: "0", zIndex: "120", background: "rgba(8,4,18,0.95)", borderTop: "1px solid rgba(0,217,255,0.45)", boxShadow: "0 -26px 70px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", animation: "barre-in .3s cubic-bezier(.4,0,.2,1) both" }}>
+        <div onClick={vm.stopClic} style={sx({ position: "fixed", left: "0", right: "0", bottom: "0", zIndex: "120", background: "rgba(8,4,18,0.95)", borderTop: "1px solid rgba(0,217,255,0.45)", boxShadow: "0 -26px 70px rgba(0,0,0,0.55)", maxHeight: `${vm.visHauteurMax ?? ""}`, overflowY: `${vm.visDefile ?? ""}`, display: "flex", flexDirection: "column", animation: "barre-in .3s cubic-bezier(.4,0,.2,1) both" })}>
           <div style={{ height: "3px", background: "rgba(255,255,255,0.08)" }}>{vm.jauge}</div>
-          <div style={{ padding: "16px 22px 15px", display: "grid", gridTemplateColumns: "minmax(180px,215px) minmax(0,1fr) auto", gap: "22px", alignItems: "center" }}>
+          <div style={sx({ padding: `${vm.visMarge ?? ""}`, display: "grid", gridTemplateColumns: `${vm.visGrille ?? ""}`, gap: `${vm.visEcart ?? ""}`, alignItems: "center" })}>
             <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: "9px" }}>
                 <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "#00D9FF" }}>{vm.visNum}</span>
@@ -36,19 +36,19 @@ export default function VisiteGuidee({ vm }: { vm: Vals }) {
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-              <span className="pl-hc" onClick={vm.etapePrecedente} style={{ padding: "9px 12px", border: "1px solid rgba(255,255,255,0.18)", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", color: "rgba(255,255,255,0.75)", cursor: "pointer" }}>
+              <span className="pl-hd" onClick={vm.etapePrecedente} role="button" tabIndex={vm.etapePrecedente ? 0 : -1} aria-disabled={vm.etapePrecedente ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 12px", border: "1px solid rgba(255,255,255,0.18)", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", color: "rgba(255,255,255,0.75)", cursor: "pointer" }}>
                 ‹
               </span>
-              <span className="pl-hd" onClick={vm.basculerPause} style={{ padding: "9px 15px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.12)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+              <span className="pl-he" onClick={vm.basculerPause} role="button" tabIndex={vm.basculerPause ? 0 : -1} aria-disabled={vm.basculerPause ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 15px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.12)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.libellePause}
               </span>
-              <span className="pl-hc" onClick={vm.etapeSuivante} style={{ padding: "9px 12px", border: "1px solid rgba(255,255,255,0.18)", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", color: "rgba(255,255,255,0.75)", cursor: "pointer" }}>
+              <span className="pl-hd" onClick={vm.etapeSuivante} role="button" tabIndex={vm.etapeSuivante ? 0 : -1} aria-disabled={vm.etapeSuivante ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 12px", border: "1px solid rgba(255,255,255,0.18)", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", color: "rgba(255,255,255,0.75)", cursor: "pointer" }}>
                 ›
               </span>
-              <span className="pl-hc" onClick={vm.ouvrirChoix} style={{ padding: "9px 14px", border: "1px solid rgba(255,255,255,0.18)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)", cursor: "pointer", whiteSpace: "nowrap" }}>
+              <span className="pl-hd" onClick={vm.ouvrirChoix} role="button" tabIndex={vm.ouvrirChoix ? 0 : -1} aria-disabled={vm.ouvrirChoix ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 14px", border: "1px solid rgba(255,255,255,0.18)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.L.n285}
               </span>
-              <span className="pl-h1" onClick={vm.quitterVisite} style={{ padding: "9px 14px", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", cursor: "pointer", whiteSpace: "nowrap" }}>
+              <span className="pl-h1" onClick={vm.quitterVisite} role="button" tabIndex={vm.quitterVisite ? 0 : -1} aria-disabled={vm.quitterVisite ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 14px", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.5)", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.L.n286}
               </span>
             </div>

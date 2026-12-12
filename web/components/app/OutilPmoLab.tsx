@@ -1,7 +1,8 @@
 "use client";
 
-import { Component } from "react";
+import { Component, createRef } from "react";
 import Coquille from "./Coquille";
+import { etatAEnregistrer, envelopper, relire, restaurer, type Magasin } from "./enregistrement";
 import { Moteur } from "./moteur/moteur";
 import maquette from "./moteur/reglages.json";
 import { liste, type Vals } from "./outils";
@@ -11,6 +12,7 @@ import "./outil.css";
 /** Ce que l'écran attend du moteur (moteur/moteur.js, issu de la maquette). */
 type MoteurOutil = {
   props: Record<string, unknown>;
+  state: { ecran?: string; visActive?: boolean; paletteOuverte?: boolean; langue?: string } & Record<string, unknown>;
   __hote: { redessiner(rappel?: () => void): void } | null;
   renderVals(): Vals;
   componentDidMount(): void;
@@ -19,44 +21,185 @@ type MoteurOutil = {
   _clavier?: (e: KeyboardEvent) => void;
   _clicPrecoce?: () => void;
   _tv?: ReturnType<typeof setTimeout>;
+  /** Pendant la visite guidée, l'état réel mis de côté par le moteur (lancerVisite) et rendu à la sortie. */
+  _avantVisite?: Record<string, unknown> | null;
 };
+
+/**
+ * L'état qui appartient à la personne. Pendant la visite guidée, le moteur travaille sur une copie
+ * de démonstration et garde l'état réel à part : c'est celui-là qu'on enregistre. Sinon, une page
+ * fermée en pleine visite remplacerait les données de la personne par celles de la démonstration.
+ */
+function etatReel(moteur: MoteurOutil): Record<string, unknown> {
+  return moteur.state.visActive && moteur._avantVisite ? moteur._avantVisite : moteur.state;
+}
 
 type Props = {
   /** Appelé depuis l'entrée « Se déconnecter » du menu de l'outil. */
   onDeconnexion: () => void;
+  /** Identifiant du compte connecté : ses données sont rangées à part de celles des autres comptes. */
+  compte: string;
+  /** Où ranger les données (le navigateur, tant que le site n'a pas de serveur). */
+  magasin: Magasin;
+  /** Ce qui était enregistré pour ce compte à l'ouverture (texte brut), ou null. */
+  enregistrement: string | null;
 };
+
+/** Délai entre la dernière modification et son enregistrement : une saisie au clavier n'écrit pas à chaque lettre. */
+const DELAI_ENREGISTREMENT = 500;
 
 /**
  * L'outil PMO Lab : fait tourner le moteur de la maquette et affiche ses écrans.
- * Chaque appel à setState du moteur redessine l'outil (contrat de moteur/base.js).
+ * Chaque appel à setState du moteur redessine l'outil (contrat de moteur/base.js) et prévoit
+ * l'enregistrement de l'état (enregistrement.ts).
  */
 export default class OutilPmoLab extends Component<Props, { version: number }> {
   state = { version: 0 };
   private moteur: MoteurOutil;
+  /** L'état tel qu'il est enregistré (JSON) : rien à écrire tant qu'il n'a pas changé. */
+  private dernierEnregistre: string;
+  private minuterieEnregistrement?: ReturnType<typeof setTimeout>;
+  /** Vrai pendant « Repartir de la démonstration » : plus rien ne doit être réécrit avant le rechargement. */
+  private enregistrementArrete = false;
+  /** L'échec d'un enregistrement (stockage plein ou interdit) n'est signalé qu'une fois. */
+  private echecSignale = false;
   /** Dernières valeurs d'affichage calculées sans erreur. */
   private dernierVm: Vals | null = null;
+  /** Écran affiché au dernier dessin : quand il change, la page remonte en haut. */
+  private dernierEcran: string | undefined;
+  /** Dessins ratés d'affilée (comptés une fois par état : en développement, React dessine deux fois le même). */
+  private echecs = 0;
+  private versionEchec = -1;
+  /** Zone de l'outil : sert à retrouver le champ de la palette de recherche (écrit par la conversion, sans ref). */
+  private racine = createRef<HTMLElement>();
+  /** La palette de recherche (⌘K ou Ctrl+K) était ouverte au dernier dessin : le focus se pose à l'ouverture seulement. */
+  private paletteVue = false;
 
   constructor(props: Props) {
     super(props);
-    this.moteur = new Moteur({ ...maquette.reglages }) as unknown as MoteurOutil;
+    const { etat, illisible } = relire(props.enregistrement);
+    // quelqu'un qui revient (données enregistrées) connaît l'outil : la visite guidée ne démarre plus d'elle-même
+    const reglages = etat ? { ...maquette.reglages, visiteAuto: false } : { ...maquette.reglages };
+    this.moteur = new Moteur(reglages) as unknown as MoteurOutil;
     this.moteur.__hote = this;
+    const reprise = etat ? restaurer(this.moteur, etat) : "complet";
+    if (props.enregistrement !== null && (illisible || reprise !== "complet")) {
+      // l'enregistrement n'a pas pu être repris en entier : on en garde une copie avant qu'il soit remplacé
+      void props.magasin.ecarter(props.compte, props.enregistrement);
+    }
+    this.dernierEnregistre = etatAEnregistrer(etatReel(this.moteur));
   }
 
   redessiner(rappel?: () => void) {
     this.setState((s) => ({ version: s.version + 1 }), rappel);
+    this.prevoirEnregistrement();
   }
+
+  /** Enregistre un peu après la dernière modification (voir DELAI_ENREGISTREMENT). */
+  private prevoirEnregistrement() {
+    if (this.enregistrementArrete) return;
+    clearTimeout(this.minuterieEnregistrement);
+    this.minuterieEnregistrement = setTimeout(this.enregistrer, DELAI_ENREGISTREMENT);
+  }
+
+  /** Écrit l'état s'il a changé depuis le dernier enregistrement. Appelé aussi quand on quitte la page. */
+  private enregistrer = () => {
+    clearTimeout(this.minuterieEnregistrement);
+    if (this.enregistrementArrete) return;
+    let etat: string;
+    try {
+      etat = etatAEnregistrer(etatReel(this.moteur));
+    } catch (erreur) {
+      console.error("PMO Lab : état impossible à enregistrer", erreur);
+      return;
+    }
+    if (etat === this.dernierEnregistre) return;
+    // le magasin du navigateur écrit tout de suite (avant la fin de la page quand on la quitte) ;
+    // en cas d'échec, l'état n'est pas noté comme enregistré : on réessaiera à la modification suivante
+    this.props.magasin.ecrire(this.props.compte, envelopper(etat)).then(
+      () => {
+        this.dernierEnregistre = etat;
+      },
+      (erreur) => {
+        if (this.echecSignale) return;
+        this.echecSignale = true;
+        console.warn("PMO Lab : enregistrement impossible dans ce navigateur (stockage plein ou interdit)", erreur);
+      },
+    );
+  };
+
+  /** Quand l'onglet passe en arrière-plan, ce qui attendait est enregistré tout de suite. */
+  private auMasquage = () => {
+    if (document.visibilityState === "hidden") this.enregistrer();
+  };
+
+  /** « Repartir de la démonstration » : efface l'enregistrement du compte, après confirmation, puis recharge. */
+  private repartirDeLaDemo = () => {
+    const en = this.moteur.state.langue === "en";
+    const question = en
+      ? "Erase everything you have entered in the tool on this browser and start again from the demo data? This cannot be undone."
+      : "Effacer tout ce que vous avez saisi dans l'outil sur ce navigateur et repartir des données de démonstration ? Cette action est définitive.";
+    if (!window.confirm(question)) return;
+    this.enregistrementArrete = true;
+    clearTimeout(this.minuterieEnregistrement);
+    void this.props.magasin.effacer(this.props.compte).finally(() => window.location.reload());
+  };
 
   componentDidMount() {
     this.moteur.__hote = this;
+    window.addEventListener("pagehide", this.enregistrer);
+    document.addEventListener("visibilitychange", this.auMasquage);
     this.moteur.componentDidMount();
+    this.dernierEcran = this.ecranAffiche();
+    window.addEventListener("keydown", this.toucheAvantVisite, { once: true });
+  }
+
+  /**
+   * Ce qui est à l'écran : son nom, et pour une fiche projet ou une fiche de demande, laquelle. Passer
+   * d'une fiche à une autre ouvre aussi un nouvel écran. Le projet ou la demande choisis ne comptent
+   * que sur leur fiche : ailleurs, choisir une ligne d'une liste ne doit pas faire remonter la page.
+   */
+  private ecranAffiche(): string {
+    const s = this.moteur.state;
+    if (s.ecran === "fiche") return "fiche|" + String(s.fiche);
+    if (s.ecran === "demande") return "demande|" + String(s.demande);
+    return String(s.ecran);
+  }
+
+  /**
+   * Une touche du clavier avant le départ de la visite guidée l'annule, comme un clic (le moteur n'écoute
+   * que la souris). Une fois la visite partie, ses propres raccourcis prennent le relais : on n'y touche pas.
+   */
+  private toucheAvantVisite = () => {
+    if (!this.moteur.state.visActive) this.moteur._clicPrecoce?.();
+  };
+
+  componentDidUpdate() {
+    const ecran = this.ecranAffiche();
+    if (ecran !== this.dernierEcran) {
+      this.dernierEcran = ecran;
+      window.scrollTo(0, 0); // un nouvel écran s'ouvre en haut, pas à la hauteur où l'on avait défilé sur le précédent
+    }
+    // À l'ouverture de la palette, le focus va dans son champ : sinon la frappe reste sur la page, et les lettres
+    // déclenchent les raccourcis du moteur (« a » ouvre les alertes, « j » le journal…) au lieu d'être saisies.
+    // Le champ est le seul « input » d'un panneau posé au-dessus de la page (z-index 101).
+    const palette = !!this.moteur.state.paletteOuverte;
+    if (palette && !this.paletteVue) {
+      this.racine.current?.querySelector<HTMLInputElement>('[style*="z-index: 101"] > input[type="text"]')?.focus();
+    }
+    this.paletteVue = palette;
   }
 
   componentWillUnmount() {
+    this.enregistrer(); // ce qui attendait son délai n'est pas perdu
+    window.removeEventListener("pagehide", this.enregistrer);
+    document.removeEventListener("visibilitychange", this.auMasquage);
     const m = this.moteur;
     m.componentWillUnmount();
-    // la maquette ne retirait pas ces deux écouteurs : on nettoie en quittant l'outil
+    // la maquette ne retirait pas ces écouteurs : on nettoie en quittant l'outil
     if (m._clavier) window.removeEventListener("keydown", m._clavier);
     if (m._clicPrecoce) window.removeEventListener("pointerdown", m._clicPrecoce);
+    window.removeEventListener("keydown", this.toucheAvantVisite);
     clearTimeout(m._tv);
     document.body.removeAttribute("data-clair");
     m.__hote = null;
@@ -67,39 +210,47 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     try {
       vm = { ...this.moteur.props, ...this.moteur.renderVals() };
       this.dernierVm = vm;
+      this.echecs = 0;
     } catch (erreur) {
       // comme le moteur d'origine : une erreur de calcul ne vide pas l'écran, on garde le dernier affichage
       console.error("PMO Lab : calcul de l'écran impossible", erreur);
-      if (!this.dernierVm) throw erreur; // rien à montrer : la page d'erreur de /app prend le relais
+      if (this.versionEchec !== this.state.version) {
+        this.versionEchec = this.state.version;
+        this.echecs += 1;
+      }
+      // rien à montrer, ou la même panne à deux états de suite (l'outil resterait figé) : la page d'erreur
+      // de /app prend le relais, et son « Réessayer » repart d'un outil neuf
+      if (!this.dernierVm || this.echecs >= 2) throw erreur;
       vm = this.dernierVm;
     }
+    // <main> : la zone principale de la page pour les lecteurs d'écran ; lang : la langue choisie dans l'outil
     return (
-      <div className="pl-outil" style={{ display: "contents" }}>
-        <Coquille vm={avecDeconnexion(vm, this.props.onDeconnexion)} />
-      </div>
+      <main ref={this.racine} className="pl-outil" lang={vm.estEn ? "en" : "fr"} style={{ display: "contents" }}>
+        <Coquille vm={avecEntreesDuSite(vm, this.repartirDeLaDemo, this.props.onDeconnexion)} />
+      </main>
     );
   }
 }
 
 /**
- * Ajoute « Se déconnecter » en bas du menu latéral, au style des autres entrées.
- * Le libellé est un vrai bouton : il prend le focus au clavier, et Entrée ou Espace
- * déclenchent un clic qui remonte jusqu'à l'entrée du menu (aller), comme à la souris.
+ * Ajoute en bas du menu latéral les deux entrées propres au site, au style des autres entrées :
+ * « Repartir de la démonstration » puis « Se déconnecter ».
+ * Ce sont des boutons comme les autres : rôle, focus, Entrée et Espace sont posés par la conversion.
  */
-function avecDeconnexion(vm: Vals, deconnecter: () => void): Vals {
-  const sortie = {
-    nom: (
-      <button type="button" className="pl-sortie">
-        {vm.estEn ? "Sign out" : "Se déconnecter"}
-      </button>
-    ),
-    aller: deconnecter,
+function avecEntreesDuSite(vm: Vals, repartir: () => void, deconnecter: () => void): Vals {
+  const entree = (nom: string, aller: () => void) => ({
+    nom,
+    aller,
     actif: "false",
     poids: 500,
     couleur: "rgba(255,255,255,0.62)",
     fond: "transparent",
     filet: "transparent",
     ombre: "none",
-  };
-  return { ...vm, menuBas: [...liste(vm.menuBas), sortie], reglagesVisibles: true };
+  });
+  const entrees = [
+    entree(vm.estEn ? "Reset to demo data" : "Repartir de la démonstration", repartir),
+    entree(vm.estEn ? "Sign out" : "Se déconnecter", deconnecter),
+  ];
+  return { ...vm, menuBas: [...liste(vm.menuBas), ...entrees], reglagesVisibles: true };
 }

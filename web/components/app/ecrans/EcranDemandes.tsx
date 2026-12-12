@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranDemandes({ vm }: { vm: Vals }) {
   return (
@@ -12,7 +12,7 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(104px,1fr))", gap: "2px", background: "#1A1230" }}>
             {liste(vm.portes).map((g, i_g) => (
               <Fragment key={i_g}>
-                <div onClick={g.choisir} style={sx({ padding: "18px 16px", background: `${g.fond ?? ""}`, borderTop: `2px solid ${g.filet ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "6px" })}>
+                <div onClick={g.choisir} role="button" tabIndex={g.choisir ? 0 : -1} aria-disabled={g.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "18px 16px", background: `${g.fond ?? ""}`, borderTop: `2px solid ${g.filet ?? ""}`, cursor: "pointer", display: "flex", flexDirection: "column", gap: "6px" })}>
                   <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: `${g.codeCouleur ?? ""}` })}>{g.code}</div>
                   <div style={sx({ fontSize: "24px", fontWeight: "800", fontVariantNumeric: "tabular-nums", fontFeatureSettings: "'tnum','ss01'", letterSpacing: "-0.02em", color: `${g.nbCouleur ?? ""}` })}>
                     {g.nb}
@@ -37,7 +37,7 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
           </div>
           <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
             <div style={{ minWidth: "860px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 132px 88px 88px 72px 96px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "10px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", position: "sticky", top: "0", zIndex: "2" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 132px 88px 88px 72px 170px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "10px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", position: "sticky", top: "0", zIndex: "2" }}>
                 <div>{vm.L.n197}</div>
                 <div>{vm.L.n198}</div>
                 <div style={{ textAlign: "right" }}>{vm.L.n67}</div>
@@ -47,9 +47,9 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.demandes).map((d, i_d) => (
                 <Fragment key={i_d}>
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 132px 88px 88px 72px 96px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" }}>
-                    <div className="pl-h12" onClick={d.ouvrir} style={{ minWidth: "0", cursor: "pointer" }}>
-                      <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3" }}>{d.nom}</div>
+                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 132px 88px 88px 72px 170px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" }}>
+                    <div className="pl-h13" onClick={d.ouvrir} role="button" tabIndex={d.ouvrir ? 0 : -1} aria-disabled={d.ouvrir ? undefined : true} onKeyDown={clavier} style={{ minWidth: "0", cursor: "pointer" }}>
+                      <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3", overflowWrap: "anywhere" }}>{d.nom}</div>
                       <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: `${d.gateCouleur ?? ""}`, marginTop: "3px" })}>
                         {d.gate}{" · "}{d.gateNom}{" · "}{vm.L.fd0}
                         <span style={sx({ color: `${d.etatCouleur ?? ""}` })}>{d.etatLibelle}</span>
@@ -66,7 +66,7 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
                       {d.score}
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={d.promouvoir} style={sx({ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: `${d.actionCouleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap" })}>
+                      <span onClick={d.promouvoir} role="button" tabIndex={d.promouvoir ? 0 : -1} aria-disabled={d.promouvoir ? undefined : true} onKeyDown={clavier} style={sx({ fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: `${d.actionCouleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap" })}>
                         {d.action}
                       </span>
                     </div>
@@ -85,11 +85,11 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
             </div>
           </div>
           {vm.porteOuverte ? (
-            <div style={{ border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.05)", padding: "24px", display: "flex", flexDirection: "column", gap: "16px", animation: "app-in .28s cubic-bezier(.4,0,.2,1) both" }}>
+            <div id="panneau-porte" style={{ scrollMarginTop: "16px", border: "1px solid rgba(0,217,255,0.45)", background: "rgba(0,217,255,0.05)", padding: "24px", display: "flex", flexDirection: "column", gap: "16px", animation: "app-in .28s cubic-bezier(.4,0,.2,1) both" }}>
               <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between" }}>
                 <div style={{ minWidth: "0" }}>
                   <div style={{ fontSize: "15px", fontWeight: "800", marginBottom: "5px" }}>{vm.titreCrit}</div>
-                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.78)" }}>{vm.demandeCrit}</div>
+                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.78)", overflowWrap: "anywhere" }}>{vm.demandeCrit}</div>
                 </div>
                 <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: "#00D9FF", whiteSpace: "nowrap" }}>
                   {vm.compteurCrit}
@@ -98,8 +98,8 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {liste(vm.critVues).map((cr, i_cr) => (
                   <Fragment key={i_cr}>
-                    <div onClick={cr.basculer} style={sx({ display: "grid", gridTemplateColumns: "24px minmax(0,1fr)", gap: "14px", alignItems: "center", padding: "13px 0", borderBottom: "1px solid rgba(255,255,255,0.06)", cursor: `${cr.curseur ?? ""}` })}>
-                      <span style={sx({ width: "20px", height: "20px", border: `1px solid ${cr.bord ?? ""}`, background: `${cr.fond ?? ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: "#10B981" })}>
+                    <div onClick={cr.basculer} role="button" tabIndex={cr.basculer ? 0 : -1} aria-disabled={cr.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "24px minmax(0,1fr)", gap: "14px", alignItems: "center", padding: "13px 0", borderBottom: "1px solid rgba(255,255,255,0.06)", cursor: `${cr.curseur ?? ""}` })}>
+                      <span style={sx({ width: "20px", height: "20px", border: `1px solid ${cr.bord ?? ""}`, background: `${cr.fond ?? ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: `${cr.marqueCouleur ?? ""}` })}>
                         {cr.marque}
                       </span>
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
@@ -113,16 +113,16 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
                 ))}
               </div>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-                <span onClick={vm.confirmerPorte} style={sx({ padding: "13px 22px", background: `${vm.fondCrit ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCrit ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                <span onClick={vm.confirmerPorte} role="button" tabIndex={vm.confirmerPorte ? 0 : -1} aria-disabled={vm.confirmerPorte ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 22px", background: `${vm.fondCrit ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCrit ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                   {vm.libelleCrit}
                 </span>
-                <span onClick={vm.choisirRenvoi} style={sx({ padding: "13px 20px", border: `1px solid ${vm.bordRenvoi ?? ""}`, background: `${vm.fondRenvoi ?? ""}`, color: "#FFFFFF", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                <span onClick={vm.choisirRenvoi} role="button" tabIndex={vm.choisirRenvoi ? 0 : -1} aria-disabled={vm.choisirRenvoi ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 20px", border: `1px solid ${vm.bordRenvoi ?? ""}`, background: `${vm.fondRenvoi ?? ""}`, color: "#FFFFFF", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                   {vm.L.gq25}
                 </span>
-                <span onClick={vm.choisirRefus} style={sx({ padding: "13px 20px", border: `1px solid ${vm.bordRefus ?? ""}`, background: `${vm.fondRefus ?? ""}`, color: "#FFFFFF", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                <span onClick={vm.choisirRefus} role="button" tabIndex={vm.choisirRefus ? 0 : -1} aria-disabled={vm.choisirRefus ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 20px", border: `1px solid ${vm.bordRefus ?? ""}`, background: `${vm.fondRefus ?? ""}`, color: "#FFFFFF", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                   {vm.L.gq26}
                 </span>
-                <span onClick={vm.annulerPorte} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                <span onClick={vm.annulerPorte} role="button" tabIndex={vm.annulerPorte ? 0 : -1} aria-disabled={vm.annulerPorte ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                   {vm.L.n202}
                 </span>
               </div>
@@ -131,7 +131,7 @@ export default function EcranDemandes({ vm }: { vm: Vals }) {
                   <div style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#FFFFFF", fontWeight: "700" }}>{vm.titreMotif}</div>
                   <textarea rows={3} value={vm.motifPorte ?? ""} onChange={vm.saisirMotif} style={{ width: "100%", boxSizing: "border-box", padding: "11px 13px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.55", resize: "vertical" }} />
                   <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-                    <span onClick={vm.confirmerIssue} style={sx({ padding: "12px 20px", background: `${vm.fondIssue ?? ""}`, border: `1px solid ${vm.bordIssue ?? ""}`, color: `${vm.texteIssue ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                    <span onClick={vm.confirmerIssue} role="button" tabIndex={vm.confirmerIssue ? 0 : -1} aria-disabled={vm.confirmerIssue ? undefined : true} onKeyDown={clavier} style={sx({ padding: "12px 20px", background: `${vm.fondIssue ?? ""}`, border: `1px solid ${vm.bordIssue ?? ""}`, color: `${vm.texteIssue ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                       {vm.libelleIssue}
                     </span>
                     <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.6)" }}>{vm.aideMotif}</span>

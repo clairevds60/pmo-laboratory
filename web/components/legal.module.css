@@ -1,0 +1,152 @@
+/* Pages de lecture : mentions légales et confidentialité. */
+
+.page {
+  background: radial-gradient(90% 420px at 50% 0%, rgba(107, 70, 193, 0.42) 0%, rgba(52, 28, 114, 0.2) 48%, transparent 100%), var(--bg);
+}
+
+/* 40em à 16,5 px : environ 70 caractères par ligne */
+.inner {
+  max-width: calc(40em + 2 * var(--gouttiere, 32px));
+  margin: 0 auto;
+  padding: 72px var(--gouttiere, 32px) 104px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.86);
+  overflow-wrap: break-word;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.title {
+  margin: 14px 0 0;
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #fff;
+}
+
+.date {
+  margin: 18px 0 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.section {
+  margin-top: 52px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.h2 {
+  margin: 0 0 16px;
+  font-size: clamp(21px, 2.6vw, 25px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: #fff;
+}
+
+.h3 {
+  margin: 0 0 14px;
+  font-size: 17.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #fff;
+}
+
+.section p {
+  margin: 0 0 16px;
+}
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.section ul {
+  margin: 0 0 16px;
+  padding-left: 1.15em;
+}
+.section li {
+  margin-bottom: 8px;
+}
+.section li::marker {
+  color: var(--cyan);
+}
+
+/* dans un texte, un lien se reconnaît sans la couleur */
+.inner a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.fiche {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  gap: 12px 24px;
+}
+.fiche dt {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+.fiche dd {
+  margin: 0;
+  color: #fff;
+}
+
+/* un traitement de données : titre, puis sa fiche */
+.carte {
+  margin-top: 18px;
+  padding: 24px 26px;
+  background: var(--panel);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+/* information que l'éditrice doit encore fournir (components/editeur.ts) */
+.manque {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px dashed var(--amber);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--amber);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .inner {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .fiche dd {
+    margin-bottom: 12px;
+  }
+  .fiche dd:last-child {
+    margin-bottom: 0;
+  }
+  .carte {
+    padding: 20px 18px;
+  }
+}

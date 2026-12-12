@@ -27,9 +27,9 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 78px 32px 66px;
+  padding: 78px var(--gouttiere) 66px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 52px;
   align-items: start;
 }
@@ -127,7 +127,7 @@
 .principesInner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 72px 32px;
+  padding: 72px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -150,14 +150,18 @@
   text-wrap: balance;
 }
 
+/* Le fond fait filet entre les cartes. En flex, la dernière carte s'étire sur sa rangée :
+   jamais de case vide teintée. */
 .principeGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   background: rgba(0, 217, 255, 0.16);
 }
 
 .principe {
+  flex: 1 1 290px;
+  min-width: 0;
   padding: 34px 30px;
   background: var(--panel);
   display: flex;
@@ -196,7 +200,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 76px 32px;
+  padding: 76px var(--gouttiere);
   display: flex;
   flex-direction: column;
   gap: 38px;
@@ -209,12 +213,20 @@
   max-width: 700px;
 }
 
+/* Une grille, pas une ligne libre : la place des logos est réservée avant leur chargement,
+   sinon la page bouge et le lien « Demander une démo » arrive à côté. */
 .logoRow {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   align-items: center;
   padding-bottom: 10px;
+}
+
+@media (max-width: 760px) {
+  .logoRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .logoPlate {
@@ -229,15 +241,18 @@
 
 .logoImg {
   max-height: 30px;
-  max-width: 112px;
-  width: auto;
+  max-width: min(112px, 100%);
   height: auto;
   display: block;
+  /* texte de remplacement lisible sur la plaque blanche si l'image ne se charge pas */
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .missionGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 26px;
 }
 
@@ -304,6 +319,7 @@
 }
 
 .quote {
+  margin: 0;
   padding: 28px 30px;
   background: var(--panel);
   border-left: 3px solid var(--cyan);
@@ -313,6 +329,7 @@
 }
 
 .quoteText {
+  margin: 0;
   font-size: 16px;
   line-height: 1.6;
   color: #ffffff;
@@ -355,9 +372,9 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 88px 32px;
+  padding: 88px var(--gouttiere);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 56px;
   align-items: start;
 }
@@ -390,7 +407,9 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-top: 6px;
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
 }
 
 .bullet {
@@ -420,7 +439,7 @@
 }
 
 .panel {
-  padding: 36px 32px;
+  padding: 36px var(--gouttiere);
   background: rgba(12, 6, 24, 0.7);
   border: 1px solid rgba(0, 217, 255, 0.34);
   box-shadow: 0 0 60px rgba(0, 217, 255, 0.14);
@@ -470,15 +489,27 @@
   background: rgba(0, 217, 255, 0.14);
 }
 
+/* pastille choisie : fond plein, nettement différent d'une pastille survolée */
 .chipActive {
   border: 1px solid var(--cyan);
-  background: rgba(0, 217, 255, 0.16);
+  background: var(--cyan);
+  color: var(--bg);
   font-weight: 700;
+}
+
+/* contrastes élevés de Windows : les fonds disparaissent, l'état choisi passe par les couleurs du système */
+@media (forced-colors: active) {
+  .chipActive {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
 }
 
 .inputRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 12px;
 }
 
@@ -486,7 +517,7 @@
   box-sizing: border-box;
   padding: 15px 16px;
   background: rgba(12, 6, 24, 0.8);
-  border: 1px solid rgba(0, 217, 255, 0.4);
+  border: 1px solid rgba(0, 217, 255, 0.6);
   color: #ffffff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 14px;
@@ -502,7 +533,7 @@
   box-sizing: border-box;
   padding: 15px 16px;
   background: rgba(12, 6, 24, 0.8);
-  border: 1px solid rgba(0, 217, 255, 0.4);
+  border: 1px solid rgba(0, 217, 255, 0.6);
   color: #ffffff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 14px;
@@ -534,4 +565,35 @@
   font-size: 12px;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.66);
+}
+
+button.submit {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.suite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--cyan);
+  background: rgba(0, 217, 255, 0.08);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+.suite p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* liens au milieu d'une phrase : soulignés, la couleur seule ne suffit pas à les repérer */
+.suite a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.suite .textarea {
+  width: 100%;
 }

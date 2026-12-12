@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
   return (
@@ -24,16 +24,14 @@ export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
                 {vm.L.n207}
               </span>
             </div>
-            <span onClick={vm.basculerDecalage} style={sx({ padding: "10px 18px", border: `1px solid ${vm.bordDecalage ?? ""}`, background: `${vm.fondDecalage ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
+            <span onClick={vm.basculerDecalage} role="button" tabIndex={vm.basculerDecalage ? 0 : -1} aria-disabled={vm.basculerDecalage ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", border: `1px solid ${vm.bordDecalage ?? ""}`, background: `${vm.fondDecalage ?? ""}`, fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" })}>
               {vm.libelleDecalage}
             </span>
           </div>
           {vm.decale ? (
             <div style={{ border: "1px solid #F59E0B", background: "rgba(245,158,11,0.08)", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ fontSize: "14px", fontWeight: "800" }}>{vm.L.n208}</div>
-              {vm.explications ? (
-                <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)" }}>{vm.L.n209}</div>
-              ) : null}
+              <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)" }}>{vm.texteDecalage}</div>
             </div>
           ) : null}
           <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
@@ -59,7 +57,7 @@ export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.route).map((r, i_r) => (
                 <Fragment key={i_r}>
-                  <div className="pl-h11" onClick={r.ouvrir} title="Ouvrir la fiche projet" style={sx({ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: "0 16px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", opacity: `${r.opacite ?? ""}` })}>
+                  <div className="pl-h12" onClick={r.ouvrir} title="Ouvrir la fiche projet" role="button" tabIndex={r.ouvrir ? 0 : -1} aria-disabled={r.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: "0 16px", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer", opacity: `${r.opacite ?? ""}` })}>
                     <div style={{ minWidth: "0" }}>
                       <div style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.3", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {r.nom}
@@ -74,7 +72,9 @@ export default function EcranFeuilleDeRoute({ vm }: { vm: Vals }) {
                     <div style={{ position: "relative", height: "30px", background: "repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 8.333%)" }}>
                       <div style={sx({ position: "absolute", left: `${r.baseLeft ?? ""}`, width: `${r.baseWidth ?? ""}`, top: "19px", height: "5px", background: "rgba(255,255,255,0.3)" })} />
                       <div style={sx({ position: "absolute", left: `${r.left ?? ""}`, width: `${r.width ?? ""}`, top: "4px", height: "12px", background: `${r.couleur ?? ""}`, boxShadow: `0 0 10px ${r.couleur ?? ""}` })} />
-                      <div style={sx({ position: "absolute", left: `${r.jalon ?? ""}`, top: "5px", width: "10px", height: "10px", marginLeft: "-5px", background: "#FFFFFF", transform: "rotate(45deg)" })} />
+                      {r.aJalon ? (
+                        <div style={sx({ position: "absolute", left: `${r.jalon ?? ""}`, top: "5px", width: "10px", height: "10px", marginLeft: "-5px", background: "#FFFFFF", transform: "rotate(45deg)" })} />
+                      ) : null}
                       <div style={{ position: "absolute", left: "69.5%", top: "-2px", bottom: "-2px", width: "1px", background: "rgba(0,217,255,0.6)", boxShadow: "0 0 8px #00D9FF" }} />
                     </div>
                   </div>

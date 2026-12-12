@@ -1,7 +1,7 @@
 .container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 82px 32px 96px;
+  padding: 82px var(--gouttiere) 96px;
   display: flex;
   flex-direction: column;
   gap: 48px;
@@ -36,6 +36,15 @@
   letter-spacing: 3.5px;
   text-transform: uppercase;
   color: var(--cyan);
+}
+
+/* sur-titre posé sur un fond violet (en-têtes de page, bloc démo) : le cyan pur n'y atteint pas 4,5:1 */
+.eyebrowSurViolet {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--cyan-clair);
 }
 
 .heading {

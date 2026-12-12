@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 
 /**
  * Valeurs d'affichage calculées par le moteur (Moteur.renderVals) : chaque écran
@@ -28,4 +28,16 @@ export function cssDe(css: string): CSSProperties {
     o[prop.startsWith("--") ? prop : prop.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = decl.slice(i + 1).trim();
   }
   return o as CSSProperties;
+}
+
+/**
+ * Clavier d'un élément qui se comporte comme un bouton (role="button" et tabIndex posés par la conversion) :
+ * Entrée ou Espace font le même clic que la souris. Les touches venues d'un élément placé dedans sont laissées
+ * à celui-ci. stopPropagation : sinon l'Espace mettrait aussi en pause la visite guidée (raccourci du moteur).
+ */
+export function clavier(e: KeyboardEvent<HTMLElement>) {
+  if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (!e.repeat) e.currentTarget.click(); // une touche maintenue enfoncée ne clique qu'une fois
 }

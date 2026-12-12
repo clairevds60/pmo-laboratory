@@ -2,7 +2,7 @@
 // Pour changer l'écran : modifier la maquette puis relancer la conversion (voir CLAUDE.md).
 
 import { Fragment } from "react";
-import { type Vals, liste, sx } from "../outils";
+import { type Vals, clavier, liste, sx } from "../outils";
 
 export default function EcranMobilite({ vm }: { vm: Vals }) {
   return (
@@ -19,19 +19,22 @@ export default function EcranMobilite({ vm }: { vm: Vals }) {
             {vm.explications ? (
               <div style={{ fontSize: "13.5px", lineHeight: "1.65", color: "rgba(255,255,255,0.74)" }}>{vm.L.n263}</div>
             ) : null}
+            <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
+              {vm.L.xjo10}
+            </div>
           </div>
           <div style={{ display: "flex", gap: "26px", flexWrap: "wrap" }}>
             {liste(vm.telephones).map((tp, i_tp) => (
               <Fragment key={i_tp}>
-                <div onClick={tp.choisir} style={{ display: "flex", flexDirection: "column", gap: "14px", width: "302px", cursor: "pointer" }}>
+                <div onClick={tp.choisir} role="button" tabIndex={tp.choisir ? 0 : -1} aria-disabled={tp.choisir ? undefined : true} onKeyDown={clavier} style={{ display: "flex", flexDirection: "column", gap: "14px", width: "302px", cursor: "pointer" }}>
                   <div style={sx({ border: `1px solid ${tp.bord ?? ""}`, borderRadius: "32px", background: "#0A0416", boxShadow: `${tp.ombre ?? ""}`, padding: "12px 10px", display: "flex", flexDirection: "column" })}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 14px 12px" }}>
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.8)" }}>
                         14:20
                       </span>
-                      <span style={{ display: "flex", gap: "4px", alignItems: "center" }}>
-                        <span style={{ width: "16px", height: "7px", border: "1px solid rgba(255,255,255,0.5)" }} />
-                        <span style={{ width: "3px", height: "7px", background: "rgba(255,255,255,0.5)" }} />
+                      <span style={{ display: "flex", gap: "3px", alignItems: "center" }}>
+                        <span style={{ width: "16px", height: "7px", border: "1px solid rgba(255,255,255,0.28)" }} />
+                        <span style={{ width: "0", height: "3px", borderLeft: "2px solid rgba(255,255,255,0.28)" }} />
                       </span>
                     </div>
                     <div style={{ padding: "0 12px 12px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -61,14 +64,14 @@ export default function EcranMobilite({ vm }: { vm: Vals }) {
                           </Fragment>
                         ))}
                       </div>
-                      <div style={sx({ padding: "15px 18px", background: `${tp.ctaFond ?? ""}`, border: "1px solid rgba(0,217,255,0.5)", color: `${tp.ctaTexte ?? ""}`, textAlign: "center", fontSize: "12.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase" })}>
+                      <div style={sx({ padding: "15px 18px", background: `${tp.ctaFond ?? ""}`, border: "1px solid rgba(0,217,255,0.5)", color: `${tp.ctaTexte ?? ""}`, textAlign: "center", fontSize: "12.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "default" })}>
                         {tp.cta}
                       </div>
                       <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", lineHeight: "1.5", textAlign: "center", color: "rgba(255,255,255,0.45)" }}>
                         {tp.pied}
                       </div>
                     </div>
-                    <div style={{ margin: "8px auto 4px", width: "104px", height: "4px", background: "rgba(255,255,255,0.22)" }} />
+                    <div style={{ margin: "8px auto 4px", width: "104px", height: "0", borderTop: "4px solid rgba(255,255,255,0.22)" }} />
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
                     <div style={{ fontSize: "13px", fontWeight: "700" }}>{tp.titre}</div>
@@ -79,20 +82,6 @@ export default function EcranMobilite({ vm }: { vm: Vals }) {
             ))}
           </div>
         </div>
-      ) : null}
-      <div style={{ marginTop: "auto", borderTop: "1px solid rgba(0,217,255,0.18)", background: "linear-gradient(100deg, rgba(0,217,255,0.07), rgba(10,4,22,0.6))", padding: "20px 26px", display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
-          <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
-            {vm.L.n265}
-          </div>
-          <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)", maxWidth: "720px" }}>{vm.suiteTexte}</div>
-        </div>
-        <span className="pl-h19" onClick={vm.suiteAller} style={{ padding: "13px 22px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
-          {vm.suiteCta}{" →"}
-        </span>
-      </div>
-      {vm.visActive ? (
-        <div style={{ height: "104px", flex: "none" }} />
       ) : null}
     </>
   );

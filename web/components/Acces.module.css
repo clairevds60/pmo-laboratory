@@ -33,7 +33,7 @@
   position: relative;
   max-width: 900px;
   margin: 0 auto;
-  padding: 96px 32px;
+  padding: 96px var(--gouttiere);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,7 +46,7 @@
   font-weight: 700;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--cyan-clair);
 }
 
 .title {
@@ -85,7 +85,7 @@
   background: none;
   font-family: inherit;
 }
-.chip:hover {
+.chip:hover:not(.chipActive) {
   background: rgba(0, 217, 255, 0.14);
 }
 
@@ -105,7 +105,8 @@
   box-sizing: border-box;
   padding: 18px 20px;
   background: rgba(12, 6, 24, 0.66);
-  border: 1px solid rgba(0, 217, 255, 0.45);
+  /* bordure à 3:1 au moins contre le fond violet : c'est elle qui fait voir le champ */
+  border: 1px solid rgba(0, 217, 255, 0.7);
   color: #fff;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 15px;
@@ -117,7 +118,7 @@
 }
 
 .submit {
-  padding: 18px 32px;
+  padding: 18px var(--gouttiere);
   background: var(--cyan);
   color: var(--bg);
   font-size: 14px;
@@ -134,4 +135,26 @@
 .fine {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.chipActive {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+/* mode contrastes élevés : le fond est retiré, on le rétablit pour que l'état « choisi » reste visible */
+@media (forced-colors: active) {
+  .chipActive {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+button.submit {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
 }

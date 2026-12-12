@@ -5,7 +5,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 48px;
   align-items: start;
 }
@@ -35,7 +35,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 26px;
 }
 
@@ -96,7 +96,10 @@
 .logoImg {
   max-height: 30px;
   max-width: 112px;
-  width: auto;
   height: auto;
   display: block;
+  /* texte de remplacement lisible sur la plaque blanche si l'image ne se charge pas */
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
 }

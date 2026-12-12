@@ -1,0 +1,38 @@
+# Contrôle une pull request avant sa fusion : le site se construit et rien n'est cassé.
+# Ne publie rien (la publication, c'est deploy.yml, qui refait le même contrôle).
+# La tâche s'appelle « verifier » (sans « name: ») : c'est le nom du contrôle que GitHub
+# affiche sur la pull request, et celui qu'une règle de la branche main peut exiger.
+name: Vérifier le site
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # rien n'est renvoyé vers le dépôt
+      - name: Installer Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc # la version de Node est écrite une seule fois, dans web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Installer les dépendances
+        run: npm ci
+        working-directory: web
+      - name: Construire le site
+        run: npm run build
+        working-directory: web
+      - name: Contrôler le site construit
+        run: node outils/verifier-site.mjs

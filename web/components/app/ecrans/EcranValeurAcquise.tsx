@@ -8,7 +8,7 @@ export default function EcranValeurAcquise({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.voirEvm ? (
-        <div style={{ padding: "24px 26px 40px", display: "flex", flexDirection: "column", gap: "20px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
+        <div id="section-evm" style={{ padding: "24px 26px 40px", display: "flex", flexDirection: "column", gap: "20px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
           {vm.sepEconomie ? (
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", flex: "none" }}>
@@ -52,8 +52,13 @@ export default function EcranValeurAcquise({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.evm).map((v, i_v) => (
                 <Fragment key={i_v}>
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 64px 64px 64px 56px 56px 64px 68px 58px 148px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" }}>
-                    <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3", minWidth: "0" }}>{v.nom}</div>
+                  <div style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 64px 64px 64px 56px 56px 64px 68px 58px 148px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", opacity: `${v.opacite ?? ""}` })}>
+                    <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3", minWidth: "0" }}>
+                      {v.nom}
+                      {v.sorti ? (
+                        <div style={{ fontSize: "10.5px", fontWeight: "500", color: "rgba(255,255,255,0.6)", marginTop: "3px" }}>{vm.L.xec2}</div>
+                      ) : null}
+                    </div>
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", textAlign: "right", color: "rgba(255,255,255,0.72)" }}>
                       {v.pv}
                     </div>
@@ -89,9 +94,7 @@ export default function EcranValeurAcquise({ vm }: { vm: Vals }) {
             </div>
           </div>
           {vm.explications ? (
-            <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.62)", maxWidth: "800px" }}>
-              {"SPI = acquis ÷ prévu · CPI = acquis ÷ réel · EAC = budget ÷ CPI (coût final si rien ne change) · VAC = budget − EAC · TCPI = travail restant ÷ argent restant. Au-delà de 1,10, le TCPI dit que l'objectif n'est plus atteignable : la décision n'est plus « faire un effort » mais « re-baseliner ». Attention au SPI en fin de projet : il remonte mécaniquement vers 1,00 même sur un projet en retard — c'est la date de jalon qui tranche, pas l'indice."}
-            </div>
+            <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.62)", maxWidth: "800px" }}>{vm.aideEvm}</div>
           ) : null}
         </div>
       ) : null}

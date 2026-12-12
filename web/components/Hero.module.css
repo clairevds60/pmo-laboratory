@@ -76,7 +76,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 88px 32px 72px;
+  padding: 88px var(--gouttiere) 72px;
   display: flex;
   flex-direction: column;
   gap: 44px;
@@ -84,7 +84,7 @@
 
 .top {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 56px;
   align-items: start;
 }
@@ -122,7 +122,8 @@
   font-weight: 700;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--cyan);
+  /* blanc, pas --cyan-clair : ici passent aussi les rayons tournants, et seul le blanc reste au-dessus de 4,5:1 */
+  color: #fff;
 }
 
 .ruler {

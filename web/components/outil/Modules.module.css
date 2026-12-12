@@ -1,7 +1,7 @@
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--gouttiere);
 }
 
 /* ---------- module row ---------- */
@@ -10,7 +10,7 @@
   padding: 76px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: 52px;
   align-items: center;
 }
@@ -70,11 +70,14 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
+/* liste à puces dessinées : role="list" dans le code, sinon Safari ne l'annonce plus */
 .bullets {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding-top: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 0;
 }
 
 .bullet {
@@ -226,7 +229,7 @@
 
 .arHead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px 56px 48px 56px;
+  grid-template-columns: minmax(0, 1fr) 56px 56px 70px 56px;
   gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -243,7 +246,7 @@
 
 .arRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px 56px 48px 56px;
+  grid-template-columns: minmax(0, 1fr) 56px 56px 70px 56px;
   gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -371,4 +374,19 @@
 
 .bdNote {
   padding-top: 16px;
+}
+
+/* ---------- téléphone ---------- */
+
+@media (max-width: 480px) {
+  .arHead,
+  .arRow {
+    grid-template-columns: minmax(0, 1fr) 42px 44px 34px 42px;
+    gap: 6px;
+  }
+  .chRow,
+  .rqRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
 }

@@ -11,17 +11,135 @@
   box-sizing: revert;
 }
 
-/* « Se déconnecter » (ajouté par OutilPmoLab.tsx) : un bouton qui prend l'allure de l'entrée du menu. */
-.pl-sortie {
-  all: unset;
-  cursor: pointer;
-}
-.pl-sortie:focus-visible {
+/* Clavier : les éléments cliquables de la maquette deviennent des boutons à la conversion (role="button",
+   tabIndex, Entrée et Espace : voir l'aide « clavier » de outils.ts). Le contour montre où est le focus,
+   seulement quand on navigue au clavier. */
+.pl-outil [role="button"]:focus-visible {
   outline: 2px solid #00d9ff;
-  outline-offset: 4px;
+  outline-offset: 2px;
+}
+/* Menu latéral large : ses entrées (et le logo) touchent le bord gauche de la fenêtre et la bordure du menu,
+   le contour posé à l'extérieur serait rogné à gauche. On le trace donc à l'intérieur de l'entrée. Le menu est
+   le premier bloc de la page, repéré par sa bordure de droite : le bandeau du téléphone (bordure du bas) a ses
+   marges et garde le contour à l'extérieur. */
+.pl-outil > div > div:first-child[style*="border-right"] [role="button"]:focus-visible {
+  outline-offset: -2px;
+}
+/* « Joindre un fichier » (dépôt d'une demande) : la maquette cache le sélecteur de fichier (display: none dans
+   son style), que le clavier ne peut donc pas atteindre. On le garde invisible, sans place dans la page, mais
+   atteignable : Tab s'y arrête, Entrée ou Espace ouvrent le choix du fichier, et son étiquette montre le focus. */
+.pl-outil label:has(> input[type="file"]) {
+  position: relative;
+}
+.pl-outil label > input[type="file"] {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.pl-outil label:has(> input[type="file"]:focus-visible) {
+  outline: 2px solid #00d9ff;
+  outline-offset: 2px;
+}
+/* Thème clair : le cyan ne ressort pas sur le blanc. */
+body[data-clair="1"] .pl-outil [role="button"]:focus-visible,
+body[data-clair="1"] .pl-outil label:has(> input[type="file"]:focus-visible) {
+  outline-color: #0a5f80;
 }
 
 /* Thème clair : la page entière passe en blanc, y compris au-delà des bords quand on fait défiler. */
 html:has(body[data-clair="1"]) {
   background: #ffffff;
+}
+
+/* ----- Téléphone -----
+   La maquette prévoit l'écran étroit (menu en bandeau), mais quelques blocs gardent une largeur fixe et
+   font glisser toute la page sur le côté. Les styles de la maquette sont écrits dans l'attribut « style » :
+   on les repère par leur valeur, d'où les « !important ». Si la maquette change une de ces valeurs, la
+   règle ne s'applique plus, sans rien casser. */
+@media (max-width: 760px) {
+  /* Traits décoratifs (le petit reflet blanc dépasse quand le trait n'a plus de place). */
+  .pl-outil [style*="flex: 1 1 0%"][style*="height: 2px"] {
+    overflow: hidden;
+  }
+
+  /* Grands panneaux côte à côte (Stratégie, Risques) : un par ligne, à la largeur de l'écran. */
+  .pl-outil [style*="minmax(430px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Titres et légendes d'une seule ligne : ils passent à la ligne. */
+  .pl-outil span[style*="letter-spacing: 1.5px"][style*="nowrap"],
+  .pl-outil [style*="flex-wrap: wrap"] > [style*="nowrap"][style*="font-size: 11.5px"] {
+    white-space: normal !important;
+  }
+  .pl-outil [style*="gap: 14px"][style*="align-items: center"] > span[style*="font-size: 10.5px"][style*="flex: 0 0 auto"] {
+    flex: 0 1 auto !important;
+  }
+
+  /* Registre des décisions : les compteurs passent à la ligne ; chaque décision s'empile
+     (le titre sur toute la largeur, puis ses quatre informations deux par deux). */
+  .pl-outil [style*="flex-wrap: wrap"] > [style*="display: flex"][style*="gap: 24px"][style*="flex: 0 0 auto"] {
+    flex: 1 1 100% !important;
+    flex-wrap: wrap;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px 16px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"][style*="text-transform: uppercase"] {
+    display: none !important;
+  }
+
+  /* Reste à faire (Charge & temps) : le nom du projet au-dessus, ses quatre chiffres dessous. */
+  .pl-outil [style*="minmax(0px, 1fr) 78px 88px 84px 112px"] {
+    grid-template-columns: 1fr 1fr 1fr 1.4fr !important;
+    gap: 8px 10px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 78px 88px 84px 112px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 124px 100px 126px 86px"] > :first-child [style*="text-overflow: ellipsis"] {
+    white-space: normal !important;
+  }
+
+  /* Seuils d'alerte (Stratégie) et criticité (Risques) : le texte au-dessus, les valeurs dessous. */
+  .pl-outil [style*="minmax(0px, 1fr) 96px 148px 44px"] {
+    grid-template-columns: 96px minmax(0, 1fr) 44px !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 30px 24px 30px 76px"] {
+    grid-template-columns: 30px 24px 30px minmax(0, 1fr) !important;
+  }
+  .pl-outil [style*="minmax(0px, 1fr) 96px 148px 44px"] > :first-child,
+  .pl-outil [style*="minmax(0px, 1fr) 30px 24px 30px 76px"] > :first-child {
+    grid-column: 1 / -1;
+  }
+  .pl-outil [style*="26px repeat(5, 52px)"] {
+    grid-template-columns: 20px repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  /* Budget CAPEX / OPEX (Stratégie) : la légende passe sous la barre. */
+  .pl-outil [style*="gap: 14px"][style*="padding: 9px 0px 0px"] {
+    flex-wrap: wrap;
+  }
+}
+
+/* « Réduire les animations » demandé dans le système : les écrans n'arrivent plus en glissant, les tiroirs
+   non plus, les voyants ne clignotent plus. Les styles de la maquette sont écrits dans l'attribut « style » :
+   d'où les « !important ». */
+@media (prefers-reduced-motion: reduce) {
+  .pl-outil *,
+  .pl-outil *::before,
+  .pl-outil *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

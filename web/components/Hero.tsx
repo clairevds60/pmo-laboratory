@@ -8,10 +8,10 @@ const FEATURES = [
   },
   {
     title: "La charge avant la date",
-    text: "L'outil vous dit qui est en surcharge la semaine où vous promettez un jalon — avant que vous ne le promettiez.",
+    text: "L’outil vous dit qui est en surcharge la semaine où vous promettez un jalon — avant que vous ne le promettiez.",
   },
   {
-    title: "L'arbitrage, écrit",
+    title: "L’arbitrage, écrit",
     text: "Une grille, des critères pondérés, une trace. Les décisions ne se prennent plus dans les couloirs.",
   },
 ];
@@ -53,7 +53,7 @@ export default function Hero() {
                 </a>
               </div>
               <div className={styles.priceNote}>
-                À partir de <strong>39 € HT / mois</strong> · essai de 14 jours · hébergé en France
+                À partir de <strong>39&nbsp;€&nbsp;HT&nbsp;/&nbsp;mois</strong> · essai de 14&nbsp;jours · sans engagement
               </div>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function Hero() {
             <div className={styles.featureList}>
               {FEATURES.map((f) => (
                 <div key={f.title}>
-                  <div className={styles.featureTitle}>{f.title}</div>
+                  <h2 className={styles.featureTitle}>{f.title}</h2>
                   <div className={styles.featureText}>{f.text}</div>
                 </div>
               ))}
@@ -72,7 +72,7 @@ export default function Hero() {
 
         <MockApp />
         <div className={styles.caption}>
-          Démonstrateur — cliquez les onglets, déplacez les pondérations. Données d&apos;exemple.
+          Démonstrateur — cliquez les onglets, déplacez les pondérations. Données d’exemple.
         </div>
       </div>
     </div>
