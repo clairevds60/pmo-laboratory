@@ -7,7 +7,8 @@
  * Arrête avec une erreur sur ce qu'un visiteur ou un moteur de recherche verrait
  * cassé : page indispensable absente, lien ou ancre interne sans destination (liens
  * relatifs, liens complets vers le site et liens du code de l'outil compris), fichier
- * appelé par une page mais absent (script, style, police, image, image de partage),
+ * appelé par une page ou chargé à la demande par le code, mais absent (script, style,
+ * police, image, image de partage),
  * page sans titre, description, titre principal ou adresse officielle, image sans
  * texte, robots.txt qui ferme le site, plan du site faux, fichier privé ou inattendu.
  * Une mention « à compléter » n'est qu'un avertissement.
@@ -21,7 +22,7 @@
  *     node outils/verifier-site.mjs --liens-externes
  *     (ou : npm --prefix web run verifier -- --liens-externes)
  *
- * Elle demande en plus aux AUTRES sites (logos et PDF de clairevandesype.com, LinkedIn…)
+ * Elle demande en plus aux AUTRES sites (logos et pages de clairevandesype.com, Calendly, CNIL…)
  * si les adresses appelées par les pages répondent encore. Elle ne fait que prévenir
  * (avertissements) : elle ne change jamais le résultat du contrôle. Elle ne télécharge rien
  * (demande d'en-tête, puis demande normale sans en lire le contenu si le serveur refuse la
@@ -128,9 +129,13 @@ function controlerLien(lien, page, ou = page) {
   if (!cible) return;
   const fichier = cible.illisible ? null : destination(cible.chemin);
   if (!fichier) return erreur(`${ou} : lien sans destination, ${lien}`);
+  // « #:~:text=… » désigne un passage de texte, pas un élément : seul ce qui précède « :~: » est une ancre
+  const ancre = cible.ancre.split(":~:")[0];
+  // « #top » remonte en haut de la page même sans élément de ce nom (règle du HTML)
+  if (!ancre || /^top$/i.test(ancre)) return;
   // /app dessine ses écrans dans le navigateur : ses ancres (#portefeuille…) ne sont pas dans le fichier
-  if (!cible.ancre || !fichier.endsWith(".html") || fichier === "app.html") return;
-  const id = cible.ancre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!fichier.endsWith(".html") || fichier === "app.html") return;
+  const id = ancre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   if (!new RegExp(`\\sid="${id}"`).test(corpsDe.get(fichier))) erreur(`${ou} : ancre introuvable, ${lien}`);
 }
 
@@ -156,7 +161,8 @@ for (const [page, source] of html) {
     controlerFichier(src, page, "fichier");
   }
   for (const [, liste] of source.matchAll(/\s(?:srcset|imagesrcset)="([^"]*)"/gi)) {
-    for (const morceau of liste.split(",")) if (morceau.trim()) controlerFichier(morceau.trim().split(/\s+/)[0], page, "image");
+    // une virgule ne sépare deux images que précédée ou suivie d'un espace, ou placée après « 2x » ou « 640w » : une image « data:…;base64,… » en contient une aussi
+    for (const morceau of liste.split(/(?<=\s[\d.]+[wxh])\s*,|\s+,|,\s+/)) if (morceau.trim()) controlerFichier(morceau.trim().split(/\s+/)[0], page, "image");
   }
   for (const [, href] of source.matchAll(/<link\b(?=[^>]*\srel="(?:stylesheet|preload|modulepreload|icon|shortcut icon|apple-touch-icon|manifest)")[^>]*?\shref="([^"]*)"/g)) {
     controlerFichier(href, page, "fichier");
@@ -191,8 +197,13 @@ for (const page of ["connexion.html", "app.html"]) {
 
 // Liens écrits dans le code (outil /app, menus) : ils n'apparaissent pas dans les pages, on les lit dans le JavaScript publié.
 for (const f of fichiers.filter((x) => x.startsWith("_next/static/") && x.endsWith(".js"))) {
-  for (const [, , lien] of lire(f).matchAll(/(href:|location\.href=|location\.(?:replace|assign)\()"(\/[^"]*)"/g)) {
+  const code = lire(f);
+  for (const [, , lien] of code.matchAll(/(href:|location\.href=|location\.(?:replace|assign)\()"(\/[^"]*)"/g)) {
     controlerLien(lien, "index.html", "code du site");
+  }
+  // morceaux que le code charge à la demande (tout l'outil /app et son style) : cités sans « /_next/ » devant, et dans aucune page
+  for (const [, morceau] of code.matchAll(/"(static\/[\w./~%-]+\.(?:js|css))"/g)) {
+    if (!publies.has(`_next/${decoder(morceau) ?? morceau}`)) erreur(`code du site : fichier introuvable, /_next/${morceau}`);
   }
 }
 
@@ -259,7 +270,7 @@ if (publies.has("robots.txt")) {
 for (const f of fichiers) {
   const nom = f.split("/").pop();
   const extension = nom.startsWith(".") || !nom.includes(".") ? null : nom.split(".").pop().toLowerCase();
-  if (/\.local\.|(^|\/)\.env|(^|[/._-])(secret|password|credentials?|token|id_rsa)([._-]|$)/i.test(f)) erreur(`fichier privé dans le site publié : ${f}`);
+  if (/\.local\.|(^|\/)\.env|(^|[/._-])(secret|password|credentials?|token|id_rsa)([._-]|$)|\.(pem|key|p12|pfx)$/i.test(f)) erreur(`fichier privé dans le site publié : ${f}`);
   else if (extension ? !EXTENSIONS.has(extension) : !SANS_EXTENSION.has(nom)) {
     erreur(`fichier inattendu dans le site publié : ${f} (s'il est voulu, l'ajouter à EXTENSIONS dans outils/verifier-site.mjs)`);
   }

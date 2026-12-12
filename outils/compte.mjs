@@ -26,7 +26,9 @@
  * DOSSIER PRINCIPAL du dépôt (même quand le script tourne dans une copie de travail
  * « git worktree », effacée en fin de session), fichier ignoré par git : il ne quitte pas
  * cet ordinateur.
- * Après un changement, publier le site pour qu'il prenne effet en ligne.
+ * Après un changement, publier le site pour qu'il prenne effet en ligne. Un nouveau mot de passe
+ * remplace tout de suite l'ancien dans les notes, alors que le site en ligne ne reconnaît que
+ * l'ancien jusqu'à la publication : le renouveler juste avant de publier.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -154,8 +156,9 @@ function contenuNotes(identifiant, motDePasse) {
  * reprennent leur contenu d'avant.
  */
 function enregistrer(comptes, identifiant, motDePasse) {
-  // le nom provisoire finit par « .local » : ignoré par git, comme acces.local.txt
-  const provisoire = (f) => path.join(path.dirname(f), "." + path.basename(f) + ".provisoire.local");
+  // le nom provisoire finit par « .local.txt » : ignoré par git comme acces.local.txt, même par l'ancien
+  // .gitignore d'un dossier principal resté sur une branche plus ancienne
+  const provisoire = (f) => path.join(path.dirname(f), "." + path.basename(f) + ".provisoire.local.txt");
   let notesAvant = null;
   let notesRemplacees = false;
   try {
@@ -244,6 +247,12 @@ if (a === "--liste") {
   const compte = { empreinte: empreinteLente(id), sel: sel.toString("base64"), iterations: ITERATIONS, verif: sceller(preuve), version: 2 };
   enregistrer(existant ? comptes.map((c) => (c === existant ? compte : c)) : [...comptes, compte], id, motDePasse);
   console.log(`Compte « ${id} » ${existant ? "mis à jour" : "créé"}. Identifiant et mot de passe notés dans ${NOTES}.`);
+  if (existant) {
+    console.log(
+      "Attention : jusqu'à la publication, le site en ligne ne reconnaît que l'ancien mot de passe, qui n'est plus noté. " +
+        "Publier sans tarder ; la prochaine fois, lancer cette commande juste avant de publier.",
+    );
+  }
   if (existant && existant.version !== 2 && !SUFFIXE.test(id)) {
     console.log("Attention : cet identifiant n'a pas de suffixe tiré au hasard, donc il se devine. Pour un identifiant sûr, retirer ce compte (--retirer) puis en créer un nouveau.");
   }
