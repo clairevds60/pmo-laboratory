@@ -116,8 +116,12 @@ Un script la convertit en composants React :
   du même compte, le dernier qui écrit l'emporte. Le jour où l'outil a son serveur, un autre
   `Magasin` (même contrat : `lire`, `ecrire`, `effacer`, `ecarter`) remplace
   `magasinNavigateur` dans `EspaceOutil`.
+  Pendant la visite guidée, c'est l'état mis de côté par le moteur (`_avantVisite`) qui est
+  enregistré, jamais la copie de démonstration.
   Une nouvelle clé d'état venue d'une maquette est enregistrée d'office : si elle ne relève que
-  de l'affichage, l'ajouter à `NAVIGATION`. Une clé dont la valeur change de forme (liste devenue
+  de l'affichage, l'ajouter à `NAVIGATION`. Règle : les brouillons et ce qui est validé sont
+  gardés ; un panneau ouvert, une sélection, un message d'erreur ou une case en cours de frappe
+  (pas encore validée) ne le sont pas. Une clé dont la valeur change de forme (liste devenue
   objet…) est laissée de côté à la reprise ; si son sens change, monter `FORMAT`.
 - **Tests de bout en bout** : gardés hors du dépôt, sur le poste de Claire (`.claude/banc/`,
   banc Playwright, et `.claude/workflows/e2e-pmo-lab.js`, parcours confiés à des agents, dont

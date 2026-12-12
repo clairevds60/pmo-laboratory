@@ -21,7 +21,18 @@ type MoteurOutil = {
   _clavier?: (e: KeyboardEvent) => void;
   _clicPrecoce?: () => void;
   _tv?: ReturnType<typeof setTimeout>;
+  /** Pendant la visite guidée, l'état réel mis de côté par le moteur (lancerVisite) et rendu à la sortie. */
+  _avantVisite?: Record<string, unknown> | null;
 };
+
+/**
+ * L'état qui appartient à la personne. Pendant la visite guidée, le moteur travaille sur une copie
+ * de démonstration et garde l'état réel à part : c'est celui-là qu'on enregistre. Sinon, une page
+ * fermée en pleine visite remplacerait les données de la personne par celles de la démonstration.
+ */
+function etatReel(moteur: MoteurOutil): Record<string, unknown> {
+  return moteur.state.visActive && moteur._avantVisite ? moteur._avantVisite : moteur.state;
+}
 
 type Props = {
   /** Appelé depuis l'entrée « Se déconnecter » du menu de l'outil. */
@@ -76,7 +87,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
       // l'enregistrement n'a pas pu être repris en entier : on en garde une copie avant qu'il soit remplacé
       void props.magasin.ecarter(props.compte, props.enregistrement);
     }
-    this.dernierEnregistre = etatAEnregistrer(this.moteur.state);
+    this.dernierEnregistre = etatAEnregistrer(etatReel(this.moteur));
   }
 
   redessiner(rappel?: () => void) {
@@ -97,7 +108,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     if (this.enregistrementArrete) return;
     let etat: string;
     try {
-      etat = etatAEnregistrer(this.moteur.state);
+      etat = etatAEnregistrer(etatReel(this.moteur));
     } catch (erreur) {
       console.error("PMO Lab : état impossible à enregistrer", erreur);
       return;

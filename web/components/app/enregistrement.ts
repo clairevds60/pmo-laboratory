@@ -83,7 +83,13 @@ const NAVIGATION = new Set([
   // visite guidée
   "visActive", "visChap", "visEtape", "visPause", "visChoix",
   // vues, périodes affichées et étapes d'assistants
-  "semaine", "craMois", "craVue", "craSem", "craPersonne", "etapeComite", "etapeImport",
+  "semaine", "craMois", "craVue", "craSem", "craPersonne", "craConsultee", "etapeComite", "etapeImport",
+  // sélection dans la palette, adresse non reconnue, raccourci affiché (déduit du poste à chaque ouverture)
+  "paletteSel", "lienInconnu", "raccourciPalette",
+  // cases en cours de frappe, pas encore validées, et messages d'erreur de saisie
+  // (les brouillons, eux, sont gardés : messagesBrouillons, engagementBrouillons, depBrouillon…)
+  "ficheOuverte", "ficheSaisie", "ficheErreur", "planSaisie", "rafSaisie", "saisieErreur", "saisieAuteur",
+  "seuilsSaisie", "seuilsErreur",
 ]);
 
 /** Les fonctions et éléments d'affichage React n'ont pas leur place dans un enregistrement. */
