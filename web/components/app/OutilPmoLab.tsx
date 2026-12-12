@@ -150,8 +150,20 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     window.addEventListener("pagehide", this.enregistrer);
     document.addEventListener("visibilitychange", this.auMasquage);
     this.moteur.componentDidMount();
-    this.dernierEcran = this.moteur.state.ecran;
+    this.dernierEcran = this.ecranAffiche();
     window.addEventListener("keydown", this.toucheAvantVisite, { once: true });
+  }
+
+  /**
+   * Ce qui est à l'écran : son nom, et pour une fiche projet ou une fiche de demande, laquelle. Passer
+   * d'une fiche à une autre ouvre aussi un nouvel écran. Le projet ou la demande choisis ne comptent
+   * que sur leur fiche : ailleurs, choisir une ligne d'une liste ne doit pas faire remonter la page.
+   */
+  private ecranAffiche(): string {
+    const s = this.moteur.state;
+    if (s.ecran === "fiche") return "fiche|" + String(s.fiche);
+    if (s.ecran === "demande") return "demande|" + String(s.demande);
+    return String(s.ecran);
   }
 
   /**
@@ -163,7 +175,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   };
 
   componentDidUpdate() {
-    const ecran = this.moteur.state.ecran;
+    const ecran = this.ecranAffiche();
     if (ecran !== this.dernierEcran) {
       this.dernierEcran = ecran;
       window.scrollTo(0, 0); // un nouvel écran s'ouvre en haut, pas à la hauteur où l'on avait défilé sur le précédent
