@@ -4,8 +4,8 @@ import styles from "./NeFaitPas.module.css";
 const ITEMS = [
   "Pas de gestion de tâches au quotidien — gardez Jira ou votre backlog.",
   "Pas de comptabilité — l’outil suit des engagements et des consommés, pas des écritures.",
-  "Pas de Gantt à 400 lignes — des jalons qui font autorité, pas un plan illisible.",
-  "Pas de reporting sans vous — un COMEX se prépare\u00a0; l’outil vous fait gagner la mise en forme.",
+  "Pas de Gantt à 400 lignes — des jalons clés, pas un plan illisible.",
+  "Pas de reporting sans vous — un COMEX se prépare\u00a0; l’outil vous donne une vue prête à projeter.",
 ];
 
 export default function NeFaitPas() {

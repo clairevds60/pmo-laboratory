@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "PMO Laboratory — Vos projets, leur charge, vos arbitrages.",
   description:
-    "L’outil PPM en ligne pour piloter un portefeuille de projets : portefeuille, charge, arbitrage, risques, budget. Abonnement SaaS, à partir de 39 € HT / mois.",
+    "L’outil PPM pour piloter un portefeuille de projets : portefeuille, charge, arbitrage, risques, budget. Démonstration en ligne, abonnement à venir (tarifs prévus à partir de 39 € HT / mois).",
   // "./" : chaque page donne sa propre adresse
   alternates: { canonical: "./" },
   // titre et description du partage : ceux de chaque page ; image : opengraph-image.jpg

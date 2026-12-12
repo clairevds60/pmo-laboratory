@@ -5,15 +5,15 @@ import SectionDivider from "./SectionDivider";
 const CARDS = [
   {
     title: "PMO",
-    text: "Vous tenez le portefeuille à jour à la main, et vous reconstruisez le reporting à chaque comité. L’outil garde la source unique et sort la vue COMEX en une page.",
+    text: "Vous tenez le portefeuille à jour à la main, et vous reconstruisez le reporting à chaque comité. L’outil réunit le portefeuille en un seul endroit et affiche la vue COMEX en une page, prête à projeter.",
   },
   {
     title: "Chefs de projet",
-    text: "Vous défendez des jalons devant des gens qui ne voient pas la charge. L’outil met votre plan et la capacité réelle de l’équipe côte à côte — avant l’engagement.",
+    text: "Vous défendez des jalons devant des gens qui ne voient pas la charge. L’outil vous donne l’argument\u00a0: la surcharge, profil par profil, se voit avant l’engagement.",
   },
   {
     title: "DSI",
-    text: "Vous arbitrez sous contrainte budgétaire, souvent sans grille. L’outil pose coût, charge et valeur sur les mêmes critères pondérés, et garde la trace de la décision.",
+    text: "Vous arbitrez sous contrainte budgétaire, souvent sans grille. L’outil classe les projets sur la valeur, le risque et le coût, montre la capacité qu’ils consomment et garde la trace de la décision.",
   },
 ];
 
@@ -26,7 +26,7 @@ export default function PourQui() {
           <div className={section.headNum}>01</div>
           <div className={section.headBody}>
             <div className={section.eyebrow}>Pour qui</div>
-            <h2 className={section.heading}>Trois métiers, un même écran</h2>
+            <h2 className={section.heading}>Trois métiers, un même outil</h2>
           </div>
         </div>
         <div className={`${styles.cards} reveal`}>

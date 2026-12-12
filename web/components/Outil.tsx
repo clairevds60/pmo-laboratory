@@ -4,8 +4,8 @@ import section from "./section.module.css";
 const FEATURES = [
   {
     num: "01",
-    title: "La source unique",
-    text: "Un portefeuille, un état, un propriétaire par ligne. Fini le fichier de la DSI, celui du métier et celui du COMEX qui ne disent pas la même chose.",
+    title: "Un seul portefeuille",
+    text: "Un état et un propriétaire par ligne — au lieu de plusieurs fichiers qui ne disent pas la même chose.",
   },
   {
     num: "02",
@@ -15,12 +15,12 @@ const FEATURES = [
   {
     num: "03",
     title: "La grille d’arbitrage",
-    text: "Des critères pondérés, une décision par projet, une trace datée. La même grille que celle installée en mission depuis douze ans.",
+    text: "Des critères dont vous réglez les poids, une décision par projet, notée au journal. Une grille tirée de celle installée en mission depuis douze ans.",
   },
   {
     num: "04",
     title: "La vue COMEX",
-    text: "Prévu, réalisé, reste à faire — et la décision attendue. Une page qu’un comité lit en deux minutes et sur laquelle il tranche.",
+    text: "Prévu, réalisé, engagé — et les décisions dues. Une page qu’un comité lit en deux minutes avant de trancher.",
   },
 ];
 

@@ -1,5 +1,7 @@
 /** Chiffres et logos de référence, partagés par l’accueil (La méthode) et la page L’atelier. */
 
+import { EDITEUR } from "./editeur";
+
 export const STATS = [
   { num: "12\u00a0ans", label: "de pilotage" },
   { num: "150\u00a0M€", label: "de budgets IT gérés" },
@@ -24,3 +26,9 @@ export const LOGOS = [
   { src: "https://clairevandesype.com/marques/coface.png", alt: "Coface", l: 90, h: 30, accueil: true },
   { src: "https://clairevandesype.com/marques/henner.png", alt: "Groupe Henner", l: 25, h: 30, accueil: false },
 ];
+
+/**
+ * Précision à afficher sous les logos, partout où ils figurent (décision de Claire du 12/12/2026) :
+ * ces entreprises sont des missions de conseil, pas des clientes ni des partenaires de l’outil.
+ */
+export const PRECISION_REFERENCES = `Missions menées par ${EDITEUR.dirigeante} comme consultante. Ni partenariat, ni recommandation de l\u2019outil.`;

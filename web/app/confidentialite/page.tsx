@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { EDITEUR } from "@/components/editeur";
 import styles from "@/components/legal.module.css";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 
 export const metadata: Metadata = {
   title: "Confidentialité — PMO Laboratory",
@@ -37,14 +38,18 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte.",
+          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte. La démo se fait sur un portefeuille d’exemple\u00a0: aucun fichier à nous envoyer.",
       },
       {
         nom: "Comment",
         texte:
           "Le formulaire n’envoie rien au site. Il prépare un message dans votre propre messagerie\u00a0: vous le relisez, puis vous l’envoyez. Il arrive dans notre boîte, hébergée par Google.",
       },
-      { nom: "But", texte: "Vous répondre, préparer la démo, vous faire une proposition si vous la souhaitez." },
+      {
+        nom: "But",
+        texte:
+          "Vous répondre, préparer la démo, vous ouvrir un accès à la démonstration et vous faire une proposition, si vous les souhaitez.",
+      },
       {
         nom: "Base légale",
         texte: "Les démarches que vous demandez avant un éventuel contrat\u00a0; à défaut, notre intérêt légitime à vous répondre.",
@@ -71,7 +76,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Votre identifiant et une clé technique calculée à partir de votre mot de passe, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte. Votre mot de passe est vérifié sur votre appareil\u00a0: il n’est ni envoyé ni conservé.",
+          "Votre identifiant et une clé technique calculée à partir de votre mot de passe, gardés dans votre navigateur seulement. Une empreinte de votre compte (des suites de caractères calculées à partir de votre identifiant et de votre mot de passe) figure aussi dans le code public du site, comme celle de chaque compte, avec la date de fin s’il s’agit d’un accès de démonstration. Votre mot de passe est vérifié sur votre appareil\u00a0: il n’est ni envoyé ni conservé.",
       },
       {
         nom: "Ce que vous saisissez",
@@ -82,7 +87,7 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Durée",
         texte:
-          "Votre session\u00a0: jusqu’à la fermeture de l’onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s’efface à votre prochaine visite de la page de connexion ou de l’outil). «\u00a0Se déconnecter\u00a0» l’efface tout de suite. Ce que vous saisissez dans l’outil\u00a0: jusqu’à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l’outil, ou que vous effaciez les données du site dans votre navigateur.",
+          `Votre session\u00a0: jusqu’à la fermeture de l’onglet\u00a0; trente jours si vous cochez «\u00a0Rester connecté\u00a0» (passé ce délai, la trace s’efface à votre prochaine visite de la page de connexion ou de l’outil). «\u00a0Se déconnecter\u00a0» l’efface tout de suite. Ce que vous saisissez dans l’outil\u00a0: jusqu’à ce que vous choisissiez «\u00a0Repartir de la démonstration\u00a0», en bas du menu de l’outil, ou que vous effaciez les données du site dans votre navigateur. Un accès de démonstration dure ${JOURS_DEMO}\u00a0jours à partir du jour où il est ouvert, quel que soit le navigateur\u00a0; sa date de fin est rappelée en bas du menu de l’outil. Passé cette date, ce que vous avez saisi n’est pas effacé\u00a0: tant que cet accès n’a pas été retiré du site, la page de connexion vous propose de l’effacer, y compris si vous vous y reconnectez avec cet accès\u00a0; ensuite, effacez les données du site dans votre navigateur.`,
       },
     ],
   },

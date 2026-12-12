@@ -4,11 +4,11 @@ import MockApp from "./MockApp";
 const FEATURES = [
   {
     title: "Le portefeuille, pas le tableur",
-    text: "Chaque projet a un état, un propriétaire et une décision attendue. Toujours à jour, jamais reconstruit la veille du COMEX.",
+    text: "Chaque projet a un état et un propriétaire. Le portefeuille se lit sur un écran, pas dans un tableur reconstruit la veille du COMEX.",
   },
   {
     title: "La charge avant la date",
-    text: "L’outil vous dit qui est en surcharge la semaine où vous promettez un jalon — avant que vous ne le promettiez.",
+    text: "La charge de chaque profil, semaine par semaine, et une alerte au-delà du seuil que vous fixez. La surcharge se voit avant de promettre le jalon.",
   },
   {
     title: "L’arbitrage, écrit",
@@ -29,7 +29,7 @@ export default function Hero() {
             <div className={styles.eyebrowWrap}>
               <div className={styles.eyebrow}>
                 <span className={styles.eyebrowDash} />
-                <span className={styles.eyebrowText}>Outil PPM en ligne · abonnement SaaS</span>
+                <span className={styles.eyebrowText}>Outil PPM · démonstration en ligne · abonnement à venir</span>
               </div>
               <div className={styles.ruler} />
             </div>
@@ -39,8 +39,8 @@ export default function Hero() {
               Sur un écran.
             </h1>
             <p className={styles.lead}>
-              Le pilotage de portefeuille dans votre navigateur. Rien à installer, aucune licence à négocier, et une
-              seule source de vérité — parce que trois fichiers mentent toujours.
+              Le pilotage de portefeuille dans votre navigateur. Rien à installer, aucune licence à négocier, et un
+              seul portefeuille — au lieu de plusieurs fichiers qui se contredisent.
             </p>
 
             <div className={styles.actions}>
@@ -53,7 +53,8 @@ export default function Hero() {
                 </a>
               </div>
               <div className={styles.priceNote}>
-                À partir de <strong>39&nbsp;€&nbsp;HT&nbsp;/&nbsp;mois</strong> · essai de 14&nbsp;jours · sans engagement
+                Tarifs prévus à partir de <strong>39&nbsp;€&nbsp;HT&nbsp;/&nbsp;mois</strong> · démo de 30&nbsp;minutes sur un
+                portefeuille d’exemple
               </div>
             </div>
           </div>
@@ -72,7 +73,7 @@ export default function Hero() {
 
         <MockApp />
         <div className={styles.caption}>
-          Démonstrateur — cliquez les onglets, déplacez les pondérations. Données d’exemple.
+          Illustration · chiffres d’exemple — cliquez les onglets, déplacez les pondérations.
         </div>
       </div>
     </div>

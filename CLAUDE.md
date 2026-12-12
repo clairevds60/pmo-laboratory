@@ -111,8 +111,9 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   n'a pu s'afficher, ou si la même panne revient à l'état suivant, `web/app/app/error.tsx`
   montre un message (« Réessayer » repart d'un outil neuf). `OutilPmoLab` remonte aussi la
   page en haut à chaque changement d'écran, et d'une fiche projet ou de demande à une autre.
-- **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab` et
-  `web/app/app/EspaceOutil.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
+- **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab`,
+  `web/app/app/EspaceOutil.tsx` et, pour le bouton « Effacer ce que j'ai saisi » de la fin d'un
+  accès de démonstration, `web/app/connexion/FormulaireConnexion.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
   par-dessus la démonstration) est enregistré une demi-seconde après chaque modification, et
   quand on quitte la page, sauf ce qui relève de la navigation (liste `NAVIGATION` : écran,
   panneaux, filtres, visite guidée). Il est remis en place à l'ouverture suivante ; quelqu'un
@@ -125,7 +126,7 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   changements sont gardés) ; rien n'est partagé entre postes ni entre collègues ; deux onglets
   du même compte, le dernier qui écrit l'emporte. Le jour où l'outil a son serveur, un autre
   `Magasin` (même contrat : `lire`, `ecrire`, `effacer`, `ecarter`) remplace
-  `magasinNavigateur` dans `EspaceOutil`.
+  `magasinNavigateur` dans `EspaceOutil` et dans `FormulaireConnexion`.
   Pendant la visite guidée, c'est l'état mis de côté par le moteur (`_avantVisite`) qui est
   enregistré, jamais la copie de démonstration.
   Une nouvelle clé d'état venue d'une maquette est enregistrée d'office : si elle ne relève que
@@ -181,7 +182,39 @@ corrections vont directement sur le site). Un script convertit la maquette en co
     Le script refuse un mot de passe passé dans la commande : il resterait dans l'historique du
     terminal. Identifiants admis : lettres minuscules, chiffres, `.`, `-`, `_` (2 à 64) ;
   - `node outils/compte.mjs --retirer <identifiant>` : supprime le compte ;
-  - `node outils/compte.mjs --liste` : nombre de comptes.
+  - `node outils/compte.mjs --liste` : nombre de comptes, dont les accès de démonstration et ceux
+    qui sont fermés.
+- **Accès de démonstration** (demande de Claire du 12/12/2026 : chaque prospect reçoit un accès
+  de 14 jours ; plusieurs navigateurs permis, jamais plus de 14 jours en tout) :
+  - `node outils/compte.mjs --demo <nom>` crée un compte « version 2 » qui porte en plus
+    `demo: { limite: "AAAA-MM-JJ" }` dans `comptes.ts` : la date butoir, ce jour compris. L'accès
+    dure `JOURS_DEMO` jours (`web/components/connexion/demo.ts`, seule source du chiffre : les
+    pages du site l'affichent, le script le lit), le jour de la création compris, jamais plus :
+    créé le 12, il s'ouvre jusqu'au 25 au soir. Un compte sans `demo` est permanent ;
+  - les jours se comptent **à partir de la création de l'accès, pas de la première connexion** :
+    sans serveur, un navigateur ne peut pas savoir quand la personne s'est connectée ailleurs, et
+    seule une date publiée vaut dans tous les navigateurs. Créer l'accès le jour où on le donne,
+    de préférence le matin, et publier aussitôt (il ne fonctionne en ligne qu'une fois le site
+    publié). Le décompte à partir de la première connexion viendra avec le serveur ;
+  - `node outils/compte.mjs --demo <identifiant>` (accès de démonstration existant) le **rouvre** :
+    même mot de passe, nouvelle date (`JOURS_DEMO` jours, aujourd'hui compris), à publier. Un nouveau mot de
+    passe (`node outils/compte.mjs <identifiant>`) ne change pas la date. Un compte permanent ne
+    devient jamais un accès de démonstration, ni l'inverse : le retirer, puis en créer un autre.
+    Rouvrir un accès est une exception que Claire décide (accès donné trop tard, personne
+    empêchée) : le site, lui, n'invite pas à prolonger (« Pour parler de la suite, écrivez-nous ») ;
+  - passé la date, `/connexion` l'explique, propose d'écrire pour la suite et d'effacer ce qui a
+    été saisi dans ce navigateur (rien n'est effacé d'office : si l'accès est rouvert, la personne
+    retrouve son travail ; les saisies faites dans un autre navigateur y restent, le bouton
+    s'y retrouve en saisissant l'accès sur `/connexion`). La session reste alors dans le navigateur, sans rien ouvrir, le temps
+    prévu pour toute session : elle reprend d'elle-même si l'accès est rouvert. Dans l'outil,
+    l'entrée « Accès jusqu'au … » en bas du menu ouvre une fenêtre qui rappelle la date (styles
+    dans `outil.css`), et `/app` revérifie la session quand l'onglet revient au premier plan et
+    une fois par heure ;
+  - un accès fermé reste dans `comptes.ts` tant qu'on ne le retire pas (`--retirer`). Une fois
+    retiré, `/connexion` ne le reconnaît plus (« Identifiant ou mot de passe incorrect ») et ne
+    propose plus d'effacer les saisies : le laisser quelque temps après sa date ;
+  - comme le reste de la connexion, la date se lit à l'horloge de l'appareil : elle écarte, elle
+    ne protège pas.
 - Les **empreintes** (jamais les mots de passe) sont dans `web/components/connexion/comptes.ts`,
   tenu par le script : ne pas le modifier à la main. Ce fichier, lui, est publié.
 - Deux formats de compte coexistent (voir `web/components/connexion/session.ts`). Un compte
@@ -225,6 +258,36 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   attendant la décision de Claire (gratuit ou sous licence).
 - Ne rien promettre que l'outil ou l'hébergement ne tient pas. Le site et l'outil sont
   servis par GitHub Pages, aux États-Unis : ne pas écrire « hébergé en France ».
+- **Ce que le site a le droit de dire de l'offre** (décisions de Claire du 12/12/2026, après
+  l'inventaire des promesses du site) :
+  - l'outil en ligne est une **démonstration**, sur un portefeuille d'exemple, et l'**abonnement
+    est à venir**. Formule des sur-titres : « démonstration en ligne · abonnement à venir ». Les
+    prix restent affichés comme « tarifs prévus » ; ne pas les changer sans Claire ;
+  - pas d'essai, pas de « sans engagement », de résiliation, de remboursement, de remise ni de
+    « pas de frais de mise en service » : aucun contrat d'abonnement n'existe. Ces conditions
+    s'écriront quand Claire les aura fixées ;
+  - la démo se fait à notre écran, sur un portefeuille d'exemple : aucun fichier demandé au
+    prospect. Après l'appel, il reçoit un **accès à la démonstration pendant 14 jours** (voir
+    « Accès de démonstration » dans « Connexion » : créer l'accès, puis publier le site). Écrire
+    ce chiffre avec `JOURS_DEMO` (`web/components/connexion/demo.ts`). Les jours partent du jour
+    où l'accès est créé : ne pas écrire « à partir de votre première connexion », ni « essai »,
+    ni « gratuit » ;
+  - une fonction annoncée que la démonstration n'a pas encore (import Excel, export PDF,
+    plusieurs utilisateurs, rôles et droits, toute la formule Entreprise) reste visible, suivie
+    de l'étiquette « à venir » : classe `aVenir` de `web/components/section.module.css` ; dans
+    `web/app/tarifs/Formules.tsx`, champ `aVenir` d'une ligne. Retirer l'étiquette le jour où
+    une conversion de la maquette apporte la fonction ; en ajouter une avant d'annoncer une
+    fonction qui n'y est pas ;
+  - les faux écrans de l'accueil et de `/outil` sont des illustrations : chacun porte
+    « Illustration · chiffres d'exemple ». Ils reprennent les mots de l'outil (états « Tenu »,
+    « Surveiller », « Dérive ») ;
+  - la formation (890 € HT) se fait sur un portefeuille d'exemple. Elle n'est pas finançable par
+    un OPCO pour le moment : ne pas l'écrire ;
+  - sous les logos, partout où ils figurent, la précision `PRECISION_REFERENCES` de
+    `web/components/reperes.ts` (missions de conseil, ni partenariat ni recommandation de
+    l'outil).
+  Les textes à l'intérieur de l'outil viennent de la maquette : certains annoncent encore un
+  import ou un export PDF. Ils se corrigent dans la maquette, pas dans les fichiers générés.
 
 ## Indexation (à vérifier au lancement)
 - `index.html` et `CNAME` (racine) sont les restes de l'ancienne page « Site en préparation ».

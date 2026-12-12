@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import section from "@/components/section.module.css";
 import styles from "./Modules.module.css";
 
 const CYAN = "#00D9FF";
@@ -8,6 +9,10 @@ const GREEN = "#10B981";
 const PURPLE = "#6B46C1";
 
 type Chip = { label: string; color: string };
+
+/* Une puce de module. aVenir : fonction annoncée que la démonstration en ligne n'a pas encore ;
+   la ligne reste, suivie de l'étiquette « à venir » (décision de Claire du 12/12/2026). */
+type Puce = { texte: string; aVenir?: boolean };
 
 function ModuleRow({
   num,
@@ -22,7 +27,7 @@ function ModuleRow({
   label: string;
   title: string;
   text: string;
-  bullets: string[];
+  bullets: Puce[];
   last?: boolean;
   children: ReactNode;
 }) {
@@ -38,14 +43,26 @@ function ModuleRow({
         <p className={styles.text}>{text}</p>
         <ul role="list" className={styles.bullets}>
           {bullets.map((b) => (
-            <li key={b} className={styles.bullet}>
+            <li key={b.texte} className={styles.bullet}>
               <span className={styles.bulletDot} />
-              <span>{b}</span>
+              <span>
+                {b.texte}
+                {b.aVenir && (
+                  <>
+                    {" "}
+                    <span className={section.aVenir}>à venir</span>
+                  </>
+                )}
+              </span>
             </li>
           ))}
         </ul>
       </div>
-      {children}
+      {/* les panneaux dessinent l'outil avec des chiffres d'exemple, pas ceux de la démonstration */}
+      <figure className={styles.illustration}>
+        {children}
+        <figcaption className={styles.legende}>Illustration · chiffres d’exemple</figcaption>
+      </figure>
     </div>
   );
 }
@@ -57,7 +74,7 @@ const PORTEFEUILLE: { nom: string; chips: Chip[] }[] = [
     nom: "Bascule SAP S/4HANA",
     chips: [
       { label: "Cutover", color: CYAN },
-      { label: "Arbitrer", color: AMBER },
+      { label: "Dérive", color: RED },
     ],
   },
   {
@@ -140,12 +157,12 @@ export default function Modules() {
       <ModuleRow
         num="01"
         label="Module portefeuille"
-        title="La source unique"
-        text="Un projet, une ligne, un propriétaire, un état. Le fichier de la DSI, celui du métier et celui du COMEX cessent de se contredire parce qu’il n’y en a plus qu’un."
+        title="Le portefeuille d’un coup d’œil"
+        text="Un projet, une ligne, un propriétaire, un état. Un seul portefeuille au lieu de plusieurs fichiers qui se contredisent&nbsp;: chaque écran lit les mêmes données."
         bullets={[
-          "Un état de santé par projet, daté et signé",
-          "Phases et jalons qui font autorité",
-          "Import de vos fichiers Excel existants",
+          { texte: "Un état de santé par projet\u00a0: tenu, à surveiller, en dérive" },
+          { texte: "Phase en cours et jalons clés de chaque projet" },
+          { texte: "Import de vos fichiers Excel existants", aVenir: true },
         ]}
       >
         <div className={styles.panel}>
@@ -175,11 +192,11 @@ export default function Modules() {
         num="02"
         label="Module charge"
         title="La charge avant la date"
-        text="La surcharge se voit la semaine où vous êtes tenté de promettre un jalon — pas le jour où il saute. Par profil, par projet, par semaine."
+        text="La surcharge se voit dans le plan de charge avant que vous ne promettiez un jalon — pas le jour où il saute. Par profil, par projet, par semaine."
         bullets={[
-          "Capacité déclarée contre charge engagée",
-          "Alerte au-delà de 100\u00a0% avant l’engagement",
-          "Simulation\u00a0: ce que coûte un jalon avancé",
+          { texte: "Charge par profil et par semaine, saisie projet par projet" },
+          { texte: "Alerte au-delà du seuil que vous réglez (100\u00a0% au départ)" },
+          { texte: "Profils en surcharge remontés sur «\u00a0Ma journée\u00a0»" },
         ]}
       >
         <div className={styles.panel}>
@@ -202,7 +219,7 @@ export default function Modules() {
               </div>
             ))}
             <div className={`${styles.note} ${styles.chNote}`}>
-              Un profil au-delà de sa capacité, un autre à la limite&nbsp;: le jalon du 30/09 n’est pas tenable en l’état.
+              Un profil au-delà du seuil, un autre à la limite&nbsp;: à regarder avant de promettre le jalon du 30/09.
             </div>
           </div>
         </div>
@@ -213,11 +230,11 @@ export default function Modules() {
         num="03"
         label="Module arbitrage"
         title="La grille, pas le couloir"
-        text="Des critères pondérés, un score, une décision par projet et une trace datée. La même grille que celle installée en mission depuis douze ans."
+        text="Des critères pondérés, un score, une décision par projet, notée au journal. Une grille tirée de celle installée en mission depuis douze ans."
         bullets={[
-          "Critères et pondérations paramétrables",
-          "Décision, décideur et date conservés",
-          "Compte rendu de comité exportable",
+          { texte: "Valeur, risque, coût\u00a0: des pondérations réglables" },
+          { texte: "Décision et décideur notés au journal" },
+          { texte: "Compte rendu de comité à l’écran, décisions exportables en CSV" },
         ]}
       >
         <div className={styles.panel}>
@@ -262,16 +279,16 @@ export default function Modules() {
       <ModuleRow
         num="04"
         label="Module risques"
-        title="Quinze lignes, des propriétaires nommés"
+        title="Un registre court, des propriétaires nommés"
         text="Un registre qui tient sur un écran&nbsp;: au-delà de quinze risques, personne ne les traite. Chaque ligne a un propriétaire et une date de revue."
         bullets={[
-          "Criticité, propriétaire, mitigation datée",
-          "Revue automatique des lignes en retard",
-          "Historique des risques clos",
+          { texte: "Criticité, propriétaire, mitigation datée" },
+          { texte: "Revues en retard signalées d’office, avec un seuil réglable" },
+          { texte: "Un risque clos reste visible et se rouvre d’un clic" },
         ]}
       >
         <div className={styles.panel}>
-          <div className={styles.panelHead}>Registre des risques · 15 lignes maximum</div>
+          <div className={styles.panelHead}>Registre des risques · propriétaires et revues</div>
           <div className={styles.rqBody}>
             {RISQUES.map((r, i) => (
               <div key={r.nom} className={`${styles.rqRow} ${i === RISQUES.length - 1 ? styles.rqRowLast : ""}`}>
@@ -293,11 +310,11 @@ export default function Modules() {
         num="05"
         label="Module budget"
         title="La trajectoire coûts"
-        text="Engagé, consommé, reste à faire — CAPEX et OPEX séparés dès la saisie. La trajectoire budgétaire au même rythme que la trajectoire délais."
+        text="Engagé, consommé, reste à faire — et l’engagé séparé en CAPEX et OPEX, chacun face à son enveloppe votée. La trajectoire budgétaire au même rythme que la trajectoire délais."
         bullets={[
-          "CAPEX / OPEX distingués dès la saisie",
-          "Écart budget calculé en continu",
-          "Vue COMEX en une page, prête à projeter",
+          { texte: "CAPEX / OPEX distingués, de la demande au suivi" },
+          { texte: "Écart budget calculé en continu" },
+          { texte: "Vue COMEX en une page, prête à projeter" },
         ]}
         last
       >
@@ -329,7 +346,7 @@ export default function Modules() {
               ))}
             </div>
             <div className={`${styles.note} ${styles.bdNote}`}>
-              Trajectoire recalculée à chaque saisie — pas de consolidation mensuelle.
+              Trajectoire mise à jour à chaque feuille de temps validée et à chaque reste à faire réestimé.
             </div>
           </div>
         </div>

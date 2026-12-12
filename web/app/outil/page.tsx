@@ -10,7 +10,7 @@ import OutilCta from "@/components/outil/OutilCta";
 export const metadata: Metadata = {
   title: "L’outil : cinq modules, un seul portefeuille — PMO Laboratory",
   description:
-    "Portefeuille, charge, arbitrage, risques, budget : les cinq modules de l’outil PPM PMO Lab. Accessible depuis un navigateur, facturé à l’abonnement.",
+    "Portefeuille, charge, arbitrage, risques, budget : les cinq modules de l’outil PPM PMO Lab. Démonstration en ligne sur un portefeuille d’exemple, abonnement à venir.",
 };
 
 export default function OutilPage() {

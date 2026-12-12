@@ -93,6 +93,15 @@
   background: #ffffff;
 }
 
+/* précision sous les logos : des missions de conseil, ni partenariat ni recommandation de l'outil */
+.logosPrecision {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 760px;
+}
+
 .logoImg {
   max-height: 30px;
   max-width: 112px;

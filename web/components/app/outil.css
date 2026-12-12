@@ -50,6 +50,70 @@ body[data-clair="1"] .pl-outil label:has(> input[type="file"]:focus-visible) {
   outline-color: #0a5f80;
 }
 
+/* Accès de démonstration : la fenêtre ouverte par l'entrée « Accès jusqu'au … » du menu (OutilPmoLab.tsx).
+   C'est un <dialog> du navigateur : Échap la ferme, et le focus revient sur l'entrée du menu. */
+.pl-outil dialog.pl-acces {
+  width: min(400px, calc(100vw - 96px));
+  padding: 26px 28px;
+  border: 1px solid rgba(0, 217, 255, 0.45);
+  background: #100a20;
+  color: #ffffff;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pl-outil dialog.pl-acces::backdrop {
+  background: rgba(6, 3, 14, 0.72);
+}
+.pl-acces h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.pl-acces p {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.pl-acces a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pl-acces button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: 0;
+  background: #00d9ff;
+  color: #0c0618;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pl-acces a:focus-visible,
+.pl-acces button:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 2px;
+}
+body[data-clair="1"] .pl-outil dialog.pl-acces {
+  border-color: #0a5f80;
+  background: #ffffff;
+  color: #1a1030;
+}
+body[data-clair="1"] .pl-acces p {
+  color: #3b3350;
+}
+body[data-clair="1"] .pl-acces a {
+  color: #0a5f80;
+}
+body[data-clair="1"] .pl-acces button {
+  background: #0a5f80;
+  color: #ffffff;
+}
+body[data-clair="1"] .pl-acces a:focus-visible,
+body[data-clair="1"] .pl-acces button:focus-visible {
+  outline-color: #0a5f80;
+}
+
 /* Thème clair : la page entière passe en blanc, y compris au-delà des bords quand on fait défiler. */
 html:has(body[data-clair="1"]) {
   background: #ffffff;

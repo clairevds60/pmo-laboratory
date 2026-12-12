@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { JOURS_DEMO } from "@/components/connexion/demo";
 import { EDITEUR } from "@/components/editeur";
 import section from "@/components/section.module.css";
 import Formules from "./Formules";
 import styles from "./tarifs.module.css";
 
 export const metadata: Metadata = {
-  title: "Tarifs : outil PPM à partir de 39 € HT / mois — PMO Laboratory",
+  title: "Tarifs prévus : outil PPM à partir de 39 € HT / mois — PMO Laboratory",
   description:
-    "Les tarifs de l’outil PPM PMO Lab : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Sans engagement.",
+    "Les tarifs prévus de l’outil PPM PMO Lab : Solo à 39 € HT / mois, Équipe à 149 € HT / mois, Entreprise sur devis. Option formation 890 € HT. Démonstration en ligne, abonnement à venir.",
 };
 
 const FAQ: { q: string; r: string }[] = [
   {
     q: "Où vont nos données\u00a0?",
-    r: "La démonstration ne contient que des données fictives. Avant d’y mettre vos projets, vous recevez par écrit le nom de l’hébergeur, le pays et la liste des sous-traitants.",
+    r: "Aujourd’hui, nulle part\u00a0: l’outil en ligne est une démonstration, sur un portefeuille d’exemple, et ce que vous y changez reste dans votre navigateur. N’y saisissez pas de données confidentielles. Avant d’ouvrir l’outil à vos vrais projets, vous recevrez par écrit le nom de l’hébergeur, le pays et la liste des sous-traitants.",
+  },
+  {
+    q: "Peut-on manipuler l’outil soi-même\u00a0?",
+    r: `Oui, après la démo\u00a0: nous vous ouvrons un accès à la démonstration pendant ${JOURS_DEMO}\u00a0jours. Vous y travaillez sur un portefeuille d’exemple, à votre rythme\u00a0; ce que vous y changez reste dans votre navigateur.`,
   },
   {
     q: "On part de six fichiers Excel. Ça se reprend\u00a0?",
-    r: "Oui, c’est le cas le plus fréquent. L’import lit vos colonnes existantes\u00a0; la reprise est faite avec vous pendant la démo ou la formation.",
-  },
-  {
-    q: "Combien de temps avant le premier COMEX outillé\u00a0?",
-    r: "Une demi-journée pour un portefeuille de vingt projets, formation comprise. La grille d’arbitrage est paramétrée dans la même séance.",
+    r: "Pas encore\u00a0: l’import de fichiers Excel est à venir. La démonstration propose déjà un modèle de portefeuille à télécharger (CSV), avec les colonnes qu’utilise l’outil.",
   },
   {
     q: "L’abonnement est-il engageant\u00a0?",
-    r: "Non. Mensuel résiliable à tout moment\u00a0; l’annuel offre deux mois et reste remboursable au prorata la première année.",
+    r: "L’abonnement n’est pas encore ouvert\u00a0: les prix ci-dessus sont des tarifs prévus. Sa durée et ses conditions d’arrêt seront écrites dans un contrat, remis avant toute souscription.",
   },
   {
     q: "La formation passe-t-elle en OPCO\u00a0?",
@@ -35,7 +36,7 @@ const FAQ: { q: string; r: string }[] = [
   },
   {
     q: "Que se passe-t-il si nous arrêtons\u00a0?",
-    r: "Export complet de vos données en Excel et PDF, à tout moment et sans frais. Vos référentiels vous appartiennent.",
+    r: "Ce que deviennent vos données à l’arrêt sera écrit dans le contrat d’abonnement, avant toute souscription. Dans la démonstration, les principaux tableaux s’exportent déjà en CSV, à ouvrir dans Excel.",
   },
 ];
 
@@ -48,13 +49,13 @@ export default function TarifsPage() {
       <div className={styles.hero}>
         <div className={styles.heroPulse} />
         <div className={styles.heroContent}>
-          <div className={section.eyebrowSurViolet}>Tarifs · abonnement SaaS</div>
+          <div className={section.eyebrowSurViolet}>Tarifs · démonstration en ligne · abonnement à venir</div>
           <h1 className={styles.heroTitle}>
             Le prix d’un outil, pas d’un projet d’intégration
           </h1>
           <p className={styles.heroLead}>
-            Pas de coût de mise en service, pas de licence à négocier six mois. Vous vous abonnez, vous
-            importez vos fichiers, vous pilotez. Résiliation à tout moment.
+            Pas de licence à négocier six mois. L’outil se découvre aujourd’hui en démonstration
+            en ligne&nbsp;; l’abonnement est à venir, aux tarifs prévus ci-dessous.
           </p>
         </div>
       </div>
@@ -67,8 +68,8 @@ export default function TarifsPage() {
             <div className={styles.optionEyebrow}>Option · formation</div>
             <h2 className={styles.optionTitle}>Prendre en main l’outil PPM</h2>
             <div className={styles.optionText}>
-              Une demi-journée pour piloter votre portefeuille dedans, pas à côté&nbsp;: import de vos
-              fichiers, paramétrage de la grille d’arbitrage, premier comité préparé avec vous.
+              Une demi-journée sur un portefeuille d’exemple&nbsp;: grille d’arbitrage, préparation d’un
+              comité, suivi du portefeuille.
             </div>
           </div>
           <div className={styles.optionSide}>
@@ -87,13 +88,13 @@ export default function TarifsPage() {
         <div className={styles.faqInner}>
           <div className={styles.faqCopy}>
             <div className={section.eyebrow}>Questions</div>
-            <h2 className={styles.faqTitle}>Ce qu’on nous demande avant de signer</h2>
+            <h2 className={styles.faqTitle}>Ce qu’on nous demande souvent</h2>
             <p className={styles.faqLead}>
               Une question qui n’est pas là&nbsp;? Écrivez à {EDITEUR.courriel} — la réponse sera franche, y compris quand
               elle est «&nbsp;non&nbsp;».
             </p>
             <a
-              href={`mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Question avant abonnement")}`}
+              href={`mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Question sur l'outil PMO Lab")}`}
               className={section.link}
             >
               Poser la question →
@@ -113,16 +114,16 @@ export default function TarifsPage() {
       <div className={styles.cta}>
         <div className={styles.ctaGrid} />
         <div className={styles.ctaContent}>
-          <h2 className={styles.ctaTitle}>Essayez sur vos vrais projets, 14&nbsp;jours</h2>
+          <h2 className={styles.ctaTitle}>Voyez l’outil en trente minutes</h2>
           <p className={styles.ctaLead}>
-            On importe votre fichier de portefeuille pendant la démo. Si l’outil ne vous sert pas,
-            vous le saurez le premier jour.
+            Une démo à notre écran, sur un portefeuille d’exemple&nbsp;: aucun fichier à nous envoyer,
+            aucune préparation. Si l’outil n’est pas fait pour vous, on vous le dira pendant l’appel.
           </p>
           <a href="/atelier#demo" className={styles.ctaButton}>
             Demander une démo
           </a>
           <div className={styles.ctaFine}>
-            Sans engagement · résiliation à tout moment
+            Après l’appel, accès à la démonstration pendant {JOURS_DEMO}&nbsp;jours
           </div>
         </div>
       </div>

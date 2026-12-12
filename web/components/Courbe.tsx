@@ -17,8 +17,7 @@ export default function Courbe() {
           </div>
           <p className={styles.intro}>
             Prévu contre réalisé, cumulés sur l’année. C’est la seule image dont un comité a besoin pour
-            comprendre qu’une décision est due — et le seul graphique que l’outil produit sans que vous le
-            demandiez.
+            comprendre qu’une décision est due — et celle que l’outil place sur la vue COMEX.
           </p>
         </div>
 
@@ -50,7 +49,7 @@ export default function Courbe() {
               // overflow visible : sur tablette, « 100 % » agrandi déborde un peu à gauche du dessin ; il passe dans la marge au lieu d'être coupé
               style={{ fontFamily: "var(--font-plex-mono), monospace", overflow: "visible" }}
               role="img"
-              aria-label="Courbe d’avancement cumulé : prévu 68 % contre réalisé 52 % en juillet, soit un écart de 16 points."
+              aria-label="Illustration, chiffres d’exemple. Courbe d’avancement cumulé : prévu 68 % contre réalisé 52 % en juillet, soit un écart de 16 points."
             >
               <line x1="52" y1="20" x2="960" y2="20" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
               <line x1="52" y1="92" x2="960" y2="92" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
@@ -98,7 +97,7 @@ export default function Courbe() {
               Seize points de retard en juillet&nbsp;: au rythme constaté, la cible de décembre tombe en février. La
               décision est due maintenant, pas en novembre.
             </div>
-            <div className={styles.chartFootMono}>recalculé à chaque saisie</div>
+            <div className={styles.chartFootMono}>Illustration · chiffres d’exemple</div>
           </div>
         </div>
       </div>

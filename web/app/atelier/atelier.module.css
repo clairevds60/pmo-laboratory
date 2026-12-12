@@ -250,6 +250,20 @@
   font-weight: 600;
 }
 
+/* les logos et, juste dessous, la précision qui les accompagne partout (reperes.ts) */
+.references {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.precision {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .missionGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));

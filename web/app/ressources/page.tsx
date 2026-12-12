@@ -24,6 +24,9 @@ function demande(titre: string) {
   return `mailto:${EDITEUR.courriel}?subject=${encodeURIComponent(`Demande du modèle : ${titre.replace(/\u2019/g, "'")}`)}`;
 }
 
+// « Demander une date » de la formation prépare aussi un e-mail (apostrophe droite dans l'objet).
+const DEMANDE_FORMATION = `mailto:${EDITEUR.courriel}?subject=${encodeURIComponent("Formation à l'outil PPM")}`;
+
 const KIT: KitItem[] = [
   {
     kicker: "Portefeuille",
@@ -107,13 +110,14 @@ export default function Ressources() {
             ))}
             <div className={styles.kitNext}>
               <div className={styles.kitKicker}>Et ensuite</div>
-              <h3 className={styles.kitTitle}>Les mêmes modèles, exécutés</h3>
+              <h3 className={styles.kitTitle}>Les mêmes modèles, dans l’outil</h3>
               <div className={styles.kitNextText}>
-                Ces PDF sont la méthode. L’outil PPM les tient à jour tout seul, calcule les écarts
-                et sort la vue COMEX.
+                Ces PDF sont la méthode. L’outil PPM en reprend la grille d’arbitrage, le tableau de bord
+                et le registre des risques, calcule les écarts et affiche la vue COMEX. À voir pendant la
+                démo, sur un portefeuille d’exemple.
               </div>
-              <a href="/tarifs" className={styles.kitNextLink}>
-                Voir les tarifs →
+              <a href="/atelier#demo" className={styles.kitNextLink}>
+                Demander une démo →
               </a>
             </div>
           </div>
@@ -158,8 +162,8 @@ export default function Ressources() {
             <div className={section.eyebrow}>Apprendre</div>
             <h2 className={styles.h2Balance}>Les guides et la formation</h2>
             <p className={styles.headLead}>
-              Un guide tient dans une soirée et se pratique le lendemain. La formation, elle, se fait sur
-              vos propres projets — et dans l’outil.
+              Un guide tient dans une soirée et se pratique le lendemain. La formation, elle, se fait dans
+              l’outil, sur un portefeuille d’exemple.
             </p>
           </div>
 
@@ -187,10 +191,10 @@ export default function Ressources() {
               </div>
               <h3 className={styles.guideTitle}>Prendre en main l’outil PPM</h3>
               <div className={styles.guideTextBright}>
-                Une demi-journée, jusqu’à six personnes&nbsp;: import de vos fichiers, paramétrage de la
-                grille d’arbitrage, premier comité préparé avec vous.
+                Une demi-journée, jusqu’à six personnes, sur un portefeuille d’exemple&nbsp;: grille
+                d’arbitrage, préparation d’un comité, suivi du portefeuille.
               </div>
-              <a href="/atelier#demo" className={styles.guideLink}>
+              <a href={DEMANDE_FORMATION} className={styles.guideLink}>
                 Demander une date →
               </a>
             </div>
@@ -204,8 +208,8 @@ export default function Ressources() {
               <div className={styles.guideText}>
                 Apprendre le métier&nbsp;: quatre modules vidéo, les cahiers d’exercices et leurs
                 corrigés, les modèles de la boîte à outils. 20&nbsp;h, à votre rythme. Offre accompagnée à
-                1&nbsp;680&nbsp;€&nbsp;TTC. Premiers modules en cours d’enregistrement&nbsp;: pré-inscription sans
-                engagement.
+                1&nbsp;680&nbsp;€&nbsp;TTC. Premiers modules en cours d’enregistrement&nbsp;: pré-inscription
+                ouverte.
               </div>
               <a href="https://clairevandesype.com/#kit" className={styles.guideLink}>
                 Le programme →
@@ -218,10 +222,6 @@ export default function Ressources() {
               <strong>En préparation —</strong> Prendre un pilotage en main · Le cahier d’exercices
               PMO · Lire un portefeuille.
             </div>
-            <div className={styles.guideNote}>
-              <strong>Déjà client de l’outil —</strong> la formation à l’outil est remisée de
-              30&nbsp;% la première année d’abonnement.
-            </div>
           </div>
         </div>
       </div>
@@ -230,7 +230,7 @@ export default function Ressources() {
         <div className={styles.ctaGrid} />
         <div className={styles.ctaInner}>
           <h2 className={styles.ctaTitle}>
-            Les modèles vous ont servi&nbsp;? L’outil les tient à jour.
+            Les modèles vous ont servi&nbsp;? Voyez-les à l’œuvre dans l’outil.
           </h2>
           <div className={styles.ctaActions}>
             <a href="/atelier#demo" className={styles.btnPrimary}>
