@@ -1,35 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import section from "@/components/section.module.css";
 import styles from "./tarifs.module.css";
 
 type Prix = { montant: string; unite?: string; detail?: string };
+
+/* Une ligne de formule. aVenir : fonction annoncée que la démonstration en ligne n'a pas encore ;
+   la ligne reste, suivie de l'étiquette « à venir » (décision de Claire du 12/12/2026). */
+type Ligne = { texte: string; aVenir?: boolean };
 
 type Formule = {
   tier: string;
   tagline: string;
   mensuel: Prix;
   annuel: Prix;
-  meta: string;
-  features: string[];
+  /* une ligne par élément, affichées l'une sous l'autre : les trois cartes gardent la même hauteur */
+  meta: Ligne[];
+  features: Ligne[];
   cta: string;
   featured: boolean;
 };
 
-// l'annuel offre deux mois : dix mois payés pour douze
+// l'abonnement est à venir : ces prix sont les tarifs prévus. L'annuel offre deux mois : dix mois payés pour douze
 const FORMULES: Formule[] = [
   {
     tier: "Solo",
     tagline: "Le PMO seul aux commandes",
-    mensuel: { montant: "39\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
-    annuel: { montant: "390\u00a0€", unite: "HT / an", detail: "Soit 32,50\u00a0€\u00a0HT par mois" },
-    meta: "1 utilisateur · jusqu’à 20 projets",
+    mensuel: { montant: "39\u00a0€", unite: "HT / mois", detail: "Tarif prévu" },
+    annuel: { montant: "390\u00a0€", unite: "HT / an", detail: "Tarif prévu, soit 32,50\u00a0€\u00a0HT par mois" },
+    meta: [{ texte: "1 utilisateur" }, { texte: "Jusqu’à 20 projets" }],
     features: [
-      "Portefeuille et vue COMEX",
-      "Registre des risques",
-      "Suivi budgétaire simple",
-      "Import Excel",
-      "Export PDF du reporting",
+      { texte: "Portefeuille et vue COMEX" },
+      { texte: "Registre des risques" },
+      { texte: "Suivi budgétaire simple" },
+      { texte: "Export CSV des tableaux" },
+      { texte: "Import Excel", aVenir: true },
+      { texte: "Export PDF du reporting", aVenir: true },
     ],
     cta: "Demander une démo",
     featured: false,
@@ -37,16 +44,16 @@ const FORMULES: Formule[] = [
   {
     tier: "Équipe",
     tagline: "Un PMO et son portefeuille",
-    mensuel: { montant: "149\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
-    annuel: { montant: "1\u00a0490\u00a0€", unite: "HT / an", detail: "Soit 124,17\u00a0€\u00a0HT par mois" },
-    meta: "Jusqu’à 10 utilisateurs · projets illimités",
+    mensuel: { montant: "149\u00a0€", unite: "HT / mois", detail: "Tarif prévu" },
+    annuel: { montant: "1\u00a0490\u00a0€", unite: "HT / an", detail: "Tarif prévu, soit 124,17\u00a0€\u00a0HT par mois" },
+    meta: [{ texte: "Jusqu’à 10 utilisateurs", aVenir: true }, { texte: "Projets illimités" }],
     features: [
-      "Tout Solo, plus\u00a0:",
-      "Charge & capacité par profil",
-      "Grille d’arbitrage pondérée",
-      "Comptes rendus de comité",
-      "CAPEX / OPEX et trajectoire",
-      "Rôles et droits par utilisateur",
+      { texte: "Tout Solo, plus\u00a0:" },
+      { texte: "Charge par profil et par semaine, avec alerte au seuil" },
+      { texte: "Grille d’arbitrage pondérée" },
+      { texte: "Compte rendu de comité à l’écran" },
+      { texte: "CAPEX / OPEX et trajectoire" },
+      { texte: "Rôles et droits par utilisateur", aVenir: true },
     ],
     cta: "Demander une démo",
     featured: true,
@@ -54,16 +61,19 @@ const FORMULES: Formule[] = [
   {
     tier: "Entreprise",
     tagline: "Plusieurs portefeuilles, une DSI",
-    mensuel: { montant: "Sur devis" },
-    annuel: { montant: "Sur devis" },
-    meta: "Utilisateurs illimités · plusieurs entités",
+    mensuel: { montant: "Sur devis", detail: "À étudier avec vous" },
+    annuel: { montant: "Sur devis", detail: "À étudier avec vous" },
+    meta: [
+      { texte: "Utilisateurs illimités", aVenir: true },
+      { texte: "Plusieurs entités", aVenir: true },
+    ],
     features: [
-      "Tout Équipe, plus\u00a0:",
-      "SSO et annuaire d’entreprise",
-      "Hébergement à convenir ensemble",
-      "Consolidation multi-portefeuilles",
-      "Reprise de vos référentiels",
-      "Formation des équipes incluse",
+      { texte: "Tout Équipe, plus\u00a0:" },
+      { texte: "SSO et annuaire d’entreprise", aVenir: true },
+      { texte: "Hébergement à convenir ensemble", aVenir: true },
+      { texte: "Consolidation multi-portefeuilles", aVenir: true },
+      { texte: "Reprise de vos référentiels", aVenir: true },
+      { texte: "Formation des équipes incluse", aVenir: true },
     ],
     cta: "Parler du besoin",
     featured: false,
@@ -76,6 +86,16 @@ const RYTHMES = [
 ] as const;
 
 type Rythme = (typeof RYTHMES)[number]["id"];
+
+/** L'étiquette « à venir », précédée d'une espace : elle reste lue par les lecteurs d'écran. */
+function EtiquetteAVenir() {
+  return (
+    <>
+      {" "}
+      <span className={section.aVenir}>à venir</span>
+    </>
+  );
+}
 
 export default function Formules() {
   const [rythme, setRythme] = useState<Rythme>("mensuel");
@@ -129,11 +149,22 @@ export default function Formules() {
                 {/* la ligne reste, même vide : les trois cartes gardent leur alignement */}
                 <div className={styles.priceDetail}>{prix.detail ?? " "}</div>
               </div>
-              <div className={p.featured ? `${styles.meta} ${styles.metaFeatured}` : styles.meta}>{p.meta}</div>
+              <div className={p.featured ? `${styles.meta} ${styles.metaFeatured}` : styles.meta}>
+                {/* clé par position : deux lignes de textes identiques ne se confondent pas */}
+                {p.meta.map((m, i) => (
+                  <div key={i}>
+                    {m.texte}
+                    {m.aVenir ? <EtiquetteAVenir /> : null}
+                  </div>
+                ))}
+              </div>
               <div className={p.featured ? `${styles.rule} ${styles.ruleFeatured}` : styles.rule} />
               <ul role="list" className={p.featured ? `${styles.features} ${styles.featuresFeatured}` : styles.features}>
-                {p.features.map((f) => (
-                  <li key={f}>{f}</li>
+                {p.features.map((f, i) => (
+                  <li key={i}>
+                    {f.texte}
+                    {f.aVenir ? <EtiquetteAVenir /> : null}
+                  </li>
                 ))}
               </ul>
               <a href="/atelier#demo" className={p.featured ? styles.ctaSolid : styles.ctaGhost}>
@@ -143,6 +174,10 @@ export default function Formules() {
           );
         })}
       </div>
+
+      <p className={styles.legende}>
+        <span className={section.aVenir}>à venir</span>&nbsp;: pas encore dans la démonstration en ligne.
+      </p>
     </>
   );
 }

@@ -5,7 +5,7 @@ import SectionDivider from "@/components/SectionDivider";
 import section from "@/components/section.module.css";
 import { AGENDA } from "@/components/demande";
 import { EDITEUR } from "@/components/editeur";
-import { LOGOS, STATS } from "@/components/reperes";
+import { LOGOS, PRECISION_REFERENCES, STATS } from "@/components/reperes";
 import styles from "./atelier.module.css";
 import DemoPanel from "./DemoPanel";
 
@@ -19,17 +19,17 @@ const PRINCIPES = [
   {
     num: "01",
     title: "Construire pour partir",
-    text: "Les rituels, les outils et les référentiels installés restent après le départ du consultant. Un PMO qui se rend indispensable a échoué — un outil qui vous rend captif aussi. Export complet de vos données, à tout moment.",
+    text: "Les rituels, les outils et les référentiels installés restent après le départ du consultant. Un PMO qui se rend indispensable a échoué — un outil qui vous rend captif aussi. Les principaux tableaux de l’outil s’exportent en CSV, à ouvrir dans Excel.",
   },
   {
     num: "02",
     title: "Mesurer, pas estimer",
-    text: "Le marché du pilotage est mesuré chaque matin et publié avec ses limites, parce que personne ne le fait. L’outil applique la même règle à votre portefeuille\u00a0: chaque chiffre affiché dit d’où il vient.",
+    text: "Le marché du pilotage est mesuré chaque matin et publié avec ses limites, parce que personne ne le fait. L’outil applique la même règle\u00a0: ses principaux indicateurs disent d’où ils viennent.",
   },
   {
     num: "03",
     title: "Dire non assez tôt",
-    text: "Tenir une date, ou annoncer la nouvelle suffisamment tôt pour qu’elle reste tenable. C’est exactement ce que fait le module charge\u00a0: il vous donne l’argument avant l’engagement, pas après.",
+    text: "Tenir une date, ou annoncer la nouvelle suffisamment tôt pour qu’elle reste tenable. Le module charge sert à cela\u00a0: la charge de chaque profil, semaine par semaine, avec une alerte au-delà du seuil. L’argument arrive avant l’engagement, pas après.",
   },
 ];
 
@@ -51,9 +51,9 @@ const QUOTES = [
 ];
 
 const BULLETS = [
-  "Aucune préparation\u00a0: votre Excel actuel suffit.",
-  "Essai de 14\u00a0jours ouvert à la fin de l’appel si vous le souhaitez.",
-  "Vos données de démo sont supprimées si vous ne poursuivez pas.",
+  "Aucune préparation, aucun fichier à nous envoyer.",
+  "Accès à la démonstration ouvert après l’appel, si vous le souhaitez.",
+  "L’outil\u00a0: démonstration en ligne, abonnement à venir.",
 ];
 
 export default function Atelier() {
@@ -78,8 +78,8 @@ export default function Atelier() {
               portefeuilles, des budgets et des gouvernances — luxe, pharma, banque, assurance, industrie, énergie.
             </p>
             <p className={styles.heroLeadSub}>
-              L’outil PPM n’est pas né d’une étude de marché&nbsp;: c’est la version industrialisée
-              des fichiers qu’elle reconstruisait à chaque mission. Le principe est le même que celui de ses
+              L’outil PPM n’est pas né d’une étude de marché&nbsp;: il reprend les fichiers qu’elle
+              reconstruisait à chaque mission. Le principe est le même que celui de ses
               interventions — installer ce qui reste quand elle repart.
             </p>
             <a href="https://clairevandesype.com/" className={section.link}>
@@ -101,7 +101,7 @@ export default function Atelier() {
       <div id="principes" className={styles.principes}>
         <SectionDivider />
         <div className={styles.principesInner}>
-          <h2 className={styles.h2}>Trois principes, tenus dans l’outil</h2>
+          <h2 className={styles.h2}>Trois principes, de la mission à l’outil</h2>
           <div className={`${styles.principeGrid} reveal`}>
             {PRINCIPES.map((p) => (
               <div key={p.num} className={styles.principe}>
@@ -122,20 +122,23 @@ export default function Atelier() {
             <h2 className={styles.h2Balance}>Les programmes qui ont écrit la méthode</h2>
           </div>
 
-          <div className={styles.logoRow}>
-            {LOGOS.map((l) => (
-              <div key={l.alt} className={styles.logoPlate}>
-                <img
-                  src={l.src}
-                  alt={l.alt}
-                  width={l.l}
-                  height={l.h}
-                  className={styles.logoImg}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ))}
+          <div className={styles.references}>
+            <div className={styles.logoRow}>
+              {LOGOS.map((l) => (
+                <div key={l.alt} className={styles.logoPlate}>
+                  <img
+                    src={l.src}
+                    alt={l.alt}
+                    width={l.l}
+                    height={l.h}
+                    className={styles.logoImg}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+            <p className={styles.precision}>{PRECISION_REFERENCES}</p>
           </div>
 
           <div className={styles.missionGrid}>
@@ -178,11 +181,11 @@ export default function Atelier() {
         <div className={styles.demoInner}>
           <div className={styles.demoCopy}>
             <div className={section.eyebrow}>Démo</div>
-            <h2 className={styles.demoTitle}>Trente minutes, votre fichier, notre écran</h2>
+            <h2 className={styles.demoTitle}>Trente minutes, notre écran, vos questions</h2>
             <p className={styles.demoLead}>
-              Décrivez le contexte en trois lignes. On importe votre portefeuille pendant l’appel et vous
-              repartez avec sa vue COMEX — que vous souscriviez ou non. Et si l’outil n’est pas fait pour
-              vous, on vous le dira pendant l’appel.
+              Décrivez le contexte en trois lignes. On parcourt l’outil ensemble sur un portefeuille
+              d’exemple, de l’arbitrage à la vue COMEX. Et si l’outil n’est pas fait pour vous, on vous le
+              dira pendant l’appel.
             </p>
             <ul role="list" className={styles.bullets}>
               {BULLETS.map((b) => (

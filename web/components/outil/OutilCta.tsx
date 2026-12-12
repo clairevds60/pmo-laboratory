@@ -5,10 +5,10 @@ export default function OutilCta() {
     <div className={styles.section}>
       <div className={styles.grid} />
       <div className={styles.content}>
-        <h2 className={styles.title}>Voyez-le sur votre propre portefeuille</h2>
+        <h2 className={styles.title}>Voyez-le tourner sur un portefeuille d’exemple</h2>
         <p className={styles.lead}>
-          Trente minutes, votre fichier, notre écran. Vous repartez avec la vue COMEX de vos projets, que vous
-          souscriviez ou non.
+          Trente minutes, notre écran, vos questions. Aucun fichier à nous envoyer, aucune préparation — et un
+          accès à la démonstration ouvert après l’appel.
         </p>
         <div className={styles.actions}>
           <a href="/atelier#demo" className={styles.btnPrimary}>

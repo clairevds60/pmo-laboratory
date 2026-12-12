@@ -37,14 +37,18 @@ const TRAITEMENTS: Traitement[] = [
       {
         nom: "Données",
         texte:
-          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte.",
+          "Ce que vous choisissez de nous dire\u00a0: nom, société, adresse e-mail, nombre de projets, besoin, contexte. La démo se fait sur un portefeuille d’exemple : aucun fichier à nous envoyer.",
       },
       {
         nom: "Comment",
         texte:
           "Le formulaire n’envoie rien au site. Il prépare un message dans votre propre messagerie\u00a0: vous le relisez, puis vous l’envoyez. Il arrive dans notre boîte, hébergée par Google.",
       },
-      { nom: "But", texte: "Vous répondre, préparer la démo, vous faire une proposition si vous la souhaitez." },
+      {
+        nom: "But",
+        texte:
+          "Vous répondre, préparer la démo, vous ouvrir un accès à la démonstration et vous faire une proposition, si vous les souhaitez.",
+      },
       {
         nom: "Base légale",
         texte: "Les démarches que vous demandez avant un éventuel contrat\u00a0; à défaut, notre intérêt légitime à vous répondre.",

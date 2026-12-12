@@ -225,6 +225,33 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   attendant la décision de Claire (gratuit ou sous licence).
 - Ne rien promettre que l'outil ou l'hébergement ne tient pas. Le site et l'outil sont
   servis par GitHub Pages, aux États-Unis : ne pas écrire « hébergé en France ».
+- **Ce que le site a le droit de dire de l'offre** (décisions de Claire du 12/12/2026, après
+  l'inventaire des promesses du site) :
+  - l'outil en ligne est une **démonstration**, sur un portefeuille d'exemple, et l'**abonnement
+    est à venir**. Formule des sur-titres : « démonstration en ligne · abonnement à venir ». Les
+    prix restent affichés comme « tarifs prévus » ; ne pas les changer sans Claire ;
+  - pas d'essai, pas de « sans engagement », de résiliation, de remboursement, de remise ni de
+    « pas de frais de mise en service » : aucun contrat d'abonnement n'existe. Ces conditions
+    s'écriront quand Claire les aura fixées ;
+  - la démo se fait à notre écran, sur un portefeuille d'exemple : aucun fichier demandé au
+    prospect. « Accès à la démonstration ouvert après l'appel » veut dire créer un compte
+    (voir « Connexion ») puis publier le site ;
+  - une fonction annoncée que la démonstration n'a pas encore (import Excel, export PDF,
+    plusieurs utilisateurs, rôles et droits, toute la formule Entreprise) reste visible, suivie
+    de l'étiquette « à venir » : classe `aVenir` de `web/components/section.module.css` ; dans
+    `web/app/tarifs/Formules.tsx`, champ `aVenir` d'une ligne. Retirer l'étiquette le jour où
+    une conversion de la maquette apporte la fonction ; en ajouter une avant d'annoncer une
+    fonction qui n'y est pas ;
+  - les faux écrans de l'accueil et de `/outil` sont des illustrations : chacun porte
+    « Illustration · chiffres d'exemple ». Ils reprennent les mots de l'outil (états « Tenu »,
+    « Surveiller », « Dérive ») ;
+  - la formation (890 € HT) se fait sur un portefeuille d'exemple. Elle n'est pas finançable par
+    un OPCO pour le moment : ne pas l'écrire ;
+  - sous les logos, partout où ils figurent, la précision `PRECISION_REFERENCES` de
+    `web/components/reperes.ts` (missions de conseil, ni partenariat ni recommandation de
+    l'outil).
+  Les textes à l'intérieur de l'outil viennent de la maquette : certains annoncent encore un
+  import ou un export PDF. Ils se corrigent dans la maquette, pas dans les fichiers générés.
 
 ## Indexation (à vérifier au lancement)
 - `index.html` et `CNAME` (racine) sont les restes de l'ancienne page « Site en préparation ».

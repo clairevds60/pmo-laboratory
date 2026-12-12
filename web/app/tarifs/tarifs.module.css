@@ -209,8 +209,11 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
+/* deux lignes dans chaque carte, l'une sous l'autre ; la hauteur de ligne laisse la place à
+   l'étiquette « à venir » sans décaler la carte qui la porte */
 .meta {
   font-size: 12.5px;
+  line-height: 1.9;
   color: rgba(255, 255, 255, 0.62);
 }
 
@@ -274,6 +277,19 @@
 .ctaSolid:hover {
   background: #fff;
   color: var(--bg);
+}
+
+/* légende de l'étiquette « à venir », sous les formules */
+.legende {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* l'étiquette ouvre la phrase : pas de retrait à gauche */
+.legende > :first-child {
+  margin-left: 0;
 }
 
 /* ---------- Option formation ---------- */

@@ -20,10 +20,10 @@ export default function Acces() {
       <div className={styles.pulse} />
       <div className={styles.content}>
         <div className={styles.eyebrow}>Démo</div>
-        <h2 className={styles.title}>Trente minutes, votre fichier, notre écran</h2>
+        <h2 className={styles.title}>Trente minutes, notre écran, vos questions</h2>
         <p className={styles.lead}>
-          On importe votre portefeuille pendant l’appel et vous repartez avec sa vue COMEX — que vous
-          souscriviez ou non. Dites-nous d’abord ce qui vous manque le plus.
+          On parcourt l’outil ensemble sur un portefeuille d’exemple, sans rien à préparer. Dites-nous d’abord ce
+          qui vous manque le plus.
         </p>
 
         <div className={styles.chips} role="group" aria-label="Ce qui vous manque le plus">
@@ -55,10 +55,10 @@ export default function Acces() {
             onChange={(e) => setEmail(e.target.value)}
           />
           <button type="submit" className={styles.submit}>
-            Demander une démo
+            Préparer ma demande
           </button>
         </form>
-        <div className={styles.fine}>Essai de 14&nbsp;jours · sans engagement · export de vos données à tout moment</div>
+        <div className={styles.fine}>Aucun fichier à nous envoyer · accès à la démonstration ouvert après l’appel</div>
       </div>
     </div>
   );

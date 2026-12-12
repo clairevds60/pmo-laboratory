@@ -62,3 +62,20 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
+
+/* Étiquette « à venir » : une fonction annoncée par le site que la démonstration en ligne n'a pas
+   encore (décision de Claire du 12/12/2026 : ces lignes restent visibles, avec cette mention). */
+.aVenir {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  vertical-align: 1px;
+}

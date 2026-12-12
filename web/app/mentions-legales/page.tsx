@@ -99,7 +99,8 @@ export default function MentionsLegales() {
             <h2 className={styles.h2}>L’outil en ligne</h2>
             <p>
               La version de PMO Lab accessible depuis ce site est une démonstration. Les projets, les personnes et les
-              montants qu’elle affiche sont fictifs. N’y saisissez pas d’information confidentielle.
+              montants qu’elle affiche sont fictifs, à l’exception du nom de {EDITEUR.dirigeante}, autrice de l’outil,
+              qui y figure comme administratrice d’exemple. N’y saisissez pas d’information confidentielle.
             </p>
           </section>
 

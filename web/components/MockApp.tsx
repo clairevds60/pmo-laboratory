@@ -20,8 +20,8 @@ const PROJETS = [
     chargeColor: RED,
     ecart: "+14\u00a0j",
     ecartColor: RED,
-    decision: "Arbitrer",
-    chipColor: AMBER,
+    etat: "Dérive",
+    chipColor: RED,
   },
   {
     nom: "Refonte SIRH — paie & temps",
@@ -32,7 +32,7 @@ const PROJETS = [
     chargeColor: AMBER,
     ecart: "+3\u00a0j",
     ecartColor: AMBER,
-    decision: "Surveiller",
+    etat: "Surveiller",
     chipColor: AMBER,
   },
   {
@@ -44,7 +44,7 @@ const PROJETS = [
     chargeColor: CYAN,
     ecart: "0\u00a0j",
     ecartColor: GREEN,
-    decision: "Tenu",
+    etat: "Tenu",
     chipColor: GREEN,
   },
   {
@@ -56,7 +56,7 @@ const PROJETS = [
     chargeColor: CYAN,
     ecart: "−2\u00a0j",
     ecartColor: GREEN,
-    decision: "Tenu",
+    etat: "Tenu",
     chipColor: GREEN,
   },
   {
@@ -68,7 +68,7 @@ const PROJETS = [
     chargeColor: CYAN,
     ecart: "+6\u00a0j",
     ecartColor: AMBER,
-    decision: "Arbitrer",
+    etat: "Surveiller",
     chipColor: AMBER,
   },
 ];
@@ -91,11 +91,14 @@ const CHARGE = [
 
 const NOTES: Record<Vue, string> = {
   portefeuille: "Charge des équipes sur la semaine 38 — un projet au-delà de 100\u00a0%.",
-  charge: "Un profil au-delà de sa capacité, un autre à la limite\u00a0: le jalon du 30/09 n’est pas tenable en l’état.",
+  charge: "Un profil au-delà du seuil, un autre à la limite\u00a0: à regarder avant de promettre le jalon du 30/09.",
   arbitrage: "Déplacez les pondérations\u00a0: le classement se recalcule en direct. Plus le coût est maîtrisé, mieux le projet se classe.",
 };
 
-/** Nombre de projets du portefeuille de démonstration de l’outil (PROJETS dans app/moteur/donnees.js). */
+/**
+ * Nombre de projets de l’illustration : les 8 de PROJETS (app/moteur/donnees.js). L’outil en affiche un de plus, né
+ * d’une demande : les chiffres de ce faux écran sont des exemples (« Illustration · chiffres d’exemple » sous l’écran).
+ */
 const NB_PROJETS = 8;
 
 const TABS: { id: Vue; label: string }[] = [
@@ -141,7 +144,7 @@ export default function MockApp() {
     }));
 
   return (
-    <div className={styles.panel} role="group" aria-label="Démonstrateur de l’outil, données d’exemple">
+    <div className={styles.panel} role="group" aria-label="Illustration de l’outil, chiffres d’exemple">
       <div className={styles.titlebar} aria-hidden="true">
         <div className={styles.dots}>
           <span className={styles.dot} />
@@ -165,7 +168,7 @@ export default function MockApp() {
           <div className={styles.sidebarFooter}>
             RELEVÉ 08.09.2026
             <br />
-            source unique · {NB_PROJETS} projets
+            portefeuille d’exemple · {NB_PROJETS} projets
           </div>
         </div>
 
@@ -195,7 +198,7 @@ export default function MockApp() {
             </div>
           </div>
 
-          <div className={styles.tabs} role="tablist" aria-label="Vues du démonstrateur">
+          <div className={styles.tabs} role="tablist" aria-label="Vues de l’illustration">
             {TABS.map((t, i) => (
               <button
                 key={t.id}
@@ -235,7 +238,8 @@ export default function MockApp() {
                     <div className={styles.right} role="columnheader">Risq.</div>
                     <div className={styles.right} role="columnheader">Coût maît.</div>
                     <div className={styles.right} role="columnheader">Score</div>
-                    <div className={styles.right} role="columnheader">Décision</div>
+                    {/* le rang propose, une personne tranche : dans l'outil, chaque projet part « À trancher » */}
+                    <div className={styles.right} role="columnheader">Proposition</div>
                   </div>
                   {arbitrage.map((a) => (
                     <div key={a.nom} className={styles.arbRow} role="row">
@@ -284,7 +288,8 @@ export default function MockApp() {
                   <div role="columnheader">Phase</div>
                   <div role="columnheader">Charge équipe</div>
                   <div className={styles.right} role="columnheader">Écart</div>
-                  <div className={styles.right} role="columnheader">Décision</div>
+                  {/* l'état du projet, avec les mots de l'outil (Tenu, Surveiller, Dérive) : la décision se prend dans la grille d'arbitrage */}
+                  <div className={styles.right} role="columnheader">État</div>
                 </div>
                 {PROJETS.map((p) => (
                   <div key={p.nom} className={styles.pfRow} role="row">
@@ -307,7 +312,7 @@ export default function MockApp() {
                     </div>
                     <div className={styles.right} role="cell">
                       <span className={styles.chip} style={{ color: p.chipColor }}>
-                        {p.decision}
+                        {p.etat}
                       </span>
                     </div>
                   </div>

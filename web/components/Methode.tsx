@@ -1,7 +1,7 @@
 import styles from "./Methode.module.css";
 import section from "./section.module.css";
 import SectionDivider from "./SectionDivider";
-import { LOGOS, STATS } from "./reperes";
+import { LOGOS, PRECISION_REFERENCES, STATS } from "./reperes";
 
 export default function Methode() {
   return (
@@ -18,8 +18,8 @@ export default function Methode() {
             <p className={styles.intro}>
               PMO Laboratory est l’atelier d’outils de <strong>Claire Van De Sype</strong>, consultante en
               direction de projet et pilotage financier. L’outil PPM reprend les modèles qu’elle installe
-              chez ses clients — grille d’arbitrage, tableau de bord de portefeuille, registre des risques — et
-              les rend utilisables sans elle.
+              chez ses clients — grille d’arbitrage, tableau de bord de portefeuille, registre des risques — pour
+              qu’on puisse s’en servir sans elle.
             </p>
             <a href="/atelier" className={section.link}>
               L’atelier, le terrain et les preuves →
@@ -52,6 +52,7 @@ export default function Methode() {
               </div>
             ))}
           </div>
+          <p className={styles.logosPrecision}>{PRECISION_REFERENCES}</p>
         </div>
       </div>
     </div>

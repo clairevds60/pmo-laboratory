@@ -26,8 +26,9 @@ export default function PageIntrouvable() {
           <div className={styles.eyebrow}>Erreur 404</div>
           <h1 className={styles.title}>Cette page n’existe pas</h1>
           <p className={styles.lead}>
-            L’adresse a changé, ou elle comporte une faute de frappe. Si vous cherchiez les modèles, les guides ou le
-            profil de Claire Van De Sype, ils sont sur <a href="https://clairevandesype.com/">clairevandesype.com</a>.
+            L’adresse a changé, ou elle comporte une faute de frappe. Si vous cherchiez les modèles, ils se demandent
+            depuis la page <a href="/ressources">Ressources</a>&nbsp;; les guides et le profil de Claire Van De Sype
+            sont sur <a href="https://clairevandesype.com/">clairevandesype.com</a>.
           </p>
           <div className={styles.aide}>
             <span>

@@ -39,7 +39,8 @@ export default function Footer() {
           </div>
           <div className={styles.rule} />
           <div className={styles.tagline}>
-            L’outil PPM en ligne pour piloter un portefeuille — dans votre navigateur.
+            L’outil PPM pour piloter un portefeuille, dans votre navigateur. Démonstration en ligne, abonnement
+            à venir.
           </div>
         </div>
         <nav className={styles.columns} aria-label="Pied de page">
