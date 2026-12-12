@@ -37,15 +37,13 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
           </div>
           <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
-              <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.72)" }}>
-                {"Comité du 18 septembre · 5 projets soumis · "}{vm.compteurDecisions}
-              </div>
+              <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.72)" }}>{vm.ydeEnteteSeance}</div>
               <span onClick={vm.allerComex} role="button" tabIndex={vm.allerComex ? 0 : -1} aria-disabled={vm.allerComex ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer", whiteSpace: "nowrap" }}>
                 {vm.L.n66}
               </span>
             </div>
             {vm.boutonComite ? (
-              <span onClick={vm.actionComite} role="button" tabIndex={vm.actionComite ? 0 : -1} aria-disabled={vm.actionComite ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", background: `${vm.fondCloture ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCloture ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
+              <span onClick={vm.actionSeance} role="button" tabIndex={vm.actionSeance ? 0 : -1} aria-disabled={vm.actionSeance ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 18px", background: `${vm.fondCloture ?? ""}`, border: "1px solid #00D9FF", color: `${vm.texteCloture ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" })}>
                 {vm.libelleCloture}
               </span>
             ) : null}
@@ -125,7 +123,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                       {vm.pctValeur}
                     </span>
                   </div>
-                  <input type="range" min="0" max="100" step="5" value={vm.pValeur ?? ""} onChange={vm.setValeur} style={{ width: "100%", cursor: "pointer" }} />
+                  <input type="range" min="0" max="100" step="5" value={vm.pValeur ?? ""} onChange={vm.setValeur} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "9px", minWidth: "0" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "10px" }}>
@@ -136,7 +134,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                       {vm.pctRisque}
                     </span>
                   </div>
-                  <input type="range" min="0" max="100" step="5" value={vm.pRisque ?? ""} onChange={vm.setRisque} style={{ width: "100%", cursor: "pointer" }} />
+                  <input type="range" min="0" max="100" step="5" value={vm.pRisque ?? ""} onChange={vm.setRisque} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "9px", minWidth: "0" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "10px" }}>
@@ -147,8 +145,16 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                       {vm.pctCout}
                     </span>
                   </div>
-                  <input type="range" min="0" max="100" step="5" value={vm.pCout ?? ""} onChange={vm.setCout} style={{ width: "100%", cursor: "pointer" }} />
+                  <input type="range" min="0" max="100" step="5" value={vm.pCout ?? ""} onChange={vm.setCout} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 </div>
+              </div>
+              {vm.ydePoidsBloque ? (
+                <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.5", color: "#F59E0B" }}>
+                  {vm.L.ydePoidsNote}
+                </div>
+              ) : null}
+              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.5", color: "rgba(255,255,255,0.6)", marginTop: "-12px" }}>
+                {vm.pDerniere}
               </div>
               <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
                 <div style={{ minWidth: "900px" }}>
@@ -223,7 +229,7 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
               <div style={{ display: "flex", gap: "22px", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between" }}>
                 <div style={{ minWidth: "0" }}>
                   <div style={{ fontSize: "17px", fontWeight: "800", marginBottom: "6px" }}>{vm.L.n79}</div>
-                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)" }}>{vm.resumeComite}</div>
+                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.82)" }}>{vm.crResume}</div>
                 </div>
                 <span className="pl-hp" onClick={vm.ouvrirExport} role="button" tabIndex={vm.ouvrirExport ? 0 : -1} aria-disabled={vm.ouvrirExport ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 18px", border: "1px solid #10B981", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
                   {vm.L.n80}
@@ -239,13 +245,21 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   </span>
                 </div>
               ) : null}
+              {vm.crScenNonTraite ? (
+                <div style={{ borderLeft: "3px solid #F59E0B", background: "rgba(245,158,11,0.08)", padding: "14px 18px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                  <span style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B" }}>
+                    {vm.crScenSur}
+                  </span>
+                  <span style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.88)", textWrap: "pretty" }}>{vm.crScenTexte}</span>
+                </div>
+              ) : null}
               <div style={{ background: "#100A20", border: "1px solid rgba(255,255,255,0.08)" }}>
                 {liste(vm.minutes).map((mi, i_mi) => (
                   <Fragment key={i_mi}>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 128px", gap: "14px", alignItems: "center", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                      <div style={{ fontSize: "13.5px", fontWeight: "600", minWidth: "0" }}>{mi.nom}</div>
-                      <div style={{ textAlign: "right" }}>
-                        <span style={sx({ display: "inline-block", padding: "5px 11px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", color: `${mi.couleur ?? ""}`, border: `1px solid ${mi.couleur ?? ""}` })}>
+                    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "8px 14px", alignItems: "center", padding: "13px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                      <div style={{ fontSize: "13.5px", fontWeight: "600", minWidth: "0", flex: "1 1 220px" }}>{mi.nom}</div>
+                      <div style={{ textAlign: "right", flex: "0 1 auto", maxWidth: "100%" }}>
+                        <span style={sx({ display: "inline-block", padding: "5px 11px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", color: `${mi.couleur ?? ""}`, border: `1px solid ${mi.couleur ?? ""}` })}>
                           {mi.decision}
                         </span>
                       </div>
@@ -253,43 +267,45 @@ export default function EcranArbitrage({ vm }: { vm: Vals }) {
                   </Fragment>
                 ))}
               </div>
-              <div style={{ border: "1px solid #F59E0B", borderLeft: "3px solid #F59E0B", background: "rgba(245,158,11,0.09)", padding: "22px", display: "flex", flexDirection: "column", gap: "16px" }}>
-                <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between" }}>
-                  <div style={{ minWidth: "0" }}>
-                    <div style={{ fontSize: "14.5px", fontWeight: "800", marginBottom: "6px" }}>{vm.contesteQui}{" conteste"}</div>
-                    <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)", maxWidth: "640px" }}>{vm.contesteQuoi}</div>
+              {vm.contesteVisible ? (
+                <div style={{ border: "1px solid #F59E0B", borderLeft: "3px solid #F59E0B", background: "rgba(245,158,11,0.09)", padding: "22px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between" }}>
+                    <div style={{ minWidth: "0" }}>
+                      <div style={{ fontSize: "14.5px", fontWeight: "800", marginBottom: "6px" }}>{vm.contesteQui}{" "}{vm.L.xar1}</div>
+                      <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)", maxWidth: "640px" }}>{vm.contesteQuoi}</div>
+                    </div>
+                    <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B", whiteSpace: "nowrap" }}>
+                      {vm.L.xar2}{" "}{vm.contesteQuand}
+                    </div>
                   </div>
-                  <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B", whiteSpace: "nowrap" }}>
-                    {"reçu "}{vm.contesteQuand}
-                  </div>
-                </div>
-                {vm.contestOuvert ? (
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px,1fr))", gap: "12px" }}>
-                    {liste(vm.reponses).map((rp, i_rp) => (
-                      <Fragment key={i_rp}>
-                        <div className="pl-hq" onClick={rp.choisir} role="button" tabIndex={rp.choisir ? 0 : -1} aria-disabled={rp.choisir ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
-                          <div style={{ fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: "#FFFFFF" }}>
-                            {rp.nom}
+                  {vm.contestOuvert ? (
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px,1fr))", gap: "12px" }}>
+                      {liste(vm.reponses).map((rp, i_rp) => (
+                        <Fragment key={i_rp}>
+                          <div className="pl-hq" onClick={rp.choisir} role="button" tabIndex={rp.choisir ? 0 : -1} aria-disabled={rp.choisir ? undefined : true} onKeyDown={clavier} style={{ padding: "16px 18px", background: "#100A20", border: "1px solid rgba(255,255,255,0.14)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "7px" }}>
+                            <div style={{ fontSize: "12.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: "#FFFFFF" }}>
+                              {rp.nom}
+                            </div>
+                            <div style={{ fontSize: "11.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.62)" }}>{rp.detail}</div>
                           </div>
-                          <div style={{ fontSize: "11.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.62)" }}>{rp.detail}</div>
-                        </div>
-                      </Fragment>
-                    ))}
-                  </div>
-                ) : null}
-                {vm.contestTraite ? (
-                  <div style={{ borderLeft: "3px solid #10B981", background: "rgba(16,185,129,0.08)", padding: "16px 18px", fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.88)" }}>
-                    {vm.contestSuite}
-                  </div>
-                ) : null}
-                {vm.explications ? (
-                  <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.55)" }}>
-                    {vm.L.n81}
-                  </div>
-                ) : null}
-              </div>
+                        </Fragment>
+                      ))}
+                    </div>
+                  ) : null}
+                  {vm.contestTraite ? (
+                    <div style={{ borderLeft: "3px solid #10B981", background: "rgba(16,185,129,0.08)", padding: "16px 18px", fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.88)" }}>
+                      {vm.contestSuite}
+                    </div>
+                  ) : null}
+                  {vm.explications ? (
+                    <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.55)" }}>
+                      {vm.L.n81}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>
-                {"horodaté 18.09.2026 · pondérations valeur "}{vm.pctValeur}{" / risque "}{vm.pctRisque}{" / coût "}{vm.pctCout}{" · décideur Claire V. · diffusion COMEX + chefs de projet"}
+                {vm.crPied}
               </div>
             </div>
           ) : null}

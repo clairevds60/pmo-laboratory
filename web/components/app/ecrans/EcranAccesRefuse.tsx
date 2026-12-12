@@ -51,9 +51,14 @@ export default function EcranAccesRefuse({ vm }: { vm: Vals }) {
               {vm.refusPerimetre}
             </div>
             <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-              <span onClick={vm.refusRetour} role="button" tabIndex={vm.refusRetour ? 0 : -1} aria-disabled={vm.refusRetour ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 18px", border: "1px solid #00D9FF", background: "rgba(0,217,255,0.12)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
-                Retour à mon accueil
-              </span>
+              {vm.refusRetourVisible ? (
+                <span onClick={vm.refusRetour} role="button" tabIndex={vm.refusRetour ? 0 : -1} aria-disabled={vm.refusRetour ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 18px", border: "1px solid #00D9FF", background: "rgba(0,217,255,0.12)", fontSize: "12.5px", fontWeight: "700", color: "#FFFFFF", cursor: "pointer" }}>
+                  Retour à mon accueil
+                </span>
+              ) : null}
+              {vm.refusSansEcranVisible ? (
+                <span style={{ fontSize: "12.5px", lineHeight: "1.6", color: "#F59E0B", textWrap: "pretty" }}>{vm.refusSansEcran}</span>
+              ) : null}
               {vm.refusPeutAdmin ? (
                 <span onClick={vm.refusAllerParam} role="button" tabIndex={vm.refusAllerParam ? 0 : -1} aria-disabled={vm.refusAllerParam ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 18px", border: "1px solid rgba(255,255,255,0.2)", fontSize: "12.5px", fontWeight: "600", color: "rgba(255,255,255,0.78)", cursor: "pointer" }}>
                   Ouvrir la matrice des droits

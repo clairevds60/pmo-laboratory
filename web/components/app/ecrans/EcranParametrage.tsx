@@ -38,7 +38,7 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
                   <div>{vm.L.n188}</div>
                   {liste(vm.permissions).map((pm, i_pm) => (
                     <Fragment key={i_pm}>
-                      <div style={{ textAlign: "center" }}>{pm}</div>
+                      <div style={{ textAlign: "center", whiteSpace: "normal", lineHeight: "1.35" }}>{pm}</div>
                     </Fragment>
                   ))}
                 </div>
@@ -77,37 +77,39 @@ export default function EcranParametrage({ vm }: { vm: Vals }) {
               <div style={{ fontSize: "13px", lineHeight: "1.65", color: "rgba(255,255,255,0.76)", maxWidth: "760px" }}>{vm.L.cra30}</div>
             ) : null}
             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "#F59E0B" }}>{vm.resumeAttributions}</div>
-            <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "10px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap" }}>
-                <div>{vm.L.n62}</div>
-                <div>{vm.L.cra31}</div>
-                <div style={{ textAlign: "right" }}>{vm.L.cra26}</div>
-                <div style={{ textAlign: "right" }}>{vm.L.cra32}</div>
+            <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
+              <div style={{ minWidth: "640px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "10px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap" }}>
+                  <div>{vm.L.n62}</div>
+                  <div>{vm.L.cra31}</div>
+                  <div style={{ textAlign: "right" }}>{vm.L.cra26}</div>
+                  <div style={{ textAlign: "right" }}>{vm.L.cra32}</div>
+                </div>
+                {liste(vm.attributions).map((at, i_at) => (
+                  <Fragment key={i_at}>
+                    <div className="pl-h12" onClick={at.ouvrir} role="button" tabIndex={at.ouvrir ? 0 : -1} aria-disabled={at.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer" }}>
+                      <div style={{ fontSize: "12.5px", fontWeight: "600", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {at.nom}
+                      </div>
+                      <div style={{ display: "flex", alignItems: "baseline", gap: "8px", minWidth: "0" }}>
+                        <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>{at.cp}</span>
+                        <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", color: "#00D9FF" }}>{at.moi}</span>
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-end" }}>
+                        <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: `${at.couleur ?? ""}` })}>
+                          {at.pct}
+                        </span>
+                        <span style={{ width: "100%", height: "3px", background: "rgba(255,255,255,0.09)" }}>
+                          <span style={sx({ display: "block", height: "3px", width: `${at.barre ?? ""}`, background: `${at.couleur ?? ""}` })} />
+                        </span>
+                      </div>
+                      <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", textAlign: "right", color: `${at.challCouleur ?? ""}` })}>
+                        {at.chall}
+                      </div>
+                    </div>
+                  </Fragment>
+                ))}
               </div>
-              {liste(vm.attributions).map((at, i_at) => (
-                <Fragment key={i_at}>
-                  <div className="pl-h12" onClick={at.ouvrir} role="button" tabIndex={at.ouvrir ? 0 : -1} aria-disabled={at.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 168px 132px 168px", gap: "0 14px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", cursor: "pointer" }}>
-                    <div style={{ fontSize: "12.5px", fontWeight: "600", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {at.nom}
-                    </div>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: "8px", minWidth: "0" }}>
-                      <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)" }}>{at.cp}</span>
-                      <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", color: "#00D9FF" }}>{at.moi}</span>
-                    </div>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-end" }}>
-                      <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: `${at.couleur ?? ""}` })}>
-                        {at.pct}
-                      </span>
-                      <span style={{ width: "100%", height: "3px", background: "rgba(255,255,255,0.09)" }}>
-                        <span style={sx({ display: "block", height: "3px", width: `${at.barre ?? ""}`, background: `${at.couleur ?? ""}` })} />
-                      </span>
-                    </div>
-                    <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", textAlign: "right", color: `${at.challCouleur ?? ""}` })}>
-                      {at.chall}
-                    </div>
-                  </div>
-                </Fragment>
-              ))}
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>

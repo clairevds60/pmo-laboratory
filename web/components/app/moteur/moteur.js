@@ -5,59 +5,99 @@
 import * as React from "react";
 import { LogiqueBase } from "./base";
 import {
-  CYAN, GREEN, AMBER, RED, BLANC, GROUPES, EMPILE, RESTREINT,
-  PARENT_ECRAN, membresGroupe, groupeDe, visiblePanneau, TITRES_GROUPE, NOM_ONGLET, PROJETS, JALONS_FICHE,
-  PROJET_RISQUE, RISQUES, MITIGATIONS, STRATEGIE, LEVIERS, CHARGE, SEM_DATES, libSem,
-  libSemCourt, CAPACITE, DISPO, CAPACITE_NETTE, RAF_ME, CRITERES_PORTE, TJM, HEURES_JOUR,
-  ATTENDU_SEMAINE, JOURS, CRA_PROJETS, MOIS_CRA, CRA_LIGNES, CATS_CRA, PROFILS_CRA, MOTIFS_RENVOI,
-  CRA_EQUIPE, CRA_HISTO_BASE, RESSOURCES, PLAN_PROJETS, PLAN_BASE, RAF_BASE, CONSO_BASE, PERMISSIONS,
-  CP_PROJET, MOI, ROLE_MOI, CHAMPS_FICHE, FICHE_BASE, CHALLENGES_BASE, MOTIFS_CHALLENGE, UTILISATEURS,
-  AUDIT, EXPO, NATURE, CIBLE_MIX, MIX_COULEUR, ATTENTE, ETP, ROUTE,
-  EVM, SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT, GROUPES_DEPOT,
-  PORTES, GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES, NOTE_POND,
-  SCENARIOS, BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI, CP_POSSIBLES,
-  CHAMPS_BC, GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED, FIL_SEED,
-  DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe, perimetreDe,
-  nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR, NOTIFS_BASE,
-  NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS, COLONNES_MODELE,
-  NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE, METHO_MIGRATION,
-  LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2, FRAGS,
-  tr, trad, ENVELOPPE, BUDGET, LEVIERS_BUDGET, RETRO, VERDICT_COULEUR, CONTESTE,
-  REPONSES, R0, CHAPITRES, VIOLET, GRIS_P, MEMBRES_P, SIGNAUX_P, OPTIONS_P,
-  MOTIFS_TYPES_P, RETOURS_P, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, DOSSIERS_P,
+  CYAN, GREEN, AMBER, RED, BLANC, MOTIF_MIN, sansAccent, lireNombre,
+  fmtNombre, fmtSigne, pluriel, droitDe, seuilEtat, regleEtat, GROUPES, EMPILE,
+  RESTREINT, PARENT_ECRAN, membresGroupe, groupeDe, visiblePanneau, TITRES_GROUPE, NOM_ONGLET, PROJETS,
+  JALONS_FICHE, PROJET_RISQUE, RISQUES, MITIGATIONS, STRATEGIE, LEVIERS, CHARGE, SEM_DATES,
+  libSem, libSemCourt, CAPACITE, DISPO, CAPACITE_NETTE, RAF_ME, CRITERES_PORTE, TJM,
+  HEURES_JOUR, ATTENDU_SEMAINE, JOURS, CRA_PROJETS, MOIS_CRA, CRA_LIGNES, CATS_CRA, PROFILS_CRA,
+  MOTIFS_RENVOI, CRA_EQUIPE, CRA_HISTO_BASE, RESSOURCES, PLAN_PROJETS, PLAN_BASE, RAF_BASE, CONSO_BASE,
+  PERMISSIONS, CP_PROJET, MOI, ROLE_MOI, CHAMPS_FICHE, FICHE_BASE, CHALLENGES_BASE, MOTIFS_CHALLENGE,
+  UTILISATEURS, AUDIT, EXPO, NATURE, CIBLE_MIX, MIX_COULEUR, ATTENTE, ETP,
+  ROUTE, EVM, SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT,
+  GROUPES_DEPOT, PORTES, GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES,
+  NOTE_POND, SCENARIOS, BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI,
+  CP_POSSIBLES, CHAMPS_BC, GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED,
+  FIL_SEED, DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe,
+  perimetreDe, nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR,
+  NOTIFS_BASE, NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS,
+  COLONNES_MODELE, NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE,
+  METHO_MIGRATION, LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2,
+  FRAGS, tr, trad, LEVIER_PROJET, NEUTRE_ECO, arrondi2, fmtMEur, fmtMEurSigne,
+  jourUtcEco, JOUR_DEMO_ECO, ANNEE_DEMO_ECO, joursAvantDemo, ID_COURT_ECO, plurielEn, idsLigneEco, semainesDepuisMois,
+  NATURE_DEMANDE_YCH, projetsCreesDeYch, montantCreeYch, budgetCreeYch, natureCreeYch, aCpCreeYch, etatCreeYch, UNITE_EN_YCH,
+  echeanceEnYch, dureeEnYch, ENVELOPPE, BUDGET, LEVIERS_BUDGET, PID_SIGNAL, RISQUE_SIGNAL, expoRisqueP,
+  mEurP, R1_P, EXPO_R1, TEXTE_R1_P, POSITIONS_P, CYCLES_P, cycleP, RETRO,
+  VERDICT_COULEUR, SEMAINE_COMITE_ARB, nomScenarioArb, listeNomsArb, piedDroitYde, refusTrancherYde, verrouSeanceYde, SEMAINES_MOIS_YDE,
+  chargePlanYde, PROFIL_SURBA_YDE, picChargeYde, DEPART_SURBA_YDE, PIC_SURBA_YDE, TEXTE_SURBA_YDE, SOURCE_SURBA_YDE, DECL_D2_YDE,
+  SOURCE_D2_YDE, TEXTE_SAP_YDE, CONTESTE, REPONSES, R0, razPersonne, miseDeCote, SAISIES_LIBRES,
+  garderSaisies, MOTS_PALETTE, DROIT_EN_XCO, decisionsVisiteYco, CHAPITRES, VIOLET, GRIS_P, FERIES_2026,
+  deNom, auteurSaisieTemps, saisieTempsDe, saisieTempsAvec, MEMBRES_P, SIGNAUX_P, OPTIONS_P, PROJETS_CREES_DEPART,
+  MOTIFS_TYPES_P, RETOURS_P, DELEGATION, TRACE_DELEGATION, TRACE_BROUILLON_SUPPRIME, GARDE_ADMIN, REFUS_DROIT_EN, ETATS_DOSSIER,
+  ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, MONTANT_OK, xinMontant, enDe, XIN_NOTE_MIN, XIN_NOTE_MAX,
+  XIN_DECISIONS, xinFinance, xinReporte, CAPACITES_YDM, BC_EN_YDM, enBcYdm, focusDepotYdm, piedRefusYdm,
+  DOSSIERS_P, ditEN, EN_JOURNEE, porteSeanceYjo, seanceYjo, EN_YJO, DOUTEUSES_EN_YJO,
 } from "./donnees";
 
 export class Moteur extends LogiqueBase {
   state = {
     ecran: 'cycle', chargement: false, q: '', etatFiltre: 'Tous', tri: 'nom', sens: 1,
+    raccourcis: true, raccourciPalette: 'Ctrl K', paletteSel: null, lienInconnu: null,
     fiche: 'sap', pValeur: 40, pRisque: 35, pCout: 25, decisions: {}, comiteClos: false,
     semaine: 38, critFiltre: 'Tous', clos: {}, etapeImport: 1,
+    decideurs: {}, pModif: null,
     porte: 'Toutes', gates: {}, scenario: 'ref', horsScenario: {}, decale: false, scenSoumis: null, scenArrete: null, scenApplique: {},
     paletteOuverte: false, paletteQ: '', etapeComite: 1, sources: false,
+    ficheSaisie: {}, ficheOuverte: null, ficheErreur: null,
     ficheChamps: {}, ficheChall: {}, challOuvert: null,
     craMois: '2026-09', craVue: 'semaine', craSem: 1, craEdits: {}, rafEdits: {}, rafDepuis: {}, craStatuts: { '2026-07': 'Validé', '2026-08': 'Validé' }, craHisto: {}, craRenvoi: false, delegation: true,
+    craDemandes: {}, planSaisie: {}, rafSaisie: {}, saisieErreur: null, saisieAuteur: null, craConsultee: null,
     seuils: {}, reglesActives: {}, projetSurvol: null, bLeviers: {}, porteEnCours: null, critCoches: {},
     langue: 'fr', clair: false, pemOuvert: false, mFait: {}, client: null, gabarit: false, metho: null, methoFormat: 'excel', methoAppliquee: false, verifPPM: {}, voie: null, srcPPM: 'Microsoft Project',
+    seuilsSaisie: {}, seuilsErreur: {}, // lot économie : texte tapé dans un seuil d'alerte et seuil refusé, en attente de validation
     visActive: false, visChap: 0, visEtape: 0, visPause: false, visChoix: false,
     journalOuvert: false, notifsOuvert: false, journal: [], notifsFaites: {}, notifsVues: false, actesFaits: {}, focus: null, reglagesOuverts: false, explicationsManuel: null, demande: null, dep: {}, nouvelles: [], depEnvoye: null,
+    importFait: false,
     recu: null, conflit: null, douteuses: {}, qualiteCorrigee: false, larg: 1280, mobileFocus: 'm1',
     engIssue: null, engMotif: '', craPersonne: null, depEdit: null, depPieces: [], brouillons: [], demSur: {}, notation: {}, notesSaisie: {}, bc: {}, demEtats: {}, etapesPlus: {}, porteIssue: null, porteMotif: '', fil: {}, message: '', projetsCrees: [], notifsDem: [],
+    messagesBrouillons: {}, engagementBrouillons: {}, dossierTraces: {},
     cyStation: 'preparer', cySais: { 'derive-sap': true, 'risq-r1': true, 'sur-ba': true },
     cyReco: { 'derive-sap': 'a', 'risq-r1': 'a' },
+    cyAutre: {}, cyPositions: {}, cyFige: {}, cyCycle: 0,
     cyMotif: { 'derive-sap': 'Reconnaître la dérive maintenant coûte 0,60 M€ ; la découvrir au cutover en coûtera le double et la crédibilité du comité avec.' },
     cyIssue: {}, cyOuvert: {}, cyDossier: null, cyFiltre: 'tous',
+    depBrouillon: null,
     persona: 'PMO', contrib: 'diallo', refus: null, plan: {}, leviers: {}, exportOuvert: false, exportFormat: 'PowerPoint', exportPret: false, exportContenu: {},
     droits: {
       'Lecteur': { lire: true, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: false, porte: false, param: false, exporter: true },
       'Contributeur projet': { lire: true, cra: true, validerCra: false, fiche: true, challenger: false, saisir: true, arbitrer: false, porte: false, param: false, exporter: true, deposer: true },
       'Demandeur métier': { lire: false, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: false, porte: false, param: false, exporter: false, deposer: true },
       'Direction': { lire: true, cra: false, validerCra: false, fiche: false, challenger: false, saisir: false, arbitrer: true, porte: false, param: false, exporter: true },
-      'PMO': { lire: true, cra: true, validerCra: true, fiche: false, challenger: true, saisir: true, arbitrer: true, porte: true, param: true, exporter: true, deposer: true },
+      'PMO': { lire: true, cra: true, validerCra: true, fiche: true, challenger: true, saisir: true, arbitrer: true, porte: true, param: true, exporter: true, deposer: true },
       'Administrateur': { lire: true, cra: true, validerCra: true, fiche: true, challenger: true, saisir: true, arbitrer: true, porte: true, param: true, exporter: true },
     },
   };
 
   cycleCra(k, v) {
+    // droit vérifié au clic : on ne saisit que SA feuille (droit « Feuille de temps »), sur un mois ouvert
+    const proprio = k.indexOf('#') !== -1 ? k.split('#')[0] : 'diallo';
+    if (!droitDe(this.state, 'cra') || contribDe(proprio).nom !== nomMoi(this.state.persona, this.state.contrib)) return;
+    const moisK = (k.split('|')[0].split('#').pop());
+    if (!(MOIS_CRA.filter((m) => m.id === moisK)[0] || {}).rempli) return;
+    // feuille soumise ou validée : figée (même règle que l'écran) ; seul le manager la rouvre. Reçu de refus (règle 10a).
+    const statutK = this.state.craStatuts[k.split('|')[0]] || (CRA_STATUT_INIT[proprio] || {})[moisK];
+    if (statutK === 'Soumis' || statutK === 'Validé') {
+      const en = this.state.langue === 'en';
+      const mo = MOIS_CRA.filter((m) => m.id === moisK)[0];
+      this.confirmer(en ? 'Timesheet locked' : 'Feuille figée', en ? mo.nomEn : mo.nom,
+        statutK === 'Validé' ? (en ? 'approved: only the manager can reopen it' : 'validée : seul le manager peut la rouvrir')
+          : (en ? 'submitted: the manager approves or returns it' : 'soumise : le manager la valide ou la renvoie'), 'refus');
+      return;
+    }
+    // projet sorti du portefeuille : la semaine de gel compte encore ; plus de jour après elle (règle 10b, semaine ISO, année 2026)
+    const app = (this.state.scenApplique || {})[k.split('|')[1]];
+    const doy = Math.round((Date.UTC(2026, Number(moisK.slice(5, 7)) - 1, Number(k.split('|')[2])) - Date.UTC(2026, 0, 1)) / 86400000) + 1;
+    if (app && Math.floor((doy + 2) / 7) + 1 > (app.gel !== undefined ? app.gel : SEMAINE_COMITE_ARB)) return;
     const PAS = [0, 0.25, 0.5, 0.75, 1];
     const i = PAS.indexOf(v);
     const nv = PAS[(i < 0 ? 0 : i + 1) % PAS.length];
@@ -93,34 +133,60 @@ export class Moteur extends LogiqueBase {
     return !!n && (!n._par || n._par === idn.nom);
   }
 
-  aller(ecran, extra) {
+  // opts.adresse : l'écran vient de l'adresse (lien, Précédent, Suivant) : l'historique est remplacé, pas allongé.
+  aller(ecran, extra, opts) {
     const persona = (extra && extra.persona) || this.state.persona;
+    const contrib = (extra && extra.contrib) || this.state.contrib;
+    const adresse = !!(opts && opts.adresse);
     if (GROUPES[ecran]) ecran = membresGroupe(ecran, persona)[0];
     if (extra && extra.fiche) extra = Object.assign({}, extra, { focus: extra.fiche });
+    // Formulaire de dépôt : le menu « Déposer une demande » ouvre un formulaire neuf ; reprendre, compléter ou
+    // changer de personne le remplacent. Avant, ce qui était en cours est mis de côté (miseDeCote).
+    const formDep = !!extra && (('dep' in extra) || ('depEdit' in extra) || ('depBrouillon' in extra));
+    const cote = (formDep || ecran === 'depot') ? miseDeCote(this.state, extra) : null;
+    if (cote) extra = Object.assign({}, cote.base, extra || {}, cote.garde);
     if (ecran === 'demande' && !(extra && extra.demande) && !this.state.demande) ecran = 'demandes';
     const ok = this.autorisePour(ecran, persona) && (ecran !== 'demande' || this.demandeAccessible((extra && extra.demande) || this.state.demande, persona));
     let marque = {};
-    if (ok && !this.state.visActive) {
+    if (ok && !this.state.visActive && !adresse) {
       const mm = Object.assign({}, this.state.mFait);
       if (ecran === 'fiche') mm.m1 = true;
       if (ecran === 'charge') mm.m3 = true;
       marque = { mFait: mm };
     }
-    this.setState(Object.assign({ ecran: ok ? ecran : 'refus', chargement: true, refus: ok ? null : ecran, notifsOuvert: false, journalOuvert: false, reglagesOuverts: false, exportOuvert: false, paletteOuverte: false }, marque, extra || {}), () => { this.majURL(); try { const a = document.querySelector('[data-nav-actif="true"]'); if (a && a.parentElement) { const r = a.parentElement.closest('[style*="overflow-x: auto"], [style*="overflow-x:auto"]'); if (r) r.scrollTo({ left: Math.max(0, a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2), behavior: 'smooth' }); } } catch (e) {} });
+    const en = this.state.langue === 'en';
+    // compléments d'une demande existante : un reçu seulement si quelque chose a changé depuis l'ouverture
+    const complete = !!cote && cote.abandon && this._depOuvert !== JSON.stringify([this.state.dep || {}, this.state.depPieces || []]);
+    const demLaissee = complete ? DEMANDES.concat(this.state.nouvelles || []).filter((x) => x.id === this.state.depEdit)[0] : null;
+    if (formDep) this._depOuvert = JSON.stringify([(extra && extra.dep) || {}, (extra && extra.depPieces) || []]);
+    this.setState(Object.assign({ ecran: ok ? ecran : 'refus', chargement: true, refus: ok ? null : ecran, lienInconnu: null, notifsOuvert: false, journalOuvert: false, reglagesOuverts: false, exportOuvert: false, paletteOuverte: false }, marque, extra || {}), () => { this.majURL(adresse); try { const a = document.querySelector('[data-nav-actif="true"]'); if (a && a.parentElement) { const r = a.parentElement.closest('[style*="overflow-x: auto"], [style*="overflow-x:auto"]'); if (r) r.scrollTo({ left: Math.max(0, a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2), behavior: 'smooth' }); } } catch (e) {} });
+    if (cote && cote.brouillon) {
+      const b = cote.brouillon;
+      const autre = !!b.par && b.par !== nomMoi(persona, contrib);
+      // la personne qui arrive ne lit ni l'intitulé ni l'auteur d'un brouillon qui n'est pas le sien
+      if (autre) this.confirmer(en ? 'Entry set aside as a draft' : 'Saisie mise de côté en brouillon', '', en ? 'visible only to its author · nothing is sent' : 'visible de son seul auteur · rien n’est envoyé');
+      else this.confirmer(en ? 'Entry set aside in My requests' : 'Saisie mise de côté dans Mes demandes', b.nom, en ? 'resume it from My requests — nothing is sent' : 'à reprendre depuis Mes demandes — rien n’est envoyé');
+    } else if (complete) {
+      this.confirmer(en ? 'Unsaved additions left aside' : 'Compléments non enregistrés laissés de côté', demLaissee ? demLaissee.nom : '', en ? 'the request is unchanged · use “complete” to come back to it' : 'la demande reste inchangée · « compléter » pour y revenir');
+    }
     clearTimeout(this._t);
-    this._t = setTimeout(() => this.setState({ chargement: false }), 380);
+    // une fois l'écran chargé, une section d'un écran empilé (Économie, Pilotage) est amenée en vue
+    this._t = setTimeout(() => this.setState({ chargement: false }, () => { try { const el = document.getElementById('section-' + this.state.ecran); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); } catch (e) {} }), 380);
   }
 
   majDep(k, v) { this.setState((st) => ({ dep: Object.assign({}, st.dep, { [k]: v }) })); }
   majNote(id, k, champ, v) { this.setState((st) => { const ns = Object.assign({}, st.notesSaisie); const cur = Object.assign({}, ns[id] || {}); cur[k] = Object.assign({}, cur[k] || {}, { [champ]: v }); ns[id] = cur; return { notesSaisie: ns }; }); }
   majBc(id, cle, v) { this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { [cle]: v }); return { bc: bc }; }); }
-  maintenant() { const d = new Date(); return AUJOURDHUI.slice(0, 5) + ' \u00b7 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  maintenant() { return this.horodatage(this.rangHorloge(false)); }
   notifier(pour, qui, quoi, type, demande, action, cible, extra) {
     const parts = String(pour).split('|');
-    this.setState((st) => ({ notifsDem: [{ id: 'nd' + ((st.notifsDem || []).length + 1), pour: parts[0], pourNom: parts[1] || null, cible: cible || null, extra: extra || null, qui: qui, quoi: quoi, type: type, demande: demande, action: action || 'Ouvrir la demande', quand: '\u00e0 l\u2019instant' }].concat(st.notifsDem || []) }));
+    const quand = this.horodatage(this.rangHorloge(false));
+    this.setState((st) => ({ notifsDem: [{ id: 'nd' + ((st.notifsDem || []).length + 1), pour: parts[0], pourNom: parts[1] || null, cible: cible || null, extra: extra || null, qui: qui, quoi: quoi, type: type, demande: demande, action: action || 'Ouvrir la demande', quand: quand }].concat(st.notifsDem || []) }));
   }
   ajouterEtape(id, texte) {
-    this.setState((st) => { const ep = Object.assign({}, st.etapesPlus); ep[id] = (ep[id] || []).concat([[AUJOURDHUI.slice(0, 5), [texte, texte], 'fait']]); return { etapesPlus: ep }; });
+    // Une étape ajoutée existe dans les deux langues : texte [fr, en] ; une chaîne seule vaut pour les deux.
+    const t = Array.isArray(texte) ? texte : [texte, texte];
+    this.setState((st) => { const ep = Object.assign({}, st.etapesPlus); ep[id] = (ep[id] || []).concat([[AUJOURDHUI.slice(0, 5), [t[0], t[1]], 'fait']]); return { etapesPlus: ep }; });
   }
 
   basculerDep(k, v) {
@@ -132,40 +198,83 @@ export class Moteur extends LogiqueBase {
     });
   }
 
-  majURL() {
+  // L'adresse suit l'écran : un changement d'écran ajoute une entrée à l'historique (Précédent y revient) ;
+  // le périmètre, la personne, la visite guidée et ce qui vient de l'adresse la remplacent seulement.
+  // L'écran « Accès refusé » n'est jamais écrit : l'adresse garde la dernière vue autorisée.
+  majURL(remplacer) {
     try {
       const st = this.state;
+      if (st.ecran === 'refus') return;
       let h = '#' + (groupeDe(st.ecran) || st.ecran);
       if (groupeDe(st.ecran)) h += '.' + st.ecran;
       if (st.ecran === 'demande' && st.demande) h += '/' + st.demande;
+      // la fiche affichée garde son projet dans l'adresse, même quand le périmètre a été remis à zéro
+      // (changement de personne) : le lien rouvre la même fiche
+      else if (st.ecran === 'fiche' && st.fiche) h += '/' + st.fiche;
       else if (st.focus) h += '/' + st.focus;
       if (st.persona !== 'PMO') h += '?r=' + encodeURIComponent(st.persona + (st.persona === 'Contributeur' && st.contrib ? ':' + st.contrib : ''));
-      if (window.location.hash !== h) window.history.replaceState(null, '', h);
+      const vue = (x) => { const b = String(x || '').split('?')[0].toLowerCase().replace(/\/+$/, ''); return /^#(fiche|demande)\//.test(b) ? b : b.split('/')[0]; };
+      // chaque entrée écrite par l'outil porte la marque pmolab : revenue par Précédent ou Suivant, une adresse
+      // marquée sans « ?r= » est celle du PMO (voir lireURL)
+      const marque = { pmolab: true };
+      const hs = window.history.state;
+      if (window.location.hash !== h) {
+        if (!remplacer && !st.visActive && vue(window.location.hash) !== vue(h)) window.history.pushState(marque, '', h);
+        else window.history.replaceState(marque, '', h);
+      } else if (!(hs && hs.pmolab)) window.history.replaceState(Object.assign({}, hs || {}, marque), '', h);
+      this._hashLu = window.location.hash;
     } catch (e) {}
   }
 
-  lireURL() {
+  // Lit l'adresse (au montage, puis à chaque Précédent, Suivant ou ancre changée à la main).
+  // La personne s'applique d'abord, puis les droits : un écran refusé ou une ancre inconnue ramènent à
+  // l'accueil de la personne, avec un mot dans l'en-tête. Rend vrai s'il y avait une ancre.
+  // pop : l'appel vient de Précédent, Suivant ou d'une ancre changée à la main. Une entrée écrite par l'outil
+  // (marque pmolab) sans « ?r= » est celle du PMO, la personne qu'on n'écrit pas. Au montage, ou pour une
+  // ancre tapée à la main (sans marque), la personne en cours reste.
+  lireURL(pop) {
     try {
-      const h = (window.location.hash || '').replace(/^#/, '');
-      if (!h) return;
-      const m = h.match(/^([a-z]+)(?:\.([a-z]+))?(?:\/([a-z0-9]+))?(?:\?r=(.+))?$/);
-      if (!m) return;
-      const dem = m[2] || m[1];
-      const cible = GROUPES[dem] ? membresGroupe(dem, 'PMO')[0] : dem;
+      this._hashLu = window.location.hash;
+      const brut = (window.location.hash || '').replace(/^#/, '').trim();
+      if (!brut) return false;
+      const st = this.state;
+      const iq = brut.indexOf('?');
+      const chemin = (iq === -1 ? brut : brut.slice(0, iq)).toLowerCase().replace(/\/+$/, '');
+      const mr = (iq === -1 ? '' : brut.slice(iq + 1)).match(/(?:^|&)r=([^&]*)/);
       const ch = {};
-      if (m[4]) { const rc = decodeURIComponent(m[4]).split(':'); const r = rc[0]; if (['PMO', 'Contributeur', 'Direction', 'Demandeur'].indexOf(r) !== -1) ch.persona = r; if (r === 'Contributeur' && rc[1] && CONTRIBUTEURS.some((c) => c.id === rc[1])) ch.contrib = rc[1]; }
-      if (cible === 'demande') {
-        const dd = m[3] && DEMANDES.filter((x) => x.id === m[3]).length ? m[3] : null;
-        if (dd) ch.demande = dd; else return false;
-      } else if (m[3] && PROJETS.filter((p) => p.id === m[3]).length) { ch.focus = m[3]; if (cible === 'fiche') ch.fiche = m[3]; }
-      if (DROIT_ECRAN[cible] || cible === 'fiche' || cible === 'demande') {
-        const p = ch.persona || this.state.persona;
-        const ok = this.autorisePour(cible, p) && (cible !== 'demande' || this.demandeAccessible(ch.demande, p));
-        ch.ecran = ok ? cible : 'refus';
-        if (!ok) ch.refus = cible;
+      if (mr) {
+        let rc = [];
+        try { rc = decodeURIComponent(mr[1]).split(':'); } catch (e) {}
+        const r = ['PMO', 'Contributeur', 'Direction', 'Demandeur'].filter((p) => p.toLowerCase() === String(rc[0] || '').toLowerCase())[0];
+        if (r) ch.persona = r;
+        const idc = String(rc[1] || '').toLowerCase();
+        if (r === 'Contributeur' && CONTRIBUTEURS.some((c) => c.id === idc)) ch.contrib = idc;
       }
-      if (!Object.keys(ch).length) return false;
-      this.setState(ch);
+      if (pop && !ch.persona && window.history.state && window.history.state.pmolab) ch.persona = 'PMO';
+      const persona = ch.persona || st.persona;
+      const m = chemin.match(/^([a-z]+)(?:\.([a-z]+))?(?:\/([a-z0-9]+))?$/);
+      let cible = null;
+      if (m) {
+        const dem = m[2] || m[1];
+        cible = GROUPES[dem] ? membresGroupe(dem, persona)[0] : dem;
+        if (cible === 'demande') {
+          const dd = m[3] && DEMANDES.concat(st.nouvelles || []).filter((x) => x.id === m[3]).length ? m[3] : null;
+          if (dd) ch.demande = dd; else cible = null;
+        } else if (DROIT_ECRAN[cible] || cible === 'fiche') {
+          const pid = m[3] && PROJETS.filter((p) => p.id === m[3]).length ? m[3] : null;
+          if (m[3] && !pid) cible = null;
+          else { ch.focus = pid; if (pid && cible === 'fiche') ch.fiche = pid; }
+        } else cible = null;
+      }
+      const ok = !!cible && this.autorisePour(cible, persona) && (cible !== 'demande' || this.demandeAccessible(ch.demande, persona));
+      if (!ok) {
+        delete ch.demande; delete ch.fiche; ch.focus = null;
+        if (cible) ch.refus = cible; else if (chemin) ch.lienInconnu = ('#' + brut).slice(0, 48);
+        cible = ACCUEIL_PERSONA[persona] || 'journee';
+        if (!this.autorisePour(cible, persona)) cible = Object.keys(DROIT_ECRAN).filter((k) => this.autorisePour(k, persona))[0] || 'refus';
+      }
+      const autrePersonne = (ch.persona && ch.persona !== st.persona) || (ch.contrib && ch.contrib !== st.contrib);
+      this.aller(cible, Object.assign(autrePersonne ? razPersonne() : {}, ch), { adresse: true });
       return true;
     } catch (e) { return false; }
   }
@@ -174,7 +283,21 @@ export class Moteur extends LogiqueBase {
     this._mesurer = () => this.setState({ larg: window.innerWidth });
     window.addEventListener('resize', this._mesurer);
     this._mesurer();
-    const depuisLien = this.lireURL();
+    // le raccourci de la palette s'affiche selon le clavier : ⌘K sur Mac, Ctrl K ailleurs
+    try { if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')) this.setState({ raccourciPalette: '⌘K' }); } catch (e) {}
+    // une ancre, même inconnue, vaut un lien : pas de visite guidée automatique. Seule exception : l'ancre que
+    // l'outil a posée lui-même au montage (marquée pmolabAuto dans l'historique), par exemple quand l'aperçu
+    // de développement monte l'outil deux fois de suite
+    const hist = window.history.state;
+    const depuisLien = !!(window.location.hash || '').replace(/^#/, '').trim() && !(hist && hist.pmolabAuto);
+    if (!this.lireURL()) {
+      this.majURL(true);
+      try { if (window.location.hash) window.history.replaceState(Object.assign({}, window.history.state || {}, { pmolabAuto: true }), '', window.location.href); } catch (e) {}
+    }
+    // Précédent, Suivant ou une ancre changée à la main : l'outil relit l'adresse sans repartir de zéro
+    this._surAdresse = () => { if (window.location.hash !== this._hashLu && !this.lireURL(true)) this.aller(ACCUEIL_PERSONA[this.state.persona] || 'journee', {}, { adresse: true }); };
+    window.addEventListener('popstate', this._surAdresse);
+    window.addEventListener('hashchange', this._surAdresse);
     const auto = depuisLien ? false : (this.props.visiteAuto === undefined ? true : this.props.visiteAuto);
     const chap = Math.max(1, Math.min(CHAPITRES.length, Number(this.props.chapitreInitial || 1))) - 1;
     if (auto) this._tv = setTimeout(() => { if (!this._aInteragi) this.lancerVisite(chap); }, 2200);
@@ -186,14 +309,19 @@ export class Moteur extends LogiqueBase {
     window.addEventListener('pointerdown', this._clicDehors);
     this._clavier = (e) => {
       const t = e.target || {};
-      const saisie = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable;
+      const proche = (sel) => !!(t.closest && t.closest(sel));
+      // une liste déroulante (SELECT, combobox, listbox) compte comme une saisie : « v » y choisit une option
+      const saisie = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || proche('[role="combobox"], [role="listbox"], [role="textbox"]');
       const s = this.state;
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState({ paletteOuverte: true, journalOuvert: false, notifsOuvert: false }); this.pauseSiVisite(); return; }
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.ouvrirPaletteYco({ journalOuvert: false, notifsOuvert: false }); this.pauseSiVisite(); return; }
       if (e.key === 'Escape') { this.fermerTout(); return; }
-      if (saisie || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (s.visActive && e.key === ' ') { e.preventDefault(); this.basculerPause(); return; }
+      // palette ou export ouverts, saisie en cours, Ctrl, Alt ou Méta : aucun raccourci
+      if (s.paletteOuverte || s.exportOuvert || saisie || e.metaKey || e.ctrlKey || e.altKey) return;
       if (s.visActive && e.key === 'ArrowRight') { e.preventDefault(); clearTimeout(this._tv); this.setState({ visPause: true }); this.suivante(); return; }
       if (s.visActive && e.key === 'ArrowLeft') { e.preventDefault(); clearTimeout(this._tv); this.setState({ visPause: true }); this.precedente(); return; }
+      // les raccourcis d'une seule touche se coupent dans Réglages (« Raccourcis clavier »)
+      if (s.raccourcis === false) return;
+      if (s.visActive && e.key === ' ' && !proche('button, a[href], [role="button"], [role="link"], [role="tab"], [role="menuitem"]')) { e.preventDefault(); this.basculerPause(); return; }
       if (e.key === 'j' || e.key === 'J') { this.pauseSiVisite(); this.setState({ journalOuvert: !s.journalOuvert, notifsOuvert: false }); return; }
       if (e.key === 'a' || e.key === 'A') { this.pauseSiVisite(); this.setState({ notifsOuvert: !s.notifsOuvert, journalOuvert: false }); return; }
       if (e.key === 'v' || e.key === 'V') { if (s.visActive) this.quitterVisite(); else this.lancerVisite(0); return; }
@@ -204,32 +332,79 @@ export class Moteur extends LogiqueBase {
 
   fermerTout() {
     const s = this.state;
-    if (s.paletteOuverte || s.exportOuvert || s.journalOuvert || s.notifsOuvert || s.visChoix || s.recu || s.reglagesOuverts) {
-      this.setState({ paletteOuverte: false, paletteQ: '', exportOuvert: false, journalOuvert: false, notifsOuvert: false, visChoix: false, recu: null, reglagesOuverts: false });
+    if (s.paletteOuverte || s.exportOuvert || s.journalOuvert || s.notifsOuvert || s.visChoix || s.recu || s.reglagesOuverts || s.pemOuvert) {
+      this.setState({ paletteOuverte: false, paletteQ: '', paletteSel: null, exportOuvert: false, journalOuvert: false, notifsOuvert: false, visChoix: false, recu: null, reglagesOuverts: false, pemOuvert: false });
+      if (s.paletteOuverte) this.rendreFocusPaletteYco();
     } else if (s.visActive) { this.quitterVisite(); }
   }
 
-  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._tv); clearTimeout(this._tr); window.removeEventListener('resize', this._mesurer); window.removeEventListener('pointerdown', this._clicDehors); }
+  // Palette de recherche : à l'ouverture, on garde l'élément qui avait le focus (bouton « Rechercher », lien du menu…)
+  // et le champ prend le focus une fois affiché ; à la fermeture (Échap, clic en dehors), le focus revient à cet élément.
+  ouvrirPaletteYco(extra) {
+    if (!this.state.paletteOuverte && typeof document !== 'undefined') {
+      const a = document.activeElement;
+      this._focusAvantPaletteYco = (a && a !== document.body && !(a.hasAttribute && a.hasAttribute('data-palette-champ'))) ? a : null;
+    }
+    this.setState(Object.assign({ paletteOuverte: true, paletteSel: null }, extra || {}));
+    clearTimeout(this._tpYco);
+    const poser = (reste) => {
+      const c = typeof document !== 'undefined' ? document.querySelector('[data-palette-champ]') : null;
+      if (c && c.focus) c.focus();
+      else if (reste > 0) this._tpYco = setTimeout(() => poser(reste - 1), 30);
+    };
+    this._tpYco = setTimeout(() => poser(3), 0);
+  }
+
+  rendreFocusPaletteYco() {
+    const el = this._focusAvantPaletteYco;
+    this._focusAvantPaletteYco = null;
+    clearTimeout(this._tpYco);
+    if (el && el.focus && typeof document !== 'undefined' && document.contains(el)) setTimeout(() => { if (document.contains(el)) el.focus(); }, 0);
+  }
+
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._tv); clearTimeout(this._tr); window.removeEventListener('resize', this._mesurer); window.removeEventListener('pointerdown', this._clicDehors); window.removeEventListener('pointerdown', this._clicPrecoce); window.removeEventListener('keydown', this._clavier); window.removeEventListener('popstate', this._surAdresse); window.removeEventListener('hashchange', this._surAdresse); }
 
   dureeEtape() { return Math.max(2500, Number(this.props.rythme || 5200)); }
 
-  horloge() {
-    const n = 20 + this.state.journal.length * 2;
-    return '09.09 · 14:' + (n < 10 ? '0' + n : String(n % 60));
+  // Horloge de démonstration : la date reste le 09.09.2026 ; l'heure part de 14:20 et avance de 2 minutes par ligne du journal, sans jamais reculer.
+  horodatage(n) {
+    const t = 14 * 60 + 20 + 2 * Math.max(0, Math.floor(Number(n) || 0));
+    return AUJOURDHUI.slice(0, 5) + ' · ' + ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+  // Rang de l'heure du geste en cours. Le compteur du moteur garde l'heure croissante, même quand la visite vide le journal.
+  // Un geste partage une seule heure entre son alerte, son message et sa première ligne de journal ; chaque ligne de plus avance de 2 minutes.
+  rangHorloge(nouvelleLigne) {
+    if (this._rangGeste == null || (nouvelleLigne && this._ligneGeste)) {
+      this._rangGeste = Math.max(this.state.journal.length, this._rangSuivant || 0);
+      this._rangSuivant = this._rangGeste + 1;
+      this._ligneGeste = false;
+      clearTimeout(this._tGeste);
+      this._tGeste = setTimeout(() => { this._rangGeste = null; }, 0);
+    }
+    if (nouvelleLigne) this._ligneGeste = true;
+    return this._rangGeste;
+  }
+  horloge() { return this.horodatage(this.rangHorloge(false)); }
+
+  // ref = { demande: id } ou { projet: id } : il sert à ne montrer au Demandeur que les lignes de ses propres demandes.
+  tracer(quoi, qui, ref) {
+    const quand = this.horodatage(this.rangHorloge(true));
+    this.setState((st) => ({ journal: [{ quand: quand, quoi: quoi, qui: qui || nomMoi(st.persona, st.contrib), ref: ref || null, frais: true }].concat(st.journal.map((j) => Object.assign({}, j, { frais: false }))) }));
   }
 
-  tracer(quoi, qui) {
-    this.setState((st) => ({ journal: [{ quand: '09.09 · 14:' + (((20 + st.journal.length * 2) % 60 < 10) ? '0' : '') + ((20 + st.journal.length * 2) % 60), quoi: quoi, qui: qui || nomMoi(st.persona, st.contrib), frais: true }].concat(st.journal.map((j) => Object.assign({}, j, { frais: false }))) }));
-  }
-
-  confirmer(titre, detail, pied) {
+  // ton 'refus' (4e argument, contrat de la vague 2) : reçu ambre marqué « ! » ; sans lui, reçu vert marqué « ✓ », comme avant
+  confirmer(titre, detail, pied, ton) {
     clearTimeout(this._tr);
-    this.setState({ recu: { titre: titre, detail: detail, pied: pied } });
+    const recu = { titre: titre, detail: detail, pied: pied };
+    if (ton === 'refus') recu.ton = 'refus';
+    this.setState({ recu: recu });
     this._tr = setTimeout(() => this.setState({ recu: null }), 5000);
   }
 
   lancerVisite(chap) {
     clearTimeout(this._tv);
+    // la visite tourne sur une copie : l'état réel est mis de côté à l'entrée et rendu à la sortie
+    if (!this.state.visActive) this._avantVisite = Object.assign({}, this.state);
     this.setState({ visActive: true, visPause: false, visChoix: false });
     this.appliquer(chap === undefined ? this.state.visChap : chap, 0);
   }
@@ -279,7 +454,16 @@ export class Moteur extends LogiqueBase {
 
   quitterVisite() {
     clearTimeout(this._tv);
-    this.setState({ visActive: false, visPause: false, visChoix: false, journalOuvert: false, notifsOuvert: false, recu: null });
+    clearTimeout(this._tr);
+    // rend l'écran, la personne, le journal, les décisions, les portes et les filtres d'avant la visite ;
+    // les préférences réglées pendant la visite (langue, thème, raccourcis, explications) restent
+    const avant = this._avantVisite;
+    this._avantVisite = null;
+    const st = this.state;
+    const rendu = avant ? Object.assign({}, avant, { langue: st.langue, clair: st.clair, larg: st.larg, raccourcis: st.raccourcis, raccourciPalette: st.raccourciPalette, explicationsManuel: st.explicationsManuel, mFait: st.mFait, pemOuvert: st.pemOuvert, visChap: st.visChap, visEtape: st.visEtape, sources: st.sources }) : {};
+    // ce que la visite a ajouté et qui n'existait pas avant disparaît aussi
+    if (avant) Object.keys(st).forEach((k) => { if (!(k in rendu)) rendu[k] = undefined; });
+    this.setState(Object.assign(rendu, { visActive: false, visPause: false, visChoix: false, journalOuvert: false, notifsOuvert: false, reglagesOuverts: false, recu: null, chargement: false }), () => this.majURL(true));
   }
 
   trier(cle) {
@@ -289,6 +473,14 @@ export class Moteur extends LogiqueBase {
   bascule(role, droit) {
     const on = !((this.state.droits[role] || {})[droit]);
     const pm = PERMISSIONS.find((p) => p.cle === droit);
+    // Le droit se vérifie au clic, pas seulement en cachant l'écran.
+    if (!this.autorisePour('param')) { this.confirmer(GARDE_ADMIN.reserve, 'Administration', GARDE_ADMIN.sansDroit, 'refus'); return; }
+    // On ne retire jamais « Admin » à son propre rôle ni au dernier rôle qui le détient : sinon plus personne ne rouvre l'Administration.
+    if (droit === 'param' && !on) {
+      const tenants = Object.keys(this.state.droits).filter((r) => (this.state.droits[r] || {}).param);
+      if (role === ROLE_PERSONA[this.state.persona]) { this.confirmer(GARDE_ADMIN.titre, role, GARDE_ADMIN.propre, 'refus'); return; }
+      if (tenants.length <= 1) { this.confirmer(GARDE_ADMIN.titre, role, GARDE_ADMIN.dernier, 'refus'); return; }
+    }
     this.setState((s) => {
       const d = Object.assign({}, s.droits);
       d[role] = Object.assign({}, d[role]);
@@ -307,21 +499,128 @@ export class Moteur extends LogiqueBase {
     });
   }
 
+  // ---- lot séance : la liste des décisions telle qu'elle est, sans rien écrire dans l'état ----
+  // Dossiers du registre avec leur état effectif, décisions de séance du cycle, d'arbitrage et
+  // d'engagement. Chacune porte une source, une date, un auteur et dit si elle attend une décision.
+  decisionsVivantes(s) {
+    const EF = (fr, en) => (s.langue === 'en' ? en : fr);
+    const fige = s.cyFige || {};
+    const derniere = {};
+    Object.keys(fige).forEach((k) => { const f = fige[k]; if (f && f.cle && (!derniere[f.cle] || f.cycle >= derniere[f.cle].cycle)) derniere[f.cle] = f; });
+    const voixDe = (f) => { const p = (s.cyPositions || {})[f.cycle + '|' + f.cle] || {}; return MEMBRES_P.map((m) => [m.init, p[m.init] || null]); };
+    const seanceDe = (f) => { const c = cycleP(f.cycle); return c.seance ? EF('Comité du ' + c.seance, 'Committee of ' + c.seance) : EF('Séance à fixer', 'Session to be scheduled'); };
+    const decisionDe = (f, ops) => {
+      const opt = ops.filter((o) => o.id === f.option)[0];
+      const reco = ops.filter((o) => o.id === f.reco)[0];
+      return {
+        quand: seanceDe(f) + EF(' · saisie le ', ' · recorded on ') + f.date,
+        instance: EF('Comité de portefeuille · décision enregistrée par ', 'Portfolio committee · decision recorded by ') + f.par,
+        retenue: opt ? opt.nom : '—',
+        motif: f.issue === 'autre'
+          ? EF('Le comité a écarté la recommandation instruite' + (reco ? ' (« ' + reco.nom + ' »)' : '') + '. Motif de l’instruction : ', 'The committee set aside the assessed recommendation' + (reco ? ' (“' + reco.nom + '”)' : '') + '. Assessment reason: ') + (f.motif || '—')
+          : (f.motif || '—'),
+        ecartees: ops.filter((o) => o.id !== f.option).map((o) => [o.nom, o.id === f.reco ? EF('Recommandée à l’instruction, écartée en séance.', 'Recommended at assessment, set aside in session.') : EF('Non retenue en séance.', 'Not chosen in session.')]),
+        voix: voixDe(f),
+      };
+    };
+    const reporteTitre = (f) => EF('Reporté en séance — ', 'Deferred in session — ') + seanceDe(f);
+    const reporteTexte = (f) => EF('Le comité n’a pas tranché et demande un complément d’instruction (report saisi le ' + f.date + ' par ' + f.par + '). Le dossier repart en saisine au cycle suivant.', 'The committee did not decide and asked for further assessment (deferral recorded on ' + f.date + ' by ' + f.par + '). The case goes back to referral next cycle.');
+    const pendants = {};
+    DOSSIERS_P.forEach((x) => { if (x.optsCle && (x.etat === 'instruire' || x.etat === 'seance')) pendants[x.optsCle] = true; });
+    // 1. dossiers du registre : état effectif dès qu'une décision de séance est figée
+    const dossiers = DOSSIERS_P.map((x) => {
+      const attente = x.etat === 'instruire' || x.etat === 'seance';
+      const base = Object.assign({}, x, { source: 'registre', projetId: PID_DOSSIER[x.id] || null, date: null, auteur: null, attente: attente });
+      const f = x.optsCle && attente ? derniere[x.optsCle] : null;
+      if (!f) return base;
+      if (f.issue === 'reporte') return Object.assign(base, { etat: 'reporte', date: f.date, auteur: f.par, age: EF('reporté le ', 'deferred on ') + f.date, decAttenteTitre: reporteTitre(f), decAttenteTexte: reporteTexte(f) });
+      return Object.assign(base, { etat: 'decide', attente: false, date: f.date, auteur: f.par, age: EF('décidé le ', 'decided on ') + f.date, decision: decisionDe(f, OPTIONS_P[x.optsCle] || []),
+        promVideTexte: EF('Décision prise en séance : la promesse se pose au référentiel après signature du procès-verbal, avec un porteur et une date de mesure.', 'Decided in session: the promise is set in the baseline once the minutes are signed, with an owner and a measurement date.') });
+    });
+    // 2. décisions de séance sur un signal sans dossier en attente au registre
+    const seances = SIGNAUX_P.filter((sg) => derniere[sg.id] && !pendants[sg.id]).map((sg) => {
+      const f = derniere[sg.id];
+      const pid = PID_SIGNAL[sg.id] || null;
+      const reporte = f.issue === 'reporte';
+      return {
+        id: 'cy-' + sg.id, ref: 'DEC-' + cycleP(f.cycle).code + '-' + (11 + SIGNAUX_P.indexOf(sg)), projet: (PROJETS.filter((p) => p.id === pid)[0] || {}).nom || '',
+        etat: reporte ? 'reporte' : 'decide', titre: sg.titre, resume: sg.texte, montant: sg.montant, montantCouleur: sg.montantCouleur,
+        porteur: CP_PROJET[pid] || '—', age: (reporte ? EF('reporté le ', 'deferred on ') : EF('décidé le ', 'decided on ')) + f.date, declType: sg.type,
+        declQuand: sg.quand, declRegle: sg.source, declTexte: sg.texte, declSource: sg.source,
+        preuves: sg.preuves.map((p) => Object.assign({ note: '' }, p)),
+        optsCle: sg.id, decision: reporte ? null : decisionDe(f, OPTIONS_P[sg.id] || []),
+        decAttenteTitre: reporte ? reporteTitre(f) : '', decAttenteTexte: reporte ? reporteTexte(f) : '',
+        promesse: null, promVideTexte: EF('La promesse se pose au référentiel après signature du procès-verbal.', 'The promise is set in the baseline once the minutes are signed.'),
+        preuve: null, preuveAttenteTexte: EF('La mesure de cette décision est due à J+30 de la séance.', 'This decision is due to be measured 30 days after the session.'),
+        source: 'seance', projetId: pid, date: f.date, auteur: f.par, attente: reporte,
+      };
+    });
+    // 3. décisions d'arbitrage du comité (écran Arbitrage)
+    const LIB_ARB = { 'Financer': ['Financé', 'Funded'], 'Conditionner': ['Conditionné', 'Conditional'], 'Reporter': ['Reporté', 'Deferred'] };
+    const arbitrages = Object.keys(s.decisions || {}).map((pid) => {
+      const p = PROJETS.filter((x) => x.id === pid)[0];
+      if (!p) return null;
+      const v = s.decisions[pid];
+      const qui = (s.decideurs || {})[pid];
+      const auteur = qui ? (typeof qui === 'string' ? qui : (qui.par || qui.qui || qui.nom || EF('auteur non relevé', 'author not recorded'))) : EF('auteur non relevé', 'author not recorded');
+      const date = (qui && typeof qui === 'object' && qui.date) || AUJOURDHUI;
+      const lib = LIB_ARB[v] ? EF(LIB_ARB[v][0], LIB_ARB[v][1]) : v;
+      return {
+        id: 'arb-' + pid, ref: 'ARB-2609-' + pid.toUpperCase(), projet: p.nom, etat: 'decide', titre: EF('Arbitrage 2026 — ', '2026 arbitration — ') + p.nom + ' : ' + lib,
+        montant: p.budget, montantCouleur: v === 'Reporter' ? AMBER : GREEN, porteur: CP_PROJET[pid] || '—', age: EF('décidé le ', 'decided on ') + date + ' · ' + auteur,
+        declType: EF('Arbitrage', 'Arbitration'), retenue: lib, decision: null, promesse: null, preuve: null,
+        source: 'arbitrage', projetId: pid, date: date, auteur: auteur, attente: false,
+      };
+    }).filter(Boolean);
+    // 4. décisions d'engagement prises dans l'outil par la Direction (dossier d'une demande)
+    const engagements = DEMANDES.concat(s.nouvelles || []).map((dm) => {
+      if (!((s.bc || {})[dm.id] || {}).decision) return null;
+      const bc = Object.assign({}, BC_SEED[dm.id] || {}, (s.bc || {})[dm.id] || {});
+      const capex = lireNombre(bc.capex);
+      const auteur = bc.decisionPar || EF('auteur non relevé', 'author not recorded');
+      return {
+        id: 'eng-' + dm.id, ref: 'ENG-' + dm.id.toUpperCase(), projet: dm.demandeur || '', etat: 'decide', titre: EF('Engagement — ', 'Commitment — ') + dm.nom + ' : ' + bc.decision,
+        montant: capex == null ? '—' : fmtNombre(capex, 2) + ' M€', montantCouleur: '#FFFFFF', porteur: dm.demandeur || '—',
+        age: bc.decisionDate ? (EF('décidé le ', 'decided on ') + bc.decisionDate + ' · ' + auteur) : EF('date non relevée', 'date not recorded'),
+        declType: EF('Engagement', 'Commitment'), retenue: bc.decision, decision: null, promesse: null, preuve: null,
+        source: 'engagement', demandeId: dm.id, projetId: null, date: bc.decisionDate || null, auteur: auteur, attente: false,
+      };
+    }).filter(Boolean);
+    return dossiers.concat(seances, arbitrages, engagements);
+  }
+
   pv(s, ecran) {
     const VIS = (c) => visiblePanneau(c, ecran, s.persona);
     const src = s.sources;
+    const EF = (fr, en) => (s.langue === 'en' ? en : fr);
     const perimP = perimetreDe(s.persona, s.contrib);
     const dansP = (id) => !perimP || perimP.indexOf(id) !== -1;
-    const BASE = DOSSIERS_P.filter((x) => dansP(PID_DOSSIER[x.id]));
+    const VIVANTES = this.decisionsVivantes(s);
+    const BASE = VIVANTES.filter((x) => dansP(x.projetId));
     const ordre = ['preparer', 'instruire', 'seance', 'tracer', 'mesurer'];
     const idx = ordre.indexOf(s.cyStation);
-    const peutTrancherP = s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation);
+    const peutTrancherP = droitDe(s, 'arbitrer') && (s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation));
     const signataire = nomMoi(s.persona, s.contrib);
 
-    const retenus = SIGNAUX_P.filter((x) => s.cySais[x.id]);
+    const cycle = s.cyCycle || 0;
+    const cyc = cycleP(cycle);
+    const cleF = (cle) => cycle + '|' + cle;
+    const figeDe = (cle) => (s.cyFige || {})[cleF(cle)] || null;
+    const q = (t) => EF('« ' + t + ' »', '“' + t + '”');
+    const cycleDe = (c) => c.de + ' ' + c.fr.replace(/^\S+ /, '');
+    const seanceCourte = cyc.seance || EF('à fixer', 'to be scheduled');
+    const seanceLib = cyc.seance ? EF('Comité du ' + cyc.seance, 'Committee of ' + cyc.seance) : EF('Séance à fixer', 'Session to be scheduled');
+    const peutInstruireP = droitDe(s, 'porte');
+    const peutRelever = peutInstruireP || peutTrancherP;
+    // un signal adopté lors d'un cycle précédent ne revient pas, un risque clos non plus ; un report revient
+    const decideAvant = (cle) => Object.keys(s.cyFige || {}).some((k) => { const f = s.cyFige[k]; return f && f.cle === cle && f.cycle < cycle && f.issue !== 'reporte'; });
+    const SIG = SIGNAUX_P.filter((x) => !(RISQUE_SIGNAL[x.id] && (s.clos || {})[RISQUE_SIGNAL[x.id]]) && !decideAvant(x.id));
+    const motifOk = (cle) => (s.cyMotif[cle] || '').trim().length >= MOTIF_MIN;
+
+    const retenus = SIG.filter((x) => s.cySais[x.id]);
     const nbSais = retenus.length;
-    const enjeuNum = retenus.reduce((t, x) => t + parseFloat(x.montant.replace(',', '.')), 0);
-    const instruits = retenus.filter((x) => s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8);
+    const enjeuNum = retenus.reduce((t, x) => t + (parseFloat(String(x.montant).replace(',', '.')) || 0), 0);
+    const instruits = retenus.filter((x) => s.cyReco[x.id] && motifOk(x.id));
     const prets = instruits.length;
     const tranches = instruits.filter((x) => s.cyIssue[x.id]);
 
@@ -333,16 +632,36 @@ export class Moteur extends LogiqueBase {
       return 'permanent';
     };
     const couleurEtat = (e) => (e === 'livré' ? GREEN : (e === 'permanent' ? CYAN : (e === 'en attente' ? GRIS_P : AMBER)));
+    // une station ne s'ouvre que si les précédentes ont livré ; Mesurer juge le cycle précédent et reste ouverte
+    const okDe = (cle) => {
+      if (cle === 'preparer') return nbSais > 0;
+      if (cle === 'instruire') return nbSais > 0 && prets === nbSais;
+      if (cle === 'seance') return prets > 0 && tranches.length === prets;
+      if (cle === 'tracer') return tranches.length > 0;
+      return true;
+    };
+    const blocage = (cle) => {
+      if (cle === 'mesurer') return null;
+      for (let j = 0; j < ordre.indexOf(cle); j++) if (!okDe(ordre[j])) return ordre[j];
+      return null;
+    };
+    const NOM_ST = { preparer: ['Préparer', 'Prepare'], instruire: ['Instruire', 'Assess'], seance: ['la séance', 'the session'], tracer: ['Tracer', 'Record'] };
+    const raisonDe = (b) => {
+      if (b === 'preparer') return EF('Aucun signal retenu : cochez au moins une saisine à la station Préparer.', 'No signal kept: tick at least one referral at the Prepare station.');
+      if (b === 'instruire') return (prets === 0 ? EF('Aucun dossier n’est prêt pour la séance. ', 'No case is ready for the session. ') : '') + EF('Chaque saisine retenue doit avoir une option recommandée et un motif d’au moins ' + MOTIF_MIN + ' caractères.', 'Each referral kept needs a recommended option and a reason of at least ' + MOTIF_MIN + ' characters.');
+      return EF('Tous les dossiers de la séance doivent être tranchés.', 'Every case on the agenda must be decided.');
+    };
 
     const defSt = [
       ['preparer', 'J−22', 'Préparer', 'Les règles remontent ce qui force une décision.'],
       ['instruire', 'J−7', 'Instruire', 'Des options chiffrées et une recommandation motivée.'],
       ['seance', 'J', 'Séance', 'Un dossier, un temps, une décision tracée.'],
       ['tracer', 'J+1', 'Tracer', 'Le nouveau référentiel et les engagements datés.'],
-      ['mesurer', 'J+30', 'Mesurer', 'Les décisions du cycle précédent, à l\u2019épreuve.'],
+      ['mesurer', 'J+30', 'Mesurer', 'Les décisions du cycle précédent, à l’épreuve.'],
     ];
     const stations = defSt.map((d) => {
       const e = etatDe(d[0]), c = couleurEtat(e), act = s.cyStation === d[0];
+      const b = act ? null : blocage(d[0]);
       return {
         jour: d[1], nom: d[2], sous: d[3], etat: e, pastille: c,
         couleurJour: act ? CYAN : 'rgba(255,255,255,0.42)',
@@ -350,18 +669,25 @@ export class Moteur extends LogiqueBase {
         poids: act ? 800 : 600,
         fond: act ? 'rgba(0,217,255,0.10)' : '#100A20',
         filet: act ? CYAN : 'transparent',
-        aller: () => this.setState({ cyStation: d[0] }),
+        bloque: !!b, curseur: b ? 'not-allowed' : 'pointer', opacite: b ? '0.62' : '1',
+        raison: b ? EF('fermée : terminer ' + NOM_ST[b][0], 'closed: finish ' + NOM_ST[b][1]) : '',
+        aller: () => { if (b) { this.confirmer(EF('Station fermée', 'Station closed'), d[2], raisonDe(b), 'refus'); return; } this.setState({ cyStation: d[0] }); },
       };
     });
 
-    const signaux = SIGNAUX_P.map((x) => {
+    const signaux = SIG.map((x) => {
       const on = !!s.cySais[x.id];
+      const fige = !!s.cyIssue[x.id];
       return Object.assign({}, x, {
         coche: on ? '✓' : '',
         caseBord: on ? CYAN : 'rgba(255,255,255,0.3)',
         caseFond: on ? CYAN : 'transparent',
         fond: on ? 'rgba(0,217,255,0.055)' : '#100A20',
-        basculer: () => this.majP('cySais', x.id, !on),
+        basculer: () => {
+          if (fige) { this.confirmer(EF('Décision figée', 'Decision locked'), x.titre, EF('tranché en séance : le dossier reste à l’ordre du jour du procès-verbal', 'decided in session: the case stays on the minutes'), 'refus'); return; }
+          if (!peutInstruireP) { this.confirmer(EF('Préparation réservée', 'Preparation reserved'), x.titre, EF('seul le PMO retient les saisines du cycle', 'only the PMO selects the cycle referrals'), 'refus'); return; }
+          this.majP('cySais', x.id, !on);
+        },
         srcNom: (SOURCE_SIGNAL[x.id] || [])[1] || '',
         ouvrirSource: () => this.aller((SOURCE_SIGNAL[x.id] || ['portefeuille'])[0]),
       });
@@ -371,15 +697,23 @@ export class Moteur extends LogiqueBase {
       const ops = OPTIONS_P[x.id] || [];
       const choisi = s.cyReco[x.id];
       const mot = s.cyMotif[x.id] || '';
-      const ok = choisi && mot.trim().length > 8;
+      const nb = mot.trim().length;
+      const ok = choisi && nb >= MOTIF_MIN;
+      const fige = !!s.cyIssue[x.id];
+      const peut = !fige && peutInstruireP;
+      const verrou = fige ? EF('Tranché en séance : l’instruction est figée avec la décision.', 'Decided in session: the assessment is locked with the decision.') : (peutInstruireP ? '' : EF('Lecture seule : l’instruction appartient au PMO.', 'Read-only: the assessment belongs to the PMO.'));
+      const refuse = () => this.confirmer(fige ? EF('Décision figée', 'Decision locked') : EF('Instruction réservée', 'Assessment reserved'), x.titre, verrou, 'refus');
       return {
         num: '0' + (i + 1), titre: x.titre, motif: mot,
-        etatTexte: ok ? 'prêt pour la séance' : (choisi ? 'motif manquant' : 'sans recommandation'),
+        etatTexte: fige ? EF('tranché en séance', 'decided in session') : (ok ? 'prêt pour la séance' : (choisi ? (nb === 0 ? 'motif manquant' : EF('motif trop court — ' + nb + ' / ' + MOTIF_MIN, 'reason too short — ' + nb + ' / ' + MOTIF_MIN)) : 'sans recommandation')),
         etatCouleur: ok ? GREEN : AMBER,
         etatBord: ok ? 'rgba(16,185,129,0.5)' : 'rgba(245,158,11,0.5)',
         motifBord: ok ? 'rgba(16,185,129,0.4)' : 'rgba(255,255,255,0.14)',
-        setMotif: (e) => this.majP('cyMotif', x.id, e.target.value),
-        motifsTypes: MOTIFS_TYPES_P.map((m) => ({ nom: m, choisir: () => this.majP('cyMotif', x.id, m) })),
+        motifTitre: EF('Motif de la recommandation — obligatoire, ' + MOTIF_MIN + ' caractères minimum', 'Reason for the recommendation — required, ' + MOTIF_MIN + ' characters minimum'),
+        motifAide: EF('Pourquoi cette option et pas les autres ? (' + MOTIF_MIN + ' caractères minimum)', 'Why this option and not the others? (' + MOTIF_MIN + ' characters minimum)'),
+        verrouille: !!verrou, verrouTexte: verrou,
+        setMotif: (e) => { if (!peut) { refuse(); return; } this.majP('cyMotif', x.id, e.target.value); },
+        motifsTypes: MOTIFS_TYPES_P.map((m) => ({ nom: m, choisir: () => { if (!peut) { refuse(); return; } this.majP('cyMotif', x.id, m); } })),
         options: ops.map((o) => ({
           nom: o.nom, note: o.note,
           marque: choisi === o.id ? 'recommandée' : (o.reco ? 'suggérée' : ''),
@@ -387,29 +721,81 @@ export class Moteur extends LogiqueBase {
           bord: choisi === o.id ? CYAN : 'rgba(255,255,255,0.12)',
           fond: choisi === o.id ? 'rgba(0,217,255,0.09)' : 'rgba(255,255,255,0.02)',
           axes: o.axes.map((a) => ({ nom: a[0], valeur: a[1], couleur: a[2] })),
-          choisir: () => this.majP('cyReco', x.id, o.id),
+          choisir: () => { if (!peut) { refuse(); return; } this.majP('cyReco', x.id, o.id); },
         })),
       };
     });
 
-    const POS = {
-      reco: [['HR', 'Pour', GREEN], ['ML', 'Pour', GREEN], ['CM', 'Pour', GREEN], ['SB', 'Abstention', AMBER]],
-      autre: [['HR', 'Pour', GREEN], ['ML', 'Réserve', AMBER], ['CM', 'Pour', GREEN], ['SB', 'Pour', GREEN]],
-      reporte: [['HR', 'Report', AMBER], ['ML', 'Contre', RED], ['CM', 'Report', AMBER], ['SB', 'Report', AMBER]],
-    };
-
+    const suivantP = cycleP(cycle + 1) !== cyc ? cycleP(cycle + 1) : null;
     const agenda = instruits.map((x, i) => {
       const ops = OPTIONS_P[x.id] || [];
-      const choisi = ops.filter((o) => o.id === s.cyReco[x.id])[0] || ops[0];
+      const recoOpt = ops.filter((o) => o.id === s.cyReco[x.id])[0] || ops[0];
       const iss = s.cyIssue[x.id];
+      const f = figeDe(x.id);
+      const optDe = (id) => ops.filter((o) => o.id === id)[0] || null;
+      const retenue = f ? optDe(f.option) : (iss === 'reco' ? recoOpt : null);
+      const recoNom = f ? ((optDe(f.reco) || {}).nom || '') : (recoOpt ? recoOpt.nom : '');
       const ouvert = s.cyOuvert[x.id] === undefined ? (i === 0 && !iss) : s.cyOuvert[x.id];
-      const autre = ops.filter((o) => o.id !== (choisi ? choisi.id : ''))[0];
-      const pos = iss === 'reco' ? POS.reco : (iss === 'autre' ? POS.autre : POS.reporte);
+      const autreOuvert = !iss && (s.cyAutre || {})[x.id] === '';
+      const pid = PID_SIGNAL[x.id] || null;
+      // une issue posée est figée : un clic répété n'écrit rien, une reprise passe par une nouvelle saisine
+      const decider = (issue, opt) => {
+        const st = this.state;
+        const deja = st.cyIssue[x.id];
+        if (deja) {
+          const fg = (st.cyFige || {})[cleF(x.id)];
+          if (issue !== deja || (opt && fg && opt.id !== fg.option)) this.confirmer(EF('Décision figée', 'Decision locked'), x.titre, EF('le procès-verbal ne se réécrit pas : une reprise passe par une nouvelle saisine au cycle suivant', 'the minutes are not rewritten: reopening it takes a new referral next cycle'), 'refus');
+          return;
+        }
+        if (!peutTrancherP) { const r = refusTrancherYde(s, EF, x.titre, EF('seule la Direction tranche — ou le PMO sous délégation active', 'only the Executive decides — or the PMO under an active delegation')); this.confirmer(r[0], r[1], r[2], 'refus'); return; }
+        const reco = recoOpt ? recoOpt.id : null;
+        const option = issue === 'reporte' ? null : (opt ? opt.id : reco);
+        const rec = { cle: x.id, cycle: cycle, issue: issue, option: option, reco: reco, motif: (st.cyMotif[x.id] || '').trim(), date: AUJOURDHUI, par: signataire };
+        this.setState((s2) => {
+          if (s2.cyIssue[x.id]) return {};
+          const i2 = Object.assign({}, s2.cyIssue); i2[x.id] = issue;
+          const f2 = Object.assign({}, s2.cyFige); f2[cleF(x.id)] = rec;
+          const o2 = Object.assign({}, s2.cyOuvert); o2[x.id] = true;
+          const a2 = Object.assign({}, s2.cyAutre); delete a2[x.id];
+          return { cyIssue: i2, cyFige: f2, cyOuvert: o2, cyAutre: a2 };
+        });
+        const nomOpt = option ? (optDe(option) || {}).nom : '';
+        const quoi = issue === 'reporte' ? EF('reporté au comité suivant', 'deferred to the next committee')
+          : (issue === 'reco' ? EF('recommandation adoptée', 'recommendation adopted') : EF('autre option retenue', 'another option chosen')) + (nomOpt ? ' — ' + q(nomOpt) : '');
+        this.tracer(EF('Décision de séance — ', 'Session decision — ') + seanceLib + ' — ' + q(x.titre) + ' : ' + quoi, null, { projet: pid });
+        this.confirmer(EF('Décision enregistrée', 'Decision recorded'), x.titre, quoi + EF(' · datée du ', ' · dated ') + AUJOURDHUI + EF(', à signer au procès-verbal', ', to be signed in the minutes'));
+      };
+      const pos = (s.cyPositions || {})[cleF(x.id)] || {};
+      const nbRel = MEMBRES_P.filter((m) => pos[m.init]).length;
+      const libPos = (v) => { const p = POSITIONS_P.filter((y) => y[0] === v)[0]; return p ? EF(p[0], p[1]) : EF('non relevée', 'not recorded'); };
+      const voix = MEMBRES_P.map((m) => {
+        const cur = pos[m.init] || null;
+        const def = POSITIONS_P.filter((p) => p[0] === cur)[0];
+        return {
+          init: m.init, nom: m.nom, pastille: m.couleur,
+          position: libPos(cur), couleur: def ? def[2] : 'rgba(255,255,255,0.45)',
+          bord: def ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.10)',
+          choix: POSITIONS_P.map((p) => ({
+            nom: EF(p[0], p[1]),
+            bord: cur === p[0] ? p[2] : 'rgba(255,255,255,0.16)',
+            fond: cur === p[0] ? 'rgba(255,255,255,0.08)' : 'transparent',
+            couleur: cur === p[0] ? '#FFFFFF' : 'rgba(255,255,255,0.6)',
+            curseur: peutRelever ? 'pointer' : 'not-allowed',
+            choisir: () => {
+              if (!peutRelever) { this.confirmer(EF('Relevé réservé', 'Recording reserved'), m.nom, EF('les positions sont relevées par le PMO ou par qui tranche la séance', 'positions are recorded by the PMO or by whoever decides the session'), 'refus'); return; }
+              const av = (((this.state.cyPositions || {})[cleF(x.id)]) || {})[m.init] || null;
+              if (av === p[0]) return;
+              this.setState((s2) => { const t2 = Object.assign({}, s2.cyPositions); const c2 = Object.assign({}, t2[cleF(x.id)] || {}); c2[m.init] = p[0]; t2[cleF(x.id)] = c2; return { cyPositions: t2 }; });
+              this.tracer(EF('Position relevée — ', 'Position recorded — ') + m.nom + EF(' sur ', ' on ') + q(x.titre) + ' : ' + libPos(p[0]) + (av ? EF(' (modifié : ', ' (changed: ') + libPos(av) + ' → ' + libPos(p[0]) + ')' : ''), null, { projet: pid });
+            },
+          })),
+        };
+      });
       return {
         num: '0' + (i + 1), titre: x.titre, duree: '8 min',
         sous: 'porté par le PMO · ' + x.montant + ' en jeu',
-        reco: choisi ? choisi.nom : '—',
-        motif: s.cyMotif[x.id] || '',
+        reco: recoNom || '—',
+        motif: f ? f.motif : (s.cyMotif[x.id] || ''),
         bord: iss ? 'rgba(255,255,255,0.16)' : 'rgba(0,217,255,0.35)',
         numCouleur: iss ? GREEN : CYAN,
         badge: iss ? (iss === 'reporte' ? 'reporté' : 'tranché') : 'à trancher',
@@ -418,47 +804,64 @@ export class Moteur extends LogiqueBase {
         ouvert: ouvert, tranche: !!iss,
         ouvrir: () => this.majP('cyOuvert', x.id, !ouvert),
         decCouleur: iss === 'reporte' ? AMBER : (iss === 'autre' ? VIOLET : GREEN),
-        decQuand: '18/09 · 14h' + (12 + i * 9),
-        decTitre: iss === 'reco' ? 'Adopté — recommandation suivie' : (iss === 'autre' ? 'Adopté — option alternative retenue en séance' : 'Reporté au comité du 22 octobre'),
-        decTexte: iss === 'reco' ? ('« ' + (choisi ? choisi.nom : '') + ' » est adopté tel qu\u2019instruit. Les engagements partent avec les porteurs et les dates portés au dossier.')
-          : (iss === 'autre' ? ('Le comité écarte la recommandation et retient « ' + (autre ? autre.nom : '') + ' ». L\u2019écart entre instruction et décision est tracé : c\u2019est lui qu\u2019on relira au J+30.')
-          : 'Le comité ne tranche pas et demande un complément d\u2019instruction. Le report est daté : l\u2019exposition court pendant quatre semaines de plus, et cela figure au procès-verbal.'),
-        voix: pos.map((p) => {
-          const m = MEMBRES_P.filter((mm) => mm.init === p[0])[0];
-          return { init: p[0], nom: m.nom, position: p[1], couleur: p[2], pastille: m.couleur, bord: 'rgba(255,255,255,0.12)' };
+        decQuand: f ? (seanceLib + EF(' · saisie le ', ' · recorded on ') + f.date + ' · ' + f.par) : seanceLib,
+        decTitre: iss === 'reco' ? 'Adopté — recommandation suivie' : (iss === 'autre' ? 'Adopté — option alternative retenue en séance'
+          : (suivantP && suivantP.seanceFr ? (cycle === 0 ? 'Reporté au comité du 22 octobre' : EF('Reporté au comité du ' + suivantP.seanceFr, 'Deferred to the committee of ' + suivantP.seanceEn)) : EF('Reporté au comité suivant', 'Deferred to the next committee'))),
+        decTexte: iss === 'reco' ? EF(q(retenue ? retenue.nom : '') + ' est adopté tel qu’instruit. Les engagements partent avec les porteurs et les dates portés au dossier.', q(retenue ? retenue.nom : '') + ' is adopted as assessed. The commitments go out with the owners and dates set in the case.')
+          : (iss === 'autre' ? EF('Le comité écarte la recommandation (' + q(recoNom) + ') et retient ' + q(retenue ? retenue.nom : '') + '. L’écart entre instruction et décision est tracé : c’est lui qu’on relira au J+30.', 'The committee sets aside the recommendation (' + q(recoNom) + ') and chooses ' + q(retenue ? retenue.nom : '') + '. The gap between assessment and decision is recorded: it is what we will reread at D+30.')
+          : EF('Le comité ne tranche pas et demande un complément d’instruction. Le report est daté : l’exposition court pendant quatre semaines de plus, et cela figure au procès-verbal.', 'The committee does not decide and asks for further assessment. The deferral is dated: the exposure runs for four more weeks, and this is in the minutes.')),
+        voix: voix,
+        voixTitre: EF('Positions des présents — ' + nbRel + ' / ' + MEMBRES_P.length + ' relevées', 'Attendees’ positions — ' + nbRel + ' / ' + MEMBRES_P.length + ' recorded'),
+        issues: [['reco', 'Adopter la recommandation'], ['autre', 'Retenir une autre option'], ['reporte', 'Reporter']].map((b) => {
+          const actif = iss === b[0] || (b[0] === 'autre' && autreOuvert);
+          return {
+            nom: b[1],
+            bord: actif ? (b[0] === 'reporte' ? AMBER : (b[0] === 'autre' ? VIOLET : GREEN)) : 'rgba(255,255,255,0.18)',
+            fond: actif ? (b[0] === 'reporte' ? 'rgba(245,158,11,0.14)' : (b[0] === 'autre' ? 'rgba(167,139,250,0.14)' : 'rgba(16,185,129,0.14)')) : 'transparent',
+            couleur: actif ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
+            poids: actif ? 700 : 500,
+            choisir: () => {
+              if (b[0] !== 'autre' || this.state.cyIssue[x.id] || !peutTrancherP) { decider(b[0]); return; }
+              // « Retenir une autre option » ouvre le choix parmi les options instruites non recommandées
+              const a2 = Object.assign({}, this.state.cyAutre || {});
+              if (a2[x.id] === '') delete a2[x.id]; else a2[x.id] = '';
+              this.setState({ cyAutre: a2 });
+            },
+          };
         }),
-        issues: [['reco', 'Adopter la recommandation'], ['autre', 'Retenir une autre option'], ['reporte', 'Reporter']].map((b) => ({
-          nom: b[1],
-          bord: iss === b[0] ? (b[0] === 'reporte' ? AMBER : GREEN) : 'rgba(255,255,255,0.18)',
-          fond: iss === b[0] ? (b[0] === 'reporte' ? 'rgba(245,158,11,0.14)' : 'rgba(16,185,129,0.14)') : 'transparent',
-          couleur: iss === b[0] ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
-          poids: iss === b[0] ? 700 : 500,
-          choisir: () => { if (!peutTrancherP) return; this.majP('cyIssue', x.id, b[0]); this.majP('cyOuvert', x.id, true); this.tracer('Séance du 18/09 — « ' + x.titre + ' » : ' + b[1], signataire); },
-        })),
+        autreOuvert: autreOuvert,
+        autres: ops.filter((o) => o.id !== (recoOpt ? recoOpt.id : '')).map((o) => ({ nom: EF('Retenir ', 'Choose ') + q(o.nom), choisir: () => decider('autre', o) })),
       };
     });
 
-    const adoptes = instruits.filter((x) => s.cyIssue[x.id] === 'reco' || s.cyIssue[x.id] === 'autre');
-    let dB = 0, dC = 0, dBen = 0;
+    // ce que la séance change : calculé depuis les effets chiffrés des options retenues, jamais lu dans le texte
+    const adoptes = tranches.filter((x) => s.cyIssue[x.id] === 'reco' || s.cyIssue[x.id] === 'autre');
+    let dB = 0, dC = 0, dBen = 0, dEtp = 0, pic = null;
     const engs = [];
     adoptes.forEach((x) => {
       const ops = OPTIONS_P[x.id] || [];
-      const ch = s.cyIssue[x.id] === 'reco' ? (ops.filter((o) => o.id === s.cyReco[x.id])[0] || ops[0]) : (ops.filter((o) => o.id !== s.cyReco[x.id])[0] || ops[0]);
+      const f = figeDe(x.id);
+      const optId = f ? f.option : (s.cyIssue[x.id] === 'reco' ? s.cyReco[x.id] : (ops.filter((o) => o.id !== s.cyReco[x.id])[0] || {}).id);
+      const ch = ops.filter((o) => o.id === optId)[0];
       if (!ch) return;
-      ch.axes.forEach((a) => {
-        const m = String(a[1]).match(/([+\-−])\s?(\d+[,.]?\d*)\s?M€/);
-        if (m && a[0] === 'Budget') dB += (m[1] === '+' ? 1 : -1) * parseFloat(m[2].replace(',', '.'));
-        if (m && a[0] === 'Bénéfice') dBen += (m[1] === '+' ? 1 : -1) * parseFloat(m[2].replace(',', '.'));
-      });
-      const mc = String(ch.axes.map((a) => a[1]).join(' ')).match(/([+\-−])\s?(\d+)\s?j/);
-      if (mc) dC += (mc[1] === '+' ? 1 : -1) * parseFloat(mc[2]);
+      dB += ch.dBudget || 0; dC += ch.dCharge || 0; dBen += ch.dBenefice || 0; dEtp += ch.etp || 0;
+      if (ch.pic != null) pic = pic == null ? ch.pic : Math.min(pic, ch.pic);
       (ch.engagements || []).forEach((e) => engs.push({ qui: e[0], quoi: e[1], quand: e[2], origine: '↳ ' + x.titre, dateCouleur: CYAN }));
     });
-    const sgn = (n, u) => (n > 0 ? '+' : (n < 0 ? '−' : '')) + Math.abs(n).toFixed(2).replace('.', ',') + u;
+    const nul = (n) => Math.abs(n) < 1e-9;
+    const mE = (n) => fmtNombre(n, 2) + ' M€';
+    const envAvant = ENVELOPPE.capex + ENVELOPPE.opex;
+    const picAvant = picChargeYde(s);
+    const picApres = pic == null ? picAvant : pic;
+    const benAvant = Object.keys(BENEFICES).reduce((t, k) => t + (BENEFICES[k].attendu || 0), 0);
+    const notesCharge = [];
+    if (picApres !== picAvant) notesCharge.push(EF('Pic du chef de projet A ramené de ' + picAvant + ' % à ' + picApres + ' % par la décision.', 'Project manager A’s peak brought from ' + picAvant + '% to ' + picApres + '% by the decision.'));
+    if (!nul(dC)) notesCharge.push(EF('Charge projet ' + fmtSigne(dC) + ' j à replanifier au plan de charge.', 'Project workload ' + fmtSigne(dC) + ' d to replan in the workload plan.'));
+    if (!nul(dEtp)) notesCharge.push(EF(fmtSigne(dEtp, 1) + ' ETP à staffer.', fmtSigne(dEtp, 1) + ' FTE to staff.'));
     const bascules = [
-      { nom: 'Enveloppe IT 2026', avant: '18,00 M€', apres: (18 + dB).toFixed(2).replace('.', ',') + ' M€', couleur: dB > 0 ? RED : (dB < 0 ? GREEN : '#FFFFFF'), note: dB === 0 ? 'Aucune décision n\u2019a bougé l\u2019enveloppe ce mois-ci.' : ('Écart de ' + sgn(dB, ' M€') + ' porté au référentiel et notifié au COMEX.') },
-      { nom: 'Charge du mois', avant: '112 %', apres: (112 + Math.round(dC * 0.35)) + ' %', couleur: dC > 0 ? RED : (dC < 0 ? GREEN : '#FFFFFF'), note: dC === 0 ? 'La charge projetée reste inchangée.' : 'Le plan de charge est recalculé sur la décision, pas sur une intention.' },
-      { nom: 'Bénéfices promis', avant: '8,70 M€', apres: (8.7 + dBen).toFixed(2).replace('.', ',') + ' M€', couleur: dBen < 0 ? AMBER : (dBen > 0 ? GREEN : '#FFFFFF'), note: dBen === 0 ? 'Aucune promesse n\u2019a été révisée.' : 'Toute révision de promesse est datée et porte un nom.' },
+      { nom: 'Enveloppe IT 2026', avant: mE(envAvant), apres: mE(envAvant + dB), couleur: dB > 0 ? RED : (dB < 0 ? GREEN : '#FFFFFF'), note: nul(dB) ? EF('Aucune décision n’a bougé l’enveloppe ce mois-ci.', 'No decision moved the envelope this month.') : EF('Écart de ' + fmtSigne(dB, 2) + ' M€ à porter au référentiel une fois le procès-verbal signé, hors de l’outil.', fmtSigne(dB, 2) + ' M€ gap to carry into the baseline once the minutes are signed, outside the tool.') },
+      { nom: 'Charge du mois', avant: picAvant + ' %', apres: picApres + ' %', couleur: picApres > picAvant ? RED : (picApres < picAvant ? GREEN : '#FFFFFF'), note: notesCharge.length ? (picApres === picAvant ? EF('Pic du chef de projet A inchangé. ', 'Project manager A’s peak unchanged. ') : '') + notesCharge.join(' ') : EF('La charge projetée reste inchangée : pic du chef de projet A au plan de charge, S36 à S40.', 'The projected load is unchanged: project manager A’s peak in the workload plan, W36 to W40.') },
+      { nom: 'Bénéfices promis', avant: mE(benAvant), apres: mE(benAvant + dBen), couleur: dBen < 0 ? AMBER : (dBen > 0 ? GREEN : '#FFFFFF'), note: nul(dBen) ? EF('Aucune promesse n’a été révisée.', 'No promise was revised.') : EF('Promesse révisée de ' + fmtSigne(dBen, 2) + ' M€, à reporter au suivi des bénéfices une fois le procès-verbal signé, hors de l’outil.', 'Promise revised by ' + fmtSigne(dBen, 2) + ' M€, to carry into benefits tracking once the minutes are signed, outside the tool.') },
     ];
 
     const evmL = [['Bascule SAP S/4HANA', 'sap'], ['Refonte SIRH', 'sirh'], ['Migration data centre', 'dc'], ['Socle données & reporting', 'data'], ['CRM commerce phase 2', 'crm']].map((x) => [x[0], EVM[x[1]].pv, EVM[x[1]].ev, EVM[x[1]].ac]).map((e) => {
@@ -476,33 +879,56 @@ export class Moteur extends LogiqueBase {
     let ok = true, pTexte = '', pBouton = 'Station suivante', pEtiq = 'Porte ouverte';
     if (s.cyStation === 'preparer') {
       ok = nbSais > 0;
-      pTexte = ok ? (nbSais + ' saisine(s) retenue(s) pour ' + enjeuNum.toFixed(2).replace('.', ',') + ' M€ en jeu. Les signaux non retenus restent tracés comme écartés au 10/09.') : 'Aucun signal retenu. Un cycle sans saisine ne produit rien — cochez au moins un signal pour ouvrir l\u2019instruction.';
+      pTexte = ok ? EF(nbSais + ' ' + pluriel(nbSais, 'saisine retenue', 'saisines retenues') + ' pour ' + mE(enjeuNum) + ' en jeu. Les signaux non retenus restent tracés comme écartés au 09/09.', nbSais + ' ' + pluriel(nbSais, 'referral', 'referrals') + ' kept for ' + mE(enjeuNum) + ' at stake. Signals not kept stay recorded as set aside on 09/09.') : 'Aucun signal retenu. Un cycle sans saisine ne produit rien — cochez au moins un signal pour ouvrir l’instruction.';
       pBouton = 'Instruire les saisines';
     } else if (s.cyStation === 'instruire') {
       ok = nbSais > 0 && prets === nbSais;
-      pTexte = ok ? (prets + ' dossier(s) instruit(s) avec option recommandée et motif écrit. L\u2019ordre du jour peut être diffusé.') : ('Il manque une recommandation ou un motif sur ' + (nbSais - prets) + ' dossier(s). Un dossier sans motif écrit ne passe pas en séance.');
+      const manquants = retenus.filter((x) => !(s.cyReco[x.id] && motifOk(x.id))).map((x) => q(x.titre));
+      pTexte = ok ? EF(prets + ' ' + pluriel(prets, 'dossier instruit', 'dossiers instruits') + ' avec option recommandée et motif écrit. L’ordre du jour peut être diffusé.', prets + ' ' + pluriel(prets, 'case', 'cases') + ' assessed with a recommended option and a written reason. The agenda can be circulated.')
+        : (nbSais === 0 ? raisonDe('preparer') : EF('Il manque une recommandation ou un motif d’au moins ' + MOTIF_MIN + ' caractères sur : ' + manquants.join(', ') + '. Un dossier sans motif écrit ne passe pas en séance.', 'A recommendation or a reason of at least ' + MOTIF_MIN + ' characters is missing on: ' + manquants.join(', ') + '. A case without a written reason does not go to the session.'));
       pBouton = 'Ouvrir la séance';
     } else if (s.cyStation === 'seance') {
       ok = prets > 0 && tranches.length === prets;
-      pTexte = ok ? ('Les ' + tranches.length + ' dossiers sont tranchés. La séance peut être close et le procès-verbal figé.') : ('Il reste ' + (prets - tranches.length) + ' dossier(s) à trancher. Un dossier non tranché repart en saisine au cycle suivant, avec un mois d\u2019exposition en plus.');
+      const reste = prets - tranches.length;
+      pTexte = prets === 0 ? EF('Aucun dossier n’est prêt pour la séance : il n’y a rien à trancher. Revenez à Instruire.', 'No case is ready for the session: there is nothing to decide. Go back to Assess.')
+        : (ok ? (tranches.length === 1 ? EF('Le dossier est tranché. La séance peut être close et le procès-verbal préparé pour signature.', 'The case is decided. The session can be closed and the minutes prepared for signature.') : EF('Les ' + tranches.length + ' dossiers sont tranchés. La séance peut être close et le procès-verbal préparé pour signature.', 'All ' + tranches.length + ' cases are decided. The session can be closed and the minutes prepared for signature.'))
+          : EF('Il reste ' + reste + ' ' + pluriel(reste, 'dossier', 'dossiers') + ' à trancher. Un dossier non tranché repart en saisine au cycle suivant, avec un mois d’exposition en plus.', reste + ' ' + pluriel(reste, 'case is', 'cases are') + ' still to decide. A case left undecided goes back to referral next cycle, with one more month of exposure.'));
       pBouton = 'Clore et tracer';
     } else if (s.cyStation === 'tracer') {
       ok = tranches.length > 0;
-      pTexte = ok ? ('Référentiel mis à jour et ' + engs.length + ' engagement(s) ouvert(s). La mesure de ces décisions est due au 18/10.') : 'Rien n\u2019a été décidé : il n\u2019y a pas de référentiel à mettre à jour.';
+      pTexte = ok ? EF('Référentiel à mettre à jour après signature, et ' + engs.length + ' ' + pluriel(engs.length, 'engagement ouvert', 'engagements ouverts') + '. La mesure de ces décisions est due ' + (cyc.mesure ? 'au ' + cyc.mesure : 'à J+30 de la séance') + '.', 'Baseline to update once signed, and ' + engs.length + ' ' + pluriel(engs.length, 'commitment', 'commitments') + ' opened. These decisions are due to be measured ' + (cyc.mesure ? 'on ' + cyc.mesure : '30 days after the session') + '.') : 'Rien n’a été décidé : il n’y a pas de référentiel à mettre à jour.';
       pBouton = 'Aller à la mesure';
     } else {
       pEtiq = 'Le cycle se referme';
-      pTexte = 'Cette station juge le cycle précédent. Le cycle d\u2019octobre s\u2019ouvre sur les signaux que cette mesure vient de produire — dont la promesse CRM non tenue.';
-      pBouton = 'Ouvrir le cycle d\u2019octobre';
+      if (suivantP) {
+        pTexte = cycle === 0 ? 'Cette station juge le cycle précédent. Le cycle d’octobre s’ouvre sur les signaux que cette mesure vient de produire — dont la promesse CRM non tenue.'
+          : EF('Cette station juge le cycle précédent. Le cycle ' + suivantP.de + ' s’ouvre sur les signaux non tranchés et ceux que cette mesure produit.', 'This station judges the previous cycle. The ' + suivantP.deEn + ' cycle opens on the signals left undecided and those this measurement produces.');
+        pBouton = EF('Ouvrir le cycle ' + suivantP.de, 'Open the ' + suivantP.deEn + ' cycle');
+      } else {
+        ok = false;
+        pTexte = EF('Le calendrier de la démonstration s’arrête au cycle ' + cycleDe(cyc) + '.', 'The demo calendar stops at the ' + cyc.en + ' cycle.');
+        pBouton = EF('Dernier cycle de la démonstration', 'Last cycle of the demo');
+      }
     }
     if (!ok) pEtiq = 'Porte fermée';
+    // dernière station : ouvrir vraiment le cycle suivant (le cycle courant reste au registre et au journal)
+    const ouvrirSuivant = () => {
+      const c0 = this.state.cyCycle || 0;
+      const nx = cycleP(c0 + 1) !== cycleP(c0) ? cycleP(c0 + 1) : null;
+      if (!nx) return;
+      if (!droitDe(this.state, 'porte')) { this.confirmer(EF('Ouverture réservée', 'Opening reserved'), EF('Cycle ' + cycleDe(nx), nx.en + ' cycle'), EF('seul le PMO ouvre un nouveau cycle', 'only the PMO opens a new cycle'), 'refus'); return; }
+      const nbDec = tranches.filter((x) => s.cyIssue[x.id] !== 'reporte').length, nbRep = nbSais - nbDec;
+      this.setState({ cyCycle: c0 + 1, cyStation: 'preparer', cySais: {}, cyReco: {}, cyMotif: {}, cyIssue: {}, cyOuvert: {}, cyAutre: {} });
+      this.tracer(EF('Ouverture du cycle ' + cycleDe(nx) + ' — ', 'Opening of the ' + nx.en + ' cycle — ') + EF(nbDec + ' ' + pluriel(nbDec, 'décision figée', 'décisions figées') + ' au cycle précédent, ' + nbRep + ' ' + pluriel(nbRep, 'saisine revient', 'saisines reviennent'), nbDec + ' ' + pluriel(nbDec, 'decision', 'decisions') + ' locked in the previous cycle, ' + nbRep + ' ' + pluriel(nbRep, 'referral comes', 'referrals come') + ' back'), null);
+      this.confirmer(EF('Cycle ' + cycleDe(nx) + ' ouvert', nx.en + ' cycle opened'), EF('Séance ', 'Session ') + (nx.seance ? EF('du ' + nx.seance, 'of ' + nx.seance) : EF('à fixer', 'to be scheduled')), EF('les saisines se retiennent à la station Préparer', 'referrals are selected at the Prepare station'));
+    };
 
-    // ---- registre ----
+    // ---- registre : décisions vivantes (séance, arbitrage, engagement), dans le périmètre ----
     const chaineDe = (d) => {
-      const f = (d.etat === 'solde' || d.etat === 'mesure') ? 5 : (d.etat === 'decide' ? 4 : 2);
+      const f = (d.etat === 'solde' || d.etat === 'mesure') ? 5 : (d.etat === 'decide' ? (d.promesse ? 4 : 3) : 2);
       return ETAPES_CHAINE.map((n, i) => ({ nom: n, fond: i < f ? (d.etat === 'solde' ? GREEN : CYAN) : 'transparent', bord: i < f ? 'transparent' : 'rgba(255,255,255,0.22)' }));
     };
-    const filtresDef = [['tous', 'Tous', 'rgba(255,255,255,0.4)'], ['instruire', 'À instruire', AMBER], ['seance', 'En séance', CYAN], ['decide', 'Décidé', VIOLET], ['mesure', 'En mesure', 'rgba(0,217,255,0.55)'], ['solde', 'Soldé', GREEN]];
+    const filtresDef = [['tous', 'Tous', 'rgba(255,255,255,0.4)'], ['instruire', 'À instruire', AMBER], ['seance', 'En séance', CYAN], ['reporte', 'Reporté', ETATS_DOSSIER.reporte.couleur], ['decide', 'Décidé', VIOLET], ['mesure', 'En mesure', 'rgba(0,217,255,0.55)'], ['solde', 'Soldé', GREEN]];
     const filtres = filtresDef.map((f) => ({
       nom: f[1], pastille: f[2],
       nb: f[0] === 'tous' ? BASE.length : BASE.filter((d) => d.etat === f[0]).length,
@@ -515,7 +941,11 @@ export class Moteur extends LogiqueBase {
       ref: d.ref, titre: d.titre, montant: d.montant, montantCouleur: d.montantCouleur, porteur: d.porteur, age: d.age, declType: d.declType,
       etatNom: ETATS_DOSSIER[d.etat].nom, etatCouleur: ETATS_DOSSIER[d.etat].couleur,
       chaine: chaineDe(d),
-      ouvrir: () => this.setState({ cyDossier: d.id }),
+      ouvrir: () => {
+        if (d.source === 'arbitrage') { this.aller('arbitrage'); return; }
+        if (d.source === 'engagement') { this.aller('demande', { demande: d.demandeId }); return; }
+        this.setState({ cyDossier: d.id });
+      },
     }));
     const mesures = BASE.filter((d) => d.preuve);
     const tenues = mesures.filter((d) => d.preuve.verdict === 'Tenu').length;
@@ -524,13 +954,14 @@ export class Moteur extends LogiqueBase {
       return { titre: ETATS_DOSSIER[k].nom + ' · ' + n, largeur: (n / Math.max(1, BASE.length) * 100) + '%', couleur: ETATS_DOSSIER[k].couleur };
     });
 
-    const dd = DOSSIERS_P.filter((x) => x.id === s.cyDossier)[0] || null;
+    const AVEC_FICHE = BASE.filter((x) => x.source === 'registre' || x.source === 'seance');
+    const dd = AVEC_FICHE.filter((x) => x.id === s.cyDossier)[0] || null;
     let d = {};
     const nav = [];
     if (dd) {
       const ops = dd.options || OPTIONS_P[dd.optsCle] || [];
       const ret = dd.decision ? dd.decision.retenue : null;
-      const f = (dd.etat === 'solde' || dd.etat === 'mesure') ? 5 : (dd.etat === 'decide' ? 4 : 2);
+      const f = (dd.etat === 'solde' || dd.etat === 'mesure') ? 5 : (dd.etat === 'decide' ? (dd.promesse ? 4 : 3) : 2);
       d = {
         ref: dd.ref, projet: dd.projet, titre: dd.titre, resume: dd.resume, montant: dd.montant,
         montantCouleur: dd.montantCouleur, montantFilet: dd.montantCouleur, porteur: dd.porteur,
@@ -566,7 +997,8 @@ export class Moteur extends LogiqueBase {
         ecartees: dd.decision ? dd.decision.ecartees.map((e) => ({ nom: e[0], pourquoi: e[1] })) : [],
         voix: dd.decision ? dd.decision.voix.map((p) => {
           const m = MEMBRES_P.filter((mm) => mm.init === p[0])[0];
-          return { init: p[0], nom: m.nom, position: p[1], pastille: m.couleur, bord: 'rgba(255,255,255,0.12)', couleur: p[1] === 'Pour' ? GREEN : (p[1] === 'Contre' ? RED : AMBER) };
+          const def = POSITIONS_P.filter((y) => y[0] === p[1])[0];
+          return { init: p[0], nom: m.nom, position: p[1] ? (def ? EF(def[0], def[1]) : p[1]) : EF('non relevée', 'not recorded'), pastille: m.couleur, bord: 'rgba(255,255,255,0.12)', couleur: p[1] === 'Pour' ? GREEN : (p[1] === 'Contre' ? RED : (p[1] ? AMBER : 'rgba(255,255,255,0.45)')) };
         }) : [],
         decAttenteTitre: dd.decAttenteTitre || '', decAttenteTexte: dd.decAttenteTexte || '',
         promPrise: !!dd.promesse, promVide: !dd.promesse,
@@ -590,18 +1022,21 @@ export class Moteur extends LogiqueBase {
         relanceTexte: dd.preuve && dd.preuve.relance ? dd.preuve.relance : '',
         preuveAttenteTexte: dd.preuveAttenteTexte || '',
       };
-      const i2 = DOSSIERS_P.indexOf(dd);
-      if (DOSSIERS_P[i2 - 1]) nav.push({ nom: '← ' + DOSSIERS_P[i2 - 1].ref, aller: () => this.setState({ cyDossier: DOSSIERS_P[i2 - 1].id }) });
-      if (DOSSIERS_P[i2 + 1]) nav.push({ nom: DOSSIERS_P[i2 + 1].ref + ' →', aller: () => this.setState({ cyDossier: DOSSIERS_P[i2 + 1].id }) });
+      const i2 = AVEC_FICHE.indexOf(dd);
+      if (AVEC_FICHE[i2 - 1]) nav.push({ nom: '← ' + AVEC_FICHE[i2 - 1].ref, aller: () => this.setState({ cyDossier: AVEC_FICHE[i2 - 1].id }) });
+      if (AVEC_FICHE[i2 + 1]) nav.push({ nom: AVEC_FICHE[i2 + 1].ref + ' →', aller: () => this.setState({ cyDossier: AVEC_FICHE[i2 + 1].id }) });
     }
+    const nbRelTot = tranches.reduce((t, x) => t + MEMBRES_P.filter((m) => ((s.cyPositions || {})[cleF(x.id)] || {})[m.init]).length, 0);
 
     return {
       voirCycle: VIS('cycle') && !s.chargement,
-      voirRegistre: VIS('registre') && !s.chargement && !s.cyDossier,
-      voirDossier: VIS('registre') && !s.chargement && !!s.cyDossier,
+      voirRegistre: VIS('registre') && !s.chargement && !dd,
+      voirDossier: VIS('registre') && !s.chargement && !!dd,
       src: src, stations, signaux,
+      cycleTitre: EF('Cycle ' + cycleDe(cyc) + ' · ' + (cyc.seance ? 'séance du ' + cyc.seance : 'séance à fixer'), cyc.en + ' cycle · ' + (cyc.seance ? 'session of ' + cyc.seance : 'session to be scheduled')),
+      seanceTitre: cyc.seanceFr ? EF('Séance du ' + cyc.seanceFr, 'Session of ' + cyc.seanceEn) : EF('Séance à fixer', 'Session to be scheduled'),
       nbSaisines: nbSais,
-      enjeuTotal: enjeuNum.toFixed(2).replace('.', ',') + ' M€',
+      enjeuTotal: mE(enjeuNum),
       enjeuCouleur: enjeuNum > 2 ? RED : (enjeuNum > 0 ? AMBER : 'rgba(255,255,255,0.5)'),
       aPreparer: s.cyStation === 'preparer', aInstruire: s.cyStation === 'instruire',
       aSeance: s.cyStation === 'seance', aTracer: s.cyStation === 'tracer', aMesurer: s.cyStation === 'mesurer',
@@ -613,11 +1048,12 @@ export class Moteur extends LogiqueBase {
       minutesTotal: prets * 8 + 10,
       traiteTexte: tranches.length + ' / ' + prets,
       traiteCouleur: (prets > 0 && tranches.length === prets) ? GREEN : (tranches.length > 0 ? AMBER : 'rgba(255,255,255,0.5)'),
-      raisonAgendaVide: nbSais === 0 ? 'Aucune saisine n\u2019a été retenue à la station Préparer : le comité est sans objet.' : 'Des saisines existent mais aucune n\u2019est instruite. Un dossier sans option chiffrée ni motif écrit ne passe pas la porte de la séance.',
+      raisonAgendaVide: nbSais === 0 ? EF('Aucune saisine n’a été retenue à la station Préparer : le comité est sans objet.', 'No referral was selected at the Prepare station: the committee has nothing to decide.') : EF('Des saisines existent mais aucune n’est instruite. Un dossier sans option chiffrée ni motif écrit ne passe pas la porte de la séance.', 'Referrals exist but none is assessed. A case without a costed option and a written reason does not pass the session gate.'),
       rienTrace: tranches.length === 0, quelqueChoseTrace: tranches.length > 0,
       bascules, engagements: engs,
-      nbEngagements: engs.length + (engs.length > 1 ? ' engagements' : ' engagement'),
-      pvTexte: 'Procès-verbal du 18/09 · ' + tranches.length + ' dossier(s) traité(s), ' + engs.length + ' engagement(s) ouvert(s). Signé par les quatre présents, diffusé sous 24 h, non modifiable. Toute reprise d\u2019une décision passe par une nouvelle saisine.',
+      nbEngagements: engs.length + ' ' + EF(pluriel(engs.length, 'engagement', 'engagements'), pluriel(engs.length, 'commitment', 'commitments')),
+      pvTexte: EF('Procès-verbal du ' + seanceCourte + ' · ' + tranches.length + ' ' + pluriel(tranches.length, 'dossier traité', 'dossiers traités') + ', ' + engs.length + ' ' + pluriel(engs.length, 'engagement ouvert', 'engagements ouverts') + ', ' + nbRelTot + ' ' + pluriel(nbRelTot, 'position relevée', 'positions relevées') + ' sur ' + (tranches.length * MEMBRES_P.length) + '. À signer par les présents ; les décisions sont figées et datées du ' + AUJOURDHUI + '. Toute reprise d’une décision passe par une nouvelle saisine.',
+        'Minutes of ' + seanceCourte + ' · ' + tranches.length + ' ' + pluriel(tranches.length, 'case', 'cases') + ' handled, ' + engs.length + ' ' + pluriel(engs.length, 'commitment', 'commitments') + ' opened, ' + nbRelTot + ' of ' + (tranches.length * MEMBRES_P.length) + ' ' + pluriel(tranches.length * MEMBRES_P.length, 'position', 'positions') + ' recorded. To be signed by the attendees; decisions are locked and dated ' + AUJOURDHUI + '. Reopening a decision takes a new referral.'),
       retours, evmLignes: evmL, promesses,
       porteCouleur: ok ? CYAN : AMBER,
       porteBord: ok ? 'rgba(0,217,255,0.35)' : 'rgba(245,158,11,0.4)',
@@ -627,20 +1063,20 @@ export class Moteur extends LogiqueBase {
       porteEtiquette: pEtiq, porteTexte: pTexte, porteBouton: pBouton,
       peutReculer: idx > 0,
       reculer: () => this.setState({ cyStation: ordre[Math.max(0, idx - 1)] }),
-      avancer: () => { if (ok) this.setState({ cyStation: ordre[Math.min(4, idx + 1)] }); },
+      avancer: () => { if (!ok) return; if (idx >= 4) { ouvrirSuivant(); return; } this.setState({ cyStation: ordre[Math.min(4, idx + 1)] }); },
       filtres, liste, jauge,
-      enAttente: BASE.filter((x) => x.etat === 'instruire' || x.etat === 'seance').length,
-      enJeu: BASE.reduce((t, x) => t + parseFloat(x.montant.replace(',', '.')), 0).toFixed(2).replace('.', ',') + ' M€',
-      perimTexte: perimP ? ('Registre restreint à votre périmètre — ' + BASE.length + ' dossier(s) sur ' + DOSSIERS_P.length + '.') : '',
+      enAttente: BASE.filter((x) => x.attente).length,
+      enJeu: mE(BASE.reduce((t, x) => t + (parseFloat(String(x.montant).replace(',', '.')) || 0), 0)),
+      perimTexte: perimP ? EF('Registre restreint à votre périmètre — ' + BASE.length + ' ' + pluriel(BASE.length, 'dossier', 'dossiers') + ' sur ' + VIVANTES.length + '.', 'Register limited to your scope — ' + BASE.length + ' of ' + VIVANTES.length + ' ' + pluriel(VIVANTES.length, 'case', 'cases') + '.') : '',
       perimActif: !!perimP,
-      aFiche: !!(dd && PID_DOSSIER[dd.id]), ficheNom: dd ? ('Ouvrir la fiche — ' + dd.projet) : '',
-      ouvrirFiche: () => { if (dd) this.aller('fiche', { fiche: PID_DOSSIER[dd.id] }); },
+      aFiche: !!(dd && dd.projetId), ficheNom: dd ? ('Ouvrir la fiche — ' + dd.projet) : '',
+      ouvrirFiche: () => { if (dd && dd.projetId) this.aller('fiche', { fiche: dd.projetId }); },
       tenuTexte: tenues + ' / ' + mesures.length,
       tenuCouleur: (mesures.length > 0 && tenues === mesures.length) ? GREEN : AMBER,
       legende: [{ nom: 'étape franchie', fond: CYAN, bord: 'transparent' }, { nom: 'étape à venir', fond: 'transparent', bord: 'rgba(255,255,255,0.22)' }, { nom: 'dossier soldé', fond: GREEN, bord: 'transparent' }],
       d: d, nav: nav,
       retour: () => this.setState({ cyDossier: null }),
-      seanceVerrou: !peutTrancherP, seanceVerrouTexte: s.persona === 'PMO' ? 'Sans délégation active, le PMO instruit et la Direction tranche : activez la délégation dans Décisions pour trancher à sa place.' : 'Seule la Direction tranche en séance. Vous pouvez lire les dossiers, pas les clore.',
+      seanceVerrou: !peutTrancherP, seanceVerrouTexte: verrouSeanceYde(s, EF),
     };
   }
 
@@ -649,6 +1085,8 @@ export class Moteur extends LogiqueBase {
     if (this.state.langue !== 'en') return v;
     const out = trad(v);
     out.L = Object.assign({}, LABELS, LABELS_EN);
+    // ce que la personne a tapé (recherche, motifs, messages, champs du dépôt) reste tel quel
+    garderSaisies(out, v);
     return out;
   }
 
@@ -665,25 +1103,26 @@ export class Moteur extends LogiqueBase {
     const actifsPf = PROJETS.filter((p) => !estSorti(p.id));
     const monCourt = contribCourant.nom.charAt(0) + '. ' + contribCourant.nom.split(' ').slice(1).join(' ');
     const mienRisque = (r) => s.persona !== 'Contributeur' || r.owner === monCourt || perimContrib.some((id) => PROJET_RISQUE[id] === r.projet);
-    const peutInstruire = !!(((s.droits || {})[ROLE_PERSONA[s.persona]] || {}).porte);
-    const peutTrancher = s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation);
-    const craQui = s.persona === 'Contributeur' ? contribCourant : contribDe(s.craPersonne || 'diallo');
+    const peutInstruire = droitDe(s, 'porte');
+    const peutTrancher = droitDe(s, 'arbitrer') && (s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation));
+    const craQui = s.persona === 'Contributeur' ? ((droitDe(s, 'validerCra') && s.craConsultee && s.craConsultee.par === s.contrib) ? contribDe(s.craConsultee.qui) : contribCourant) : contribDe(s.craPersonne || 'diallo'); // un contributeur qui a le droit « Valider » peut ouvrir la feuille d'un autre
     const NS = craQui.id === 'diallo' ? '' : craQui.id + '#';
     const refS38 = CHARGE[38];
     const facteur = (ri) => { const base = PLAN_BASE[RESSOURCES[ri]].reduce((t, v) => t + v, 0); const cible = (CHARGE[s.semaine] || CHARGE[38])[ri][1]; return base ? cible / base : 0; };
     const cellePlan = (ri, pi) => {
       const k = 'plan|' + s.semaine + '|' + ri + '|' + pi;
-      if (sortieAppliquee(PLAN_PROJETS[pi].id)) return 0;
+      if (sortieAppliquee(PLAN_PROJETS[pi].id) && s.semaine > (s.scenApplique[PLAN_PROJETS[pi].id].gel || SEMAINE_COMITE_ARB)) return 0;
       if (s.plan[k] !== undefined) return s.plan[k];
       return Math.round(PLAN_BASE[RESSOURCES[ri]][pi] * facteur(ri));
     };
     const listeCharge = RESSOURCES.map((r, ri) => [r, PLAN_PROJETS.reduce((t, _p, pi) => t + cellePlan(ri, pi), 0)]);
-    const surcharges = listeCharge.filter((c) => c[1] > 100 && (s.persona !== 'Contributeur' || c[0] === contribCourant.profil)).length;
+    // seuil et interrupteur de la règle « Charge maximale » (Administration) ; un contributeur ne compte que son propre profil
+    const surcharges = regleEtat(s, 'charge') ? listeCharge.filter((c) => c[1] > seuilEtat(s, 'charge') && (s.persona !== 'Contributeur' || c[0] === contribCourant.profil)).length : 0;
     const soumis = PROJETS.slice(0, 5);
     const sortisArrete = (s.scenArrete && s.scenArrete.exclus) || [];
     const sortiParScenario = (id) => sortisArrete.indexOf(id) !== -1;
     const enDerive = actifsPf.filter((p) => p.etat === 'Dérive').length;
-    const budgetTotal = actifsPf.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0).toFixed(1).replace('.', ',') + ' M€';
+    let budgetTotal = ''; // « engagés » du COMEX : posé dans le bloc CAPEX / OPEX (engagesYch), même règle que les autres écrans
 
     const titres = { portefeuille: 'Portefeuille · table', fiche: 'Fiche projet', charge: 'Charge & temps · prévu', risques: 'Registre des risques', arbitrage: 'Décisions · en séance', comex: 'Vue COMEX', import: 'Import de fichier', param: 'Administration & droits', demandes: 'Demandes & portes', demande: 'Fiche de demande', depot: 'Déposer une demande', mesdemandes: 'Mes demandes', route: 'Portefeuille · calendrier', scenarios: 'Scénarios de portefeuille', evm: 'Économie · prévision', journee: 'Pilotage · aujourd\u2019hui', cra: 'Charge & temps · réalisé', matrice: 'Portefeuille · matrice', benefices: 'Économie · valeur constatée', strategie: 'Stratégie DSI', budget: 'Économie · enveloppe', retro: 'Décisions · passées au crible', amorcage: 'Premier jour', mobile: 'En mobilité', cycle: 'Pilotage · le mois', registre: 'Décisions · à instruire', refus: 'Accès refusé' };
 
@@ -697,44 +1136,67 @@ export class Moteur extends LogiqueBase {
     const valeurDe = (d) => { const n = notationDe(d); return n ? Math.round(NOTE_POND(n.notesV, GRILLE_VALEUR)) : d.valeur; };
     const coutDe = (d) => { const n = notationDe(d); return n ? Math.round(NOTE_POND(n.notesC, GRILLE_COUT)) : d.cout; };
     const enPorte = DEM_TOUTES.filter((d) => gateDe(d) < 4 && etatDe(d) !== 'refusee').length;
-    const decisionPrise = (id) => { const dcn = bcDe(id).decision; return !!dcn && dcn !== '—'; };
-    const aEngager = DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && !decisionPrise(d.id)).length;
+    const decisionPrise = (id) => xinFinance(bcDe(id).decision);
+    const aEngager = DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && etatDe(d) !== 'renvoyee' && !decisionPrise(d.id)).length;
     const estNotee = (d) => !!(notationDe(d) || (DEMANDE_DETAIL[d.id] || {}).notesV);
     const aNoter = DEM_TOUTES.filter((d) => etatDe(d) !== 'refusee' && gateDe(d) < 4 && !estNotee(d)).length;
     const mesDepots = (s.persona === 'Demandeur' ? DEMANDES.filter((d) => d.demandeur === identite.service) : DEMANDES.filter((d) => bcDe(d.id).cp === identite.nom)).concat((s.nouvelles || []).filter((d) => !d._par || d._par === identite.nom));
     const MOISO = (mid) => MOIS_CRA.filter((m) => m.id === mid)[0] || MOIS_CRA[2];
     const estOuvre = (mo, d) => ((((mo.premier - 1 + d - 1) % 7) + 1) <= 5);
-    const joursOuvres = (mo) => { let n = 0; for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d)) n++; } return n; };
+    // jour férié de FERIES_2026 (libellé dans la langue choisie), '' sinon
+    const ferieDe = (mo, d) => { const f = FERIES_2026[mo.id + '-' + (d < 10 ? '0' : '') + d]; return f ? (s.langue === 'en' ? f[1] : f[0]) : ''; };
+    // jours ouvrés : du lundi au vendredi, sans les jours fériés
+    const joursOuvres = (mo) => { let n = 0; for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d) && !ferieDe(mo, d)) n++; } return n; };
     const hashCra = (str) => { let h = 7; for (let i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) % 9973; } return h; };
     const mappeCra = CRA_MAPPE[craQui.id] || null;
     const remapAvec = (b, mappe) => { if (!b || !mappe) return b; const o = {}; Object.keys(b).forEach((k) => { const t = mappe[k] || k; o[t] = (o[t] || 0) + b[k]; }); return o; };
     const remapCra = (b) => remapAvec(b, mappeCra);
-    const baseJour = (mo, d) => remapCra(baseJourBrut(mo, d));
+    const baseJour = (mo, d) => remapCra(baseJourBrut(mo, d, craQui.id));
     const lignesToutes = CRA_LIGNES.concat(CRA_LIGNES_EXTRA);
     const craLignes = craQui.craProjets.map((id) => lignesToutes.filter((l) => l.id === id)[0]).filter(Boolean).concat(CRA_LIGNES.filter((l) => l.cat !== 'Projet'));
     const initStatut = CRA_STATUT_INIT[craQui.id] || {};
-    const baseJourBrut = (mo, d) => {
+    // Journée de départ d'un contributeur : férié, mois non ouvert, sinon un tirage propre à la personne.
+    // Les trous du 17 et du 24 septembre ne concernent que la feuille en brouillon d'Aïcha Diallo.
+    const baseJourBrut = (mo, d, cid) => {
+      const qui = cid || 'diallo';
       if (!estOuvre(mo, d)) return null;
-      if (mo.feries[d]) return { ferie: 1 };
+      if (ferieDe(mo, d)) return { ferie: 1 };
       if (!mo.rempli) return {};
-      if (mo.id === '2026-09' && d === 17) return { sap: 0.75 };
-      if (mo.id === '2026-09' && d === 24) return { sirh: 0.5 };
-      return PROFILS_CRA[hashCra(mo.id + '-' + d) % PROFILS_CRA.length];
+      if (qui === 'diallo' && mo.id === '2026-09' && d === 17) return { sap: 0.75 };
+      if (qui === 'diallo' && mo.id === '2026-09' && d === 24) return { sirh: 0.5 };
+      return PROFILS_CRA[hashCra((qui === 'diallo' ? '' : qui + ':') + mo.id + '-' + d) % PROFILS_CRA.length];
     };
-    const valCra = (mid, lid, d) => {
-      const k = NS + mid + '|' + lid + '|' + d;
+    // Feuille de chaque contributeur, quelle que soit la feuille affichée : clé, statut, lignes et totaux.
+    const nsDe = (cid) => (cid === 'diallo' ? '' : cid + '#');
+    const statutDe = (c, mid) => s.craStatuts[nsDe(c.id) + mid] || (CRA_STATUT_INIT[c.id] || {})[mid] || (MOISO(mid).rempli ? 'Brouillon' : 'À venir');
+    const lignesDe = (c) => c.craProjets.concat(CRA_LIGNES.filter((l) => l.cat !== 'Projet').map((l) => l.id));
+    const valCraDe = (c, mid, lid, d) => {
+      const k = nsDe(c.id) + mid + '|' + lid + '|' + d;
       if (s.craEdits[k] !== undefined) return s.craEdits[k];
-      const b = baseJour(MOISO(mid), d);
+      const b = remapAvec(baseJourBrut(MOISO(mid), d, c.id), CRA_MAPPE[c.id] || null);
       return (b && b[lid]) || 0;
     };
+    const memoLigne = {};
+    const totalLigneDe = (c, mid, lid) => {
+      const mk = c.id + '|' + mid + '|' + lid;
+      if (memoLigne[mk] !== undefined) return memoLigne[mk];
+      const mo = MOISO(mid); let t = 0;
+      if (lignesDe(c).indexOf(lid) !== -1) { for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d)) t += valCraDe(c, mid, lid, d); } }
+      memoLigne[mk] = t;
+      return t;
+    };
+    // jours déclarés sur une feuille, hors jours fériés
+    const joursDe = (c, mid) => lignesDe(c).filter((lid) => lid !== 'ferie').reduce((t, lid) => t + totalLigneDe(c, mid, lid), 0);
+    const valCra = (mid, lid, d) => valCraDe(craQui, mid, lid, d);
     const totalJourCra = (mid, d) => craLignes.reduce((t, l) => t + valCra(mid, l.id, d), 0);
-    const totalLigne = (mid, lid) => { const mo = MOISO(mid); let t = 0; for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d)) t += valCra(mid, lid, d); } return t; };
-    const statutMois = (mid) => s.craStatuts[NS + mid] || initStatut[mid] || (MOISO(mid).rempli ? 'Brouillon' : 'À venir');
-    const joursValides = (lid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Validé').reduce((t, m) => t + totalLigne(m.id, lid), 0);
-    const joursAttente = (lid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Soumis' || statutMois(m.id) === 'Renvoyé').reduce((t, m) => t + totalLigne(m.id, lid), 0);
+    const totalLigne = (mid, lid) => totalLigneDe(craQui, mid, lid);
+    const statutMois = (mid) => statutDe(craQui, mid);
+    // Le consommé additionne les feuilles de toute l'équipe (décision n°13) : il ne dépend pas de la feuille affichée.
+    const joursValides = (lid) => CONTRIBUTEURS.reduce((t, c) => t + MOIS_CRA.filter((m) => statutDe(c, m.id) === 'Validé').reduce((u, m) => u + totalLigneDe(c, m.id, lid), 0), 0);
+    const joursAttente = (lid) => CONTRIBUTEURS.reduce((t, c) => t + MOIS_CRA.filter((m) => statutDe(c, m.id) === 'Soumis' || statutDe(c, m.id) === 'Renvoyé').reduce((u, m) => u + totalLigneDe(c, m.id, lid), 0), 0);
     const craKe = (id) => joursValides(id) * TJM / 1000;
-    const peutRenseignerFiche = (id) => (s.persona === 'Contributeur' || s.persona === 'PMO') && jeSuisCp(id);
-    const peutChallenger = () => s.persona === 'PMO';
+    const peutRenseignerFiche = (id) => droitDe(s, 'fiche') && jeSuisCp(id) && !estSorti(id);
+    const peutChallenger = () => droitDe(s, 'challenger');
 
     const EF = (fr, en) => (s.langue === 'en' ? en : fr);
     const moi = nomMoi(s.persona, s.contrib);
@@ -744,9 +1206,9 @@ export class Moteur extends LogiqueBase {
     const champVert = (id, cle) => champOk(id, cle) && !champChall(id, cle);
     const completude = (id) => Math.round(CHAMPS_FICHE.filter((c) => champVert(id, c.cle)).length / CHAMPS_FICHE.length * 100);
     const nbChallenges = (id) => CHAMPS_FICHE.filter((c) => champChall(id, c.cle)).length;
-    const nbFr = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+    const nbFr = (v) => { const c = Math.round(v * 100), r = Math.abs(c); return fmtNombre(c / 100, r % 100 === 0 ? 0 : (r % 10 === 0 ? 1 : 2)); };
     const jFr = (v) => nbFr(v) + ' j';
-    const joursValidesDepuis = (id, mid) => MOIS_CRA.filter((m) => statutMois(m.id) === 'Valid\u00e9' && m.id > mid).reduce((t, m) => t + totalLigne(m.id, id), 0);
+    const joursValidesDepuis = (id, mid) => CONTRIBUTEURS.reduce((t, c) => t + MOIS_CRA.filter((m) => statutDe(c, m.id) === 'Valid\u00e9' && m.id > mid).reduce((u, m) => u + totalLigneDe(c, m.id, id), 0), 0);
     const rafRef = (id) => { const e = s.rafEdits['raf|' + id]; return (e !== undefined) ? e : Math.round((RAF_ME[id] || 0) * 1000000 / TJM); };
     const rafDepuis = (id) => (s.rafDepuis[id] || '2026-06');
     const rafDeduit = (id) => joursValidesDepuis(id, rafDepuis(id));
@@ -755,79 +1217,163 @@ export class Moteur extends LogiqueBase {
     const chargeInit = (id) => Math.round((CONSO_BASE[id] || 0) * 1000000 / TJM) + Math.round((RAF_ME[id] || 0) * 1000000 / TJM);
 
     const etatCra = statutMois(s.craMois);
-    const beneficesNonTenus = PROJETS.filter((p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+    const beneficesNonTenus = actifsPf.filter((p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; }).length;
     const seuilDe = (cle) => { const r = REGLES_BASE.filter((x) => x.cle === cle)[0]; return (s.seuils[cle] !== undefined) ? s.seuils[cle] : r.seuil; };
     const regleActive = (cle) => (s.reglesActives[cle] === undefined ? true : s.reglesActives[cle]);
     const budgetNum = actifsPf.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
-    const spiPort = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0) / PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0);
+    const spiPort = actifsPf.reduce((t, p) => t + EVM[p.id].ev, 0) / Math.max(0.0001, actifsPf.reduce((t, p) => t + EVM[p.id].pv, 0));
     const etpDemandes = actifsPf.reduce((t, p) => t + (ETP[p.id] || 0), 0);
     const chargeCrete = Math.round((etpDemandes / CAPACITE_NETTE) * 100);
-    const gainLevier = (axe) => LEVIERS.filter((l) => s.leviers[l.id]).reduce((t, l) => t + l[axe], 0);
-    const reelAxe = { budget: budgetNum + gainLevier('budget'), qualite: spiPort + gainLevier('qualite'), ressources: chargeCrete + gainLevier('ressources') };
-    const dansLaCible = (cle) => (cle === 'qualite' ? reelAxe.qualite >= 0.95 : (cle === 'budget' ? reelAxe.budget <= 18.0 : reelAxe.ressources <= 95));
+    // un levier dont le projet est sorti du portefeuille 2026 ne compte plus (décision provisoire n°8)
+    const levierVivant = (l) => !(LEVIER_PROJET[l.id] && estSorti(LEVIER_PROJET[l.id]));
+    const gainLevier = (axe) => LEVIERS.filter((l) => s.leviers[l.id] && levierVivant(l)).reduce((t, l) => t + (l[axe] || 0), 0);
+    // ---------- CAPEX / OPEX : un seul réel, lu par l'Économie, la Stratégie, la courbe COMEX et le verdict ----------
+    // leviers de la Stratégie (gainLevier) et leviers comptables de l'Économie (bGain) se cumulent
+    const bGain = (axe) => LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id] && levierVivant(l)).reduce((t, l) => t + l[axe], 0);
+    const consoProjet = (p) => CONSO_BASE[p.id] + craKe(p.id) / 1000;
+    const sortisEco = PROJETS.filter((p) => estSorti(p.id));
+    // projets ouverts depuis une demande (d9, puis ceux créés en séance) : leur CAPEX et leur OPEX comptent dans le réel
+    const creesEcoYch = projetsCreesDeYch(s);
+    // projet sorti : son consommé reste dans le réel (réparti comme son budget) ; seul le non consommé est rendu
+    const partConso = (p, nat) => { const b = BUDGET[p.id]; const t = b.capex + b.opex; return t > 0 ? consoProjet(p) * b[nat] / t : 0; };
+    const renduDe = (p) => Math.max(0, BUDGET[p.id].capex + BUDGET[p.id].opex - consoProjet(p));
+    const capexBrut = actifsPf.reduce((t, p) => t + BUDGET[p.id].capex, 0) + sortisEco.reduce((t, p) => t + partConso(p, 'capex'), 0) + creesEcoYch.reduce((t, p) => t + montantCreeYch(p.capex), 0);
+    const opexBrut = actifsPf.reduce((t, p) => t + BUDGET[p.id].opex, 0) + sortisEco.reduce((t, p) => t + partConso(p, 'opex'), 0) + creesEcoYch.reduce((t, p) => t + montantCreeYch(p.opex), 0);
+    // « engagés », une seule règle lue par le COMEX, le Portefeuille, l'Économie et la Stratégie : budgets des projets actifs,
+    // projets ouverts depuis une demande compris, plus le consommé des projets sortis. Chaque nature est arrondie au
+    // centième comme elle s'affiche : le total égale toujours CAPEX + OPEX lus à l'écran.
+    const engagesYch = arrondi2(capexBrut) + arrondi2(opexBrut);
+    budgetTotal = fmtNombre(engagesYch, 1) + ' M€';
+    const capexReel = capexBrut + gainLevier('capex') + bGain('capex');
+    const opexReel = opexBrut + gainLevier('opex') + bGain('opex');
+    const reelAxe = { budget: arrondi2(capexReel) + arrondi2(opexReel), qualite: spiPort + gainLevier('qualite'), ressources: chargeCrete + gainLevier('ressources') };
+    // budget tenu : chaque nature dans son enveloppe votée (CAPEX 11,0 et OPEX 7,0), donc le total sous 18,0 (même verdict que l'écran Économie)
+    const dansLaCible = (cle) => (cle === 'qualite' ? reelAxe.qualite >= 0.95 : (cle === 'budget' ? (arrondi2(capexReel) <= ENVELOPPE.capex && arrondi2(opexReel) <= ENVELOPPE.opex && arrondi2(reelAxe.budget) <= 18.0) : reelAxe.ressources <= 95));
     const axesEnDerive = STRATEGIE.filter((a) => !dansLaCible(a.cle)).length;
-    const retards = RISQUES.filter((r) => r.retard && !s.clos[r.id]).length;
+    // valeur acquise d'un projet, feuilles de temps validées comprises ; seuils et interrupteurs lus dans les règles d'alerte
+    const evmProjet = (p) => { const e = EVM[p.id]; const ac = e.ac + craKe(p.id) / 1000; return { pv: e.pv, ev: e.ev, ac: ac, spi: e.pv ? e.ev / e.pv : 1, cpi: ac ? e.ev / ac : 1 }; };
+    const sousSpi = (v) => regleActive('spi') && arrondi2(v) < seuilDe('spi');
+    const sousCpi = (v) => regleActive('cpi') && arrondi2(v) < seuilDe('cpi');
+    // TCPI : alerte au-delà de 2 − seuil CPI (1,10 pour un seuil de 0,90)
+    const tcpiMax = 2 - seuilDe('cpi');
+    const surTcpi = (v) => regleActive('cpi') && arrondi2(v) > arrondi2(tcpiMax);
+    // revue de risque dépassée de plus de N jours (règle « revue »), hors risques clos et projets sortis
+    const risqueHorsPf = (r) => sortis.some((id) => PROJET_RISQUE[id] === r.projet);
+    const revueDepassee = (r) => { const j = joursAvantDemo(r.echeance); return j === null ? !!r.retard : j > seuilDe('revue'); };
+    const retards = regleActive('revue') ? RISQUES.filter((r) => !s.clos[r.id] && !risqueHorsPf(r) && revueDepassee(r)).length : 0;
     const aInstruire = DEM_TOUTES.filter((d) => { const g = gateDe(d); return (g === 1 || g === 2) && etatDe(d) !== 'refusee'; }).length;
-    const evmAlertes = PROJETS.filter((p) => { const e = EVM[p.id]; return (e.ev / e.pv) < 0.9 || (e.ev / e.ac) < 0.9; }).length;
-    const restantes = soumis.length - Object.keys(s.decisions).length;
+    const evmAlertes = actifsPf.filter((p) => { const v = evmProjet(p); return sousSpi(v.spi) || sousCpi(v.cpi); }).length;
+    // soumis encore à trancher : ni décidés, ni sortis par un scénario arrêté (même définition que aTrancherComite)
+    const restantes = soumis.filter((p) => !s.decisions[p.id] && !estSorti(p.id)).length;
 
     // ---------- CAPEX / OPEX ----------
-    const bGain = (axe) => LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id]).reduce((t, l) => t + l[axe], 0);
-    const capexBrut = PROJETS.reduce((t, p) => t + BUDGET[p.id].capex, 0);
-    const opexBrut = PROJETS.reduce((t, p) => t + BUDGET[p.id].opex, 0);
-    const capexReel = capexBrut + bGain('capex');
-    const opexReel = opexBrut + bGain('opex');
-    const me = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace('.', ',') + ' M€';
-    const me1 = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + ' M€';
-    const ecartCapex = capexReel - ENVELOPPE.capex, ecartOpex = opexReel - ENVELOPPE.opex;
+    // les montants restent des nombres jusqu'ici ; on arrondit et on formate seulement à l'affichage
+    const me = (v) => fmtMEur(v, 2);
+    const me1 = (v) => fmtMEur(v, 1);
+    const ecartCapex = arrondi2(capexReel - ENVELOPPE.capex), ecartOpex = arrondi2(opexReel - ENVELOPPE.opex);
+    const plafondEnv = ENVELOPPE.capex + ENVELOPPE.opex;
+    // total = somme des deux natures telles qu'elles s'affichent (arrondies au centième), pour la carte comme pour le verdict
+    const totalEnv = arrondi2(capexReel) + arrondi2(opexReel), ecartTotal = arrondi2(totalEnv - plafondEnv);
     const chargeCr = capexReel / ENVELOPPE.amort + opexReel;
     const atterrissageDe = (p) => CONSO_BASE[p.id] + craKe(p.id) / 1000 + rafJours(p.id) * TJM / 1000000;
-    const attTot = PROJETS.reduce((t, p) => t + atterrissageDe(p), 0);
+    // atterrissage : projets actifs, plus le consommé des projets sortis (déjà dépensé ; leur reste à faire passe en 2027),
+    // plus les projets ouverts depuis une demande, qui n'ont encore rien consommé : leur atterrissage est leur budget
+    const attTot = actifsPf.reduce((t, p) => t + atterrissageDe(p), 0) + sortisEco.reduce((t, p) => t + consoProjet(p), 0) + creesEcoYch.reduce((t, p) => t + budgetCreeYch(p), 0);
+    const couleurEcartEnv = (v) => (arrondi2(v) > 0 ? RED : (arrondi2(v) < 0 ? GREEN : NEUTRE_ECO));
+    const pctBarre = (v, base) => (base > 0 ? Math.min(100, Math.max(0, Math.round((v / base) * 100))) : 0) + '%';
+    const consoSortis = sortisEco.reduce((t, p) => t + consoProjet(p), 0), renduSortis = sortisEco.reduce((t, p) => t + renduDe(p), 0);
+    const noteSortis = sortisEco.length ? EF(' · dont ' + me(consoSortis) + ' déjà consommés par ' + pluriel(sortisEco.length, 'le projet sorti', 'les ' + sortisEco.length + ' projets sortis') + ' ; ' + me(renduSortis) + ' non engagés rendus', ' · including ' + me(consoSortis) + ' already spent by ' + plurielEn(sortisEco.length, 'the project that left', 'the ' + sortisEco.length + ' projects that left') + '; ' + me(renduSortis) + ' uncommitted returned') : '';
     const budgetKpis = [
-      { valeur: me1(capexReel), libelle: 'CAPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.capex), ecart: (ecartCapex > 0 ? '+' : '') + me(ecartCapex), couleur: ecartCapex > 0 ? RED : GREEN, barre: Math.min(100, Math.round((capexReel / ENVELOPPE.capex) * 100)) + '%', source: 'immobilisations : matériel, licences perpétuelles, développements immobilisés' },
-      { valeur: me1(opexReel), libelle: 'OPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.opex), ecart: (ecartOpex > 0 ? '+' : '') + me(ecartOpex), couleur: ecartOpex > 0 ? RED : GREEN, barre: Math.min(100, Math.round((opexReel / ENVELOPPE.opex) * 100)) + '%', source: 'charges de l\u2019exercice : abonnements, conseil, hébergement, run' },
-      { valeur: me1(capexReel + opexReel), libelle: 'enveloppe IT 2026', cible: 'plafond COMEX ' + me1(ENVELOPPE.capex + ENVELOPPE.opex), ecart: ((capexReel + opexReel - 18) > 0 ? '+' : '') + me(capexReel + opexReel - 18), couleur: (capexReel + opexReel) > 18 ? RED : GREEN, barre: Math.min(100, Math.round(((capexReel + opexReel) / 18) * 100)) + '%', source: 'CAPEX + OPEX, tel que voté en décembre' },
-      { valeur: me1(attTot), libelle: 'atterrissage prévu', cible: 'consommé + reste à engager réestimé', ecart: ((attTot - 18) > 0 ? '+' : '−') + Math.abs(attTot - 18).toFixed(2).replace('.', ',') + ' M€ vs plafond', couleur: attTot > 18 ? RED : GREEN, barre: Math.min(100, Math.round((attTot / 18) * 100)) + '%', source: 'consommé réel + reste à engager déclaré par les chefs de projet — pas la soustraction budget moins consommé' },
-      { valeur: me1(chargeCr), libelle: 'impact compte de résultat 2026', cible: 'CAPEX amorti sur ' + ENVELOPPE.amort + ' ans + OPEX', ecart: 'dont ' + me(capexReel / ENVELOPPE.amort) + ' d\u2019amortissement', couleur: CYAN, barre: '100%', source: 'CAPEX ÷ ' + ENVELOPPE.amort + ' + OPEX — ce que la DAF constatera réellement cette année' },
+      { valeur: me(capexReel), libelle: 'CAPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.capex), ecart: fmtMEurSigne(ecartCapex), couleur: couleurEcartEnv(ecartCapex), barre: pctBarre(capexReel, ENVELOPPE.capex), source: 'immobilisations : matériel, licences perpétuelles, développements immobilisés' },
+      { valeur: me(opexReel), libelle: 'OPEX engagé', cible: 'enveloppe votée ' + me1(ENVELOPPE.opex), ecart: fmtMEurSigne(ecartOpex), couleur: couleurEcartEnv(ecartOpex), barre: pctBarre(opexReel, ENVELOPPE.opex), source: 'charges de l’exercice : abonnements, conseil, hébergement, run' },
+      { valeur: me(totalEnv), libelle: 'enveloppe IT 2026', cible: EF('plafond COMEX ', 'COMEX ceiling ') + me1(plafondEnv), ecart: fmtMEurSigne(ecartTotal), couleur: couleurEcartEnv(ecartTotal), barre: pctBarre(totalEnv, plafondEnv), source: EF('CAPEX + OPEX des projets actifs, leviers simulés compris', 'CAPEX + OPEX of active projects, simulated levers included') + noteSortis },
+      { valeur: me(attTot), libelle: 'atterrissage prévu', cible: 'consommé + reste à engager réestimé', ecart: fmtMEurSigne(attTot - plafondEnv) + EF(' vs plafond', ' vs ceiling'), couleur: couleurEcartEnv(attTot - plafondEnv), barre: pctBarre(attTot, plafondEnv), source: 'consommé réel + reste à engager déclaré par les chefs de projet — pas la soustraction budget moins consommé' },
+      { valeur: me(chargeCr), libelle: 'impact compte de résultat 2026', cible: 'CAPEX amorti sur ' + ENVELOPPE.amort + ' ans + OPEX', ecart: EF('dont ' + me(capexReel / ENVELOPPE.amort) + ' d\u2019amortissement', 'of which ' + me(capexReel / ENVELOPPE.amort) + ' depreciation'), couleur: CYAN, barre: '100%', source: 'CAPEX ÷ ' + ENVELOPPE.amort + ' + OPEX — ce que la DAF constatera réellement cette année' },
     ];
-    const budgetLignes = PROJETS.map((p) => {
+    // un projet sorti reste visible en ligne grisée : seul son consommé compte, réparti comme son budget
+    const ligneBudget = (p, sorti) => {
       const b = BUDGET[p.id];
-      const tot = b.capex + b.opex;
-      const conso = CONSO_BASE[p.id] + craKe(p.id) / 1000;
-      const att = atterrissageDe(p);
-      const derive = att - tot;
+      const conso = consoProjet(p);
+      const capex = sorti ? partConso(p, 'capex') : b.capex, opex = sorti ? partConso(p, 'opex') : b.opex;
+      const tot = capex + opex;
+      const att = sorti ? conso : atterrissageDe(p);
+      const derive = arrondi2(att - tot);
       return {
-        nom: p.nom, nature: b.nature,
-        capex: me(b.capex), opex: me(b.opex), total: me(tot),
-        partCapex: Math.round((b.capex / tot) * 100) + '%',
-        partOpex: Math.round((b.opex / tot) * 100) + '%',
-        capexCouleur: b.capex === 0 ? 'rgba(255,255,255,0.35)' : '#FFFFFF',
+        nom: p.nom,
+        nature: sorti ? EF('Sorti du portefeuille 2026 · budget non engagé rendu : ' + me(renduDe(p)) + ' ; le consommé reste dans le réel', 'Left the 2026 portfolio · uncommitted budget returned: ' + me(renduDe(p)) + '; the spend stays in the actuals') : b.nature,
+        capex: me(capex), opex: me(opex), total: me(tot),
+        partCapex: pctBarre(b.capex, b.capex + b.opex),
+        partOpex: pctBarre(b.opex, b.capex + b.opex),
+        capexCouleur: arrondi2(capex) === 0 ? 'rgba(255,255,255,0.35)' : '#FFFFFF',
         conso: me(conso), reste: me(tot - conso),
-        atterrissage: me(att), raf: me(rafJours(p.id) * TJM / 1000000),
-        derive: (derive > 0 ? '+' : '−') + Math.abs(derive).toFixed(2).replace('.', ',') + ' M€',
-        deriveCouleur: derive > 0.03 ? RED : (derive > 0 ? AMBER : GREEN),
+        atterrissage: me(att), raf: sorti ? '—' : me(rafJours(p.id) * TJM / 1000000),
+        derive: sorti ? '—' : fmtMEurSigne(derive),
+        deriveCouleur: sorti ? NEUTRE_ECO : (derive > 0.03 ? RED : (derive > 0 ? AMBER : (derive < 0 ? GREEN : NEUTRE_ECO))),
         resteCouleur: (tot - conso) < 0 ? RED : 'rgba(255,255,255,0.72)',
-        amorti: me(b.capex / ENVELOPPE.amort),
+        amorti: me(capex / ENVELOPPE.amort),
+        opacite: sorti ? '0.5' : '1',
         ouvrir: () => this.aller('fiche', { fiche: p.id }),
       };
-    });
+    };
+    // projet ouvert depuis une demande : une ligne à son budget, rien de consommé ; la ligne ouvre la demande d'origine
+    const ligneBudgetCreeYch = (p) => {
+      const cx = montantCreeYch(p.capex), ox = montantCreeYch(p.opex), tot = cx + ox;
+      return {
+        nom: p.nom, nature: EF('Ouvert depuis une demande (porte G4) · fiche projet à produire', 'Opened from a request (gate G4) · project sheet to produce'),
+        capex: me(cx), opex: me(ox), total: me(tot), partCapex: pctBarre(cx, tot), partOpex: pctBarre(ox, tot),
+        capexCouleur: arrondi2(cx) === 0 ? 'rgba(255,255,255,0.35)' : '#FFFFFF',
+        conso: me(0), reste: me(tot), atterrissage: me(tot), raf: '—', derive: '—', deriveCouleur: NEUTRE_ECO, resteCouleur: 'rgba(255,255,255,0.72)',
+        amorti: me(cx / ENVELOPPE.amort), opacite: '1',
+        ouvrir: () => ouvrirCree(p)(),
+      };
+    };
+    const budgetLignes = actifsPf.map((p) => ligneBudget(p, false)).concat(creesEcoYch.map(ligneBudgetCreeYch), sortisEco.map((p) => ligneBudget(p, true)));
+    // réglages réservés : leviers (droit « Arbitrer »), seuils et règles d'alerte (droit « Admin ») ; refus au clic, formule commune
+    const peutArbitrerYch = droitDe(s, 'arbitrer'), peutParamYch = droitDe(s, 'param');
+    const refuserYch = (cle, objet) => this.confirmer(EF('Action réservée', 'Action reserved'), objet, EF('votre rôle n’a pas le droit « ' + NOM_DROIT[cle] + ' » — à demander à l’administrateur', 'your role lacks the “' + (REFUS_DROIT_EN[cle] || NOM_DROIT[cle]) + '” right — ask the administrator'), 'refus');
+    const titreReserveYch = (cle) => EF('Réservé au droit « ' + NOM_DROIT[cle] + ' »', 'Requires the “' + (REFUS_DROIT_EN[cle] || NOM_DROIT[cle]) + '” right');
     const leviersBudget = LEVIERS_BUDGET.map((l) => {
       const on = !!(s.bLeviers && s.bLeviers[l.id]);
-      const sg = (v) => (v === 0 ? '—' : ((v > 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace('.', ',') + ' M€'));
+      const vivant = levierVivant(l);
+      const sg = (v) => (!vivant || arrondi2(v) === 0 ? '—' : fmtMEurSigne(v));
       return {
-        nom: l.nom, note: l.note,
+        nom: l.nom, note: vivant ? l.note : EF('Sans effet : le projet concerné est sorti du portefeuille 2026.', 'No effect: the project concerned left the 2026 portfolio.'),
         capex: sg(l.capex), opex: sg(l.opex),
-        capexCouleur: l.capex < 0 ? GREEN : (l.capex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
-        opexCouleur: l.opex < 0 ? GREEN : (l.opex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        capexCouleur: vivant && l.capex < 0 ? GREEN : (vivant && l.capex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        opexCouleur: vivant && l.opex < 0 ? GREEN : (vivant && l.opex > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
         etat: on ? 'Retenu' : 'Simuler',
         etatCouleur: on ? GREEN : 'rgba(255,255,255,0.55)',
         fond: on ? 'rgba(16,185,129,0.10)' : '#100A20',
         bord: on ? GREEN : 'rgba(255,255,255,0.10)',
-        basculer: () => this.setState((st) => { const ll = Object.assign({}, st.bLeviers); ll[l.id] = !(st.bLeviers && st.bLeviers[l.id]); return { bLeviers: ll }; }),
+        basculer: () => {
+          if (!droitDe(this.state, 'arbitrer')) { refuserYch('arbitrer', EF('levier « ' + l.nom + ' »', 'lever “' + tr(l.nom) + '”')); return; }
+          this.setState((st) => { const ll = Object.assign({}, st.bLeviers); ll[l.id] = !(st.bLeviers && st.bLeviers[l.id]); return { bLeviers: ll }; });
+        },
+        lecture: !peutArbitrerYch, curseur: peutArbitrerYch ? 'pointer' : 'not-allowed', opacite: peutArbitrerYch ? 1 : 0.6, titreGeste: peutArbitrerYch ? '' : titreReserveYch('arbitrer'),
       };
     });
-    const nbBLeviers = LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id]).length;
-    const budgetTenu = (capexReel + opexReel) <= 18.0;
+    const nbBLeviers = LEVIERS_BUDGET.filter((l) => s.bLeviers && s.bLeviers[l.id] && levierVivant(l)).length;
+    const nbSLeviers = LEVIERS.filter((l) => s.leviers[l.id] && levierVivant(l) && (arrondi2(l.capex || 0) !== 0 || arrondi2(l.opex || 0) !== 0)).length;
+    // l'enveloppe est tenue si chaque nature tient son enveloppe votée (le total suit : 11,0 + 7,0 = 18,0)
+    const budgetTenu = ecartCapex <= 0 && ecartOpex <= 0 && ecartTotal <= 0;
+    const compteurBLeviersV = EF(nbBLeviers + ' ' + pluriel(nbBLeviers, 'levier comptable simulé', 'leviers comptables simulés') + (nbSLeviers ? ' + ' + nbSLeviers + ' ' + pluriel(nbSLeviers, 'levier de la Stratégie', 'leviers de la Stratégie') : '') + ' · CAPEX ' + me(capexReel) + ' / OPEX ' + me(opexReel),
+      nbBLeviers + ' ' + plurielEn(nbBLeviers, 'accounting lever simulated', 'accounting levers simulated') + (nbSLeviers ? ' + ' + nbSLeviers + ' ' + plurielEn(nbSLeviers, 'strategy lever', 'strategy levers') : '') + ' · CAPEX ' + me(capexReel) + ' / OPEX ' + me(opexReel));
+    const queueBudget = EF(' Un report d’achat déplace la charge sur 2027, une immobilisation la lisse sur cinq ans, un passage en cloud la rend perpétuelle : ce ne sont pas des économies équivalentes.', ' Deferring a purchase moves the charge to 2027, capitalising it spreads it over five years, moving to cloud makes it perpetual: these are not equivalent savings.');
+    const titreBudgetV = budgetTenu ? EF('L’enveloppe 2026 est tenue', 'The 2026 envelope holds')
+      : (ecartTotal > 0 ? EF('L’enveloppe 2026 est dépassée de ' + me(ecartTotal), 'The 2026 envelope is exceeded by ' + me(ecartTotal))
+        : (ecartOpex > 0 ? EF('L’enveloppe 2026 n’est pas tenue : l’OPEX dépasse la sienne de ' + me(ecartOpex), 'The 2026 envelope does not hold: OPEX exceeds its own by ' + me(ecartOpex))
+          : EF('L’enveloppe 2026 n’est pas tenue : le CAPEX dépasse la sienne de ' + me(ecartCapex), 'The 2026 envelope does not hold: CAPEX exceeds its own by ' + me(ecartCapex))));
+    const verdictBudgetV = budgetTenu
+      ? EF('CAPEX et OPEX tiennent chacun leur enveloppe votée. Vérifiez tout de même la nature des leviers retenus : basculer du CAPEX vers l’OPEX soulage l’investissement mais alourdit le compte de résultat, chaque année, sans terme.', 'CAPEX and OPEX each hold their voted envelope. Still check the nature of the levers retained: shifting CAPEX to OPEX relieves investment but weighs on the P&L, every year, with no end.')
+      : (ecartCapex > 0 && ecartOpex > 0
+        ? EF('Le dépassement porte sur les deux natures : ' + me(ecartCapex) + ' de CAPEX et ' + me(ecartOpex) + ' d’OPEX.', 'The overrun hits both natures: ' + me(ecartCapex) + ' of CAPEX and ' + me(ecartOpex) + ' of OPEX.')
+        : (ecartTotal > 0
+          ? (ecartCapex > 0
+            ? EF('Le dépassement vient du CAPEX seul : ' + me(ecartCapex) + ' au-dessus de son enveloppe, l’OPEX reste dans la sienne.', 'The overrun comes from CAPEX alone: ' + me(ecartCapex) + ' above its envelope, OPEX stays within its own.')
+            : EF('Le dépassement vient de l’OPEX seul : ' + me(ecartOpex) + ' au-dessus de son enveloppe, le CAPEX reste dans la sienne.', 'The overrun comes from OPEX alone: ' + me(ecartOpex) + ' above its envelope, CAPEX stays within its own.'))
+          : (ecartOpex > 0
+            ? EF('Le total CAPEX + OPEX (' + me(totalEnv) + ') reste sous le plafond de ' + me1(plafondEnv) + ', mais l’OPEX dépasse son enveloppe votée de ' + me(ecartOpex) + ' : la marge du CAPEX ne se reporte pas sur l’OPEX, qui charge l’exercice en entier.', 'Total CAPEX + OPEX (' + me(totalEnv) + ') stays under the ' + me1(plafondEnv) + ' ceiling, but OPEX exceeds its voted envelope by ' + me(ecartOpex) + ': the CAPEX margin does not carry over to OPEX, which hits the whole year.')
+            : EF('Le total CAPEX + OPEX (' + me(totalEnv) + ') reste sous le plafond de ' + me1(plafondEnv) + ', mais le CAPEX dépasse son enveloppe votée de ' + me(ecartCapex) + ' : la marge de l’OPEX ne finance pas un investissement.', 'Total CAPEX + OPEX (' + me(totalEnv) + ') stays under the ' + me1(plafondEnv) + ' ceiling, but CAPEX exceeds its voted envelope by ' + me(ecartCapex) + ': the OPEX margin does not fund an investment.')))) + queueBudget;
 
     const methoOn = !!s.methoAppliquee;
     const PHASE_MAP = {};
@@ -850,13 +1396,26 @@ export class Moteur extends LogiqueBase {
     const perim = perimetreDe(s.persona, s.contrib);
     const dansPerim = (id) => !perim || perim.indexOf(id) !== -1;
     const mesProjets = PROJETS.filter((p) => dansPerim(p.id));
+    // projets nés d'une demande passée en G4 : ceux du départ (d9) puis ceux créés en séance ; un Contributeur ne voit que les siens
+    const projetsCreesTous = creesEcoYch;
+    // tout le portefeuille actif (projets du référentiel non sortis + projets ouverts depuis une demande) : COMEX, logo, Stratégie
+    const nbPortefeuilleYch = actifsPf.length + projetsCreesTous.length;
+    // état affiché d'un projet du portefeuille : un projet créé sans chef de projet est « à surveiller »
+    const etatPfYch = (p) => (p.demande ? etatCreeYch(p) : p.etat);
+    const mesCrees = projetsCreesTous.filter((p) => s.persona !== 'Contributeur' || p.cp === identite.nom);
+    // ce que comptent le menu et les indicateurs du portefeuille : projets actifs de mon périmètre (hors sortis) et projets créés
+    const pfActifs = actifsPf.filter((p) => dansPerim(p.id));
+    const nbPf = pfActifs.length + mesCrees.length;
+    // un risque compte s'il est de mon périmètre, non clos, et si son projet n'est pas sorti du portefeuille 2026
+    const risqueSorti = (r) => PROJETS.some((p) => estSorti(p.id) && PROJET_RISQUE[p.id] === r.projet);
+    const risqueActif = (r) => mienRisque(r) && !s.clos[r.id] && !risqueSorti(r);
     const mesDossiers = DOSSIERS_P.filter((x) => dansPerim(PID_DOSSIER[x.id]));
-    const mesBenefNonTenus = mesProjets.filter((p) => { const b = BENEFICES[p.id]; return b && b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+    const mesBenefNonTenus = mesProjets.filter((p) => { const b = BENEFICES[p.id]; return !estSorti(p.id) && b && b.constate !== null && b.constate < b.attendu * 0.9; }).length;
 
     const NAV = [
       { titre: 'Ma demande', items: [
         ['depot', 'Déposer une demande', {}, '', ['Demandeur', 'Contributeur']],
-        ['mesdemandes', 'Mes demandes', { Contributeur: 'Demandes que je porte' }, String(mesDepots.length + (s.brouillons || []).length), ['Demandeur', 'Contributeur']],
+        ['mesdemandes', 'Mes demandes', { Contributeur: 'Demandes que je porte' }, String(mesDepots.length + (s.brouillons || []).filter((b) => (b.par || nomMoi('Demandeur', null)) === nomMoi(s.persona, s.contrib)).length), ['Demandeur', 'Contributeur']],
       ] },
       { titre: 'Piloter', items: [
         ['pilotage', 'Pilotage du mois', { Contributeur: 'Mon pilotage' }, ''],
@@ -867,12 +1426,12 @@ export class Moteur extends LogiqueBase {
         ['demandes', 'Demandes & portes', { Direction: 'Demandes & engagements' }, String(s.persona === 'Direction' ? aEngager : enPorte), ['PMO', 'Direction']],
       ] },
       { titre: 'Conduire', items: [
-        ['portefeuille', 'Portefeuille', { Contributeur: 'Mes projets' }, String(s.persona === 'Contributeur' ? mesProjets.length : PROJETS.length)],
+        ['portefeuille', 'Portefeuille', { Contributeur: 'Mes projets' }, String(nbPf)],
         ['temps', 'Charge & temps', { Contributeur: 'Ma charge & mon temps' }, (s.persona !== 'Direction' && etatCra === 'Brouillon') ? '!' : (surcharges ? String(surcharges) : '')],
-        ['risques', 'Risques', { Contributeur: 'Mes risques' }, String(RISQUES.filter(mienRisque).length)],
+        ['risques', 'Risques', { Contributeur: 'Mes risques' }, String(RISQUES.filter(risqueActif).length)],
       ] },
       { titre: 'Décider', items: [
-        ['decisions', 'Décisions', { Contributeur: 'Décisions sur mes projets' }, String(s.persona === 'Contributeur' ? mesDossiers.length : DOSSIERS_P.filter((x) => x.etat === 'instruire' || x.etat === 'seance').length)],
+        ['decisions', 'Décisions', { Contributeur: 'Décisions sur mes projets' }, String(this.decisionsVivantes(s).filter((x) => x.attente && dansPerim(x.projetId)).length)],
         ['scenarios', 'Scénarios', {}, String(SCENARIOS.length), ['PMO', 'Direction']],
       ] },
       { titre: 'Rendre compte', items: [
@@ -934,10 +1493,11 @@ export class Moteur extends LogiqueBase {
     }) : [];
     const contributeurs = CONTRIBUTEURS.map((c) => {
       const on = s.persona === 'Contributeur' && s.contrib === c.id;
+      const nbProjetsYco = perimetreDe('Contributeur', c.id).length;
       return {
-        id: c.id, nom: c.nom, init: c.init, role: c.role + ' \u00b7 ' + perimetreDe('Contributeur', c.id).length + EF(' projet(s)', ' project(s)'),
+        id: c.id, nom: c.nom, init: c.init, role: EF(c.role + ' \u00b7 ' + nbProjetsYco + ' ' + pluriel(nbProjetsYco, 'projet', 'projets'), tr(c.role) + ' \u00b7 ' + nbProjetsYco + ' ' + plurielEn(nbProjetsYco, 'project', 'projects')),
         bord: on ? CYAN : 'rgba(255,255,255,0.16)', fond: on ? 'rgba(0,217,255,0.16)' : 'transparent', poids: on ? 700 : 500,
-        choisir: () => { const cible = this.autorisePour(s.ecran, 'Contributeur') ? s.ecran : 'journee'; this.aller(cible, { persona: 'Contributeur', contrib: c.id, dep: {}, depEdit: null, depPieces: [], craRenvoi: false }); },
+        choisir: () => { if (on) return; const cible = this.autorisePour(s.ecran, 'Contributeur') ? s.ecran : 'journee'; this.aller(cible, Object.assign(razPersonne(), { persona: 'Contributeur', contrib: c.id })); },
       };
     });
     const personas = ['PMO', 'Contributeur', 'Direction', 'Demandeur'].map((p) => ({
@@ -945,14 +1505,17 @@ export class Moteur extends LogiqueBase {
       bord: s.persona === p ? CYAN : 'rgba(255,255,255,0.16)',
       fond: s.persona === p ? 'rgba(0,217,255,0.16)' : 'transparent',
       poids: s.persona === p ? 700 : 500,
-      choisir: () => { const cible = ACCUEIL_PERSONA[p] || 'journee'; this.aller(this.autorisePour(s.ecran, p) ? s.ecran : cible, { persona: p }); },
+      choisir: () => { if (s.persona === p) return; const cible = ACCUEIL_PERSONA[p] || 'journee'; this.aller(this.autorisePour(s.ecran, p) ? s.ecran : cible, Object.assign(razPersonne(), { persona: p })); },
     }));
 
     // ---------- portefeuille ----------
-    const q = s.q.trim().toLowerCase();
-    let lignes = mesProjets.filter((p) => {
-      const okQ = !q || (p.nom + ' ' + p.owner).toLowerCase().indexOf(q) !== -1;
-      const okE = s.etatFiltre === 'Tous' || (p.etat === s.etatFiltre && !estSorti(p.id));
+    // recherche sans accents ni majuscules, sur le projet, son service et son chef de projet
+    const q = sansAccent(s.q);
+    // les projets créés entrent dans la liste AVANT le filtre et le tri : ils se trient comme les autres
+    const sourcePf = mesProjets.concat(mesCrees.map((p) => Object.assign({}, p, { _cree: true })));
+    let lignes = sourcePf.filter((p) => {
+      const okQ = !q || sansAccent(p.nom + ' ' + p.owner + ' ' + (p._cree ? p.cp : (CP_PROJET[p.id] || ''))).indexOf(q) !== -1;
+      const okE = s.etatFiltre === 'Tous' || ((p._cree ? etatCreeYch(p) : p.etat) === s.etatFiltre && !estSorti(p.id));
       return okQ && okE && (!s.focus || p.id === s.focus);
     });
     const cle = s.tri;
@@ -962,7 +1525,23 @@ export class Moteur extends LogiqueBase {
     });
     const fleche = (c) => (s.tri === c ? (s.sens === 1 ? '↑' : '↓') : '');
 
-    const lignesVues = lignes.map((p) => ({
+    // ligne d'un projet créé : pas encore de fiche projet, la ligne ouvre la demande d'origine quand on y a accès
+    const ouvrirCree = (p) => () => {
+      if (this.demandeAccessible(p.demande)) { this.aller('demande', { demande: p.demande }); return; }
+      this.confirmer(EF('Fiche projet à produire', 'Project sheet to produce'), p.nom, EF('la demande d’origine se consulte avec le PMO', 'the original request is held by the PMO'));
+    };
+    const ligneCree = (p) => ({
+      nom: p.nom, phase: phaseDe(p.phase), etat: etatCreeYch(p),
+      // chef de projet nommé, ou son absence en ambre ; la condition de financement en note
+      cpVisible: true, cpTexte: aCpCreeYch(p) ? EF('chef de projet : ', 'project manager: ') + p.cp : EF('chef de projet à affecter', 'project manager to assign'),
+      cpCouleur: aCpCreeYch(p) ? 'rgba(255,255,255,0.55)' : AMBER,
+      conditionVisible: !!p.condition, conditionTexte: p.condition ? EF('financé sous condition : ', 'funded with a condition: ') + p.condition : '',
+      owner: p.owner + (p.depuis ? EF(' · projet ouvert le ' + p.depuis.slice(0, 5), ' · project opened on ' + p.depuis.slice(0, 5)) : EF(' · issu de la demande', ' · from the request')) + EF(' — fiche projet à produire, la ligne ouvre la demande', ' — project sheet to produce, the row opens the request'),
+      opacite: 1, etatCouleur: ETAT_COULEUR[etatCreeYch(p)] || CYAN, charge: '0 %', barre: '0%', chargeCouleur: CYAN, ecart: '0 j', ecartCouleur: GREEN,
+      budget: budgetCreeYch(p) > 0 ? fmtMEur(budgetCreeYch(p), 1) : '—',
+      ouvrir: ouvrirCree(p),
+    });
+    const lignesVues = lignes.map((p) => (p._cree ? ligneCree(p) : {
       nom: p.nom, phase: phaseDe(p.phase),
       owner: estSorti(p.id) ? (p.owner + EF(' · sorti du portefeuille 2026 — comité du 18.09 · ajustements appliqués · ', ' · out of the 2026 portfolio — 18.09 committee · adjustments applied · ') + (sortieAppliquee(p.id) && s.scenApplique[p.id].lu ? EF('lu par ', 'read by ') + CP_PROJET[p.id] : EF('à lire par ', 'to be read by ') + CP_PROJET[p.id])) : p.owner,
       etat: estSorti(p.id) ? EF('Sorti · 2027', 'Out · 2027') : p.etat,
@@ -975,16 +1554,17 @@ export class Moteur extends LogiqueBase {
       budget: p.budget,
       ouvrir: () => this.aller('fiche', { fiche: p.id }),
     }));
-    (s.projetsCrees || []).filter((p) => s.persona !== 'Contributeur' || p.cp === identite.nom).forEach((p) => {
-      const okQ = !q || (p.nom + ' ' + p.owner).toLowerCase().indexOf(q) !== -1;
-      const okE = s.etatFiltre === 'Tous' || p.etat === s.etatFiltre;
-      if (!okQ || !okE || s.focus) return;
-      lignesVues.push({
-        nom: p.nom, owner: p.owner + EF(' · issu de la demande — fiche projet à produire', ' · from the request — project sheet to produce'), phase: phaseDe(p.phase), etat: p.etat,
-        opacite: 1, etatCouleur: ETAT_COULEUR[p.etat], charge: '0 %', barre: '0%', chargeCouleur: CYAN, ecart: '0 j', ecartCouleur: GREEN, budget: p.budget,
-        ouvrir: () => this.aller('demande', { demande: p.demande }),
-      });
-    });
+    // pied du tableau : lignes affichées sur tout ce que la vue peut montrer ; le périmètre de travail se dit et se retire
+    const nbVuePf = mesProjets.length + mesCrees.length;
+    const focusNomPf = s.focus ? ((PROJETS.filter((p) => p.id === s.focus)[0] || {}).nom || '') : '';
+    const compteurPf = EF(lignesVues.length + ' ' + pluriel(lignesVues.length, 'projet affiché', 'projets affichés') + ' sur ' + nbVuePf, lignesVues.length + ' ' + pluriel(lignesVues.length, 'project shown', 'projects shown') + ' of ' + nbVuePf)
+      + (focusNomPf ? EF(' · vue limitée au projet « ' + focusNomPf + ' »', ' · view limited to the project “' + focusNomPf + '”') : '');
+    // liste vide : on dit ce qui la vide (recherche, état, périmètre de travail), sans guillemets vides
+    const messageVidePf = s.q.trim()
+      ? EF('La recherche « ' + s.q.trim() + ' » ne renvoie rien avec l’état sélectionné. Élargissez la recherche ou repassez sur tous les états.', 'The search “' + s.q.trim() + '” returns nothing with the selected status. Widen the search or switch back to all statuses.')
+      : (focusNomPf
+        ? EF('La vue est limitée au projet « ' + focusNomPf + ' », qui n’est pas à cet état. Retirez le périmètre ou repassez sur tous les états.', 'The view is limited to the project “' + focusNomPf + '”, which is not at this status. Remove the scope or switch back to all statuses.')
+        : EF('Aucun projet à cet état dans votre périmètre. Repassez sur tous les états.', 'No project at this status in your scope. Switch back to all statuses.'));
 
     const filtres = ['Tous', 'Tenu', 'Surveiller', 'Dérive'].map((f) => ({
       nom: f,
@@ -994,23 +1574,53 @@ export class Moteur extends LogiqueBase {
       choisir: () => this.setState({ etatFiltre: f }),
     }));
 
-    const parNature = Object.keys(CIBLE_MIX).map((n) => {
-      const bud = actifsPf.filter((p) => NATURE[p.id] === n).reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
-      const pct = Math.round((bud / budgetNum) * 100);
+    // composition du portefeuille actif : parts arrondies au plus fort reste, pour que leur somme fasse 100 %
+    // même base que « engagés » : projets actifs, projets ouverts depuis une demande (leur nature), consommé des projets sortis
+    const natBud = Object.keys(CIBLE_MIX).map((n) => actifsPf.filter((p) => NATURE[p.id] === n).reduce((t, p) => t + BUDGET[p.id].capex + BUDGET[p.id].opex, 0)
+      + projetsCreesTous.filter((p) => natureCreeYch(p) === n).reduce((t, p) => t + budgetCreeYch(p), 0)
+      + sortisEco.filter((p) => NATURE[p.id] === n).reduce((t, p) => t + consoProjet(p), 0));
+    const natTotYch = natBud.reduce((t, b) => t + b, 0);
+    const natBrut = natBud.map((b) => (natTotYch > 0 ? (b / natTotYch) * 100 : 0));
+    const natPct = natBrut.map((v) => Math.floor(v));
+    const natCible = natTotYch > 0 ? Math.round(natBrut.reduce((t, v) => t + v, 0)) : 0;
+    natBrut.map((v, i) => ({ i: i, reste: v - Math.floor(v) })).sort((a, b) => b.reste - a.reste)
+      .slice(0, Math.max(0, natCible - natPct.reduce((t, v) => t + v, 0))).forEach((x) => { natPct[x.i] += 1; });
+    const parNature = Object.keys(CIBLE_MIX).map((n, i) => {
+      const bud = natBud[i];
+      const pct = natPct[i];
       const ec = pct - CIBLE_MIX[n];
-      return { nom: n, pct: pct + ' %', larg: pct + '%', couleur: MIX_COULEUR[n], budget: bud.toFixed(1).replace('.', ',') + ' M€',
-        cible: 'cible ' + CIBLE_MIX[n] + ' %', ecart: (ec > 0 ? '+' : '') + ec + ' pts',
+      return { nom: n, pct: pct + ' %', larg: pct + '%', couleur: MIX_COULEUR[n], budget: fmtMEur(bud, 1),
+        cible: 'cible ' + CIBLE_MIX[n] + ' %', ecart: (ec === 0 ? '0' : fmtSigne(ec, 0)) + ' pts',
         ecartCouleur: Math.abs(ec) <= 5 ? GREEN : (Math.abs(ec) <= 12 ? AMBER : RED) };
     });
-    const horsCible = parNature.filter((n) => n.ecartCouleur === RED).length;
+    // une nature hors de la tolérance de 5 points compte, qu'elle soit en orange ou en rouge
+    const horsCible = parNature.filter((n) => n.ecartCouleur !== GREEN).length;
     const attenteMoy = Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length));
     const attenteMax = Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0));
-    const srcLignes = sortis.length ? (PROJETS.length + ' lignes importées − ' + sortis.length + ' sortie(s) actées au comité du 18.09') : 'lignes du portefeuille importé';
+    // source du compte « tout le portefeuille » (COMEX) : lignes importées, sorties actées, projets nés d'une demande
+    const srcLignes = (sortis.length
+      ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + plurielEn(sortis.length, 'removal', 'removals') + ' agreed at the 18.09 committee')
+      : EF('lignes du portefeuille importé', 'rows of the imported portfolio'))
+      + (projetsCreesTous.length ? EF(' + ' + projetsCreesTous.length + ' ' + pluriel(projetsCreesTous.length, 'projet né', 'projets nés') + ' d’une demande passée en G4', ' + ' + projetsCreesTous.length + ' ' + plurielEn(projetsCreesTous.length, 'project', 'projects') + ' born from a request past G4') : '');
+    // source de « engagés » : la règle unique, dite en clair (le consommé des projets sortis seulement s'il y en a)
+    const srcEngagesYch = EF('budgets des ' + nbPortefeuilleYch + ' ' + pluriel(nbPortefeuilleYch, 'projet actif', 'projets actifs'), 'budgets of the ' + nbPortefeuilleYch + ' active ' + plurielEn(nbPortefeuilleYch, 'project', 'projects'))
+      + (sortisEco.length ? EF(' + ' + me(consoSortis) + ' déjà consommés par ' + pluriel(sortisEco.length, 'le projet sorti', 'les ' + sortisEco.length + ' projets sortis'), ' + ' + me(consoSortis) + ' already spent by ' + plurielEn(sortisEco.length, 'the project that left', 'the ' + sortisEco.length + ' projects that left')) : '');
+    // indicateurs de l'écran : même base que le menu (projets actifs de mon périmètre + projets créés), comme « Mes projets » pour un Contributeur
+    const pfKpi = pfActifs.concat(mesCrees);
+    // un Contributeur lit le budget de ses projets ; le PMO et la Direction lisent « engagés », la règle unique
+    const budgetPf = perim ? pfKpi.reduce((t, p) => t + (p.demande ? budgetCreeYch(p) : BUDGET[p.id].capex + BUDGET[p.id].opex), 0) : engagesYch;
+    const aArbitrerPf = soumis.filter((p) => dansPerim(p.id) && !s.decisions[p.id] && !estSorti(p.id)).length;
+    const srcPf = (s.persona === 'Contributeur'
+      ? EF('vos projets actifs', 'your active projects')
+      : (sortis.length
+        ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + pluriel(sortis.length, 'removal', 'removals') + ' agreed at the 18.09 committee')
+        : EF('lignes du portefeuille importé', 'rows of the imported portfolio')))
+      + (mesCrees.length ? EF(' + ' + mesCrees.length + ' ' + pluriel(mesCrees.length, 'projet né', 'projets nés') + ' d’une demande passée en G4', ' + ' + mesCrees.length + ' ' + plurielEn(mesCrees.length, 'project', 'projects') + ' born from a request past G4') : '');
     const kpis = [
-      { valeur: String(actifsPf.length), libelle: 'projets', couleur: '#FFFFFF', filet: CYAN, source: srcLignes },
-      { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, filet: RED, source: 'état saisi par le chef de projet' },
-      { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', filet: CYAN, source: 'somme des budgets des ' + actifsPf.length + ' projets' },
-      { valeur: String(soumis.length), libelle: 'à arbitrer', couleur: CYAN, filet: CYAN, source: 'projets soumis au comité du 18/09' },
+      { valeur: String(nbPf), libelle: EF(pluriel(nbPf, 'projet', 'projets'), plurielEn(nbPf, 'project', 'projects')), couleur: '#FFFFFF', filet: CYAN, source: srcPf },
+      { valeur: String(pfKpi.filter((p) => etatPfYch(p) === 'Dérive').length), libelle: 'en dérive', couleur: RED, filet: RED, source: EF('état saisi par le chef de projet', 'status entered by the project manager') },
+      { valeur: fmtNombre(budgetPf, 1) + ' M€', libelle: 'engagés', couleur: '#FFFFFF', filet: CYAN, source: perim ? EF('somme des budgets des ' + nbPf + ' ' + pluriel(nbPf, 'projet', 'projets'), 'sum of the budgets of the ' + nbPf + ' ' + plurielEn(nbPf, 'project', 'projects')) : srcEngagesYch },
+      { valeur: String(aArbitrerPf), libelle: 'à arbitrer', couleur: CYAN, filet: CYAN, source: EF('projets soumis au comité du 18.09, ni tranchés ni sortis', 'projects submitted to the 18.09 committee, neither settled nor removed') },
     ];
     // une décision reste due tant que le projet soumis n'est ni tranché ni sorti par un scénario arrêté
     const decisionsDues = soumis.filter((p) => !s.decisions[p.id] && !estSorti(p.id)).length;
@@ -1018,18 +1628,19 @@ export class Moteur extends LogiqueBase {
       ? EF('Portefeuille 2026 — aucune décision due', 'Portfolio 2026 — no decision due')
       : EF('Portefeuille 2026 — ' + decisionsDues + (decisionsDues > 1 ? ' décisions dues' : ' décision due'), 'Portfolio 2026 — ' + decisionsDues + (decisionsDues > 1 ? ' decisions due' : ' decision due'));
     const comexKpis = [
-      { valeur: String(actifsPf.length), libelle: 'projets au portefeuille', couleur: '#FFFFFF', ombre: 'none', source: srcLignes, aller: () => this.aller('portefeuille', { etatFiltre: 'Tous' }) },
+      { valeur: String(nbPortefeuilleYch), libelle: EF(pluriel(nbPortefeuilleYch, 'projet au portefeuille', 'projets au portefeuille'), plurielEn(nbPortefeuilleYch, 'project in the portfolio', 'projects in the portfolio')), couleur: '#FFFFFF', ombre: 'none', source: srcLignes, aller: () => this.aller('portefeuille', { etatFiltre: 'Tous' }) },
       { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, ombre: '0 0 26px rgba(239,68,68,0.55)', source: 'état saisi par le chef de projet', aller: () => this.aller('portefeuille', { etatFiltre: 'Dérive' }) },
-      { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', ombre: 'none', source: 'somme des budgets des ' + actifsPf.length + ' projets', aller: () => this.aller('budget') },
+      { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', ombre: 'none', source: srcEngagesYch, aller: () => this.aller('budget') },
       { valeur: String(decisionsDues), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: 'projets soumis au comité du 18/09', aller: () => this.aller('arbitrage') },
     ];
-    const evmPV = PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0), evmEV = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0);
+    // courbe COMEX : projets actifs seulement (décision provisoire n°8)
+    const evmPV = actifsPf.reduce((t, p) => t + EVM[p.id].pv, 0), evmEV = actifsPf.reduce((t, p) => t + EVM[p.id].ev, 0);
     const ratioAv = evmPV ? evmEV / evmPV : 1;
-    const evmBudget = PROJETS.reduce((t, p) => t + BUDGET[p.id].capex + BUDGET[p.id].opex, 0);
+    const evmBudget = actifsPf.reduce((t, p) => t + BUDGET[p.id].capex + BUDGET[p.id].opex, 0);
     const xMois = (i) => Math.round(70 + i * 79.27);
     const moisCourantIdx = 8;
     // la courbe passe par le planifié réel du mois (valeur planifiée ÷ budget) et atteint 100 % en décembre
-    const penteAv = Math.log(evmPV / evmBudget) / Math.log((moisCourantIdx + 1) / 12);
+    const penteAv = (evmPV > 0 && evmBudget > 0) ? Math.log(evmPV / evmBudget) / Math.log((moisCourantIdx + 1) / 12) : 1;
     const pctPlan = (i) => 100 * Math.pow((i + 1) / 12, penteAv);
     const pctReel = (i) => pctPlan(i) * ratioAv;
     const yPlan = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => Math.round(272 - pctPlan(i) * 2.52));
@@ -1039,16 +1650,17 @@ export class Moteur extends LogiqueBase {
     const comexReel = yPlan.slice(0, moisCourantIdx + 1).map((y, i) => xMois(i) + ',' + yReel(i)).join(' ');
     const comexX = xMois(moisCourantIdx), comexYPlan = yPlan[moisCourantIdx], comexYReel = yReel(moisCourantIdx);
     const comexEcart = (avReel < avPrevu ? '−' : '+') + Math.abs(avPrevu - avReel) + ' pts';
-    const comexLegende = EF('Prévu ' + avPrevu + ' % contre réalisé ' + avReel + ' % en septembre — valeur planifiée et valeur acquise rapportées au budget, ' + PROJETS.length + ' projets', 'Planned ' + avPrevu + '% against actual ' + avReel + '% in September — planned and earned value over budget, ' + PROJETS.length + ' projects');
-    const comexDossiers = DOSSIERS_P.filter((x) => x.etat === 'seance' || x.etat === 'instruire').slice(0, 3).map((x, i) => {
-      const cle = x.optsCle || x.id; const iss = s.cyIssue[cle];
-      return {
-        num: EF('Décision ', 'Decision ') + (i + 1), titre: x.titre, sous: x.projet + ' · ' + x.montant + ' · ' + EF('porté par ', 'carried by ') + x.porteur,
-        etat: iss ? (iss === 'reporte' ? EF('reportée', 'deferred') : EF('tranchée', 'settled')) : (x.etat === 'seance' ? EF('à trancher en séance', 'to settle in session') : EF('en instruction', 'under assessment')),
-        etatCouleur: iss ? (iss === 'reporte' ? AMBER : GREEN) : (x.etat === 'seance' ? CYAN : 'rgba(255,255,255,0.55)'),
-        ouvrir: () => this.aller('registre', { cyDossier: x.id }),
-      };
-    });
+    // la courbe ne suit que les projets qui ont une valeur acquise : la légende le dit, et rappelle le compte du portefeuille
+    const comexLegende = EF('Prévu ' + avPrevu + ' % contre réalisé ' + avReel + ' % en septembre — valeur planifiée et valeur acquise rapportées au budget des ' + actifsPf.length + ' ' + pluriel(actifsPf.length, 'projet suivi', 'projets suivis') + ' en valeur acquise' + (nbPortefeuilleYch !== actifsPf.length ? ' (sur ' + nbPortefeuilleYch + ' au portefeuille)' : ''),
+      'Planned ' + avPrevu + '% against actual ' + avReel + '% in September — planned and earned value over the budget of the ' + actifsPf.length + ' ' + plurielEn(actifsPf.length, 'project', 'projects') + ' tracked in earned value' + (nbPortefeuilleYch !== actifsPf.length ? ' (out of ' + nbPortefeuilleYch + ' in the portfolio)' : ''));
+    const dusCx = this.decisionsVivantes(s).filter((x) => x.attente);
+    const comexPlus = dusCx.length > 3 ? EF((dusCx.length - 3) + ' ' + pluriel(dusCx.length - 3, 'dossier de plus', 'dossiers de plus') + ' au registre des décisions', (dusCx.length - 3) + ' more ' + pluriel(dusCx.length - 3, 'case', 'cases') + ' in the decision register') : '';
+    const comexDossiers = dusCx.slice(0, 3).map((x, i) => ({
+      num: EF('Dossier ', 'Case ') + (i + 1), titre: x.titre, sous: x.projet + ' · ' + x.montant + ' · ' + EF('porté par ', 'carried by ') + x.porteur,
+      etat: x.etat === 'reporte' ? EF('reporté en séance', 'deferred in session') : (x.etat === 'seance' ? EF('à trancher en séance', 'to settle in session') : EF('en instruction', 'under assessment')),
+      etatCouleur: x.etat === 'reporte' ? ETATS_DOSSIER.reporte.couleur : (x.etat === 'seance' ? CYAN : 'rgba(255,255,255,0.55)'),
+      ouvrir: () => this.aller('registre', { cyDossier: x.id }),
+    }));
 
     // ---------- fiche ----------
     const p0 = PROJETS.filter((p) => p.id === s.fiche)[0] || PROJETS[0];
@@ -1065,14 +1677,16 @@ export class Moteur extends LogiqueBase {
       nom: p0.nom, owner: p0.owner, phase: phaseDe(p0.phase), etat: estSorti(p0.id) ? EF('Sorti · 2027', 'Out · 2027') : p0.etat, etatCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.45)' : ETAT_COULEUR[p0.etat],
       maj: '08.09.2026', budget: p0.budget,
       conso: (CONSO_BASE[p0.id] + craKe(p0.id) / 1000).toFixed(2).replace('.', ',') + ' M€',
-      consoCra: CRA_PROJETS.indexOf(p0.id) === -1 ? 'aucune saisie CRA sur ce projet' : ('dont ' + Math.round(craKe(p0.id)) + ' k€ saisis en CRA sur la période'),
+      consoCra: CRA_PROJETS.indexOf(p0.id) === -1 ? EF('aucune saisie en feuille de temps sur ce projet', 'no timesheet entry on this project')
+        : EF('dont ' + Math.round(craKe(p0.id)) + ' k€ saisis en feuille de temps sur la période', 'of which ' + Math.round(craKe(p0.id)) + ' k€ entered on timesheets over the period'),
       consoBarre: Math.min(100, Math.round(((CONSO_BASE[p0.id] + craKe(p0.id) / 1000) / parseFloat(p0.budget.replace(',', '.'))) * 100)) + '%',
       capex: BUDGET[p0.id].capex.toFixed(2).replace('.', ',') + ' M€',
       opex: BUDGET[p0.id].opex.toFixed(2).replace('.', ',') + ' M€',
       partCapex: Math.round((BUDGET[p0.id].capex / (BUDGET[p0.id].capex + BUDGET[p0.id].opex)) * 100) + '%',
       partOpex: Math.round((BUDGET[p0.id].opex / (BUDGET[p0.id].capex + BUDGET[p0.id].opex)) * 100) + '%',
       nature: BUDGET[p0.id].nature,
-      amorti: (BUDGET[p0.id].capex / ENVELOPPE.amort).toFixed(2).replace('.', ',') + ' M€ d\u2019amortissement par an sur ' + ENVELOPPE.amort + ' ans · ' + BUDGET[p0.id].opex.toFixed(2).replace('.', ',') + ' M€ de charge dès cette année',
+      amorti: EF(fmtMEur(BUDGET[p0.id].capex / ENVELOPPE.amort, 2) + ' d\u2019amortissement par an sur ' + ENVELOPPE.amort + ' ans · ' + fmtMEur(BUDGET[p0.id].opex, 2) + ' de charge dès cette année',
+        fmtMEur(BUDGET[p0.id].capex / ENVELOPPE.amort, 2) + ' of depreciation a year over ' + ENVELOPPE.amort + ' years · ' + fmtMEur(BUDGET[p0.id].opex, 2) + ' of expense from this year'),
       ecartBudget: estSorti(p0.id) ? EF('rendu', 'returned') : ((ecartBudP0 > 0 ? '+' : (ecartBudP0 < 0 ? '−' : '')) + Math.abs(ecartBudP0) + ' %'),
       ecartCouleur: estSorti(p0.id) ? 'rgba(255,255,255,0.5)' : (ecartBudP0 > 5 ? RED : (ecartBudP0 > 0 ? AMBER : GREEN)),
       // projet sorti : les jalons restants sont suspendus (→ 2027), les risques ouverts gelés
@@ -1109,28 +1723,60 @@ export class Moteur extends LogiqueBase {
       fond: s.semaine === n ? 'rgba(0,217,255,0.16)' : 'transparent',
       choisir: () => this.setState({ semaine: n }),
     }));
-    const profils = listeCharge.map((c) => ({
-      nom: c[0], pct: c[1] + ' %', barre: Math.min(100, Math.round(c[1] * 0.89)) + '%',
-      couleur: c[1] > 100 ? RED : (c[1] >= 90 ? AMBER : CYAN),
-      texte: c[1] > 100 ? RED : (c[1] >= 90 ? AMBER : BLANC),
-      projets: c[1] > 100 ? 'engagé sur 4 projets' : 'engagé sur 2 projets',
-    }));
-    const alerteCharge = surcharges > 0 ? (surcharges + ' profil(s) au-delà de la capacité sur la semaine du ' + libSem(s.semaine)) : ('Aucune surcharge sur la semaine du ' + libSem(s.semaine));
+    // seuil de la règle « Charge maximale » (Administration) ; les projets se comptent dans le plan de la semaine
+    const seuilCharge = seuilEtat(s, 'charge');
+    const regleCharge = regleEtat(s, 'charge');
+    const fmtPct = (v) => fmtNombre(v, Math.round(v * 10) % 10 === 0 ? 0 : 1) + ' %';
+    const profils = listeCharge.map((c, ri) => {
+      const nbP = PLAN_PROJETS.filter((_p, pi) => cellePlan(ri, pi) > 0).length;
+      const sur = regleCharge && c[1] > seuilCharge;
+      return {
+        nom: c[0], pct: fmtPct(c[1]), barre: Math.min(100, Math.round(c[1] * 0.89)) + '%',
+        couleur: sur ? RED : (c[1] >= 90 ? AMBER : CYAN),
+        texte: sur ? RED : (c[1] >= 90 ? AMBER : BLANC),
+        projets: nbP === 0 ? EF('aucune affectation cette semaine', 'no assignment this week') : EF('engagé sur ' + nbP + ' ' + pluriel(nbP, 'projet', 'projets'), 'assigned to ' + nbP + ' ' + pluriel(nbP, 'project', 'projects')),
+      };
+    });
+    const surchargesEquipe = regleCharge ? listeCharge.filter((c) => c[1] > seuilCharge).length : 0;
+    const monProfilCharge = listeCharge.filter((c) => c[0] === contribCourant.profil)[0];
+    const semaineCharge = EF(' sur la semaine du ', ' in the week of ') + libSem(s.semaine);
+    const alerteCharge = !regleCharge
+      ? EF('Règle « Charge maximale » désactivée dans l\u2019administration : aucune surcharge signalée', '\u201cMaximum load\u201d rule switched off in administration: no overload flagged')
+      : (s.persona === 'Contributeur'
+        ? (monProfilCharge
+          ? (surcharges > 0
+            ? EF('Votre profil (' + monProfilCharge[0] + ') est au-delà de ' + seuilCharge + ' %', 'Your profile (' + tr(monProfilCharge[0]) + ') is above ' + seuilCharge + '%')
+            : EF('Votre profil (' + monProfilCharge[0] + ') n\u2019est pas en surcharge', 'Your profile (' + tr(monProfilCharge[0]) + ') is not overloaded'))
+            + semaineCharge + (surchargesEquipe > surcharges ? EF(' · ' + (surchargesEquipe - surcharges) + ' ' + pluriel(surchargesEquipe - surcharges, 'autre profil', 'autres profils') + ' de l\u2019équipe au-delà', ' · ' + (surchargesEquipe - surcharges) + ' other team ' + pluriel(surchargesEquipe - surcharges, 'profile', 'profiles') + ' above') : '')
+          : EF('Votre profil n\u2019est pas dans le plan de charge', 'Your profile is not in the workload plan') + semaineCharge)
+        : (surcharges > 0
+          ? EF(surcharges + ' ' + pluriel(surcharges, 'profil clé', 'profils clés') + ' sur ' + RESSOURCES.length + ' au-delà de ' + seuilCharge + ' %', surcharges + ' key ' + pluriel(surcharges, 'profile', 'profiles') + ' of ' + RESSOURCES.length + ' above ' + seuilCharge + '%') + semaineCharge
+          : EF('Aucune surcharge', 'No overload') + semaineCharge));
+    // décision n°9 : le plan suit 6 profils clés ; la demande totale (Stratégie, Scénarios) compte tous les projets actifs.
+    // Règle 10d : les projets ouverts depuis une demande (d9, ceux créés en séance) comptent aussi, comme dans le menu
+    // Portefeuille ; ceux qui n'ont pas encore de charge saisie (aucun ETP) sont dits à part.
+    const projetsChargeYtt = actifsPf.concat(projetsCreesTous.filter((p) => !estSorti(p.id)));
+    const sansChargeYtt = projetsChargeYtt.filter((p) => !((ETP[p.id] || 0) > 0)).length;
+    const chargePerimetre = EF(RESSOURCES.length + ' profils clés suivis dans ce plan nominatif. La Stratégie et les Scénarios comptent toute la demande : ' + fmtNombre(etpDemandes, 1) + ' ETP pour ' + projetsChargeYtt.length + ' ' + pluriel(projetsChargeYtt.length, 'projet actif', 'projets actifs') + (sansChargeYtt > 0 ? ', dont ' + sansChargeYtt + ' sans charge saisie' : '') + ', sur ' + fmtNombre(CAPACITE_NETTE, 1) + ' ETP nets.', RESSOURCES.length + ' key profiles tracked in this named plan. Strategy and Scenarios count the whole demand: ' + fmtNombre(etpDemandes, 1) + ' FTE for ' + projetsChargeYtt.length + ' active ' + plurielEn(projetsChargeYtt.length, 'project', 'projects') + (sansChargeYtt > 0 ? ', of which ' + sansChargeYtt + ' with no workload entered' : '') + ', against ' + fmtNombre(CAPACITE_NETTE, 1) + ' net FTE.');
 
     // ---------- risques ----------
     const critFiltre = s.critFiltre;
-    const rFocus = s.focus ? PROJET_RISQUE[s.focus] : null;
-    const risques = RISQUES.filter((r) => mienRisque(r) && (critFiltre === 'Tous' || r.niveau === critFiltre) && (!rFocus || r.projet === rFocus)).map((r) => {
+    // périmètre de travail : un projet sans risque au registre (Portail, CRM, Socle, Schéma directeur) n'en montre aucun
+    const rFocus = s.focus ? (PROJET_RISQUE[s.focus] || '') : null;
+    const risquesBase = RISQUES.filter((r) => mienRisque(r) && (critFiltre === 'Tous' || r.niveau === critFiltre) && (rFocus === null || r.projet === rFocus));
+    const risques = risquesBase.map((r) => {
       const clos = !!s.clos[r.id];
+      // projet sorti du portefeuille 2026 : le risque reste lisible, grisé, gelé, hors des compteurs et de la matrice
+      const sorti = risqueSorti(r);
       return {
-        nom: r.nom, projet: r.projet, owner: r.owner, echeance: r.echeance,
-        niveau: clos ? 'Clos' : r.niveau,
-        couleur: clos ? GREEN : NIVEAU_COULEUR[r.niveau],
-        dateCouleur: (!clos && r.retard) ? RED : 'rgba(255,255,255,0.7)',
-        opacite: clos ? 0.5 : 1,
+        nom: r.nom, projet: sorti ? r.projet + EF(' · sorti du portefeuille 2026', ' · out of the 2026 portfolio') : r.projet, owner: r.owner, echeance: r.echeance,
+        niveau: sorti ? EF('Gelé', 'Frozen') : (clos ? 'Clos' : r.niveau),
+        couleur: sorti ? 'rgba(255,255,255,0.45)' : (clos ? GREEN : NIVEAU_COULEUR[r.niveau]),
+        dateCouleur: (!clos && !sorti && r.retard) ? RED : 'rgba(255,255,255,0.7)',
+        opacite: (clos || sorti) ? 0.5 : 1,
         barre: clos ? 'line-through' : 'none',
-        action: clos ? 'Réouvrir' : 'Clore',
-        basculer: () => this.setState((st) => {
+        action: sorti ? '' : (clos ? 'Réouvrir' : 'Clore'),
+        basculer: () => !risqueSorti(r) && this.setState((st) => {
           const c = Object.assign({}, st.clos); c[r.id] = !c[r.id];
           const mm = st.visActive ? st.mFait : Object.assign({}, st.mFait, { m4: true });
           return { clos: c, mFait: mm };
@@ -1144,7 +1790,15 @@ export class Moteur extends LogiqueBase {
       poids: critFiltre === f ? 700 : 500,
       choisir: () => this.setState({ critFiltre: f }),
     }));
-    const nbClos = Object.keys(s.clos).filter((k) => s.clos[k]).length;
+    const nbClos = risquesBase.filter((r) => s.clos[r.id]).length;
+    // registre vide : on dit pourquoi (projet sans risque, filtre de criticité, ou rien dans le périmètre du rôle)
+    const projetADesRisques = rFocus !== null && RISQUES.some((r) => mienRisque(r) && r.projet === rFocus);
+    const nomFocusR = rFocus !== null ? ((PROJETS.filter((p) => p.id === s.focus)[0] || {}).nom || '') : '';
+    const risquesVideTexte = risques.length > 0 ? '' : ((rFocus !== null && !projetADesRisques)
+      ? EF('Aucun risque au registre pour le projet « ' + nomFocusR + ' ». La vue est limitée à ce projet.', 'No risk in the register for the project “' + nomFocusR + '”. The view is limited to this project.')
+      : (critFiltre !== 'Tous'
+        ? EF('Aucun risque de niveau « ' + critFiltre + ' »' + (rFocus !== null ? ' sur le projet « ' + nomFocusR + ' »' : ' dans votre périmètre') + '. Choisissez « Tous » pour voir les autres.', 'No “' + tr(critFiltre) + '” risk' + (rFocus !== null ? ' on the project “' + nomFocusR + '”' : ' in your scope') + '. Choose “All” to see the others.')
+        : EF('Aucun risque dans votre périmètre.', 'No risk in your scope.')));
 
     // ---------- arbitrage ----------
     const wV = s.pValeur, wR = s.pRisque, wC = s.pCout;
@@ -1152,7 +1806,7 @@ export class Moteur extends LogiqueBase {
     const pct = (w) => Math.round((w / somme) * 100) + ' %';
     const scoreDe = (v, r, c) => (v * wV + r * wR + (11 - c) * wC) / somme;
     // les projets engagés non soumis au comité consomment déjà leur capacité : le classement se finance sur le reste
-    const etpEngages = PROJETS.filter((p) => soumis.indexOf(p) === -1).reduce((t, p) => t + (ETP[p.id] || 0), 0);
+    const etpEngages = PROJETS.filter((p) => soumis.indexOf(p) === -1 && !sortiParScenario(p.id)).reduce((t, p) => t + (ETP[p.id] || 0), 0);
     let cumEtp = etpEngages, cumBud = 0, rangFlottaison = 0;
     const arbitrage = soumis.map((p) => Object.assign({}, p, { n: scoreDe(p.valeur, p.risque, p.cout) }))
       .sort((a, b) => b.n - a.n)
@@ -1175,15 +1829,28 @@ export class Moteur extends LogiqueBase {
           fond: d === v ? (v === 'Financer' ? 'rgba(16,185,129,0.22)' : (v === 'Conditionner' ? 'rgba(245,158,11,0.22)' : 'rgba(255,255,255,0.12)')) : 'transparent',
         });
         const poser = (v) => () => {
-          if (!peutTrancher) { this.confirmer(EF('Décision réservée', 'Decision reserved'), p.nom, EF('seule la Direction tranche — ou le PMO sous délégation active', 'only the Executive decides — or the PMO under an active delegation')); return; }
+          if (!peutTrancher) { const r = refusTrancherYde(s, EF, p.nom, EF('seule la Direction tranche — ou le PMO sous délégation active', 'only the Executive decides — or the PMO under an active delegation')); this.confirmer(r[0], r[1], r[2], 'refus'); return; }
+          // même décision déjà posée (double-clic, clic répété) : rien ne change, rien n'est écrit
+          const avant = (this.state.decisions || {})[p.id] || '';
+          if (avant === v) return;
+          const qui = nomMoi(s.persona, s.contrib);
           this.setState((st) => {
             const dd = Object.assign({}, st.decisions); dd[p.id] = v;
+            const qq = Object.assign({}, st.decideurs); qq[p.id] = { nom: qui, date: AUJOURDHUI, decision: v };
             const mm = st.visActive ? st.mFait : Object.assign({}, st.mFait, { m2: true });
-            return { decisions: dd, comiteClos: false, mFait: mm };
+            return { decisions: dd, decideurs: qq, comiteClos: false, mFait: mm };
           });
-          const mot = { 'Financer': 'financé', 'Conditionner': 'conditionné', 'Reporter': 'reporté' }[v];
-          this.tracer('Comité du 18.09 — ' + p.nom + ' : ' + mot, identite.nom);
-          this.confirmer('Décision enregistrée', p.nom + ' — ' + mot, 'horodatée · notifiée au sponsor et au chef de projet');
+          const MOT = { 'Financer': 'financé', 'Conditionner': 'conditionné', 'Reporter': 'reporté' };
+          const MOT_EN = { 'Financer': 'funded', 'Conditionner': 'conditional', 'Reporter': 'deferred' };
+          const mot = MOT[v];
+          this.tracer('Décision du comité du 18.09 — ' + p.nom + ' : ' + mot + (avant ? ' (modifié : ' + MOT[avant] + ' → ' + mot + ')' : ''), undefined, { projet: p.id });
+          // le chef de projet reçoit une vraie alerte ; le sponsor n'a pas de rôle dans l'outil : il lira le compte rendu
+          const cp = CP_PROJET[p.id];
+          const prevenir = !!cp && cp !== qui;
+          if (prevenir) this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), qui, EF('Décision du comité du 18.09 sur « ', 'Committee decision of 18.09 on “') + p.nom + EF(' » : ', '”: ') + EF(mot, MOT_EN[v]) + (avant ? EF(' (modifié : ' + MOT[avant] + ' → ' + mot + ')', ' (changed: ' + MOT_EN[avant] + ' → ' + MOT_EN[v] + ')') : ''), 'validation', null, EF('Voir la fiche', 'See the sheet'), 'fiche', { fiche: p.id });
+          this.confirmer(avant ? EF('Décision modifiée', 'Decision changed') : EF('Décision enregistrée', 'Decision recorded'), p.nom + ' — ' + EF(mot, MOT_EN[v]), prevenir
+            ? EF('inscrite au journal · notifiée au chef de projet (', 'written to the log · notified to the project manager (') + cp + EF(') · le sponsor la lira au compte rendu', ') · the sponsor will read it in the minutes')
+            : EF('inscrite au journal · vous êtes le chef de projet · le sponsor la lira au compte rendu', 'written to the log · you are the project manager · the sponsor will read it in the minutes'));
         };
         const repousse = d === 'Reporter';
         if (!repousse) { cumEtp += (ETP[p.id] || 0); cumBud += parseFloat(p.budget.replace(',', '.')); }
@@ -1212,13 +1879,76 @@ export class Moteur extends LogiqueBase {
         };
       });
     const aTrancherComite = soumis.filter((p) => !sortiParScenario(p.id));
-    const nbDecisions = Object.keys(s.decisions).filter((k) => !sortiParScenario(k)).length;
+    // projets soumis au comité puis sortis par le scénario arrêté : les sortis jamais soumis ne comptent pas dans le compte rendu
+    const nbSortisSoumis = soumis.length - aTrancherComite.length;
+    // décisions comptées sur la même liste que la séance : un projet sorti par le scénario arrêté n'y est plus
+    const nbDecisions = aTrancherComite.filter((p) => !!s.decisions[p.id]).length;
     const nbAFinancer = aTrancherComite.filter((p) => s.decisions[p.id] !== 'Reporter').length;
     const complet = nbDecisions === aTrancherComite.length;
-    const compte = (v) => Object.keys(s.decisions).filter((k) => s.decisions[k] === v).length;
+    const compte = (v) => aTrancherComite.filter((p) => s.decisions[p.id] === v).length;
+    // scénario soumis que la séance n'a pas arrêté : la clôture avertit sans bloquer, le compte rendu le dit « non traité »
+    const scenEnAttente = !!s.scenSoumis && !s.scenArrete;
+    const nomScenAttente = scenEnAttente ? nomScenarioArb(s.scenSoumis, EF) : '';
+    // les décideurs réels, enregistrés au moment de chaque décision (jamais la personne qui consulte le compte rendu) ;
+    // un décideur enregistré pour une autre décision que celle affichée (décisions reposées par la visite guidée) n'est pas retenu
+    const decideurDe = (id) => { const e = (s.decideurs || {})[id]; return e && e.nom && (!e.decision || e.decision === s.decisions[id]) ? e : null; };
+    const decidesCr = aTrancherComite.filter((p) => !!s.decisions[p.id]);
+    const auteursCr = decidesCr.map((p) => (decideurDe(p.id) || {}).nom).filter((n, i, t) => !!n && t.indexOf(n) === i);
+    const sansAuteurCr = decidesCr.some((p) => !decideurDe(p.id));
+    const decideursTexte = listeNomsArb(auteursCr, EF(' et ', ' and '));
+    const nF = compte('Financer'), nC = compte('Conditionner'), nR = compte('Reporter');
+    // sans décideur enregistré (décisions reposées par la visite guidée), le compte rendu ne nomme personne plutôt que d'inventer un nom
+    const crResume = (decidesCr.length
+      ? EF(nF + ' ' + pluriel(nF, 'financé', 'financés') + ' · ' + nC + ' sous condition · ' + nR + ' ' + pluriel(nR, 'reporté', 'reportés'), nF + ' funded · ' + nC + ' conditional · ' + nR + ' deferred')
+      : EF('Aucune décision prise', 'No decision taken'))
+      + (nbSortisSoumis ? EF(' · ' + nbSortisSoumis + ' ' + pluriel(nbSortisSoumis, 'projet sorti', 'projets sortis') + ' par décision du scénario', ' · ' + nbSortisSoumis + ' ' + pluriel(nbSortisSoumis, 'project', 'projects') + ' out by scenario decision') : '')
+      + (scenEnAttente ? EF(' · scénario « ' + nomScenAttente + ' » soumis, non traité', ' · scenario “' + nomScenAttente + '” submitted, not handled') : '')
+      + '.' + (auteursCr.length
+        ? EF(' Décisions horodatées et attribuées à ', ' Decisions timestamped and attributed to ') + decideursTexte + (sansAuteurCr ? EF(' (certaines sans décideur enregistré)', ' (some without a recorded decision-maker)') : '') + '.'
+        : '');
+    const crPied = EF('horodaté 18.09.2026 · pondérations valeur ', 'timestamped 18.09.2026 · weightings value ') + pct(wV) + EF(' / risque ', ' / risk ') + pct(wR) + EF(' / coût ', ' / cost ') + pct(wC)
+      + (auteursCr.length
+        ? ' · ' + EF(pluriel(auteursCr.length, 'décideur ', 'décideurs '), pluriel(auteursCr.length, 'decision-maker ', 'decision-makers ')) + decideursTexte + EF(' · chefs de projet alertés, sauf quand ils décident eux-mêmes', ' · project managers alerted, except when they decide themselves')
+        : (decidesCr.length ? '' : EF(' · aucune décision', ' · no decision')));
+    // une seule clôture, quel que soit le bouton : trace « Comité du 18.09 clos » et reçu ; un comité déjà clos ne se reclôt pas
+    const clore = () => {
+      if (!complet) return;
+      const deja = !!this.state.comiteClos;
+      this.setState({ etapeComite: 3, comiteClos: true });
+      if (deja) return;
+      this.tracer('Comité du 18.09 clos — ' + nbDecisions + ' ' + pluriel(nbDecisions, 'décision', 'décisions') + ' : ' + nF + ' ' + pluriel(nF, 'financé', 'financés') + ', ' + nC + ' sous condition, ' + nR + ' ' + pluriel(nR, 'reporté', 'reportés')
+        + (nbSortisSoumis ? ', ' + nbSortisSoumis + ' ' + pluriel(nbSortisSoumis, 'projet sorti', 'projets sortis') + ' par le scénario arrêté' : '')
+        + (scenEnAttente ? ' · scénario « ' + nomScenarioArb(s.scenSoumis, (fr) => fr) + ' » soumis, non traité' : ''));
+      if (scenEnAttente) this.confirmer(EF('Comité clos · scénario non traité', 'Committee closed · scenario not handled'), nomScenAttente, EF('le scénario soumis n’a pas été arrêté : il figure « non traité » au compte rendu et rien ne change au portefeuille', 'the submitted scenario was not settled: it is marked “not handled” in the minutes and nothing changes in the portfolio'));
+      else this.confirmer(EF('Comité clos', 'Committee closed'), nbDecisions + ' ' + EF(pluriel(nbDecisions, 'décision', 'décisions'), pluriel(nbDecisions, 'decision', 'decisions')), EF('compte rendu prêt · inscrit au journal', 'minutes ready · written to the log'));
+    };
+    // pondérations : un geste (glisser ou flèches) donne une seule ligne de journal « ancien → nouveau », écrite quand le curseur s'arrête
+    const pctDe = (w) => { const t = Math.max(1, w[0] + w[1] + w[2]); return w.map((x) => Math.round((x / t) * 100)); };
+    const noterPoids = () => {
+      const d = this._pDepart; this._pDepart = null;
+      const st = this.state;
+      if (!d) return;
+      const a = pctDe(d), b = pctDe([st.pValeur, st.pRisque, st.pCout]);
+      if (a[0] === b[0] && a[1] === b[1] && a[2] === b[2]) return;
+      const lib = ['valeur', 'risque', 'coût'].map((n, i) => n + ' ' + (a[i] === b[i] ? b[i] + ' %' : a[i] + ' → ' + b[i] + ' %')).join(', ');
+      this.setState({ pModif: { par: nomMoi(st.persona, st.contrib), date: AUJOURDHUI } });
+      this.tracer('Pondérations du classement (modifié : ' + lib + ')');
+    };
+    const majPoids = (cle) => (e) => {
+      if (!droitDe(this.state, 'arbitrer')) { this.confirmer(EF('Pondérations réservées', 'Weightings reserved'), EF('Pondérations du classement', 'Ranking weightings'), piedDroitYde('arbitrer', EF), 'refus'); return; }
+      const v = Number(e.target.value);
+      if (!isFinite(v) || v === this.state[cle]) return;
+      if (!this._pDepart) this._pDepart = [this.state.pValeur, this.state.pRisque, this.state.pCout];
+      this.setState({ [cle]: v });
+      clearTimeout(this._tp);
+      this._tp = setTimeout(noterPoids, 300);
+    };
+    const pDerniere = s.pModif
+      ? EF('dernière modification : ', 'last change: ') + String(s.pModif.date).slice(0, 5) + ' · ' + s.pModif.par + EF(' · détail au journal', ' · details in the log')
+      : EF('dernière modification : 02.09 · 14:55 · Claire V.', 'last change: 02.09 · 14:55 · Claire V.');
 
     // ---------- import ----------
-    const etapes = [['01', 'Fichier'], ['02', 'Mapping'], ['03', 'Contrôle']].map((e, i) => {
+    const etapes = [['01', EF('Fichier', 'File')], ['02', EF('Mapping', 'Mapping')], ['03', EF('Contrôle', 'Check')]].map((e, i) => {
       const n = i + 1;
       const cur = Math.min(3, s.etapeImport);
       return {
@@ -1229,22 +1959,23 @@ export class Moteur extends LogiqueBase {
         poids: cur === n ? 700 : 500,
       };
     });
+    // [colonne du fichier déposé, champ de l'outil qui la reçoit, état] ; chaque texte avec son anglais
     const mappings = [
-      ['A — Nom du projet', 'Projet', 'reconnu'],
-      ['C — Étape', 'Phase', 'reconnu'],
-      ['D — Responsable', 'Propriétaire', 'reconnu'],
-      ['F — Budget engagé', 'Budget', 'reconnu'],
-      ['H — Commentaire libre', 'Non importé', 'ignoré'],
+      [EF('A — Nom du projet', 'A — Project name'), EF('Projet', 'Project'), 'reconnu'],
+      [EF('C — Étape', 'C — Stage'), EF('Phase', 'Phase'), 'reconnu'],
+      [EF('D — Responsable', 'D — Owner'), EF('Propriétaire', 'Owner'), 'reconnu'],
+      [EF('F — Budget engagé', 'F — Committed budget'), EF('Budget', 'Budget'), 'reconnu'],
+      [EF('H — Commentaire libre', 'H — Free comment'), EF('Non importé', 'Not imported'), 'ignoré'],
     ].map((m) => ({
       source: m[0], cible: m[1],
       couleur: m[2] === 'reconnu' ? '#FFFFFF' : 'rgba(255,255,255,0.55)',
-      etat: m[2], etatCouleur: m[2] === 'reconnu' ? GREEN : 'rgba(255,255,255,0.45)',
+      etat: m[2] === 'reconnu' ? EF('reconnu', 'recognised') : EF('ignoré', 'ignored'), etatCouleur: m[2] === 'reconnu' ? GREEN : 'rgba(255,255,255,0.45)',
     }));
 
     // ---------- rôles ----------
     const roles = ['Lecteur', 'Contributeur projet', 'Direction', 'PMO', 'Administrateur'].map((nom) => {
       const d = s.droits[nom];
-      const qui = { 'Lecteur': 'sponsors, membres du COMEX', 'Contributeur projet': 'chefs de projet', 'Direction': 'COMEX, direction générale', 'PMO': 'équipe PMO', 'Administrateur': 'DSI, référent outil' }[nom];
+      const qui = { 'Lecteur': EF('sponsors, membres du COMEX', 'sponsors, executive committee members'), 'Contributeur projet': EF('chefs de projet', 'project managers'), 'Direction': EF('COMEX, direction générale', 'Executive committee, general management'), 'PMO': EF('équipe PMO', 'PMO team'), 'Administrateur': EF('DSI, référent outil', 'IT department, tool owner') }[nom];
       const sw = (k) => ({
         f: d[k] ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.06)',
         c: d[k] ? CYAN : 'rgba(255,255,255,0.22)',
@@ -1262,6 +1993,38 @@ export class Moteur extends LogiqueBase {
     });
 
     // ---------- demandes · stage-gate ----------
+    // Somme des pondérations valeur et coût : à 0, le score n'est pas calculé (pas de division par zéro).
+    const sommeDem = wV + wC;
+    const couleurScoreDem = (sc) => (sc >= 7 ? GREEN : (sc >= 5 ? CYAN : AMBER));
+    // Geste refusé faute de droit (règles 8 et 10a) : titre, objet visé, pied commun, reçu ambre.
+    const nomPorteYdm = (g) => { const p = porteDe(g); return EF(p.nom, p.nomEn || p.nom); };
+    const refusDroitYdm = (cle, objet) => { const p = piedRefusYdm(cle); this.confirmer(EF('Action réservée', 'Action reserved'), objet, EF(p[0], p[1]), 'refus'); };
+    const optsDecision = CHAMPS_BC.filter((c) => c.cle === 'decision')[0].options;
+    const libDecision = (dcn) => { const o = optsDecision.filter((x) => x[0] === dcn)[0]; return o ? TT(o) : dcn; };
+    // Écart entre un critère de porte et la fiche : « contredit » (non cochable à la main) ou simple rappel.
+    const ecartCrit = (g, i, x) => {
+      const bc = (x && x.bc) || {};
+      if (g === 4 && i === 0) {
+        const dcn = String(bc.decision || '');
+        if (xinFinance(dcn) && dcn.indexOf('Financ\u00e9 \u2014') !== 0) return { contredit: false, texte: EF('Financé sous condition — condition : « ', 'Funded with conditions — condition: “') + (bc.decisionMotif || '—') + EF(' » · à cocher quand elle est levée', '” · tick once it is lifted') };
+        if (xinFinance(dcn)) return null;
+        if (!dcn || dcn === '—') return { contredit: true, texte: EF('décision de la Direction attendue : elle se prend sur la fiche de la demande', 'Executive decision awaited: it is taken on the request sheet') };
+        return { contredit: true, texte: EF('contredit par la Direction : « ', 'contradicted by the Executive: “') + libDecision(dcn) + (bc.decisionMotif ? ' — ' + bc.decisionMotif : '') + EF(' »', '”') };
+      }
+      if (g === 3 && i === 2) {
+        const faux = (v) => !!v && v !== '—' && !MONTANT_OK(v);
+        if (faux(bc.capex) || faux(bc.opex)) return { contredit: true, texte: EF('montant invalide dans le dossier : CAPEX « ', 'invalid amount in the file: CAPEX “') + (bc.capex || '—') + EF(' » · OPEX « ', '” · OPEX “') + (bc.opex || '—') + EF(' » — nombre en M€ supérieur à 0, ex. 0,45', '” — number in €M above 0, e.g. 0.45') };
+      }
+      return null;
+    };
+    // Amène le panneau de porte à l'écran ; s'il n'est pas encore affiché, réessaie quelques fois.
+    const defilerPorte = (essais) => {
+      clearTimeout(this._xinDefile);
+      let el = null;
+      try { el = typeof document !== 'undefined' ? document.getElementById('panneau-porte') : null; } catch (e) { return; }
+      if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'start' }); return; }
+      if (essais > 0) this._xinDefile = setTimeout(() => defilerPorte(essais - 1), 150);
+    };
     const nbParPorte = PORTES.map((_, i) => DEM_TOUTES.filter((d) => gateDe(d) === i).length);
     const portes = PORTES.map((g, i) => ({
       code: porteDe(i).code, nom: porteDe(i).nom, nb: String(nbParPorte[i]),
@@ -1274,21 +2037,23 @@ export class Moteur extends LogiqueBase {
     const demandesVues = DEM_TOUTES.filter((d) => s.porte === 'Toutes' || PORTES[gateDe(d)].code === s.porte)
       .map((d) => {
         const g = gateDe(d), et = etatDe(d), dv = valeurDe(d), dc = coutDe(d);
-        const aEngagerD = g === 3 && et !== 'refusee' && !decisionPrise(d.id);
+        const aEngagerD = g === 3 && et !== 'refusee' && et !== 'renvoyee' && !decisionPrise(d.id);
+        const reporteeD = g === 3 && xinReporte(bcDe(d.id).decision);
         const notee = dv !== null && dv !== undefined && dc !== null && dc !== undefined;
-        const sc = notee ? (dv * wV + (11 - dc) * wC) / Math.max(1, wV + wC) : 0;
+        const sc = notee && sommeDem > 0 ? (dv * wV + (11 - dc) * wC) / sommeDem : 0;
         return {
           nom: d.nom, demandeur: d.demandeur,
           valeur: notee ? (dv + '/10') : '—', cout: notee ? (dc + '/10') : '—',
-          score: notee ? sc.toFixed(1).replace('.', ',') : '—',
-          scoreCouleur: notee ? (sc >= 2.5 ? CYAN : (sc >= 1.2 ? BLANC : 'rgba(255,255,255,0.55)')) : 'rgba(255,255,255,0.4)',
+          score: notee && sommeDem > 0 ? fmtNombre(sc, 1) : '—',
+          scoreCouleur: notee && sommeDem > 0 ? couleurScoreDem(sc) : 'rgba(255,255,255,0.4)',
           gate: porteDe(g).code, gateNom: porteDe(g).nom,
           gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : 'rgba(255,255,255,0.5)')),
           etatLibelle: et === 'refusee' ? EF(' · refusée', ' · refused') : (et === 'renvoyee' ? EF(' · renvoyée au demandeur', ' · sent back') : ''),
           etatCouleur: et === 'refusee' ? RED : AMBER,
-          action: et === 'refusee' ? EF('Refusée', 'Refused') : (g === 4 ? 'Projet ouvert' : (et === 'renvoyee' ? EF('Compléments attendus', 'Additions expected') : (!peutInstruire ? (aEngagerD ? EF('Engager →', 'Commit →') : EF('Lire le dossier →', 'Read the file →')) : (aEngagerD ? EF('Engagement attendu', 'Commitment awaited') : 'Faire passer →')))),
+          action: et === 'refusee' ? EF('Refusée', 'Refused') : (g === 4 ? 'Projet ouvert' : (et === 'renvoyee' ? EF('Compléments attendus', 'Additions expected') : (!peutInstruire ? ((aEngagerD && s.persona === 'Direction' && droitDe(s, 'arbitrer')) ? EF('Engager →', 'Commit →') : EF('Lire le dossier →', 'Read the file →')) : (reporteeD ? EF('Reportée →', 'Deferred →') : (aEngagerD ? EF('Engagement attendu', 'Commitment awaited') : 'Faire passer →'))))),
           actionCouleur: (g === 4 || et) ? 'rgba(255,255,255,0.45)' : (aEngagerD ? AMBER : CYAN),
-          promouvoir: () => { if (!peutInstruire) { this.aller('demande', { demande: d.id }); return; } if (g >= 4 || et === 'refusee') return; this.setState({ porteEnCours: d.id, critCoches: {}, porteIssue: null, porteMotif: '' }); },
+          // Une demande renvoyée ou reportée s'ouvre sur sa fiche : on lit le motif, on ne franchit pas la porte.
+          promouvoir: () => { if (!peutInstruire || et === 'renvoyee' || reporteeD) { this.aller('demande', { demande: d.id }); return; } if (g >= 4 || et === 'refusee') return; this.setState({ porteEnCours: d.id, critCoches: {}, porteIssue: null, porteMotif: '' }, () => defilerPorte(3)); },
           ouvrir: () => this.aller('demande', { demande: d.id }),
         };
       });
@@ -1307,19 +2072,28 @@ export class Moteur extends LogiqueBase {
       if (sur && sur._saisie) return sur._saisie;
       if (d._saisie) return d._saisie;
       const x = DEMANDE_DETAIL[d.id] || {}; const sd = SAISIE_SEED[d.id] || {};
-      const canalTxt = TT(x.canal || '') || ''; const canal = CANAUX_POSSIBLES.filter((o) => o[0] !== '—' && canalTxt.indexOf(o[0]) === 0)[0];
-      const enjeuTxt = TT(x.enjeu || '') || ''; const enjeu = ENJEUX_POSSIBLES.filter((o) => o[0] === enjeuTxt)[0];
+      // Le canal et l'enjeu se comparent aux libellés français des listes, quelle que soit la langue affichée.
+      const canalTxt = (Array.isArray(x.canal) ? x.canal[0] : x.canal) || ''; const canal = CANAUX_POSSIBLES.filter((o) => o[0] !== '—' && canalTxt.indexOf(o[0]) === 0)[0];
+      const enjeuTxt = (Array.isArray(x.enjeu) ? x.enjeu[0] : x.enjeu) || ''; const enjeu = ENJEUX_POSSIBLES.filter((o) => o[0] === enjeuTxt)[0];
       const sponsor = SPONSORS_POSSIBLES.filter((o) => o[0] !== '—' && x.sponsor && o[0] === x.sponsor)[0];
       return { intitule: d.nom, canal: canal ? canal[0] : '—', probleme: TT(x.probleme || '') || '', sansRien: TT(x.sansRien || '') || '', ordre: sd.ordre || '—', utilisateurs: sd.utilisateurs || '', enjeu: enjeu ? enjeu[0] : '—', charge: sd.charge || '', impacts: (sd.impacts || []).slice(), sponsor: sponsor ? sponsor[0] : '—' };
     };
     const piecesDe = (d) => { const sur = (s.demSur || {})[d.id] || {}; return sur._pieces || (PIECES_SEED[d.id] || []).concat(d._pieces || []); };
-    const pourDe = (d) => {
+    // Destinataires d'une demande : son demandeur, plus son chef de projet affecté. Jamais l'auteur du geste.
+    const moiDest = s.persona === 'Contributeur' ? 'Contributeur|' + moi : s.persona;
+    const cpDest = (d) => { const cp = bcDe(d.id).cp; if (!cp || cp === '—') return null; if (CONTRIBUTEURS.some((c) => c.nom === cp)) return 'Contributeur|' + cp; return cp === MOI.PMO ? 'PMO' : null; };
+    const demandeurDest = (d) => {
       if (d._persona) return d._persona === 'Contributeur' ? 'Contributeur|' + (d._par || '') : d._persona;
-      const cp = bcDe(d.id).cp;
-      if (cp && d.demandeur !== DEMANDEUR_MOI.service && CONTRIBUTEURS.some((c) => c.nom === cp)) return 'Contributeur|' + cp;
       // Une autre direction métier n'a pas de persona ici : sa notification est adressée nommément, donc invisible de Rémi Fauvel.
       return d.demandeur === DEMANDEUR_MOI.service ? 'Demandeur' : 'Demandeur|' + d.demandeur;
     };
+    const pourDe = (d) => {
+      const liste = [demandeurDest(d)];
+      const cp = cpDest(d);
+      if (cp && liste.indexOf(cp) === -1) liste.push(cp);
+      return liste.filter((p) => p !== moiDest);
+    };
+    const votreDem = (d, p) => (p === demandeurDest(d) ? EF('Votre demande « ', 'Your request “') : EF('La demande « ', 'The request “'));
     const dSel = DEM_TOUTES.filter((x) => x.id === s.demande)[0] || null;
     const xSel = dSel ? detailDe(dSel) : null;
     let fd = {};
@@ -1327,18 +2101,46 @@ export class Moteur extends LogiqueBase {
       const gSel = gateDe(dSel);
       const notee = !!(xSel.notesV && xSel.notesC);
       const vSel = notee ? valeurDe(dSel) : null, cSel = notee ? coutDe(dSel) : null;
-      const scSel = notee ? (vSel * wV + (11 - cSel) * wC) / Math.max(1, wV + wC) : 0;
+      const scSel = notee && sommeDem > 0 ? (vSel * wV + (11 - cSel) * wC) / sommeDem : 0;
       const saisieSel = xSel.saisie || {}, bcSel = xSel.bc || {}, etatSel = etatDe(dSel), piecesSel = piecesDe(dSel);
       const filSel = (FIL_SEED[dSel.id] || []).concat((s.fil || {})[dSel.id] || []);
       const estMienne = mesDepots.filter((m) => m.id === dSel.id).length > 0;
-      const peutCompleter = estMienne && (s.persona === 'Demandeur' || s.persona === 'Contributeur') && gSel < 3 && etatSel !== 'refusee';
+      // Une demande renvoyée reste à compléter par son demandeur, quelle que soit sa porte.
+      const peutCompleter = estMienne && (s.persona === 'Demandeur' || s.persona === 'Contributeur') && (gSel < 3 || etatSel === 'renvoyee') && etatSel !== 'refusee';
       const ns = (s.notesSaisie || {})[dSel.id] || {};
-      const ligneNote = (k, g, i) => { const e = ns[k + i] || {}; return { nom: TT([g[0], g[1]]), poids: g[2] + ' %', note: e.note === undefined ? '' : e.note, preuve: e.preuve || '', source: e.source || '', saisirNote: (ev) => this.majNote(dSel.id, k + i, 'note', ev.target.value), saisirPreuve: (ev) => this.majNote(dSel.id, k + i, 'preuve', ev.target.value), saisirSource: (ev) => this.majNote(dSel.id, k + i, 'source', ev.target.value) }; };
-      const noteOk = (e) => !!e && e.note !== undefined && e.note !== '' && Number(e.note) >= 0 && Number(e.note) <= 10;
+      const noteOk = (e) => !!e && e.note !== undefined && e.note !== '' && lireNombre(e.note, XIN_NOTE_MIN, XIN_NOTE_MAX) !== null;
+      // Une note hors de 1 à 10 se signale à la sortie du champ : bordure rouge et critère nommé dans l'aide.
+      const noteFautive = (e) => !!e && !!e.vu && e.note !== undefined && e.note !== '' && !noteOk(e);
+      // Champ texte : la valeur tapée est gardée telle quelle (7,5 comme 7.5), puis contrôlée à la sortie du champ ou sur Entrée.
+      // Pendant la frappe, le message s'efface ; il revient au contrôle suivant si la note reste hors de 1 à 10.
+      const ligneNote = (k, g, i) => { const e = ns[k + i] || {}; const vuNote = () => { if (!e.vu) this.majNote(dSel.id, k + i, 'vu', true); }; return { cle: k + i, nom: TT([g[0], g[1]]), poids: g[2] + ' %', note: e.note === undefined ? '' : e.note, preuve: e.preuve || '', source: e.source || '', bord: noteFautive(e) ? RED : 'rgba(255,255,255,0.18)', invalide: noteFautive(e) ? true : null, erreurVisible: noteFautive(e), erreur: EF('entre 1 et 10', 'between 1 and 10'), quitterNote: vuNote, clavierNote: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); vuNote(); } }, saisirNote: (ev) => { const v = ev.target.value; this.majNote(dSel.id, k + i, 'note', v); if (e.vu) this.majNote(dSel.id, k + i, 'vu', false); }, saisirPreuve: (ev) => this.majNote(dSel.id, k + i, 'preuve', ev.target.value), saisirSource: (ev) => this.majNote(dSel.id, k + i, 'source', ev.target.value) }; };
       const notationComplete = [0, 1, 2, 3].every((i) => noteOk(ns['V' + i]) && noteOk(ns['C' + i]));
-      const projetCree = (s.projetsCrees || []).filter((p) => p.demande === dSel.id)[0] || null;
-      const peutEditerBc = s.persona === 'PMO' || s.persona === 'Contributeur';
-      const messageTxt = String(s.message || '').trim();
+      const notesFautives = ['V', 'C'].reduce((t, k) => t.concat([0, 1, 2, 3].filter((i) => noteFautive(ns[k + i])).map((i) => (k === 'V' ? EF('Valeur', 'Value') : EF('Coût', 'Cost')) + ' · ' + TT((k === 'V' ? GRILLE_VALEUR : GRILLE_COUT)[i]))), []);
+      const notesPosees = ['V', 'C'].reduce((t, k) => t + [0, 1, 2, 3].filter((i) => noteOk(ns[k + i])).length, 0);
+      const notationSel = notationDe(dSel);
+      const estEtapeNotation = (e) => e[2] === 'attente' && TXT(e[1]).indexOf('Instruction du PMO : notation') === 0;
+      // Projet ouvert depuis la demande : celui du départ (d9) comme ceux créés en séance (projetsCreesTous).
+      const projetCree = projetsCreesTous.filter((p) => p.demande === dSel.id)[0] || null;
+      // Le Contributeur ne touche qu'au dossier de ses propres demandes ; le PMO garde la main.
+      const peutEditerBc = s.persona === 'PMO' || (s.persona === 'Contributeur' && estMienne);
+      // Après G4, le PMO peut encore réaffecter le chef de projet et déplacer le jalon : le projet créé suit.
+      const champEditable = (c) => peutEditerBc && c.cle !== 'decision' && (gSel < 4 || (s.persona === 'PMO' && (c.cle === 'cp' || c.cle === 'jalon')));
+      const traces = s.dossierTraces || {};
+      // Brouillon de message propre à la personne et à la demande.
+      const cleMessage = moi + '|' + dSel.id;
+      const messageBrut = (s.messagesBrouillons || {})[cleMessage] || '';
+      const messageTxt = String(messageBrut).trim();
+      // Brouillon de décision d'engagement propre à la personne et à la demande.
+      const cleEng = moi + '|' + dSel.id;
+      const brouillonEng = (s.engagementBrouillons || {})[cleEng] || {};
+      const engIssue = brouillonEng.issue || null, engMotif = brouillonEng.motif || '';
+      const majEng = (champ, val) => this.setState((st) => { const eb = Object.assign({}, st.engagementBrouillons); eb[cleEng] = Object.assign({}, eb[cleEng] || {}, { [champ]: val }); return { engagementBrouillons: eb }; });
+      const decisionSel = String(bcSel.decision || '');
+      const engagerOk = s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee' && etatSel !== 'renvoyee' && droitDe(s, 'arbitrer');
+      // Sans le droit « Arbitrer », la Direction voit pourquoi la décision d'engagement ne lui est pas offerte (règle 8).
+      const engagerSansDroitYdm = s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee' && etatSel !== 'renvoyee' && !droitDe(s, 'arbitrer');
+      const engPret = !!engIssue && (engIssue === 'financer' || String(engMotif).trim().length >= MOTIF_MIN);
+      const enTT = (v, table) => { const t = TT(v); if (s.langue !== 'en') return t; const fr = TXT(v); const en = enDe(table, fr); return en !== fr ? en : t; };
       const ligne = (grille, notes, preuves, sources, i) => ({
         nom: TT([grille[i][0], grille[i][1]]),
         poids: grille[i][2] + ' %',
@@ -1349,26 +2151,32 @@ export class Moteur extends LogiqueBase {
         source: sources[i],
         couleur: notes[i] >= 7 ? CYAN : (notes[i] >= 4 ? BLANC : 'rgba(255,255,255,0.5)'),
       });
-      const critSuiv = CRITERES_PORTE[gSel + 1] || [];
+      // Critères de la porte suivante, évalués comme dans le panneau de porte : on ne liste que ce qui manque.
+      const critSuiv = (CRITERES_PORTE[gSel + 1] || []).map((c, i) => { let ok = false; try { ok = !!(CRIT_AUTO[gSel + 1] && CRIT_AUTO[gSel + 1][i] && CRIT_AUTO[gSel + 1][i](xSel)); } catch (e) { ok = false; } return { texte: c, ok: ok, ecart: ok ? null : ecartCrit(gSel + 1, i, xSel) }; });
+      const critManquants = critSuiv.filter((c) => !c.ok);
+      const montantDe = (v) => xinMontant(lireNombre(v, 0.01, 500));
       fd = {
-        nom: dSel.nom, demandeur: dSel.demandeur, sponsor: xSel.sponsor,
-        canal: TT(xSel.canal), date: xSel.date, instance: TT(xSel.instance),
-        probleme: TT(xSel.probleme), sansRien: TT(xSel.sansRien), enjeu: TT(xSel.enjeu),
-        budget: xSel.budget, run: xSel.run, phase: TT(xSel.phase),
+        nom: dSel.nom, demandeur: dSel.demandeur, sponsor: enTT(xSel.sponsor, SPONSORS_POSSIBLES),
+        canal: enTT(xSel.canal, CANAUX_POSSIBLES), date: xSel.date, instance: enTT(xSel.instance, CANAUX_POSSIBLES),
+        probleme: TT(xSel.probleme), sansRien: TT(xSel.sansRien), enjeu: enTT(xSel.enjeu, ENJEUX_POSSIBLES),
+        // Sans estimation de départ, on montre le CAPEX et l'OPEX saisis dans le dossier d'engagement.
+        budget: (xSel.budget && xSel.budget !== '—') ? xSel.budget : (MONTANT_OK(bcSel.capex) ? 'CAPEX ' + montantDe(bcSel.capex) + ' M€' : '—'),
+        run: (xSel.run && xSel.run !== '—') ? EF(xSel.run, String(xSel.run).replace(/ M€\/an$/, ' M€/yr')) : (MONTANT_OK(bcSel.opex) ? montantDe(bcSel.opex) + EF(' M€/an', ' M€/yr') : '—'),
+        phase: TT(xSel.phase),
         gate: porteDe(gSel).code, gateNom: porteDe(gSel).nom,
         gateCouleur: gSel >= 3 ? GREEN : (gSel >= 2 ? CYAN : 'rgba(255,255,255,0.5)'),
         valeur: notee ? (vSel + '/10') : '—', cout: notee ? (cSel + '/10') : '—',
-        score: notee ? scSel.toFixed(1).replace('.', ',') : '—',
-        scoreCouleur: notee ? (scSel >= 2.5 ? CYAN : (scSel >= 1.2 ? BLANC : 'rgba(255,255,255,0.55)')) : 'rgba(255,255,255,0.4)',
+        score: notee && sommeDem > 0 ? fmtNombre(scSel, 1) : '—',
+        scoreCouleur: notee && sommeDem > 0 ? couleurScoreDem(scSel) : 'rgba(255,255,255,0.4)',
         noteeVisible: notee, nonNoteeVisible: !notee,
-        manquants: (xSel.manquants || []).map((m2) => ({ texte: m2 })),
+        manquants: (xSel.manquants || []).map((m2) => ({ texte: TT(m2) })),
         manquantsVisibles: !notee && (xSel.manquants || []).length > 0,
-        formule: EF('score = (valeur × ' + wV + ' + (11 − coût) × ' + wC + ') ÷ ' + (wV + wC) + ' · pondérations du comité', 'score = (value × ' + wV + ' + (11 − cost) × ' + wC + ') ÷ ' + (wV + wC) + ' · committee weightings'),
+        formule: sommeDem > 0 ? EF('score = (valeur × ' + wV + ' + (11 − coût) × ' + wC + ') ÷ ' + sommeDem + ' · pondérations du comité', 'score = (value × ' + wV + ' + (11 − cost) × ' + wC + ') ÷ ' + sommeDem + ' · committee weightings') : EF('score non calculé : pondérations Valeur et Coût à 0', 'score not computed: Value and Cost weightings at 0'),
         lignesV: notee ? GRILLE_VALEUR.map((_, i) => ligne(GRILLE_VALEUR, xSel.notesV, xSel.preuvesV, xSel.sourcesV, i)) : [],
         lignesC: notee ? GRILLE_COUT.map((_, i) => ligne(GRILLE_COUT, xSel.notesC, xSel.preuvesC, xSel.sourcesC, i)) : [],
         totalV: notee ? NOTE_POND(xSel.notesV, GRILLE_VALEUR).toFixed(2).replace('.', ',') : '—',
         totalC: notee ? NOTE_POND(xSel.notesC, GRILLE_COUT).toFixed(2).replace('.', ',') : '—',
-        etapes: (xSel.etapes || []).concat((s.etapesPlus || {})[dSel.id] || []).map((e) => ({
+        etapes: (xSel.etapes || []).map((e) => ((notationSel && notationSel.etape && estEtapeNotation(e)) ? notationSel.etape : e)).concat((s.etapesPlus || {})[dSel.id] || []).map((e) => ({
           date: e[0], texte: TT(e[1]),
           couleur: e[2] === 'fait' ? GREEN : AMBER,
           marque: e[2] === 'fait' ? '■' : '□',
@@ -1376,50 +2184,59 @@ export class Moteur extends LogiqueBase {
         })),
         repris: CHAMPS_REPRIS.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
         aCompleter: CHAMPS_A_COMPLETER.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
-        critSuiv: critSuiv.map((c) => ({ texte: c })),
-        porteSuivante: gSel >= 4 ? '' : porteDe(gSel + 1).code + ' · ' + porteDe(gSel + 1).nom,
+        critSuiv: critManquants.map((c) => ({ texte: c.texte, detail: c.ecart ? c.ecart.texte : '', detailVisible: !!c.ecart })),
+        critRien: critManquants.length === 0,
+        porteSuivante: gSel >= 4 ? '' : porteDe(gSel + 1).code + ' · ' + nomPorteYdm(gSel + 1),
         critVisibles: gSel < 4 && critSuiv.length > 0,
         devenue: gSel >= 4,
-        promouvoirVisible: peutInstruire && gSel < 4 && etatSel !== 'refusee',
-        promouvoir: () => this.aller('demandes', { porteEnCours: dSel.id, critCoches: {}, porteIssue: null, porteMotif: '' }),
+        promouvoirVisible: peutInstruire && gSel < 4 && etatSel !== 'refusee' && etatSel !== 'renvoyee',
+        promouvoir: () => { this.aller('demandes', { porteEnCours: dSel.id, critCoches: {}, porteIssue: null, porteMotif: '' }); clearTimeout(this._xinDefile); this._xinDefile = setTimeout(() => defilerPorte(6), 420); },
         retour: () => this.aller(autorise('demandes') && s.persona !== 'Contributeur' ? 'demandes' : 'mesdemandes'),
         retourNom: autorise('demandes') && s.persona !== 'Contributeur' ? EF('← Demandes & portes', '← Demands & gates') : EF('← Mes demandes', '← My requests'),
-        sOrdre: saisieSel.ordre && saisieSel.ordre !== '—' ? saisieSel.ordre : '—',
+        sOrdre: saisieSel.ordre && saisieSel.ordre !== '—' ? enTT(saisieSel.ordre, ORDRES_VALEUR) : '—',
         sUtilisateurs: saisieSel.utilisateurs ? String(saisieSel.utilisateurs) : '—',
-        sImpacts: (saisieSel.impacts || []).length ? saisieSel.impacts.join(' · ') : '—',
+        sImpacts: (saisieSel.impacts || []).length ? saisieSel.impacts.map((i) => enTT(i, IMPACTS_POSSIBLES)).join(' · ') : '—',
         sCharge: saisieSel.charge ? String(saisieSel.charge) : '—',
         etatVisible: !!etatSel,
         etatTitre: etatSel === 'refusee' ? EF('Demande refusée', 'Request refused') : EF('Demande renvoyée — compléments attendus', 'Request sent back — additions expected'),
         etatMotif: motifDe(dSel), etatCouleur: etatSel === 'refusee' ? RED : AMBER,
         etatFond: etatSel === 'refusee' ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)',
         completerVisible: peutCompleter,
-        completer: () => this.aller('depot', { dep: Object.assign({}, saisieDe(dSel)), depPieces: piecesDe(dSel).slice(), depEdit: dSel.id, depEtape: null }),
+        completer: () => { this.aller('depot', { dep: Object.assign({}, saisieDe(dSel)), depPieces: piecesDe(dSel).slice(), depEdit: dSel.id, depEtape: null }); focusDepotYdm(15); },
         pieces: piecesSel.map((p) => ({ nom: p.nom, taille: p.taille })), piecesVisibles: piecesSel.length > 0,
         noterVisible: !notee && peutInstruire && etatSel !== 'refusee',
         notesV: GRILLE_VALEUR.map((g, i) => ligneNote('V', g, i)),
         notesC: GRILLE_COUT.map((g, i) => ligneNote('C', g, i)),
         fondNoter: notationComplete ? CYAN : 'transparent', texteNoter: notationComplete ? '#0C0618' : 'rgba(255,255,255,0.55)', curseurNoter: notationComplete ? 'pointer' : 'not-allowed',
-        aideNoter: notationComplete ? EF('8 notes posées — preuves et sources seront tracées avec la notation', '8 scores set — proofs and sources will be recorded with the scoring') : EF('Une note de 0 à 10 sur chacun des 8 critères', 'A score from 0 to 10 on each of the 8 criteria'),
+        aideNoter: notationComplete ? EF('8 notes posées — preuves et sources seront tracées avec la notation', '8 scores set — proofs and sources will be recorded with the scoring') : (notesFautives.length ? EF('Note attendue de 1 à 10 : ', 'Score expected from 1 to 10: ') + notesFautives.join(', ') : EF('Une note de 1 à 10 sur chacun des 8 critères', 'A score from 1 to 10 on each of the 8 criteria') + ' — ' + notesPosees + ' / 8'),
+        aideNoterCouleur: notesFautives.length ? AMBER : 'rgba(255,255,255,0.62)',
         enregistrerNotation: () => {
-          if (!notationComplete) return;
+          if (!droitDe(this.state, 'porte')) { refusDroitYdm('porte', dSel.nom); return; }
+          // Notation incomplète : chaque note saisie hors de 1 à 10 est signalée, rien n'est enregistré.
+          if (!notationComplete) { ['V', 'C'].forEach((k) => [0, 1, 2, 3].forEach((i) => { const e = ns[k + i]; if (e && e.note !== undefined && e.note !== '' && !e.vu) this.majNote(dSel.id, k + i, 'vu', true); })); return; }
           const prendre = (k) => [0, 1, 2, 3].map((i) => ns[k + i] || {});
           const nv = prendre('V'), nc = prendre('C');
           const notation = {
-            notesV: nv.map((e) => Number(e.note)), notesC: nc.map((e) => Number(e.note)),
+            notesV: nv.map((e) => lireNombre(e.note, XIN_NOTE_MIN, XIN_NOTE_MAX)), notesC: nc.map((e) => lireNombre(e.note, XIN_NOTE_MIN, XIN_NOTE_MAX)),
             preuvesV: nv.map((e) => [e.preuve || '—', e.preuve || '—']), preuvesC: nc.map((e) => [e.preuve || '—', e.preuve || '—']),
             sourcesV: nv.map((e) => e.source || '—'), sourcesC: nc.map((e) => e.source || '—'),
           };
           const v = Math.round(NOTE_POND(notation.notesV, GRILLE_VALEUR)), c = Math.round(NOTE_POND(notation.notesC, GRILLE_COUT));
+          const texteEtape = ['Notation du PMO : valeur ' + v + '/10, co\u00fbt ' + c + '/10 \u2014 sur la grille du comit\u00e9, preuves et sources trac\u00e9es', 'PMO scoring: value ' + v + '/10, cost ' + c + '/10 \u2014 on the committee grid, proofs and sources recorded'];
+          // L'étape « Instruction du PMO : notation » en attente passe à faite, au lieu d'ajouter une ligne à côté.
+          const enAttente = (xSel.etapes || []).some(estEtapeNotation);
+          if (enAttente) notation.etape = [AUJOURDHUI.slice(0, 5), texteEtape, 'fait'];
           this.setState((st) => ({ notation: Object.assign({}, st.notation, { [dSel.id]: notation }) }));
-          this.ajouterEtape(dSel.id, 'Notation du PMO : valeur ' + v + '/10, co\u00fbt ' + c + '/10 \u2014 sur la grille du comit\u00e9, preuves et sources trac\u00e9es');
-          this.tracer('Demande not\u00e9e : ' + dSel.nom + ' \u2014 valeur ' + v + '/10, co\u00fbt ' + c + '/10');
-          this.notifier(pourDe(dSel), identite.nom, EF('Votre demande « ', 'Your request “') + dSel.nom + EF(' » a été notée : valeur ', '” has been scored: value ') + v + EF('/10, coût ', '/10, cost ') + c + '/10', 'demande', dSel.id);
+          if (!enAttente) this.ajouterEtape(dSel.id, texteEtape);
+          this.tracer('Demande not\u00e9e : ' + dSel.nom + ' \u2014 valeur ' + v + '/10, co\u00fbt ' + c + '/10', undefined, { demande: dSel.id });
+          pourDe(dSel).forEach((p) => this.notifier(p, identite.nom, votreDem(dSel, p) + dSel.nom + EF(' » a été notée : valeur ', '” has been scored: value ') + v + EF('/10, coût ', '/10, cost ') + c + '/10', 'demande', dSel.id));
           this.confirmer(EF('Notation enregistrée', 'Scoring saved'), dSel.nom, EF('valeur ' + v + '/10 · coût ' + c + '/10 · preuves et sources tracées', 'value ' + v + '/10 · cost ' + c + '/10 · proofs and sources recorded'));
         },
-        bcVisible: gSel >= 2, bcEditable: peutEditerBc && gSel < 4, bcLecture: !(peutEditerBc && gSel < 4),
+        bcVisible: gSel >= 2, bcEditable: CHAMPS_BC.some(champEditable), bcLecture: !CHAMPS_BC.some(champEditable),
         bcGroupes: GROUPES_BC.filter((g) => gSel >= g.gate - 1).map((g) => ({
           titre: TT(g.titre), sous: TT(g.sous),
-          compteur: CHAMPS_BC.filter((c) => c.gate === g.gate && bcSel[c.cle] && bcSel[c.cle] !== '—').length + ' / ' + CHAMPS_BC.filter((c) => c.gate === g.gate).length,
+          // Un montant invalide (« à corriger ») ne compte pas : le compteur dit la même chose que le panneau de porte.
+          compteur: CHAMPS_BC.filter((c) => c.gate === g.gate && bcSel[c.cle] && bcSel[c.cle] !== '—' && (c.type !== 'nombre' || MONTANT_OK(bcSel[c.cle]))).length + ' / ' + CHAMPS_BC.filter((c) => c.gate === g.gate).length,
           filet: gSel === g.gate - 1 ? AMBER : GREEN,
           champs: CHAMPS_BC.filter((c) => c.gate === g.gate).map((c) => {
             const v = bcSel[c.cle] === undefined ? '' : String(bcSel[c.cle]);
@@ -1427,55 +2244,109 @@ export class Moteur extends LogiqueBase {
             const rempli = !!v && v !== '—';
             const opt = opts.filter((o) => o[0] === v)[0];
             const verrou = c.cle === 'decision';
+            const editable = champEditable(c);
+            // Montant : le texte tapé est gardé tel quel ; il est contrôlé à la sortie du champ.
+            const k = dSel.id + '|' + c.cle;
+            const invalide = c.type === 'nombre' && rempli && !MONTANT_OK(v);
+            const ancien = traces[k] !== undefined ? traces[k] : String((BC_SEED[dSel.id] || {})[c.cle] || '');
+            // Chaque modification du dossier est tracée une fois, avec l'ancienne et la nouvelle valeur.
+            // Un montant invalide n'est pas tracé : il est signalé sous le champ jusqu'à correction.
+            const tracerChamp = (avant, apres) => {
+              const fauxMontant = c.type === 'nombre' && !!apres && apres !== '—' && !MONTANT_OK(apres);
+              // Deux écritures du même montant (0,10 et 0.1) ne sont pas une modification.
+              const memeValeur = (c.type === 'nombre' && MONTANT_OK(avant) && MONTANT_OK(apres)) ? lireNombre(avant, 0.01, 500) === lireNombre(apres, 0.01, 500) : String(avant || '') === String(apres || '');
+              const change = !memeValeur && !fauxMontant;
+              if (traces[k + '|vu'] !== apres || change) this.setState((st) => ({ dossierTraces: Object.assign({}, st.dossierTraces, change ? { [k + '|vu']: apres, [k]: apres } : { [k + '|vu']: apres }) }));
+              if (!change) return;
+              const de = (x) => (x && x !== '—' ? ((c.type === 'nombre' && MONTANT_OK(x)) ? xinMontant(lireNombre(x, 0.01, 500)) : x) : '—');
+              this.tracer('Dossier d\u2019engagement « ' + dSel.nom + ' » — ' + TXT(c.nom) + ' (modifié : ' + de(avant) + ' → ' + de(apres) + ')', undefined, { demande: dSel.id });
+              const dest = c.cle === 'cp' && projetCree && apres && apres !== '—' ? (CONTRIBUTEURS.some((x) => x.nom === apres) ? 'Contributeur|' + apres : (apres === MOI.PMO ? 'PMO' : null)) : null;
+              if (dest && dest !== moiDest) this.notifier(dest, identite.nom, EF('« ', '“') + dSel.nom + EF(' » vous est confié comme chef de projet — lancement ', '” is entrusted to you as project manager — launch ') + (bcSel.jalon || '—'), 'validation', dSel.id, EF('Ouvrir la demande', 'Open the request'));
+            };
             return { cle: c.cle, nom: TT(c.nom), exemple: c.exemple ? TT(c.exemple) : '', exempleVisible: !!c.exemple && !rempli && !verrou,
               valeur: v, estTexte: c.type === 'texte', estNombre: c.type === 'nombre', estChoix: c.type === 'choix' && !verrou,
               options: opts.map((o) => ({ nom: TT(o), valeur: o[0] })),
-              verrou: verrou, lectureVisible: !(peutEditerBc && gSel < 4) || verrou,
+              verrou: verrou, editable: editable, lectureVisible: !editable || verrou,
               verrouTexte: verrou ? (bcSel.decisionPar ? (EF('décidé par ', 'decided by ') + bcSel.decisionPar + ' · ' + (bcSel.decisionDate || '') + (bcSel.decisionMotif ? ' — ' + bcSel.decisionMotif : '')) : EF('à la main de la Direction — se décide en séance, pas dans un formulaire', 'in the hands of the Executive — decided in session, not in a form')) : '',
-              lecture: rempli ? (opt ? TT(opt) : v) : '—',
-              etat: rempli ? EF('renseigné', 'filled in') : EF('à produire', 'to produce'), etatCouleur: rempli ? GREEN : 'rgba(255,255,255,0.45)',
-              bord: rempli ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.16)',
-              saisir: (ev) => this.majBc(dSel.id, c.cle, ev.target.value) };
+              lecture: rempli ? (opt ? TT(opt) : EF(v, enBcYdm(v))) : '—',
+              etat: invalide ? EF('à corriger', 'to correct') : (rempli ? EF('renseigné', 'filled in') : EF('à produire', 'to produce')), etatCouleur: invalide ? AMBER : (rempli ? GREEN : 'rgba(255,255,255,0.45)'),
+              bord: invalide ? 'rgba(245,158,11,0.6)' : (rempli ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.16)'),
+              erreurVisible: invalide && traces[k + '|vu'] === v, bordSaisie: (invalide && traces[k + '|vu'] === v) ? AMBER : 'rgba(255,255,255,0.18)',
+              erreur: EF('Montant en M€ supérieur à 0, avec une virgule ou un point : ex. 0,45', 'Amount in €M above 0, with a comma or a point: e.g. 0.45'),
+              saisir: (ev) => {
+                const nv = ev.target.value;
+                if (!champEditable(c)) return;
+                this.majBc(dSel.id, c.cle, nv);
+                if (projetCree && (c.cle === 'cp' || c.cle === 'jalon')) this.setState((st) => { const l = st.projetsCrees || []; const val = nv && nv !== '—' ? nv : '—'; return { projetsCrees: l.some((p) => p.demande === dSel.id) ? l.map((p) => (p.demande === dSel.id ? Object.assign({}, p, { [c.cle]: val }) : p)) : l.concat([Object.assign({}, projetCree, { [c.cle]: val })]) }; });
+                if (c.type === 'choix') tracerChamp(v, nv);
+              },
+              quitter: () => { if (c.type !== 'choix' && champEditable(c)) tracerChamp(ancien, v); } };
           }),
         })),
         fil: filSel.map((m) => ({ qui: m.qui, role: ROLE_PERSONA[m.role] || m.role, quand: m.quand, texte: m.texte, bord: m.role === 'PMO' ? CYAN : AMBER })),
         filVide: filSel.length === 0,
-        message: s.message || '', saisirMessage: (ev) => this.setState({ message: ev.target.value }),
+        message: messageBrut, saisirMessage: (ev) => { const v = ev.target.value; this.setState((st) => ({ messagesBrouillons: Object.assign({}, st.messagesBrouillons, { [cleMessage]: v }) })); },
         envoyerFond: messageTxt ? 'rgba(0,217,255,0.16)' : 'transparent', envoyerBord: messageTxt ? CYAN : 'rgba(255,255,255,0.2)', envoyerTexte: messageTxt ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
         envoyer: () => {
           if (!messageTxt) return;
           const m = { qui: identite.nom, role: s.persona, quand: this.maintenant(), texte: messageTxt };
-          this.setState((st) => { const f = Object.assign({}, st.fil); f[dSel.id] = (f[dSel.id] || []).concat([m]); return { fil: f, message: '' }; });
-          const pour = s.persona === 'PMO' ? pourDe(dSel) : 'PMO';
-          this.notifier(pour, identite.nom, EF('Message sur « ', 'Message on “') + dSel.nom + EF(' » : ', '”: ') + messageTxt, 'demande', dSel.id, EF('Répondre', 'Reply'));
-          this.tracer('Message sur la demande « ' + dSel.nom + ' » : ' + messageTxt, identite.nom);
+          this.setState((st) => { const f = Object.assign({}, st.fil); f[dSel.id] = (f[dSel.id] || []).concat([m]); const mb = Object.assign({}, st.messagesBrouillons); delete mb[cleMessage]; return { fil: f, messagesBrouillons: mb }; });
+          const pour = s.persona === 'PMO' ? pourDe(dSel) : ['PMO'];
+          pour.forEach((p) => this.notifier(p, identite.nom, EF('Message sur « ', 'Message on “') + dSel.nom + EF(' » : ', '”: ') + messageTxt, 'demande', dSel.id, EF('Répondre', 'Reply')));
+          this.tracer('Message sur la demande « ' + dSel.nom + ' » : ' + messageTxt, identite.nom, { demande: dSel.id });
         },
-        engagerVisible: s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee',
-        engagerResume: (bcSel.benefice || EF('bénéfice non chiffré', 'benefit not quantified')) + ' · ' + EF('mesure ', 'measured ') + (bcSel.dateMesure || '—') + ' · CAPEX ' + (bcSel.capex || '—') + ' M€ · OPEX ' + (bcSel.opex || '—') + ' M€/an · ' + (bcSel.capacite || EF('capacité non vérifiée', 'capacity not checked')),
+        engagerVisible: engagerOk,
+        engagerRefusVisible: engagerSansDroitYdm,
+        engagerRefus: (() => { const p = piedRefusYdm('arbitrer'); return EF('Décision d\u2019engagement non offerte : ' + p[0] + '.', 'Commitment decision not offered: ' + p[1] + '.'); })(),
+        engagerResume: (bcSel.benefice ? EF(bcSel.benefice, enBcYdm(bcSel.benefice)) : EF('bénéfice non chiffré', 'benefit not quantified')) + ' · ' + EF('mesure ', 'measured ') + (bcSel.dateMesure ? EF(bcSel.dateMesure, enBcYdm(bcSel.dateMesure)) : '—') + ' · CAPEX ' + (MONTANT_OK(bcSel.capex) ? montantDe(bcSel.capex) : '—') + ' M€ · OPEX ' + (MONTANT_OK(bcSel.opex) ? montantDe(bcSel.opex) : '—') + EF(' M€/an · ', ' M€/yr · ') + (bcSel.capacite && bcSel.capacite !== '—' ? EF(bcSel.capacite, enDe(CAPACITES_YDM, bcSel.capacite)) : EF('capacité non vérifiée', 'capacity not checked')),
+        // Une demande déjà reportée reste décidable : la Direction voit le report précédent.
+        engDejaVisible: engagerOk && xinReporte(decisionSel),
+        engDeja: EF('Déjà reportée le ', 'Already deferred on ') + (bcSel.decisionDate || '—') + (bcSel.decisionMotif ? EF(' — motif : ', ' — reason: ') + bcSel.decisionMotif : '') + (bcSel.represente ? EF(' · représentée par le PMO le ', ' · re-presented by the PMO on ') + bcSel.represente : ''),
         engIssues: [['financer', EF('Financer', 'Fund'), GREEN], ['condition', EF('Financer sous condition', 'Fund with conditions'), AMBER], ['reporter', EF('Reporter', 'Defer'), 'rgba(255,255,255,0.6)']].map((b) => ({
-          nom: b[1], bord: s.engIssue === b[0] ? b[2] : 'rgba(255,255,255,0.2)', fond: s.engIssue === b[0] ? (b[0] === 'financer' ? 'rgba(16,185,129,0.16)' : (b[0] === 'condition' ? 'rgba(245,158,11,0.16)' : 'rgba(255,255,255,0.08)')) : 'transparent',
-          poids: s.engIssue === b[0] ? 700 : 500, choisir: () => this.setState({ engIssue: s.engIssue === b[0] ? null : b[0] }),
+          nom: b[1], bord: engIssue === b[0] ? b[2] : 'rgba(255,255,255,0.2)', fond: engIssue === b[0] ? (b[0] === 'financer' ? 'rgba(16,185,129,0.16)' : (b[0] === 'condition' ? 'rgba(245,158,11,0.16)' : 'rgba(255,255,255,0.08)')) : 'transparent',
+          poids: engIssue === b[0] ? 700 : 500, choisir: () => majEng('issue', engIssue === b[0] ? null : b[0]),
         })),
-        engMotif: s.engMotif || '', saisirEngMotif: (ev) => this.setState({ engMotif: ev.target.value }),
-        engMotifTitre: s.engIssue === 'financer' ? EF('Motif — facultatif, il sera porté au dossier', 'Reason — optional, it will be put on file') : EF('Motif — obligatoire : la condition ou le report se motive', 'Reason — required: a condition or a deferral must be justified'),
-        engOk: !!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10),
-        engFond: (!!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10)) ? CYAN : 'transparent',
-        engTexte: (!!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10)) ? '#0C0618' : 'rgba(255,255,255,0.55)',
+        engMotif: engMotif, saisirEngMotif: (ev) => { const v = ev.target.value; majEng('motif', v); },
+        engMotifTitre: engIssue === 'financer' ? EF('Motif — facultatif, il sera porté au dossier', 'Reason — optional, it will be put on file') : EF('Motif — obligatoire, ' + MOTIF_MIN + ' caractères au moins : la condition ou le report se motive', 'Reason — required, at least ' + MOTIF_MIN + ' characters: a condition or a deferral must be justified'),
+        engOk: engPret,
+        engFond: engPret ? CYAN : 'transparent',
+        engTexte: engPret ? '#0C0618' : 'rgba(255,255,255,0.55)',
         confirmerEngagement: () => {
-          const ok = !!s.engIssue && (s.engIssue === 'financer' || String(s.engMotif || '').trim().length >= 10);
-          if (!ok) return;
-          const lib = { financer: 'Financé — comité du 18.09', condition: 'Financé sous condition — comité du 18.09', reporter: 'Reporté — comité du 18.09' }[s.engIssue];
-          const motif = String(s.engMotif || '').trim();
+          // Revérifié au clic : seule la Direction tranche, sur une demande en G3 ni renvoyée ni refusée.
+          if (this.state.persona === 'Direction' && !droitDe(this.state, 'arbitrer')) { refusDroitYdm('arbitrer', dSel.nom); return; }
+          if (!engPret || !engagerOk || this.state.persona !== 'Direction') return;
+          const choix = XIN_DECISIONS[engIssue];
+          const lib = choix[0], libAff = TT(choix);
+          const motif = String(engMotif).trim();
           const id = dSel.id;
-          this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { decision: lib, decisionMotif: motif, decisionPar: identite.nom, decisionDate: AUJOURDHUI }); return { bc: bc, engIssue: null, engMotif: '' }; });
-          this.ajouterEtape(id, 'Décision d\u2019engagement de la Direction : ' + lib + (motif ? ' — ' + motif : ''));
-          this.tracer('Engagement — « ' + dSel.nom + ' » : ' + lib + (motif ? ' — ' + motif : ''), identite.nom);
-          this.notifier('PMO', identite.nom, EF('Engagement tranché sur « ', 'Commitment settled on “') + dSel.nom + EF(' » : ', '”: ') + lib + (s.engIssue === 'reporter' ? '' : EF(' — affecter un chef de projet et poser le jalon pour lancer', ' — assign a project manager and set the milestone to launch')), s.engIssue === 'reporter' ? 'relance' : 'validation', id, EF('Préparer le lancement', 'Prepare the launch'));
-          this.notifier(pourDe(dSel), identite.nom, EF('« ', '“') + dSel.nom + EF(' » — décision de la Direction : ', '” — Executive decision: ') + lib + (motif ? ' — ' + motif : ''), s.engIssue === 'reporter' ? 'relance' : 'validation', id);
-          this.confirmer(EF('Décision d\u2019engagement tracée', 'Commitment decision recorded'), dSel.nom, lib + EF(' · horodatée, attribuée, notifiée au PMO et au porteur', ' · timestamped, attributed, PMO and owner notified'));
+          const avant = decisionSel && decisionSel !== '—' ? decisionSel : '';
+          if (avant === lib && String(bcSel.decisionMotif || '') === motif) return;
+          const modif = avant ? ' (modifié : ' + avant + ' → ' + lib + ')' : '';
+          this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { decision: lib, decisionMotif: motif, decisionPar: identite.nom, decisionDate: AUJOURDHUI, represente: null }); const eb = Object.assign({}, st.engagementBrouillons); delete eb[cleEng]; return { bc: bc, engagementBrouillons: eb }; });
+          const modifEnYdm = avant ? ' (changed: ' + enDe(optsDecision, avant) + ' → ' + choix[1] + ')' : '';
+          this.ajouterEtape(id, ['Décision d\u2019engagement de la Direction : ' + lib + (motif ? ' — ' + motif : '') + modif, 'Executive commitment decision: ' + choix[1] + (motif ? ' — ' + motif : '') + modifEnYdm]);
+          this.tracer('Engagement — « ' + dSel.nom + ' » : ' + lib + (motif ? ' — ' + motif : '') + modif, identite.nom, { demande: id });
+          if (engIssue === 'reporter') this.notifier('PMO', identite.nom, EF('« ', '“') + dSel.nom + EF(' » est reportée par la Direction', '” is deferred by the Executive') + EF(' — motif : ', ' — reason: ') + motif + EF(' — à représenter à un prochain comité', ' — to be re-presented at a later committee'), 'relance', id, EF('Lire le motif du report', 'Read the deferral reason'));
+          else this.notifier('PMO', identite.nom, EF('Engagement tranché sur « ', 'Commitment settled on “') + dSel.nom + EF(' » : ', '”: ') + libAff + (engIssue === 'condition' ? EF(' — condition : ', ' — condition: ') + motif : (motif ? ' — ' + motif : '')) + EF(' — affecter un chef de projet et poser le jalon pour lancer', ' — assign a project manager and set the milestone to launch'), 'validation', id, EF('Préparer le lancement', 'Prepare the launch'));
+          pourDe(dSel).filter((p) => p !== 'PMO').forEach((p) => this.notifier(p, identite.nom, EF('« ', '“') + dSel.nom + EF(' » — décision de la Direction : ', '” — Executive decision: ') + libAff + (motif ? ' — ' + motif : ''), engIssue === 'reporter' ? 'relance' : 'validation', id));
+          this.confirmer(EF('Décision d\u2019engagement tracée', 'Commitment decision recorded'), dSel.nom, libAff + EF(' · horodatée, attribuée, notifiée au PMO et au porteur', ' · timestamped, attributed, PMO and owner notified'));
+        },
+        // Le PMO représente une demande reportée : la Direction est prévenue et peut trancher de nouveau.
+        representerVisible: peutInstruire && gSel === 3 && xinReporte(decisionSel) && etatSel !== 'refusee',
+        representerTexte: EF('Reportée le ', 'Deferred on ') + (bcSel.decisionDate || '—') + EF(' par ', ' by ') + (bcSel.decisionPar || '—') + (bcSel.decisionMotif ? EF(' — motif : ', ' — reason: ') + bcSel.decisionMotif : '') + (bcSel.represente ? EF(' · représentée le ', ' · re-presented on ') + bcSel.represente + EF(' : la Direction est prévenue', ': the Executive has been alerted') : ''),
+        representerBouton: !bcSel.represente,
+        representer: () => {
+          if (!droitDe(this.state, 'porte')) { refusDroitYdm('porte', dSel.nom); return; }
+          if (!xinReporte(decisionSel) || bcSel.represente) return;
+          const id = dSel.id;
+          this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { represente: AUJOURDHUI.slice(0, 5), representePar: identite.nom }); return { bc: bc }; });
+          this.ajouterEtape(id, ['Demande représentée par le PMO après son report — à porter au comité du 18.09', 'Request re-presented by the PMO after its deferral — to be taken to the committee of 18.09']);
+          this.tracer('Demande représentée après report : « ' + dSel.nom + ' » — à porter au comité du 18.09', identite.nom, { demande: id });
+          this.notifier('Direction', identite.nom, EF('« ', '“') + dSel.nom + EF(' » est représentée par le PMO après son report : la décision d\u2019engagement vous revient', '” is re-presented by the PMO after its deferral: the commitment decision is yours again'), 'validation', id, EF('Engager', 'Commit'));
+          this.confirmer(EF('Demande représentée', 'Request re-presented'), dSel.nom, EF('la Direction est prévenue · à porter au comité du 18.09', 'the Executive has been alerted · to be taken to the committee of 18.09'));
         },
         projetCreeVisible: !!projetCree,
-        projetCreeDetail: projetCree ? (projetCree.nom + ' · ' + EF('CP ', 'PM ') + projetCree.cp + ' · ' + projetCree.budget + ' · ' + EF('lancement ', 'launch ') + projetCree.jalon) : '',
+        projetCreeDetail: projetCree ? (projetCree.nom + ' · ' + EF('CP ', 'PM ') + projetCree.cp + ' · ' + projetCree.budget + ' · ' + EF('lancement ', 'launch ') + ((projetCree.jalon && projetCree.jalon !== '—') ? projetCree.jalon : (bcSel.jalon || '—'))) : '',
         allerPortefeuille: () => this.aller('portefeuille'),
       };
     }
@@ -1485,7 +2356,7 @@ export class Moteur extends LogiqueBase {
       const v = dep[c.cle];
       if (c.type === 'multi') return !v || v.length === 0;
       if (c.type === 'choix') return !v || v === '—';
-      if (c.type === 'nombre') return !v || Number(v) <= 0;
+      if (c.type === 'nombre') return !/^\d{1,7}$/.test(String(v === undefined || v === null ? '' : v).trim()) || Number(v) < 1;
       return !v || String(v).trim().length < (c.type === 'long' ? 20 : 3);
     };
     const champDepot = (c) => {
@@ -1534,10 +2405,50 @@ export class Moteur extends LogiqueBase {
     const demEdit = (s.depEdit && !modeBrouillon) ? (DEM_TOUTES.filter((x) => x.id === s.depEdit)[0] || null) : null;
     const modeEdit = !!demEdit;
     const depPieces = s.depPieces || [];
+    // Un brouillon appartient à son auteur (par) ; un ancien brouillon sans auteur appartient au Demandeur.
+    // On filtre à l'affichage, jamais dans l'état : les brouillons des autres restent intacts.
+    const moiDep = nomMoi(s.persona, s.contrib);
+    const auteurBrouillon = (b) => b.par || nomMoi('Demandeur', null);
+    const mesBrouillons = (s.brouillons || []).filter((b) => auteurBrouillon(b) === moiDep);
+    // Le brouillon repris se lit dans depEdit : un depBrouillon resté d'une autre personne est ignoré.
+    const idRepris = modeBrouillon ? s.depEdit : null;
+    const brouillonRepris = idRepris ? ((s.brouillons || []).filter((b) => b.id === idRepris)[0] || null) : null;
+    const brouillonAMoi = !!brouillonRepris && auteurBrouillon(brouillonRepris) === moiDep;
+    // Mode compléter : seulement sur une demande à soi, et seulement s'il y a vraiment un complément.
+    const demEditAMoi = modeEdit && mesDepots.some((d) => d.id === demEdit.id);
+    const valeurComparee = (v) => (Array.isArray(v) ? v.map(String).sort().join('|') : ((v === undefined || v === null || v === '—') ? '' : String(v).trim()));
+    // « Rien n'a changé » ne dépend pas de la langue : saisieDe traduit le problème, le « sans rien », le canal et l'enjeu
+    // de la fiche d'origine. Pour ces champs, la version française et la version anglaise valent toutes deux « inchangé ».
+    const autresRef = {};
+    if (modeEdit && !(((s.demSur || {})[demEdit.id] || {})._saisie) && !demEdit._saisie) {
+      const xRef = DEMANDE_DETAIL[demEdit.id] || {};
+      const enFr = (v) => (Array.isArray(v) ? v[0] : v) || '';
+      const canalRef = CANAUX_POSSIBLES.filter((o) => o[0] !== '—' && enFr(xRef.canal).indexOf(o[0]) === 0)[0];
+      const enjeuRef = ENJEUX_POSSIBLES.filter((o) => o[0] === enFr(xRef.enjeu))[0];
+      autresRef.probleme = [].concat(xRef.probleme || []); autresRef.sansRien = [].concat(xRef.sansRien || []);
+      autresRef.canal = [canalRef ? canalRef[0] : '—']; autresRef.enjeu = [enjeuRef ? enjeuRef[0] : '—'];
+    }
+    const memeChamp = (a, b, k) => valeurComparee(a[k]) === valeurComparee(b[k]) || (autresRef[k] || []).some((v) => valeurComparee(v) === valeurComparee(a[k]));
+    const memeSaisie = (a, b) => Object.keys(Object.assign({}, a, b)).every((k) => memeChamp(a, b, k));
+    const clesPieces = (l) => (l || []).map((p) => p.nom + '|' + p.taille).sort().join('/');
+    const complementsVides = modeEdit && memeSaisie(dep, saisieDe(demEdit)) && clesPieces(depPieces) === clesPieces(piecesDe(demEdit));
+    const depAQuelqueChose = depPieces.length > 0 || Object.keys(dep).some((k) => valeurComparee(dep[k]) !== '');
+    const blocageDepotTxt = !deposable ? (EF('Il manque : ', 'Missing: ') + nomsManquants)
+      : (modeEdit && !demEditAMoi ? EF('Cette demande n’est pas à vous : seul son demandeur peut la compléter.', 'This request is not yours: only its requester can complete it.')
+      : (complementsVides ? EF('Rien n’a changé depuis le dépôt : modifiez ou joignez quelque chose.', 'Nothing has changed since filing: edit or attach something.') : ''));
+    const depotActif = !blocageDepotTxt;
+    // « Enregistrer le brouillon » n'apparaît que s'il y a quelque chose à enregistrer.
+    const brouillonPossible = !modeEdit && depAQuelqueChose;
+    const nbDeposees = mesDepots.length, nbBrouillons = mesBrouillons.length;
+    const compteurMesDem = nbDeposees + ' ' + EF(pluriel(nbDeposees, 'demande déposée', 'demandes déposées'), nbDeposees === 1 ? 'request filed' : 'requests filed')
+      + (nbBrouillons ? ' · ' + nbBrouillons + ' ' + EF(pluriel(nbBrouillons, 'brouillon', 'brouillons'), nbBrouillons === 1 ? 'draft' : 'drafts') : '');
+    // Mes demandes sur téléphone : une seule colonne, l'action alignée à gauche.
+    const mesDemandesColonnes = s.larg >= 720 ? 'minmax(0,1fr) 130px minmax(160px,220px) 110px' : 'minmax(0,1fr)';
+    const mesDemandesAlign = s.larg >= 720 ? 'right' : 'left';
     const detailDepuis = (d, etapes, neuf) => {
       const det = {
         probleme: [d.probleme, d.probleme], sansRien: [d.sansRien, d.sansRien],
-        manquants: CHAMPS_DEPOT.filter((c) => c.groupe > 0 && depVide(c)).map((c) => c.nom[0] + ' — ' + porteDe(c.groupe).code),
+        manquants: CHAMPS_DEPOT.filter((c) => c.groupe > 0 && depVide(c)).map((c) => [c.nom[0] + ' — ' + porteDe(c.groupe).code, c.nom[1] + ' — ' + porteDe(c.groupe).code]),
         saisie: { ordre: d.ordre, utilisateurs: d.utilisateurs, impacts: (d.impacts || []).slice(), charge: d.charge },
       };
       if (etapes) det.etapes = etapes;
@@ -1549,8 +2460,12 @@ export class Moteur extends LogiqueBase {
     };
     const deposer = () => {
       if (!deposable) return;
-      const nom = String(dep.intitule).trim();
-      const saisie = Object.assign({}, dep);
+      // Compléments refusés sur une demande qui n'est pas à soi, ou sans aucun changement (le renvoi n'est pas levé).
+      if (modeEdit && !demEditAMoi) { this.confirmer(EF('Compléments refusés', 'Additions refused'), demEdit.nom, EF('seul son demandeur peut compléter cette demande', 'only its requester can complete this request'), 'refus'); return; }
+      if (complementsVides) { this.confirmer(EF('Rien n’a changé', 'Nothing has changed'), demEdit.nom, EF('modifiez ou joignez quelque chose avant d’enregistrer des compléments', 'edit or attach something before saving additions'), 'refus'); return; }
+      // En mode compléter, l'intitulé reste celui du dépôt : reçu, journal, alerte et fiche disent le même nom.
+      const nom = modeEdit ? demEdit.nom : String(dep.intitule).trim();
+      const saisie = Object.assign({}, dep, modeEdit ? { intitule: demEdit.nom } : {});
       if (modeEdit) {
         const id = demEdit.id;
         const etaitRenvoyee = etatDe(demEdit) === 'renvoyee';
@@ -1558,12 +2473,13 @@ export class Moteur extends LogiqueBase {
         this.setState((st) => {
           const sur = Object.assign({}, st.demSur); sur[id] = { _saisie: saisie, _detail: det, _pieces: depPieces.slice() };
           const de = Object.assign({}, st.demEtats); delete de[id];
-          return { demSur: sur, demEtats: de, dep: {}, depPieces: [], depEdit: null, depEtape: null };
+          return { demSur: sur, demEtats: de, dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null };
         });
-        this.ajouterEtape(id, identite.nom + ' apporte des compl\u00e9ments \u00e0 la demande' + (etaitRenvoyee ? ' \u2014 le renvoi est lev\u00e9, instruction \u00e0 reprendre' : ''));
-        this.tracer('Compl\u00e9ments apport\u00e9s \u00e0 la demande \u00ab ' + nom + ' \u00bb' + (etaitRenvoyee ? ' \u2014 renvoi lev\u00e9, instruction \u00e0 reprendre' : ''), identite.nom);
-        this.notifier('PMO', identite.nom, EF('Compléments apportés à « ', 'Details added to “') + nom + EF(' » — instruction à reprendre', '” — assessment to resume'), 'validation', id, EF('Reprendre l\u2019instruction', 'Resume assessment'));
-        this.confirmer(EF('Compléments enregistrés', 'Additions saved'), nom, EF('le PMO est notifié · instruction à reprendre', 'the PMO is notified · assessment to resume'));
+        this.ajouterEtape(id, [identite.nom + ' apporte des compl\u00e9ments \u00e0 la demande' + (etaitRenvoyee ? ' \u2014 le renvoi est lev\u00e9, instruction \u00e0 reprendre' : ''), identite.nom + ' adds details to the request' + (etaitRenvoyee ? ' \u2014 the send-back is lifted, assessment to resume' : '')]);
+        this.tracer('Compl\u00e9ments apport\u00e9s \u00e0 la demande \u00ab ' + nom + ' \u00bb' + (etaitRenvoyee ? ' \u2014 renvoi lev\u00e9, instruction \u00e0 reprendre' : ''), identite.nom, { demande: id });
+        // L'auteur ne se notifie jamais lui-même : un PMO qui complète n'alerte pas le PMO.
+        if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, EF('Compléments apportés à « ', 'Details added to “') + nom + EF(' » — instruction à reprendre', '” — assessment to resume'), 'validation', id, EF('Reprendre l\u2019instruction', 'Resume assessment'));
+        this.confirmer(EF('Compléments enregistrés', 'Additions saved'), nom, s.persona !== 'PMO' ? EF('le PMO est notifié · instruction à reprendre', 'the PMO is notified · assessment to resume') : EF('instruction à reprendre', 'assessment to resume'));
         this.aller('demande', { demande: id });
         return;
       }
@@ -1574,37 +2490,49 @@ export class Moteur extends LogiqueBase {
         ['—', ['Instruction du PMO : notation valeur et coût sur la grille du comité', 'PMO assessment: value and cost scoring on the committee grid'], 'attente'],
       ];
       const nouvelle = { id: id, nom: nom, demandeur: identite.service, valeur: null, cout: null, gate: 0, _par: identite.nom, _persona: s.persona, _saisie: saisie, _pieces: depPieces.slice(), _detail: detailDepuis(saisie, etapes, true) };
-      const idBrouillon = modeBrouillon ? s.depEdit : null;
-      this.setState((st) => ({ nouvelles: (st.nouvelles || []).concat([nouvelle]), dep: {}, depPieces: [], depEdit: null, depEtape: null, brouillons: (st.brouillons || []).filter((b) => b.id !== idBrouillon) }), () => this.aller('demande', { demande: id }));
-      this.tracer('Demande déposée par ' + identite.nom + ' — « ' + nom + ' » : recevable, en attente d\u2019instruction', identite.nom);
-      this.notifier('PMO', identite.nom, EF('Nouvelle demande déposée : « ', 'New request filed: “') + nom + EF(' » — à instruire', '” — to assess'), 'demande', id, EF('Instruire', 'Assess'));
+      // Le brouillon repris n'est retiré que s'il appartient à l'auteur du dépôt.
+      const idBrouillon = brouillonAMoi ? brouillonRepris.id : null;
+      this.setState((st) => ({ nouvelles: (st.nouvelles || []).concat([nouvelle]), dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null, brouillons: (st.brouillons || []).filter((b) => b.id !== idBrouillon) }), () => this.aller('demande', { demande: id }));
+      this.tracer('Demande déposée par ' + identite.nom + ' — « ' + nom + ' » : recevable, en attente d\u2019instruction', identite.nom, { demande: id });
+      if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, EF('Nouvelle demande déposée : « ', 'New request filed: “') + nom + EF(' » — à instruire', '” — to assess'), 'demande', id, EF('Instruire', 'Assess'));
       this.confirmer(EF('Demande déposée', 'Request filed'), nom, EF('recevable · instruction attendue du PMO', 'admissible · assessment awaited from the PMO'));
     };
     const enregistrerBrouillon = () => {
-      if (Object.keys(dep).length === 0 && depPieces.length === 0) return;
+      if (!depAQuelqueChose) return;
       const nomB = String(dep.intitule || '').trim() || EF('Sans titre', 'Untitled');
-      const idB = modeBrouillon ? s.depEdit : ('b' + Date.now());
-      const b = { id: idB, saisie: Object.assign({}, dep), pieces: depPieces.slice(), date: AUJOURDHUI, nom: nomB };
-      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB).concat([b]), dep: {}, depPieces: [], depEdit: null, depEtape: null }));
+      // On ne réécrit que son propre brouillon ; celui d'un autre reste intact et la saisie devient un nouveau brouillon.
+      const idB = brouillonAMoi ? brouillonRepris.id : ('b' + Date.now());
+      const b = { id: idB, saisie: Object.assign({}, dep), pieces: depPieces.slice(), date: AUJOURDHUI, nom: nomB, par: moiDep };
+      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB).concat([b]), dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null }));
       this.confirmer(EF('Brouillon enregistré', 'Draft saved'), nomB, EF('reprenez-le depuis Mes demandes — rien n\u2019est envoyé au PMO', 'resume it from My requests — nothing is sent to the PMO'));
       this.aller('mesdemandes');
     };
     const supprimerBrouillon = () => {
       if (!modeBrouillon) return;
-      const idB = s.depEdit;
-      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB), dep: {}, depPieces: [], depEdit: null, depEtape: null }));
+      if (!brouillonAMoi) { this.confirmer(EF('Suppression refusée', 'Deletion refused'), brouillonRepris ? brouillonRepris.nom : EF('Brouillon', 'Draft'), EF('seul son auteur peut supprimer ce brouillon', 'only its author can delete this draft'), 'refus'); return; }
+      const idB = brouillonRepris.id;
+      const nomB = brouillonRepris.nom || EF('Sans titre', 'Untitled');
+      this.setState((st) => ({ brouillons: (st.brouillons || []).filter((x) => x.id !== idB), dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null }));
+      // Le journal ne cite pas l'intitulé : un brouillon reste invisible du PMO.
+      this.tracer(TRACE_BROUILLON_SUPPRIME);
+      this.confirmer(EF('Brouillon supprimé', 'Draft deleted'), nomB, EF('retiré de Mes demandes · rien n\u2019avait été envoyé au PMO', 'removed from My requests · nothing had been sent to the PMO'));
       this.aller('mesdemandes');
     };
     const abandonner = () => {
-      this.setState({ dep: {}, depPieces: [], depEdit: null, depEtape: null });
+      this.setState({ dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null });
       if (modeEdit) this.aller('demande', { demande: demEdit.id }); else this.aller('mesdemandes');
     };
-    const fmtTaille = (o) => (o >= 1048576 ? (o / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(o / 1024)) + ' Ko');
+    const fmtTaille = (o) => (o >= 1048576 ? (o / 1048576).toFixed(1).replace('.', ',') + ' Mo' : (o === 0 ? '0 Ko' : Math.max(1, Math.round(o / 1024)) + ' Ko'));
     const joindre = (ev) => {
       const fs = Array.prototype.slice.call((ev.target && ev.target.files) || []);
       if (!fs.length) return;
       const ajout = fs.map((f) => ({ nom: f.name, taille: fmtTaille(f.size) }));
-      this.setState((st) => ({ depPieces: (st.depPieces || []).concat(ajout) }));
+      // Même nom et même taille : c'est le même fichier, on ne le joint qu'une fois.
+      const cle = (p) => p.nom + '|' + p.taille;
+      const vus = depPieces.map(cle);
+      const doubles = ajout.filter((a) => { const k = cle(a); if (vus.indexOf(k) !== -1) return true; vus.push(k); return false; });
+      this.setState((st) => { const deja = (st.depPieces || []).map(cle); const neufs = ajout.filter((a) => { const k = cle(a); if (deja.indexOf(k) !== -1) return false; deja.push(k); return true; }); return { depPieces: (st.depPieces || []).concat(neufs) }; });
+      if (doubles.length) this.confirmer(EF('Pièce déjà jointe', 'File already attached'), doubles.map((d) => d.nom).join(' · '), EF('le même fichier n\u2019est joint qu\u2019une fois', 'the same file is attached only once'), 'refus');
       try { ev.target.value = ''; } catch (e) {}
     };
     const piecesDepot = depPieces.map((p, i) => ({ nom: p.nom, taille: p.taille, retirer: () => this.setState((st) => ({ depPieces: (st.depPieces || []).filter((_, j) => j !== i) })) }));
@@ -1614,7 +2542,7 @@ export class Moteur extends LogiqueBase {
     const scoreDoublon = (nomX) => { const communs = motsDe(nomX).filter((m) => motsQ.indexOf(m) !== -1); return communs.reduce((t, m) => t + m.length, 0) + (communs.length > 1 ? 4 : 0); };
     let doublon = null;
     if (motsQ.length) {
-      const cands = DEM_TOUTES.filter((d) => d.id !== s.depEdit).map((d) => ({ nom: d.nom, sc: scoreDoublon(d.nom), sous: porteDe(gateDe(d)).code + ' · ' + porteDe(gateDe(d)).nom + ' · ' + d.demandeur, ouvrir: () => this.aller('demande', { demande: d.id }) }))
+      const cands = DEM_TOUTES.filter((d) => d.id !== s.depEdit).map((d) => ({ nom: d.nom, sc: scoreDoublon(d.nom), sous: porteDe(gateDe(d)).code + ' · ' + nomPorteYdm(gateDe(d)) + ' · ' + d.demandeur, ouvrir: this.demandeAccessible(d.id) ? (() => this.aller('demande', { demande: d.id })) : null }))
         .concat(PROJETS.map((p) => ({ nom: p.nom, sc: scoreDoublon(p.nom), sous: EF('projet en cours · ', 'project underway · ') + p.owner, ouvrir: autorise('fiche') ? (() => this.aller('fiche', { fiche: p.id })) : null })));
       doublon = cands.filter((c) => c.sc >= 6).sort((a, b) => b.sc - a.sc)[0] || null;
     }
@@ -1623,13 +2551,14 @@ export class Moteur extends LogiqueBase {
     const nbEtapesDep = ETAPES_DEP.length + 1;
     const premierManquant = (() => { for (let i = 0; i < ETAPES_DEP.length; i++) { if (depVide(ETAPES_DEP[i])) return i; } return ETAPES_DEP.length; })();
     const etapeDep = (s.depEtape === null || s.depEtape === undefined) ? (Object.keys(dep).length ? premierManquant : 0) : Math.max(0, Math.min(nbEtapesDep - 1, s.depEtape));
-    const allerEtape = (i) => this.setState({ depEtape: Math.max(0, Math.min(nbEtapesDep - 1, i)) });
+    const allerEtape = (i) => { this.setState({ depEtape: Math.max(0, Math.min(nbEtapesDep - 1, i)) }); focusDepotYdm(3); };
     // L'étape auto (premier champ manquant) se fige dès la première saisie, sinon l'écran sauterait en pleine frappe.
     const fixer = () => { if (s.depEtape === null || s.depEtape === undefined) this.setState({ depEtape: etapeDep }); };
-    const poser = (cle, v) => { fixer(); this.majDep(cle, v); };
+    // En mode compléter, l'intitulé est figé : poser l'ignore (champ en lecture seule).
+    const poser = (cle, v) => { if (modeEdit && cle === 'intitule') return; if (cle === 'intitule' && typeof v === 'string' && v.length > 120) v = v.slice(0, 120); fixer(); this.majDep(cle, v); };
     const cDep = etapeDep < ETAPES_DEP.length ? ETAPES_DEP[etapeDep] : null;
     const estRelecture = !cDep;
-    const nomGroupeDep = (g) => (g === 0 ? EF('Recevabilité', 'Admissibility') : ('G' + g + ' · ' + porteDe(g).nom));
+    const nomGroupeDep = (g) => (g === 0 ? EF('Recevabilité', 'Admissibility') : ('G' + g + ' · ' + nomPorteYdm(g)));
     const txtDe = (c) => (c.type === 'multi' ? '' : String(dep[c.cle] === undefined ? '' : dep[c.cle]));
     const RX_SOL = /(application|logiciel|outil|plateforme|portail|\bsap\b|excel|module|licence|d[ée]velopp|\berp\b|\bcrm\b)/i;
     const RX_QUI = /(technicien|agent|client|utilisateur|[ée]quipe|service|direction|personne|collaborateur|chef|op[ée]rateur|fournisseur|salari|comptable|acheteur|manager|staff|team|user)/i;
@@ -1694,15 +2623,18 @@ export class Moteur extends LogiqueBase {
         estTexte: c.type === 'texte', estLong: c.type === 'long', estChoix: c.type === 'choix', estNombre: c.type === 'nombre', estMulti: c.type === 'multi',
         saisir: (e) => poser(c.cle, e.target.value),
         clavier: (e) => { if (e.key === 'Enter') { e.preventDefault(); allerEtape(etapeDep + 1); } },
-        cartes: c.type === 'choix' ? opts.filter((o) => o[0] !== '—').map((o) => { const on = t === o[0]; const vous = c.cle === 'sponsor' && o[0].indexOf(nomCourt) !== -1; return { nom: TT(o) + (vous ? EF(' · vous', ' · you') : ''), marque: on ? '●' : '○', bord: on ? CYAN : 'rgba(255,255,255,0.14)', fond: on ? 'rgba(0,217,255,0.12)' : 'rgba(255,255,255,0.02)', couleur: on ? CYAN : 'rgba(255,255,255,0.4)', choisir: () => poser(c.cle, on ? '—' : o[0]) }; }) : [],
-        puces: c.type === 'multi' ? opts.map((o) => { const on = (dep[c.cle] || []).indexOf(o[0]) !== -1; return { nom: TT(o), bord: on ? CYAN : 'rgba(255,255,255,0.2)', fond: on ? 'rgba(0,217,255,0.16)' : 'transparent', basculer: () => { fixer(); this.basculerDep(c.cle, o[0]); } }; }) : [],
+        cartes: c.type === 'choix' ? opts.filter((o) => o[0] !== '—').map((o, i) => { const on = t === o[0]; const vous = c.cle === 'sponsor' && o[0].indexOf(nomCourt) !== -1; return { nom: TT(o) + (vous ? EF(' · vous', ' · you') : ''), marque: on ? '●' : '○', bord: on ? CYAN : 'rgba(255,255,255,0.14)', fond: on ? 'rgba(0,217,255,0.12)' : 'rgba(255,255,255,0.02)', couleur: on ? CYAN : 'rgba(255,255,255,0.4)', choisir: () => poser(c.cle, on ? '—' : o[0]), premier: i === 0 ? '1' : null }; }) : [],
+        puces: c.type === 'multi' ? opts.map((o, i) => { const on = (dep[c.cle] || []).indexOf(o[0]) !== -1; return { nom: TT(o), bord: on ? CYAN : 'rgba(255,255,255,0.2)', fond: on ? 'rgba(0,217,255,0.16)' : 'transparent', basculer: () => { fixer(); this.basculerDep(c.cle, o[0]); }, premier: i === 0 ? '1' : null }; }) : [],
         amorces, amorcesVisibles: amorces.length > 0 && (c.type === 'long' || n === 0),
         rapides, rapidesVisibles: rapides.length > 0,
         exemple, exempleVisible: !!exemple && n === 0 && c.type === 'long', partirExemple: () => poser(c.cle, exemple),
         checks, checksVisibles: checks.length > 0,
         compteur: n + EF(' caractères', ' characters'), compteurVisible: c.type === 'long',
-        repere: REPERES[c.cle] || '', repereVisible: !!REPERES[c.cle],
+        repere: (modeEdit && c.cle === 'intitule') ? EF('L\u2019intitulé reste celui du dépôt : complétez les autres champs.', 'The title stays as filed: complete the other fields.') : (REPERES[c.cle] || ''),
+        repereVisible: (modeEdit && c.cle === 'intitule') || !!REPERES[c.cle],
         entreeVisible: c.type === 'texte' || c.type === 'nombre',
+        lecture: modeEdit && c.cle === 'intitule',
+        longueurMax: c.cle === 'intitule' ? 120 : null,
       };
     })() : {};
     const progDepot = [];
@@ -1721,12 +2653,14 @@ export class Moteur extends LogiqueBase {
       });
     });
     etapesDepot.push({ estTitre: true, estLigne: false, nom: EF('Dépôt', 'Filing'), compteur: '', couleur: 'rgba(255,255,255,0.45)' });
-    etapesDepot.push({ estTitre: false, estLigne: true, nom: EF('Relecture & dépôt', 'Review & file'), apercu: deposable ? EF('prête à déposer', 'ready to file') : (manquantsDepot.length + EF(' champ(s) obligatoire(s) manquant(s)', ' required field(s) missing')), apercuVisible: true, marque: deposable ? '✓' : '○', marqueCouleur: deposable ? GREEN : 'rgba(255,255,255,0.35)', filet: estRelecture ? CYAN : 'transparent', fond: estRelecture ? 'rgba(0,217,255,0.08)' : 'transparent', poids: estRelecture ? 700 : 500, couleur: estRelecture ? '#FFFFFF' : 'rgba(255,255,255,0.75)', aller: () => allerEtape(ETAPES_DEP.length) });
-    const relecture = ETAPES_DEP.map((c, i) => { const ap = apercuDe(c); return { nom: TT(c.nom), valeur: ap || '—', couleur: ap ? '#FFFFFF' : 'rgba(255,255,255,0.35)', etat: ap ? EF('renseigné', 'filled in') : (c.groupe === 0 ? EF('obligatoire', 'required') : ('G' + c.groupe)), etatCouleur: ap ? GREEN : (c.groupe === 0 ? AMBER : 'rgba(255,255,255,0.45)'), aller: () => allerEtape(i) }; });
+    etapesDepot.push({ estTitre: false, estLigne: true, nom: EF('Relecture & dépôt', 'Review & file'), apercu: deposable ? EF('prête à déposer', 'ready to file') : (manquantsDepot.length + EF(pluriel(manquantsDepot.length, ' champ obligatoire manquant', ' champs obligatoires manquants'), plurielEn(manquantsDepot.length, ' required field missing', ' required fields missing'))), apercuVisible: true, marque: deposable ? '✓' : '○', marqueCouleur: deposable ? GREEN : 'rgba(255,255,255,0.35)', filet: estRelecture ? CYAN : 'transparent', fond: estRelecture ? 'rgba(0,217,255,0.08)' : 'transparent', poids: estRelecture ? 700 : 500, couleur: estRelecture ? '#FFFFFF' : 'rgba(255,255,255,0.75)', aller: () => allerEtape(ETAPES_DEP.length) });
+    // « renseigné » suit la même règle que le dépôt (depVide) ; une valeur saisie mais refusée reste visible, en ambre.
+    const relecture = ETAPES_DEP.map((c, i) => { const ap = apercuDe(c); const ok = !depVide(c); return { nom: TT(c.nom), valeur: ap || '—', couleur: ok ? '#FFFFFF' : (ap ? AMBER : 'rgba(255,255,255,0.35)'), etat: ok ? EF('renseigné', 'filled in') : (ap ? EF('à corriger', 'to fix') : (c.groupe === 0 ? EF('obligatoire', 'required') : ('G' + c.groupe))), etatCouleur: ok ? GREEN : ((ap || c.groupe === 0) ? AMBER : 'rgba(255,255,255,0.45)'), aller: () => allerEtape(i) }; });
     const cDepRempli = !!cDep && !depVide(cDep);
     const stopper = (fn) => (ev) => { if (ev && ev.stopPropagation) ev.stopPropagation(); fn(); };
-    const brouillonsVues = (s.brouillons || []).map((b) => {
-      const reprendre = () => this.aller('depot', { dep: Object.assign({}, b.saisie || {}), depPieces: (b.pieces || []).slice(), depEdit: b.id, depEtape: null });
+    // Seuls les brouillons de la personne connectée : elle seule les reprend, les supprime ou les dépose.
+    const brouillonsVues = mesBrouillons.map((b) => {
+      const reprendre = () => { this.aller('depot', { dep: Object.assign({}, b.saisie || {}), depPieces: (b.pieces || []).slice(), depEdit: b.id, depEtape: null, depBrouillon: b.id }); focusDepotYdm(15); };
       return {
         nom: b.nom || (b.saisie || {}).intitule || EF('Sans titre', 'Untitled'), date: b.date || AUJOURDHUI, motif: '', motifVisible: false,
         gate: EF('brouillon', 'draft'), gateCouleur: 'rgba(255,255,255,0.45)',
@@ -1738,17 +2672,17 @@ export class Moteur extends LogiqueBase {
     const mesDemandesVues = brouillonsVues.concat(mesDepots.map((d) => {
       const g = gateDe(d), et = etatDe(d), x = detailDe(d);
       const notee = !!(x.notesV && x.notesC);
-      const peutCompleter = (s.persona === 'Demandeur' || s.persona === 'Contributeur') && g < 3 && et !== 'refusee';
+      const peutCompleter = (s.persona === 'Demandeur' || s.persona === 'Contributeur') && (et === 'renvoyee' || g < 3) && et !== 'refusee';
       const etatTxt = et === 'refusee' ? EF('refusée — motif transmis', 'refused — reason sent')
         : (et === 'renvoyee' ? EF('renvoyée — compléments attendus', 'sent back — additions expected')
         : (g >= 4 ? EF('devenue projet du portefeuille', 'became a portfolio project')
         : (notee ? EF('notée ', 'scored ') + valeurDe(d) + '/10 · ' + coutDe(d) + '/10' + EF(' — en instruction', ' — under assessment')
         : (g === 0 ? EF('en attente d\u2019instruction', 'awaiting assessment') : EF('en instruction', 'under assessment')))));
       const ouvrir = () => this.aller('demande', { demande: d.id });
-      const completer = () => this.aller('depot', { dep: Object.assign({}, saisieDe(d)), depPieces: piecesDe(d).slice(), depEdit: d.id, depEtape: null });
+      const completer = () => { this.aller('depot', { dep: Object.assign({}, saisieDe(d)), depPieces: piecesDe(d).slice(), depEdit: d.id, depEtape: null }); focusDepotYdm(15); };
       return {
         nom: d.nom, date: x.date || '', motif: motifDe(d), motifVisible: !!motifDe(d),
-        gate: porteDe(g).code + ' · ' + porteDe(g).nom,
+        gate: porteDe(g).code + ' · ' + nomPorteYdm(g),
         gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : AMBER)),
         etat: etatTxt, etatCouleur: et === 'refusee' ? RED : (et === 'renvoyee' ? AMBER : 'rgba(255,255,255,0.72)'),
         actionNom: peutCompleter ? EF('compléter →', 'complete →') : EF('ouvrir →', 'open →'),
@@ -1763,68 +2697,123 @@ export class Moteur extends LogiqueBase {
     const critVues = critList.map((c, i) => {
       let auto = false;
       try { auto = !!(xPorte && CRIT_AUTO[gSuiv] && CRIT_AUTO[gSuiv][i] && CRIT_AUTO[gSuiv][i](xPorte)); } catch (e) { auto = false; }
-      const manuel = !!(s.critCoches && s.critCoches[i]);
+      // Un critère contredit par la fiche (décision de la Direction, montant invalide) ne peut pas être coché à la main.
+      const ecart = auto ? null : ecartCrit(gSuiv, i, xPorte);
+      const contredit = !!(ecart && ecart.contredit);
+      const manuel = !contredit && !!(s.critCoches && s.critCoches[i]);
       const on = auto || manuel;
       return {
-        texte: c, marque: on ? '✓' : '',
-        origine: auto ? EF('vérifié dans la fiche', 'verified in the sheet') : (manuel ? EF('coché à la main — l\u2019écart est tracé', 'ticked by hand — the gap is recorded') : EF('absent de la fiche — à cocher seulement si vérifié autrement', 'missing from the sheet — tick only if verified otherwise')),
-        origineCouleur: auto ? GREEN : (manuel ? AMBER : 'rgba(255,255,255,0.45)'),
-        bord: on ? GREEN : 'rgba(255,255,255,0.24)',
-        fond: on ? 'rgba(16,185,129,0.20)' : 'transparent',
+        texte: c, marque: on ? '✓' : (contredit ? '✕' : ''), marqueCouleur: contredit ? RED : GREEN, on: on, manuel: manuel,
+        origine: auto ? EF('vérifié dans la fiche', 'verified in the sheet') : (contredit ? ecart.texte : ((manuel ? EF('coché à la main — l\u2019écart est tracé', 'ticked by hand — the gap is recorded') : (ecart ? '' : EF('absent de la fiche — à cocher seulement si vérifié autrement', 'missing from the sheet — tick only if verified otherwise'))) + (ecart ? (manuel ? ' · ' : '') + ecart.texte : ''))),
+        origineCouleur: auto ? GREEN : (contredit ? RED : ((manuel || ecart) ? AMBER : 'rgba(255,255,255,0.45)')),
+        bord: on ? GREEN : (contredit ? RED : 'rgba(255,255,255,0.24)'),
+        fond: on ? 'rgba(16,185,129,0.20)' : (contredit ? 'rgba(239,68,68,0.12)' : 'transparent'),
         couleur: on ? '#FFFFFF' : 'rgba(255,255,255,0.72)',
-        curseur: auto ? 'default' : 'pointer',
-        basculer: () => { if (auto) return; this.setState((st) => ({ critCoches: Object.assign({}, st.critCoches, { [i]: !(st.critCoches && st.critCoches[i]) }) })); },
+        curseur: auto ? 'default' : (contredit ? 'not-allowed' : 'pointer'),
+        basculer: () => { if (auto || contredit) return; this.setState((st) => ({ critCoches: Object.assign({}, st.critCoches, { [i]: !(st.critCoches && st.critCoches[i]) }) })); },
       };
     });
-    const nbCrit = critVues.filter((c) => c.marque).length;
-    const nbCritMain = critVues.filter((c) => c.marque && c.origineCouleur === AMBER).length;
-    const motifOk = String(s.porteMotif || '').trim().length >= 10;
+    const nbCrit = critVues.filter((c) => c.on).length;
+    const nbCritMain = critVues.filter((c) => c.manuel).length;
+    const motifOk = String(s.porteMotif || '').trim().length >= MOTIF_MIN;
     const critOk = critVues.length > 0 && nbCrit === critVues.length;
 
     // ---------- feuille de route ----------
-    const route = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
+    // simulation « +4 semaines » : la vague 2 glisse de 28 j ; un projet qui dépend d'un projet de la vague 2 (ROUTE[id].dep) glisse d'autant
+    const GLISSE_J = 28;
+    const glisseDe = (id) => {
+      const r = ROUTE[id];
+      if (!s.decale || !r || estSorti(id)) return 0;
+      if (r.vague === 2) return GLISSE_J;
+      return (r.dep && ROUTE[r.dep] && ROUTE[r.dep].vague === 2 && !estSorti(r.dep)) ? GLISSE_J : 0;
+    };
+    // « jj.mm » ou « jj.mm.aaaa » → position en mois sur l'année (janvier = 0) ; null si la date manque
+    const moisDeDate = (d) => { const m = String(d || '').match(/^(\d{1,2})\.(\d{1,2})/); return m ? (Number(m[2]) - 1) + (Number(m[1]) - 1) / 30.4 : null; };
+    const pctMois = (m) => ((Math.max(0, Math.min(12, m)) / 12) * 100).toFixed(2) + '%';
+    const routePf = mesProjets.filter((p) => !s.focus || p.id === s.focus).map((p) => {
       const r = ROUTE[p.id];
-      const dec = (s.decale && r.vague === 2) ? 1 : 0;
+      const glisse = glisseDe(p.id);
+      const dec = glisse / 30.4;
       // un seul écart par projet : celui du portefeuille, en jours ; le référentiel s'en déduit
-      const ecartJ = p.ecart + dec * 30;
+      const ecartJ = p.ecart + glisse;
       const baseDuree = r.duree - p.ecart / 30.4;
+      const jalonM = r.jalon + dec;
+      const depNom = (glisse && r.vague !== 2) ? ((PROJETS.filter((x) => x.id === r.dep)[0] || {}).nom || '') : '';
       return {
         nom: p.nom,
         cp: CP_PROJET[p.id] + ' \u00b7 ' + EF('fiche ', 'sheet ') + completude(p.id) + ' %',
         cpCouleur: completude(p.id) >= 85 ? 'rgba(255,255,255,0.45)' : (completude(p.id) >= 60 ? AMBER : RED),
         ouvrir: () => this.aller('fiche', { fiche: p.id }),
-        left: (((r.debut + dec) / 12) * 100).toFixed(2) + '%',
-        width: ((r.duree / 12) * 100).toFixed(2) + '%',
+        left: pctMois(r.debut + dec),
+        width: pctMois(Math.min(r.duree, 12 - (r.debut + dec))),
         baseLeft: ((r.debut / 12) * 100).toFixed(2) + '%',
         baseWidth: ((baseDuree / 12) * 100).toFixed(2) + '%',
-        jalon: (((r.jalon + dec) / 12) * 100).toFixed(2) + '%',
+        // le jalon reste dans l'année affichée ; au-delà de décembre, il est annoncé « reporté en 2027 »
+        jalon: pctMois(jalonM), aJalon: true,
         couleur: estSorti(p.id) ? 'rgba(255,255,255,0.28)' : ETAT_COULEUR[p.etat],
-        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : (ecartJ === 0 ? EF('au référentiel', 'on baseline') : ((ecartJ > 0 ? '+' : '−') + Math.abs(ecartJ) + EF(' j sur référentiel', ' d against baseline'))),
+        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : ((ecartJ === 0 ? EF('au référentiel', 'on baseline') : ((ecartJ > 0 ? '+' : '−') + Math.abs(ecartJ) + EF(' j sur référentiel', ' d against baseline')))
+          + (glisse ? (depNom ? EF(' · dont +' + glisse + ' j simulés, via ' + depNom, ' · incl. +' + glisse + ' d simulated, via ' + depNom) : EF(' · dont +' + glisse + ' j simulés', ' · incl. +' + glisse + ' d simulated')) : '')
+          + (jalonM > 12 ? EF(' · jalon reporté en 2027', ' · milestone pushed to 2027') : '')),
         derCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.5)' : (ecartJ > 5 ? RED : (ecartJ > 0 ? AMBER : 'rgba(255,255,255,0.5)')),
         opacite: estSorti(p.id) ? 0.5 : 1,
+        glisse: glisse, depNom: depNom, horsAnnee: jalonM > 12 && !estSorti(p.id),
       };
     });
+    // projets créés : pas encore de référentiel ; la barre part de leur ouverture et court jusqu'à décembre
+    const routeCrees = s.focus ? [] : mesCrees.map((p) => {
+      const debut = moisDeDate(p.depuis || AUJOURDHUI);
+      const jal = moisDeDate(p.jalon);
+      return {
+        nom: p.nom,
+        cp: (p.cp && p.cp !== '—' ? p.cp : EF('chef de projet à nommer', 'project manager to name')) + ' · ' + EF('fiche projet à produire', 'project sheet to produce'),
+        cpCouleur: AMBER, ouvrir: ouvrirCree(p),
+        left: pctMois(debut), width: pctMois(12 - debut), baseLeft: '0%', baseWidth: '0%',
+        jalon: jal === null ? '0%' : pctMois(jal), aJalon: jal !== null,
+        couleur: ETAT_COULEUR[p.etat] || CYAN,
+        derive: EF('issu de la demande · référentiel à poser', 'from the request · baseline to set'), derCouleur: 'rgba(255,255,255,0.5)', opacite: 1,
+        glisse: 0, depNom: '', horsAnnee: false,
+      };
+    });
+    const route = routePf.concat(routeCrees);
+    // « Ce que le décalage casse » : tiré des lignes ci-dessus, rien d'écrit à la main
+    const vague2Glisse = routePf.filter((x) => x.glisse && !x.depNom);
+    const parDependance = routePf.filter((x) => x.glisse && x.depNom);
+    const jalons2027 = routePf.filter((x) => x.horsAnnee);
+    const texteDecalage = !s.decale ? '' : EF(
+      (vague2Glisse.length ? vague2Glisse.map((x) => x.nom).join(', ') + ' ' + pluriel(vague2Glisse.length, 'glisse', 'glissent') + ' de ' + GLISSE_J + ' j' : 'Aucun projet de la vague 2 dans cette vue')
+        + (parDependance.length ? ' · ' + parDependance.map((x) => x.nom + ' dépend de ' + x.depNom + ' et glisse d’autant').join(' · ') : '')
+        + (jalons2027.length ? ' · ' + pluriel(jalons2027.length, 'le jalon de ', 'les jalons de ') + jalons2027.map((x) => x.nom).join(', ') + ' ' + pluriel(jalons2027.length, 'passe', 'passent') + ' en 2027' : '') + '.',
+      (vague2Glisse.length ? vague2Glisse.map((x) => x.nom).join(', ') + ' ' + pluriel(vague2Glisse.length, 'slips', 'slip') + ' by ' + GLISSE_J + ' d' : 'No wave-2 project in this view')
+        + (parDependance.length ? ' · ' + parDependance.map((x) => x.nom + ' depends on ' + x.depNom + ' and slips as much').join(' · ') : '')
+        + (jalons2027.length ? ' · ' + pluriel(jalons2027.length, 'the milestone of ', 'the milestones of ') + jalons2027.map((x) => x.nom).join(', ') + ' ' + pluriel(jalons2027.length, 'moves', 'move') + ' to 2027' : '') + '.');
 
     // ---------- scénarios ----------
     const defaut = SCENARIOS.filter((x) => x.id === s.scenario)[0] || SCENARIOS[0];
     const scenSoumis = s.scenSoumis || null, scenArrete = s.scenArrete || null;
-    const horsCourant = s.horsScenario[s.scenario] || defaut.exclus;
+    // un scénario soumis ou arrêté est figé : sa carte et sa liste lisent ce qui a été soumis, plus le brouillon
+    const fige = scenArrete || scenSoumis;
+    const figeDe = (id) => (fige && fige.id === id ? fige.exclus : null);
+    const nomScen = (sc) => nomScenarioArb(sc, EF);
+    const nomScenFr = (sc) => nomScenarioArb(sc, (fr) => fr);
+    const horsCourant = figeDe(s.scenario) || s.horsScenario[s.scenario] || defaut.exclus;
     const dedans = (id, exclus) => exclus.indexOf(id) === -1;
     const calcul = (exclus) => {
       const gardes = PROJETS.filter((p) => dedans(p.id, exclus));
       const bud = gardes.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
       const etp = gardes.reduce((t, p) => t + (ETP[p.id] || 0), 0);
       const val = gardes.reduce((t, p) => t + p.valeur, 0);
-      return { bud: bud, etp: etp, val: val, pct: Math.round((etp / CAPACITE_NETTE) * 100) };
+      return { bud: bud, etp: etp, val: val, pct: Math.round((etp / CAPACITE_NETTE) * 100), n: gardes.length };
     };
     // jauge d'effort : combien manque-t-il, et quel est le chemin le plus court pour tenir
     const F1 = (n) => n.toFixed(1).replace('.', ',');
     const ORANGE = '#F97316';
     const jaugeEffort = (c, exclus) => {
       const ecart = c.etp - CAPACITE_NETTE;
-      if (c.pct <= 95) return { badge: 'Tient', couleur: GREEN, niveau: 0, chemin: 'Marge de ' + F1(-ecart) + ' ETP sous la capacité nette : soumis en l\u2019état.' };
-      if (c.pct <= 100) return { badge: 'Tient · sans marge', couleur: AMBER, niveau: 1, chemin: F1(-ecart) + ' ETP de marge seulement, au-dessus de l\u2019objectif de 95 % : à soumettre avec réserve.' };
-      if (ecart <= 1) return { badge: 'Ajustement léger', couleur: AMBER, niveau: 2, chemin: 'Il manque ' + F1(ecart) + ' ETP : un décalage de jalon ou une réaffectation suffit.' };
+      // un portefeuille vide ne tient pas : il ne se soumet pas
+      if (!c.n) return { badge: EF('Aucun projet gardé', 'No project kept'), couleur: RED, niveau: 4, chemin: EF('Tous les projets sont sortis : gardez au moins un projet, un portefeuille vide ne se soumet pas au comité.', 'Every project is dropped: keep at least one project, an empty portfolio is not submitted to the committee.') };
+      if (c.pct <= 95) return { badge: EF('Tient', 'Holds'), couleur: GREEN, niveau: 0, chemin: EF('Marge de ' + F1(-ecart) + ' ETP sous la capacité nette : soumis en l\u2019état.', F1(-ecart) + ' FTE of margin under the net capacity: submitted as is.') };
+      if (c.pct <= 100) return { badge: EF('Tient · sans marge', 'Holds · no margin'), couleur: AMBER, niveau: 1, chemin: EF(F1(-ecart) + ' ETP de marge seulement, au-dessus de l\u2019objectif de 95 % : à soumettre avec réserve.', 'Only ' + F1(-ecart) + ' FTE of margin, above the 95% target: to be submitted with a caveat.') };
+      if (ecart <= 1) return { badge: EF('Ajustement léger', 'Light adjustment'), couleur: AMBER, niveau: 2, chemin: EF('Il manque ' + F1(ecart) + ' ETP : retirez un projet ou décalez-en un à 2027 (passez-le à « Sorti » dans la liste ci-dessous), puis soumettez.', 'Short by ' + F1(ecart) + ' FTE: remove a project or push one to 2027 (set it to “Dropped” in the list below), then submit.') };
       // combinaison minimale de projets à sortir : moins valorisés d'abord, puis moins avancés
       // un projet consommé à 70 % ou plus ne se sort pas : on cherche parmi les autres, toutes tailles de combinaison confondues,
       // la moins coûteuse (valeur perdue, alourdie par l'avancement déjà engagé), puis la plus petite
@@ -1835,20 +2824,27 @@ export class Moteur extends LogiqueBase {
       const rec = (debut, acc) => { if (acc.length) combos.push(acc); if (acc.length === 3) return; for (let i = debut; i < gardes.length; i++) rec(i + 1, acc.concat([gardes[i]])); };
       rec(0, []);
       const choix = combos.filter(couvre).sort((a, b) => { const ca = cout(a), cb = cout(b); return (ca[0] - cb[0]) || (ca[1] - cb[1]); })[0];
-      const renfort = ecart <= 2 ? ', ou obtenir un renfort externe de 2 ETP (+0,35 M€)' : '';
-      if (!choix) return { badge: 'Hors de portée en l\u2019état', couleur: RED, niveau: 4, chemin: 'Il manque ' + F1(ecart) + ' ETP : aucune sortie de projets encore peu engagés ne suffit' + renfort + ' — la capacité elle-même est à revoir avec la DSI.' };
-      const noms = choix.map((p) => '« ' + p.nom + ' »').join(' et ');
+      const renfort = ecart <= 2 ? EF(', ou obtenir un renfort externe de 2 ETP (+0,35 M€)', ', or get an external reinforcement of 2 FTE (+0,35 M€)') : '';
+      if (!choix) return { badge: EF('Hors de portée en l\u2019état', 'Out of reach as is'), couleur: RED, niveau: 4, chemin: EF('Il manque ' + F1(ecart) + ' ETP : aucune sortie de projets encore peu engagés ne suffit' + renfort + ' — la capacité elle-même est à revoir avec la DSI.', 'Short by ' + F1(ecart) + ' FTE: dropping projects that are still barely committed is not enough' + renfort + ' — capacity itself has to be reviewed with the IT department.') };
+      const noms = choix.map((p) => EF('« ', '“') + p.nom + EF(' »', '”')).join(EF(' et ', ' and '));
       const libere = choix.reduce((t, p) => t + (ETP[p.id] || 0), 0);
-      if (choix.length === 1) return { badge: 'Un projet à sortir', couleur: ORANGE, niveau: 3, chemin: 'Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + '.' };
-      return { badge: (choix.length === 2 ? 'Deux' : 'Trois') + ' projets à sortir', couleur: RED, niveau: 4, chemin: 'Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + ', ou revoir la capacité avec la DSI avant de promettre.' };
+      if (choix.length === 1) return { badge: EF('Un projet à sortir', 'One project to drop'), couleur: ORANGE, niveau: 3, chemin: EF('Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + '.', 'Short by ' + F1(ecart) + ' FTE: drop ' + noms + ' (' + F1(libere) + ' FTE)' + renfort + '.') };
+      return { badge: EF((choix.length === 2 ? 'Deux' : 'Trois') + ' projets à sortir', (choix.length === 2 ? 'Two' : 'Three') + ' projects to drop'), couleur: RED, niveau: 4, chemin: EF('Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + ', ou revoir la capacité avec la DSI avant de promettre.', 'Short by ' + F1(ecart) + ' FTE: drop ' + noms + ' (' + F1(libere) + ' FTE)' + renfort + ', or review capacity with the IT department before promising.') };
     };
+    // « A », « B » et « C » : à l'écran dans la langue active, au journal toujours en français
+    const nomsListe = (ids, ef) => listeNomsArb(ids.map((id) => ef('« ', '“') + ((PROJETS.filter((p) => p.id === id)[0] || {}).nom || id) + ef(' »', '”')), ef(' et ', ' and '));
+    const memeListe = (a, b) => a.slice().sort().join() === b.slice().sort().join();
     const scenarios = SCENARIOS.map((x) => {
-      const ex = s.horsScenario[x.id] || x.exclus;
+      const ex = figeDe(x.id) || s.horsScenario[x.id] || x.exclus;
       const c = calcul(ex);
       const ok = c.pct <= 100;
       const j = jaugeEffort(c, ex);
+      // une carte ajustée ne garde pas le résumé de la proposition d'origine : elle dit ce qui sort vraiment
+      const resumeX = memeListe(ex, x.exclus) ? EF(x.resume, x.resumeEn || x.resume)
+        : (ex.length ? EF('(ajusté) Ce scénario sort ', '(adjusted) This scenario drops ') + nomsListe(ex, EF) : EF('(ajusté) Ce scénario garde tous les projets', '(adjusted) This scenario keeps every project'))
+          + EF(' ; la proposition d’origine ', '; the original proposal ') + (x.exclus.length ? EF('sortait ', 'dropped ') + nomsListe(x.exclus, EF) : EF('les gardait tous', 'kept them all')) + '.';
       return {
-        nom: x.nom, resume: (scenArrete && scenArrete.id === x.id ? EF('Arrêté au comité du 18.09 — ', 'Settled at the 18.09 committee — ') : (scenSoumis && scenSoumis.id === x.id ? EF('Soumis au comité — ', 'Submitted to the committee — ') : '')) + x.resume,
+        nom: EF(x.nom, x.nomEn || x.nom), resume: (scenArrete && scenArrete.id === x.id ? EF('Arrêté au comité du 18.09 — ', 'Settled at the 18.09 committee — ') : (scenSoumis && scenSoumis.id === x.id ? EF('Soumis au comité — ', 'Submitted to the committee — ') : '')) + resumeX,
         budget: c.bud.toFixed(1).replace('.', ',') + ' M€',
         charge: c.pct + ' %', valeur: String(c.val),
         chargeCouleur: c.pct <= 95 ? GREEN : (ok ? AMBER : RED),
@@ -1863,9 +2859,12 @@ export class Moteur extends LogiqueBase {
       };
     });
     const cCourant = calcul(horsCourant);
-    const okCourant = cCourant.pct <= 100;
+    // un scénario qui sort tous les projets ne se soumet pas : il faut garder au moins un projet
+    const resteUnProjet = cCourant.n > 0;
+    const okCourant = cCourant.pct <= 100 && resteUnProjet;
     const serreCourant = okCourant && cCourant.pct > 95;
     const jCourant = jaugeEffort(cCourant, horsCourant);
+    const listeFigee = !!figeDe(s.scenario);
     const arbitrageScenario = PROJETS.map((p) => {
       const dans = dedans(p.id, horsCourant);
       return {
@@ -1873,13 +2872,15 @@ export class Moteur extends LogiqueBase {
         etat: dans ? 'Retenu' : 'Sorti',
         couleur: dans ? GREEN : 'rgba(255,255,255,0.5)',
         opacite: dans ? 1 : 0.5,
-        basculer: () => this.setState((st) => {
+        curseur: listeFigee ? 'not-allowed' : 'pointer',
+        // la liste d'un scénario soumis ou arrêté est figée : on ne la rejoue plus sous la même étiquette
+        basculer: () => (listeFigee ? this.confirmer(EF('Liste figée', 'List frozen'), nomScen(fige), scenArrete ? EF('arrêté au comité du 18.09 : sa liste de projets ne change plus', 'settled at the 18.09 committee: its project list no longer changes') : EF('soumis au comité : sa liste ne change plus avant la séance', 'submitted to the committee: its list no longer changes before the session'), 'refus') : this.setState((st) => {
           const cur = (st.horsScenario[st.scenario] || (SCENARIOS.filter((y) => y.id === st.scenario)[0] || SCENARIOS[0]).exclus).slice();
           const i = cur.indexOf(p.id);
           if (i === -1) { cur.push(p.id); } else { cur.splice(i, 1); }
           const h = Object.assign({}, st.horsScenario); h[st.scenario] = cur;
           return { horsScenario: h };
-        }),
+        })),
       };
     });
 
@@ -1888,10 +2889,11 @@ export class Moteur extends LogiqueBase {
     // (plan de charge gelé, fiche close, reste à faire porté à 2027, budget non engagé rendu) et informe le chef de projet, qui n'a qu'à en prendre connaissance
     const projetDe = (id) => PROJETS.filter((p) => p.id === id)[0];
     const ajuste = horsCourant.slice().sort().join() !== defaut.exclus.slice().sort().join();
-    const nomCourant = defaut.nom + (ajuste ? EF(' (ajusté)', ' (adjusted)') : '');
+    const nomCourant = nomScen({ id: s.scenario, ajuste: ajuste });
     const sortieLue = (id) => !!(sortieAppliquee(id) && s.scenApplique[id].lu);
     const nbLu = sortis.filter(sortieLue).length;
-    const nomsDe = (ids) => ids.map((id) => '« ' + projetDe(id).nom + ' »').join(EF(' et ', ' and '));
+    const nomsDe = (ids) => nomsListe(ids, EF);
+    const nomsFr = (ids) => nomsListe(ids, (fr) => fr);
     const cRef = calcul([]);
     const rafDe = (id) => RAF_ME[id] || 0;
     const etpDe = (ids) => ids.reduce((t, id) => t + (ETP[id] || 0), 0);
@@ -1899,44 +2901,52 @@ export class Moteur extends LogiqueBase {
     // les ajustements que le système applique lui-même sur un projet sorti
     const ajustementsDe = (id) => {
       const p = projetDe(id);
+      // la semaine de gel est celle enregistrée à l'arrêt, jamais la semaine consultée dans l'écran Charge
+      const gel = ((s.scenApplique || {})[id] || {}).gel || SEMAINE_COMITE_ARB;
+      const debutGel = (SEM_DATES[gel + 1] || [String(gel + 1)])[0];
       return [
-        EF('Plan de charge gelé à partir de la semaine ' + (s.semaine + 1) + ' — ', 'Workload plan frozen from week ' + (s.semaine + 1) + ' — ') + F1(ETP[id] || 0) + EF(' ETP rendus à la capacité', ' FTE returned to capacity'),
+        EF('Plan de charge gelé à partir de la semaine du ' + debutGel + ', semaines passées conservées — ', 'Workload plan frozen from the week of ' + debutGel + ', past weeks kept — ') + F1(ETP[id] || 0) + EF(' ETP rendus à la capacité', ' FTE returned to capacity'),
         EF('Fiche close en 2026 — reste à faire (', 'Sheet closed for 2026 — remaining work (') + F1(rafDe(id)) + EF(' M€) porté au portefeuille 2027, jalons restants suspendus', ' M€) carried to the 2027 portfolio, remaining milestones suspended'),
         EF('Budget non engagé rendu à l\u2019enveloppe 2026 — consommé ', 'Uncommitted budget returned to the 2026 envelope — spent ') + p.conso + EF(' sur ', ' of ') + p.budget + ' (' + p.consoPct + ' %)',
-        EF('Sponsor (', 'Sponsor (') + p.owner + EF(') et équipe informés avec le motif du comité ; portefeuille, feuille de route et charge mis à jour', ') and team informed with the committee\u2019s reason; portfolio, roadmap and workload updated'),
+        EF('Chef de projet (', 'Project manager (') + CP_PROJET[id] + EF(') alerté dans l’outil avec le motif du comité ; sponsor (', ') alerted in the tool with the committee’s reason; sponsor (') + p.owner + EF(') : le lira au compte rendu ; portefeuille, feuille de route et charge mis à jour', '): will read it in the minutes; portfolio, roadmap and workload updated'),
       ];
     };
     const soumettreScenario = () => {
       if (scenArrete) { this.aller('portefeuille', { etatFiltre: 'Tous' }); return; }
       if (scenSoumis) { this.aller('arbitrage', { etapeComite: 2 }); return; }
-      if (!okCourant) { this.confirmer(EF('Ce scénario ne tient pas encore', 'This scenario does not hold yet'), jCourant.badge, EF('sortez d\u2019abord un projet dans la liste ci-dessous : un scénario se soumet quand il tient', 'take a project out in the list below first: a scenario is submitted once it holds')); return; }
+      if (!resteUnProjet) { this.confirmer(EF('Garder au moins un projet', 'Keep at least one project'), nomCourant, EF('ce scénario sort tous les projets : un portefeuille vide ne se soumet pas au comité', 'this scenario drops every project: an empty portfolio is not submitted to the committee'), 'refus'); return; }
+      if (!okCourant) { this.confirmer(EF('Ce scénario ne tient pas encore', 'This scenario does not hold yet'), jCourant.badge, EF('sortez d\u2019abord un projet dans la liste ci-dessous : un scénario se soumet quand il tient', 'take a project out in the list below first: a scenario is submitted once it holds'), 'refus'); return; }
       const ex = horsCourant.slice().sort();
-      this.setState({ scenSoumis: { id: s.scenario, nom: nomCourant, exclus: ex, pct: cCourant.pct, etp: cCourant.etp, bud: cCourant.bud, val: cCourant.val, par: identite.nom, quand: this.maintenant() } });
-      this.tracer('Scénario « ' + nomCourant + ' » soumis au comité du 18.09 — charge crête ' + cCourant.pct + ' %, ' + ex.length + ' projet(s) à sortir : ' + nomsDe(ex), identite.nom);
+      // le nom se recalcule à l'affichage (id + ajusté) ; nom reste en français pour les autres lecteurs
+      // les autres scénarios sont figés tels qu'ils étaient à la soumission : la ligne « Écartés » ne bouge plus ensuite
+      const ecartesSoumis = SCENARIOS.filter((x) => x.id !== s.scenario).map((x) => { const exx = (s.horsScenario[x.id] || x.exclus).slice(); return { id: x.id, exclus: exx, ajuste: !memeListe(exx, x.exclus) }; });
+      const nomFr = nomScenFr({ id: s.scenario, ajuste: ajuste });
+      this.setState({ scenSoumis: { id: s.scenario, nom: nomFr, ajuste: ajuste, ecartes: ecartesSoumis, exclus: ex, pct: cCourant.pct, etp: cCourant.etp, bud: cCourant.bud, val: cCourant.val, par: identite.nom, quand: this.maintenant() } });
+      this.tracer('Scénario « ' + nomFr + ' » soumis au comité du 18.09 — charge crête ' + cCourant.pct + ' %, ' + (ex.length ? ex.length + ' ' + pluriel(ex.length, 'projet à sortir', 'projets à sortir') + ' : ' + nomsFr(ex) : 'aucun projet à sortir'));
       this.confirmer(EF('Scénario soumis', 'Scenario submitted'), nomCourant, EF('à l\u2019ordre du jour du 18.09 · la Direction est notifiée · rien ne change au portefeuille avant l\u2019arrêt en séance', 'on the 18.09 agenda · the Executive is notified · nothing changes in the portfolio until settled in session'));
     };
     const arreterScenario = () => {
-      if (!scenSoumis || scenArrete) return;
-      if (!peutTrancher) { this.confirmer(EF('Décision réservée', 'Decision reserved'), scenSoumis.nom, EF('seule la Direction arrête un scénario — ou le PMO sous délégation active', 'only the Executive settles a scenario — or the PMO under an active delegation')); return; }
+      if (!scenSoumis || scenArrete || s.comiteClos) return; // comité clos : le scénario reste « non traité » au compte rendu
+      if (!peutTrancher) { const r = refusTrancherYde(s, EF, nomScen(scenSoumis), EF('seule la Direction arrête un scénario — ou le PMO sous délégation active', 'only the Executive settles a scenario — or the PMO under an active delegation')); this.confirmer(r[0], r[1], r[2], 'refus'); return; }
       const ex = scenSoumis.exclus;
       const quand = this.maintenant();
       const applique = {};
-      ex.forEach((id) => { applique[id] = { qui: EF('système', 'system'), quand: quand, par: identite.nom, lu: null }; });
+      ex.forEach((id) => { applique[id] = { qui: EF('système', 'system'), quand: quand, par: identite.nom, lu: null, gel: SEMAINE_COMITE_ARB }; });
       this.setState((st) => ({ scenArrete: Object.assign({}, scenSoumis, { arretePar: identite.nom, arreteQuand: quand }), scenApplique: Object.assign({}, st.scenApplique, applique) }));
-      this.tracer('Comité du 18.09 — scénario « ' + scenSoumis.nom + ' » arrêté : ' + nomsDe(ex) + ' sort(ent) du portefeuille 2026 · charge crête ' + cRef.pct + ' % → ' + scenSoumis.pct + ' % · ' + F1(etpDe(ex)) + ' ETP rendus · motif : demande ' + F1(cRef.etp) + ' ETP pour ' + F1(CAPACITE_NETTE) + ' ETP nets', identite.nom);
+      this.tracer('Décision du comité du 18.09 — scénario « ' + nomScenFr(scenSoumis) + ' » arrêté : ' + (ex.length ? nomsFr(ex) + pluriel(ex.length, ' sort', ' sortent') : 'aucun projet ne sort') + ' du portefeuille 2026 · charge crête ' + cRef.pct + ' % → ' + scenSoumis.pct + ' % · ' + F1(etpDe(ex)) + ' ETP rendus · motif : demande ' + F1(cRef.etp) + ' ETP pour ' + F1(CAPACITE_NETTE) + ' ETP nets');
       ex.forEach((id) => {
         const p = projetDe(id); const cp = CP_PROJET[id];
-        this.tracer('Ajustements appliqués automatiquement sur « ' + p.nom + ' » (décision du 18.09) — plan de charge gelé dès la semaine ' + (s.semaine + 1) + ', ' + F1(ETP[id] || 0) + ' ETP rendus, fiche close, reste à faire ' + F1(rafDe(id)) + ' M€ porté à 2027, budget non engagé rendu · ' + cp + ' informé', EF('système', 'system'));
-        this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), identite.nom, EF('Décision du comité du 18.09 — ajustements appliqués sur « ', 'Committee decision of 18.09 — adjustments applied to “') + p.nom + EF(' ». Le scénario « ', '”. Scenario “') + scenSoumis.nom + EF(' » sort ce projet du portefeuille 2026 ; le système a gelé le plan de charge (', '” takes this project out of the 2026 portfolio; the system froze the workload plan (') + F1(ETP[id] || 0) + EF(' ETP rendus), clos la fiche, porté le reste à faire (', ' FTE returned), closed the sheet, carried the remaining work (') + F1(rafDe(id)) + EF(' M€) à 2027 et rendu le budget non engagé. Motif : ', ' M€) to 2027 and returned the uncommitted budget. Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' nets. Rien à décider de votre côté : prenez-en connaissance sur la fiche.', ' net. Nothing to decide on your side: read it on the sheet.'), 'validation', null, EF('Prendre connaissance', 'Acknowledge'), 'fiche', { fiche: id });
+        this.tracer('Ajustements appliqués automatiquement sur « ' + p.nom + ' » (décision du 18.09) — plan de charge gelé après la semaine du comité (à partir du ' + (SEM_DATES[SEMAINE_COMITE_ARB + 1] || [''])[0] + '), ' + F1(ETP[id] || 0) + ' ETP rendus, fiche close, reste à faire ' + F1(rafDe(id)) + ' M€ porté à 2027, budget non engagé rendu · alerte envoyée à ' + cp, 'système', { projet: id });
+        this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), identite.nom, EF('Décision du comité du 18.09 — ajustements appliqués sur « ', 'Committee decision of 18.09 — adjustments applied to “') + p.nom + EF(' ». Le scénario « ', '”. Scenario “') + nomScen(scenSoumis) + EF(' » sort ce projet du portefeuille 2026 ; le système a gelé le plan de charge (', '” takes this project out of the 2026 portfolio; the system froze the workload plan (') + F1(ETP[id] || 0) + EF(' ETP rendus), clos la fiche, porté le reste à faire (', ' FTE returned), closed the sheet, carried the remaining work (') + F1(rafDe(id)) + EF(' M€) à 2027 et rendu le budget non engagé. Motif : ', ' M€) to 2027 and returned the uncommitted budget. Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' nets. Rien à décider de votre côté : prenez-en connaissance sur la fiche.', ' net. Nothing to decide on your side: read it on the sheet.'), 'validation', null, EF('Prendre connaissance', 'Acknowledge'), 'fiche', { fiche: id });
       });
-      if (identite.nom !== MOI.PMO) this.notifier('PMO', identite.nom, EF('Scénario « ', 'Scenario “') + scenSoumis.nom + EF(' » arrêté en séance — ajustements appliqués automatiquement sur ', '” settled in session — adjustments applied automatically to ') + ex.length + EF(' projet(s), chef(s) de projet informé(s) ; reste à suivre leur prise de connaissance', ' project(s), project manager(s) informed; acknowledgement left to track'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenSoumis.id });
-      this.confirmer(EF('Scénario arrêté · ajustements appliqués', 'Scenario settled · adjustments applied'), scenSoumis.nom, F1(etpDe(ex)) + EF(' ETP rendus · portefeuille, feuille de route, charge et fiches mis à jour · ', ' FTE returned · portfolio, roadmap, workload and sheets updated · ') + ex.length + EF(' chef(s) de projet informé(s) · inscrit au journal', ' project manager(s) informed · written to the log'));
+      if (identite.nom !== MOI.PMO) this.notifier('PMO', identite.nom, EF('Scénario « ', 'Scenario “') + nomScen(scenSoumis) + EF(' » arrêté en séance — ajustements appliqués automatiquement sur ', '” settled in session — adjustments applied automatically to ') + ex.length + EF(pluriel(ex.length, ' projet, son chef de projet alerté', ' projets, leurs chefs de projet alertés') + ' ; reste à suivre la prise de connaissance', pluriel(ex.length, ' project, its project manager alerted', ' projects, their project managers alerted') + '; acknowledgement left to track'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenSoumis.id });
+      this.confirmer(EF('Scénario arrêté · ajustements appliqués', 'Scenario settled · adjustments applied'), nomScen(scenSoumis), F1(etpDe(ex)) + EF(' ETP rendus · portefeuille, feuille de route, charge et fiches mis à jour · ', ' FTE returned · portfolio, roadmap, workload and sheets updated · ') + EF(pluriel(ex.length, 'chef de projet alerté', 'chefs de projet alertés'), pluriel(ex.length, 'project manager alerted', 'project managers alerted')) + EF(' · inscrit au journal', ' · written to the log'));
     };
     // le chef de projet n'applique rien : il prend connaissance, et cette lecture est tracée
     const prendreConnaissanceDe = (id) => {
       const p = projetDe(id); if (!p || !sortieAppliquee(id) || sortieLue(id)) return;
       const cp = CP_PROJET[id];
-      if (cp !== identite.nom) { this.confirmer(EF('Lecture attendue du chef de projet', 'Acknowledgement expected from the project manager'), p.nom, EF('la prise de connaissance est celle de ', 'the acknowledgement belongs to ') + cp + EF(' — les ajustements, eux, sont déjà appliqués', ' — the adjustments themselves are already applied')); return; }
+      if (cp !== identite.nom) { this.confirmer(EF('Lecture attendue du chef de projet', 'Acknowledgement expected from the project manager'), p.nom, EF('la prise de connaissance est celle de ', 'the acknowledgement belongs to ') + cp + EF(' — les ajustements, eux, sont déjà appliqués', ' — the adjustments themselves are already applied'), 'refus'); return; }
       const quand = this.maintenant();
       this.setState((st) => ({ scenApplique: Object.assign({}, st.scenApplique, { [id]: Object.assign({}, st.scenApplique[id], { lu: { qui: identite.nom, quand: quand } }) }) }));
       this.tracer('« ' + p.nom + ' » — ' + identite.nom + ' a pris connaissance des ajustements appliqués par décision du 18.09', identite.nom);
@@ -1948,7 +2958,7 @@ export class Moteur extends LogiqueBase {
       const p = projetDe(id); const app = sortieAppliquee(id); const lu = sortieLue(id);
       return {
         nom: p.nom,
-        detail: CP_PROJET[id] + ' · ' + F1(ETP[id] || 0) + ' ETP · ' + p.budget + ' (' + p.consoPct + ' %) · ' + EF('valeur ', 'value ') + p.valeur + '/10 · ' + EF('reste à faire ', 'remaining ') + F1(rafDe(id)) + ' M€ → 2027' + (lu ? ' · ' + EF('lu le ', 'read on ') + s.scenApplique[id].lu.quand : ''),
+        detail: CP_PROJET[id] + ' · ' + F1(ETP[id] || 0) + EF(' ETP · ', ' FTE · ') + p.budget + ' (' + p.consoPct + ' %) · ' + EF('valeur ', 'value ') + p.valeur + '/10 · ' + EF('reste à faire ', 'remaining ') + F1(rafDe(id)) + ' M€ → 2027' + (lu ? ' · ' + EF('lu le ', 'read on ') + s.scenApplique[id].lu.quand : ''),
         etat: scenArrete ? (lu ? EF('Appliquée · lue', 'Applied · read') : (app ? EF('Appliquée · à lire par ', 'Applied · to be read by ') + CP_PROJET[id] : EF('Appliquée', 'Applied'))) : EF('Sortirait', 'Would exit'),
         couleur: scenArrete ? (lu ? GREEN : AMBER) : 'rgba(255,255,255,0.55)',
         ouvrir: () => this.aller('fiche', { fiche: id }),
@@ -1959,24 +2969,27 @@ export class Moteur extends LogiqueBase {
     const p0App = sortieAppliquee(p0.id) ? s.scenApplique[p0.id] : null;
     const p0Lu = p0App && p0App.lu ? p0App.lu : null;
     // la décision, détaillée : motif, effets chiffrés, options écartées, ce que le système applique
-    const ecartes = scenRef ? SCENARIOS.filter((x) => x.id !== scenRef.id).map((x) => { const exx = s.horsScenario[x.id] || x.exclus; return '« ' + x.nom + ' » (' + jaugeEffort(calcul(exx), exx).badge.toLowerCase() + ')'; }).join(', ') : '';
+    // les options écartées sont lues telles qu'enregistrées à la soumission ; seuls l'effort et la langue se recalculent
+    const ecartes = scenRef ? (scenRef.ecartes || SCENARIOS.filter((x) => x.id !== scenRef.id).map((x) => ({ id: x.id, exclus: s.horsScenario[x.id] || x.exclus }))).map((e) => EF('« ', '“') + nomScen(e) + EF(' » (', '” (') + jaugeEffort(calcul(e.exclus), e.exclus).badge.toLowerCase() + ')').join(', ') : '';
     const scenDecisionLignes = scenRef ? [
       { cle: EF('Motif', 'Reason'), texte: F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' ETP nets (', ' net FTE (') + cRef.pct + EF(' %) : le portefeuille 2026 ne tient pas en l\u2019état. Le scénario retenu ramène la charge crête à ', ' %): the 2026 portfolio does not hold as is. The chosen scenario brings peak load down to ') + scenRef.pct + ' %.' },
-      { cle: EF('Effets', 'Effects'), texte: nomsDe(scenRef.exclus) + EF(' sort(ent) du portefeuille 2026 : ', ' leave(s) the 2026 portfolio: ') + F1(etpDe(scenRef.exclus)) + EF(' ETP rendus, budget 2026 ramené à ', ' FTE returned, 2026 budget brought to ') + F1(scenRef.bud) + ' M€ (−' + F1(cRef.bud - scenRef.bud) + EF(' M€), valeur ', ' M€), value ') + scenRef.val + ' (−' + (cRef.val - scenRef.val) + EF(' points), reste à faire ', ' points), remaining work ') + F1(rafTot(scenRef.exclus)) + EF(' M€ porté à 2027.', ' M€ carried to 2027.') },
+      { cle: EF('Effets', 'Effects'), texte: nomsDe(scenRef.exclus) + EF(pluriel(scenRef.exclus.length, ' sort', ' sortent') + ' du portefeuille 2026 : ', pluriel(scenRef.exclus.length, ' leaves', ' leave') + ' the 2026 portfolio: ') + F1(etpDe(scenRef.exclus)) + EF(' ETP rendus, budget non engagé rendu : ', ' FTE returned, uncommitted budget returned: ') + fmtMEur(scenRef.exclus.reduce((t, id) => t + renduDe(projetDe(id)), 0), 2) + EF(' ; ', '; ') + fmtMEur(scenRef.exclus.reduce((t, id) => t + consoProjet(projetDe(id)), 0), 2) + EF(' déjà consommés restent au réel, valeur ', ' already spent stay in the actuals, value ') + scenRef.val + ' (−' + (cRef.val - scenRef.val) + EF(' points), reste à faire ', ' points), remaining work ') + F1(rafTot(scenRef.exclus)) + EF(' M€ porté à 2027.', ' M€ carried to 2027.') },
       { cle: EF('Écartés', 'Set aside'), texte: ecartes + '.' },
       { cle: EF('Application', 'Application'), texte: scenArrete ? EF('Appliquée automatiquement le ', 'Applied automatically on ') + scenArrete.arreteQuand + EF(' : plans de charge gelés, fiches closes, reste à faire porté à 2027, budget non engagé rendu, portefeuille · feuille de route · charge mis à jour. Chefs de projet informés — rien à décider de leur côté.', ': workload plans frozen, sheets closed, remaining work carried to 2027, uncommitted budget returned, portfolio · roadmap · workload updated. Project managers informed — nothing to decide on their side.') : EF('À l\u2019arrêt, le système applique lui-même : plans de charge gelés, fiches closes, reste à faire porté à 2027, budget non engagé rendu, portefeuille · feuille de route · charge mis à jour. Les chefs de projet sont informés des ajustements — ils n\u2019ont rien à décider.', 'On settlement the system applies everything itself: workload plans frozen, sheets closed, remaining work carried to 2027, uncommitted budget returned, portfolio · roadmap · workload updated. Project managers are informed of the adjustments — nothing to decide on their side.') },
     ] : [];
     const scenVals = {
       soumettreScenario, arreterScenario,
+      figeVisible: listeFigee,
+      figeTexte: listeFigee ? (EF('« ', '“') + nomScen(fige) + EF(' » ', '” ') + (scenArrete ? EF('est arrêté au comité du 18.09 : sa liste de projets est figée et ne se rejoue plus.', 'was settled at the 18.09 committee: its project list is frozen and can no longer be replayed.') : EF('est soumis au comité : sa liste de projets est figée jusqu\u2019à la séance.', 'is submitted to the committee: its project list is frozen until the session.'))) : '',
       scenBouton: scenArrete ? EF('Arrêté le 18.09 · voir le portefeuille', 'Settled on 18.09 · see the portfolio') : (scenSoumis ? EF('Soumis · ouvrir la séance', 'Submitted · open the session') : (okCourant ? EF('Soumettre au comité', 'Submit to the committee') : EF('Ne se soumet pas en l\u2019état', 'Cannot be submitted as is'))),
       scenBoutonBord: (okCourant || scenRef) ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.22)',
       scenBoutonCouleur: (okCourant || scenRef) ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
       scenSuiviVisible: !!scenRef,
       scenSuiviCouleur: scenArrete ? (nbLu === nbSorties ? GREEN : AMBER) : CYAN,
-      scenSuiviSur: scenArrete ? EF('Scénario arrêté · comité du 18.09', 'Scenario settled · 18.09 committee') : EF('Scénario soumis · en attente de la séance du 18.09', 'Scenario submitted · awaiting the 18.09 session'),
+      scenSuiviSur: scenArrete ? EF('Scénario arrêté · comité du 18.09', 'Scenario settled · 18.09 committee') : s.comiteClos ? EF('Scénario soumis · non traité par le comité du 18.09, clos', 'Submitted scenario · not handled by the 18.09 committee, now closed') : EF('Scénario soumis · en attente de la séance du 18.09', 'Scenario submitted · awaiting the 18.09 session'),
       scenSuiviTexte: scenArrete
-        ? ('« ' + scenArrete.nom + ' »' + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + ' · ' + nbSorties + EF(' projet(s) sortis du portefeuille 2026, ajustements appliqués automatiquement · ', ' project(s) out of the 2026 portfolio, adjustments applied automatically · ') + nbLu + '/' + nbSorties + EF(' chef(s) de projet en ont pris connaissance. Portefeuille, feuille de route, charge et fiches lisent déjà ce scénario.', ' project manager(s) have acknowledged. Portfolio, roadmap, workload and sheets already read this scenario.'))
-        : (scenSoumis ? ('« ' + scenSoumis.nom + ' »' + EF(' soumis par ', ' submitted by ') + scenSoumis.par + EF(' le ', ' on ') + scenSoumis.quand + EF(' · charge crête ', ' · peak load ') + scenSoumis.pct + ' %. ' + EF('Rien ne change au portefeuille tant que la séance ne l\u2019a pas arrêté : la Direction tranche à l\u2019étape 02.', 'Nothing changes in the portfolio until the session settles it: the Executive decides at step 02.')) : ''),
+        ? (EF('« ', '“') + nomScen(scenArrete) + EF(' »', '”') + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + ' · ' + nbSorties + EF(pluriel(nbSorties, ' projet sorti', ' projets sortis') + ' du portefeuille 2026, ajustements appliqués automatiquement · ', pluriel(nbSorties, ' project', ' projects') + ' out of the 2026 portfolio, adjustments applied automatically · ') + nbLu + '/' + nbSorties + EF(pluriel(nbSorties, ' prise de connaissance par le chef de projet', ' prises de connaissance par les chefs de projet') + '. Portefeuille, feuille de route, charge et fiches lisent déjà ce scénario.', pluriel(nbSorties, ' acknowledged by the project manager', ' acknowledged by the project managers') + '. Portfolio, roadmap, workload and sheets already read this scenario.'))
+        : (scenSoumis ? (EF('« ', '“') + nomScen(scenSoumis) + EF(' »', '”') + EF(' soumis par ', ' submitted by ') + scenSoumis.par + EF(' le ', ' on ') + scenSoumis.quand + EF(' · charge crête ', ' · peak load ') + scenSoumis.pct + ' %. ' + EF('Rien ne change au portefeuille tant que la séance ne l\u2019a pas arrêté : la Direction tranche à l\u2019étape 02.', 'Nothing changes in the portfolio until the session settles it: the Executive decides at step 02.')) : ''),
       scenSuiviLien: scenArrete ? EF('Voir le portefeuille', 'See the portfolio') : EF('Ouvrir la séance', 'Open the session'),
       scenSuiviAller: () => (scenArrete ? this.aller('portefeuille', { etatFiltre: 'Tous' }) : this.aller('arbitrage', { etapeComite: 2 })),
       scenSuiviLignes,
@@ -1985,71 +2998,83 @@ export class Moteur extends LogiqueBase {
       scenComiteFond: scenArrete ? 'rgba(16,185,129,0.06)' : 'rgba(0,217,255,0.05)',
       scenComiteCouleur: scenArrete ? GREEN : CYAN,
       scenComiteSur: scenArrete ? EF('Scénario arrêté en séance', 'Scenario settled in session') : (EF('Scénario soumis par ', 'Scenario submitted by ') + (scenSoumis ? scenSoumis.par : '') + EF(' · à arrêter en séance', ' · to settle in session')),
-      scenComiteTitre: scenRef ? ('« ' + scenRef.nom + ' » — ' + EF('charge crête ', 'peak load ') + scenRef.pct + ' %, ' + F1(scenRef.bud) + ' M€, ' + scenRef.val + EF(' points de valeur', ' value points')) : '',
+      scenComiteTitre: scenRef ? (EF('« ', '“') + nomScen(scenRef) + EF(' » — ', '” — ') + EF('charge crête ', 'peak load ') + scenRef.pct + ' %, ' + F1(scenRef.bud) + ' M€, ' + scenRef.val + EF(' points de valeur', ' value points')) : '',
       scenComiteTexte: scenArrete
-        ? (EF('Arrêté par ', 'Settled by ') + scenArrete.arretePar + EF(' le ', ' on ') + scenArrete.arreteQuand + '. ' + EF('Ajustements appliqués automatiquement sur ', 'Adjustments applied automatically to ') + nbSorties + EF(' projet(s) ; ', ' project(s); ') + nbLu + '/' + nbSorties + EF(' chef(s) de projet en ont pris connaissance. Portefeuille, feuille de route, charge et fiches lisent ce scénario.', ' project manager(s) have acknowledged. Portfolio, roadmap, workload and sheets read this scenario.'))
-        : (scenSoumis ? (EF('Soumis le ', 'Submitted on ') + scenSoumis.quand + '. ' + EF('L\u2019arrêter sort ', 'Settling it takes ') + nbSorties + EF(' projet(s) du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — les chefs de projet en sont informés, sans rien à décider. Rien ne bouge avant.', ' project(s) out of the 2026 portfolio and applies the adjustments below at once — project managers are informed, with nothing to decide. Nothing moves before.') + (s.etapeComite === 2 ? '' : EF(' Se tranche à l\u2019étape 02, en séance.', ' Settled at step 02, in session.'))) : ''),
-      scenComiteBouton: !!scenSoumis && !scenArrete && s.etapeComite === 2,
+        ? (EF('Arrêté par ', 'Settled by ') + scenArrete.arretePar + EF(' le ', ' on ') + scenArrete.arreteQuand + '. ' + EF('Ajustements appliqués automatiquement sur ', 'Adjustments applied automatically to ') + nbSorties + EF(pluriel(nbSorties, ' projet ; ', ' projets ; '), pluriel(nbSorties, ' project; ', ' projects; ')) + nbLu + '/' + nbSorties + EF(pluriel(nbSorties, ' prise de connaissance par le chef de projet', ' prises de connaissance par les chefs de projet') + '. Portefeuille, feuille de route, charge et fiches lisent ce scénario.', pluriel(nbSorties, ' acknowledged by the project manager', ' acknowledged by the project managers') + '. Portfolio, roadmap, workload and sheets read this scenario.'))
+        : (scenSoumis && s.comiteClos ? EF('Le comité du 18.09 a été clos sans arrêter ce scénario : il figure « non traité » au compte rendu et rien ne change au portefeuille.', 'The 18.09 committee was closed without settling this scenario: it is marked “not handled” in the minutes and nothing changes in the portfolio.') : scenSoumis ? (EF('Soumis le ', 'Submitted on ') + scenSoumis.quand + '. ' + EF('L\u2019arrêter sort ', 'Settling it takes ') + nbSorties + EF(pluriel(nbSorties, ' projet du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — son chef de projet en est alerté, sans rien à décider. Rien ne bouge avant.', ' projets du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — leurs chefs de projet en sont alertés, sans rien à décider. Rien ne bouge avant.'), pluriel(nbSorties, ' project out of the 2026 portfolio and applies the adjustments below at once — its project manager is alerted, with nothing to decide. Nothing moves before.', ' projects out of the 2026 portfolio and applies the adjustments below at once — their project managers are alerted, with nothing to decide. Nothing moves before.')) + (s.etapeComite === 2 ? '' : EF(' Se tranche à l\u2019étape 02, en séance.', ' Settled at step 02, in session.'))) : ''),
+      scenComiteBouton: !!scenSoumis && !scenArrete && !s.comiteClos && s.etapeComite === 2,
       scenComiteBoutonNom: EF('Arrêter et appliquer', 'Settle and apply'),
-      scenComiteNote: scenArrete ? EF('inscrit au compte rendu · horodaté · appliqué', 'in the minutes · timestamped · applied') : (peutTrancher ? EF('décision de la Direction · appliquée aussitôt, tracée, notifiée', 'Executive decision · applied at once, logged, notified') : EF('seule la Direction arrête — ou le PMO sous délégation', 'only the Executive settles — or the PMO under delegation')),
+      scenComiteNote: scenArrete ? EF('inscrit au compte rendu · horodaté · appliqué', 'in the minutes · timestamped · applied') : (peutTrancher ? (s.persona === 'PMO' && !!s.delegation ? EF('décision du PMO sous délégation de la Direction · appliquée aussitôt, tracée, notifiée', 'PMO decision under delegation from the Executive · applied at once, logged, notified') : EF('décision de la Direction · appliquée aussitôt, tracée, notifiée', 'Executive decision · applied at once, logged, notified')) : (droitDe(s, 'arbitrer') ? EF('seule la Direction arrête — ou le PMO sous délégation', 'only the Executive settles — or the PMO under delegation') : EF('lecture seule : droit « Arbitrer » requis', 'read-only: “Arbitrate” right required'))),
       scenComiteSorties: scenSuiviLignes,
       scenDecisionLignes,
       scenDecisionSur: scenArrete ? EF('Décision détaillée — compte rendu', 'Detailed decision — minutes') : EF('Décision détaillée — ce que la séance arrête', 'Detailed decision — what the session settles'),
       scenArreteVisible: !!scenArrete,
       scenArreteSur: EF('Scénario arrêté', 'Scenario settled'),
-      scenArreteTexte: scenArrete ? ('« ' + scenArrete.nom + ' »' + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + EF(' — sortent du portefeuille 2026 : ', ' — leaving the 2026 portfolio: ') + nomsDe(scenArrete.exclus) + ' (' + F1(etpDe(scenArrete.exclus)) + EF(' ETP rendus · charge crête ', ' FTE returned · peak load ') + scenArrete.pct + ' %). ' + EF('Ajustements appliqués automatiquement ; chefs de projet informés, prise de connaissance suivie depuis les fiches.', 'Adjustments applied automatically; project managers informed, acknowledgement tracked from the sheets.')) : '',
+      scenArreteTexte: scenArrete ? (EF('« ', '“') + nomScen(scenArrete) + EF(' »', '”') + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + EF(pluriel(scenArrete.exclus.length, ' — sort du portefeuille 2026 : ', ' — sortent du portefeuille 2026 : '), ' — leaving the 2026 portfolio: ') + nomsDe(scenArrete.exclus) + ' (' + F1(etpDe(scenArrete.exclus)) + EF(' ETP rendus · charge crête ', ' FTE returned · peak load ') + scenArrete.pct + ' %). ' + EF('Ajustements appliqués automatiquement ; chefs de projet informés, prise de connaissance suivie depuis les fiches.', 'Adjustments applied automatically; project managers informed, acknowledgement tracked from the sheets.')) : '',
       ficheSortieVisible: estSorti(p0.id),
       ficheSortieCouleur: p0Lu ? GREEN : (p0App ? CYAN : AMBER),
       ficheSortieFond: p0Lu ? 'rgba(16,185,129,0.06)' : (p0App ? 'rgba(0,217,255,0.06)' : 'rgba(245,158,11,0.07)'),
-      ficheSortieSur: EF('Décision du comité du 18.09 · scénario « ', 'Committee decision of 18.09 · scenario “') + (scenArrete ? scenArrete.nom : '') + EF(' » · arrêté par ', '” · settled by ') + (scenArrete ? scenArrete.arretePar : ''),
+      ficheSortieSur: EF('Décision du comité du 18.09 · scénario « ', 'Committee decision of 18.09 · scenario “') + nomScen(scenArrete) + EF(' » · arrêté par ', '” · settled by ') + (scenArrete ? scenArrete.arretePar : ''),
       ficheSortieTitre: p0App ? (EF('Ce projet sort du portefeuille 2026 — ajustements appliqués automatiquement le ', 'This project leaves the 2026 portfolio — adjustments applied automatically on ') + p0App.quand) : EF('Ce projet sort du portefeuille 2026', 'This project leaves the 2026 portfolio'),
       ficheSortieTexte: (EF('Motif : ', 'Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' ETP nets (', ' net FTE (') + cRef.pct + EF(' %) ; le scénario retenu ramène la charge crête à ', ' %); the chosen scenario brings peak load down to ') + (scenArrete ? scenArrete.pct : '') + ' %. ') + (p0Lu ? (EF('Lu par ', 'Read by ') + p0Lu.qui + EF(' le ', ' on ') + p0Lu.quand + EF(' · le PMO est notifié · tout est au journal.', ' · the PMO is notified · everything is in the log.')) : (CP_PROJET[p0.id] === identite.nom ? EF('Rien à décider de votre côté : les ajustements ci-dessous sont faits et tracés au journal. Prenez-en connaissance — cette lecture est notifiée au PMO.', 'Nothing to decide on your side: the adjustments below are done and written to the log. Acknowledge them — the acknowledgement is notified to the PMO.') : (EF('Rien à décider pour le chef de projet : les ajustements ci-dessous sont faits et tracés au journal. Prise de connaissance attendue de ', 'Nothing to decide for the project manager: the adjustments below are done and written to the log. Acknowledgement expected from ') + CP_PROJET[p0.id] + '.'))),
       ficheSortieBouton: !!p0App && !p0Lu && CP_PROJET[p0.id] === identite.nom,
       ficheSortieBoutonNom: EF('J\u2019ai pris connaissance', 'Acknowledged'),
       ficheSortieEtapes: ajustementsDe(p0.id).map((n) => ({ nom: n, marque: '✓', couleur: p0Lu ? GREEN : CYAN })),
       appliquerSortie: () => prendreConnaissanceDe(p0.id),
+      ydeSources: EF('budget = somme des projets retenus · charge crête = ETP demandés ÷ ' + F1(CAPACITE_NETTE) + ' ETP nets (' + CAPACITE + ' déclarés × ' + Math.round(DISPO * 100) + ' %) · valeur = somme des notes', 'budget = sum of the kept projects · peak load = requested FTE ÷ ' + F1(CAPACITE_NETTE) + ' net FTE (' + CAPACITE + ' declared × ' + Math.round(DISPO * 100) + '%) · value = sum of the scores'),
+      ydeNoteCapacite: EF("Capacité nette : " + F1(CAPACITE_NETTE) + " ETP (" + CAPACITE + " déclarés, " + Math.round(DISPO * 100) + " % disponibles). Un scénario n'est pas seulement une somme de budgets : s'il dépasse la capacité nette, il ne tient pas encore — la jauge indique l'effort pour y arriver, et la question posée au comité devient « lequel sort », pas « comment on tient ».", 'Net capacity: ' + F1(CAPACITE_NETTE) + ' FTE (' + CAPACITE + ' declared, ' + Math.round(DISPO * 100) + '% available). A scenario is not just a sum of budgets: if it exceeds net capacity, it does not hold yet — the gauge shows the effort needed to get there, and the question put to the committee becomes “which one leaves”, not “how do we cope”.'),
     };
 
     // ---------- valeur acquise ----------
-    const evm = PROJETS.map((p) => {
-      const e = EVM[p.id];
-      const acReel = e.ac + craKe(p.id) / 1000;
-      const spi = e.ev / e.pv, cpi = e.ev / acReel;
+    // seuils et interrupteurs lus dans les règles d'alerte (sousSpi, sousCpi, surTcpi) ; projets sortis en ligne grisée, hors totaux
+    const ligneEvm = (p, sorti) => {
+      const v = evmProjet(p);
+      const spi = v.spi, cpi = v.cpi, acReel = v.ac;
       const bac = parseFloat(p.budget.replace(',', '.'));
-      const eac = bac / cpi, vac = bac - eac;
-      const tcpi = (bac - acReel) > 0.001 ? (bac - e.ev) / (bac - acReel) : 99;
-      const dec = tcpi > 1.10 ? 'Re-baseliner' : ((spi < 0.9 && cpi < 0.9) ? 'Replanifier + budget' : (spi < 0.9 ? 'Replanifier' : (cpi < 0.9 ? 'Arbitrer le budget' : '—')));
-      const alerte = spi < 0.9 || cpi < 0.9 || tcpi > 1.10;
+      const eac = cpi > 0 ? bac / cpi : bac, vac = bac - eac;
+      const tcpi = (bac - acReel) > 0.001 ? (bac - v.ev) / (bac - acReel) : 99;
+      // budget entièrement consommé (TCPI à 99, affiché « — ») : « Re-baseliner », comme avant, tant que la règle CPI est active
+      const tSpi = sousSpi(spi), tCpi = sousCpi(cpi), tTcpi = surTcpi(tcpi);
+      const dec = sorti ? EF('Sorti', 'Left') : (tTcpi ? 'Re-baseliner' : ((tSpi && tCpi) ? 'Replanifier + budget' : (tSpi ? 'Replanifier' : (tCpi ? 'Arbitrer le budget' : '—'))));
+      const alerte = !sorti && (tSpi || tCpi || tTcpi);
+      const proche = (val, seuil) => arrondi2(val) < arrondi2(seuil + 0.08);
       return {
-        nom: p.nom,
-        pv: e.pv.toFixed(2).replace('.', ','), ev: e.ev.toFixed(2).replace('.', ','), ac: acReel.toFixed(2).replace('.', ','),
-        spi: spi.toFixed(2).replace('.', ','), cpi: cpi.toFixed(2).replace('.', ','),
-        bac: bac.toFixed(2).replace('.', ','),
-        eac: eac.toFixed(2).replace('.', ','),
-        vac: (vac < 0 ? '−' : '+') + Math.abs(vac).toFixed(2).replace('.', ','),
-        vacCouleur: vac < -0.05 ? RED : (vac < 0 ? AMBER : GREEN),
-        tcpi: tcpi > 9 ? '—' : tcpi.toFixed(2).replace('.', ','),
-        tcpiCouleur: tcpi > 1.10 ? RED : (tcpi > 1.02 ? AMBER : GREEN),
-        spiCouleur: spi < 0.9 ? RED : (spi < 0.98 ? AMBER : GREEN),
-        cpiCouleur: cpi < 0.9 ? RED : (cpi < 0.98 ? AMBER : GREEN),
+        nom: p.nom, sorti: sorti, opacite: sorti ? '0.5' : '1',
+        pv: fmtNombre(v.pv, 2), ev: fmtNombre(v.ev, 2), ac: fmtNombre(acReel, 2),
+        spi: fmtNombre(spi, 2), cpi: fmtNombre(cpi, 2),
+        bac: fmtNombre(bac, 2),
+        eac: sorti ? '—' : fmtNombre(eac, 2),
+        vac: sorti ? '—' : fmtSigne(arrondi2(vac), 2),
+        vacCouleur: sorti ? NEUTRE_ECO : (arrondi2(vac) < -0.05 ? RED : (arrondi2(vac) < 0 ? AMBER : (arrondi2(vac) > 0 ? GREEN : NEUTRE_ECO))),
+        tcpi: sorti || tcpi > 9 ? '—' : fmtNombre(tcpi, 2),
+        tcpiCouleur: sorti ? NEUTRE_ECO : (tTcpi ? RED : (arrondi2(tcpi) > 1.02 ? AMBER : GREEN)),
+        spiCouleur: sorti ? NEUTRE_ECO : (tSpi ? RED : (proche(spi, seuilDe('spi')) ? AMBER : GREEN)),
+        cpiCouleur: sorti ? NEUTRE_ECO : (tCpi ? RED : (proche(cpi, seuilDe('cpi')) ? AMBER : GREEN)),
         decision: dec,
         decCouleur: alerte ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
         decBord: alerte ? AMBER : 'rgba(255,255,255,0.18)',
       };
-    });
-    const totPv = PROJETS.reduce((t, p) => t + EVM[p.id].pv, 0);
-    const totEv = PROJETS.reduce((t, p) => t + EVM[p.id].ev, 0);
-    const totAc = PROJETS.reduce((t, p) => t + EVM[p.id].ac + craKe(p.id) / 1000, 0);
-    const spiG = totEv / totPv, cpiG = totEv / totAc;
-    const nbAlertes = evm.filter((v) => v.decision !== '—').length;
-    const bacTot = PROJETS.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
-    const eacTot = bacTot / cpiG;
+    };
+    const evm = actifsPf.map((p) => ligneEvm(p, false)).concat(sortisEco.map((p) => ligneEvm(p, true)));
+    const totPv = actifsPf.reduce((t, p) => t + EVM[p.id].pv, 0);
+    const totEv = actifsPf.reduce((t, p) => t + EVM[p.id].ev, 0);
+    const totAc = actifsPf.reduce((t, p) => t + EVM[p.id].ac + craKe(p.id) / 1000, 0);
+    const spiG = totPv > 0 ? totEv / totPv : 1, cpiG = totAc > 0 ? totEv / totAc : 1;
+    const nbAlertes = evm.filter((v) => !v.sorti && v.decision !== '—').length;
+    const bacTot = actifsPf.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+    const eacTot = cpiG > 0 ? bacTot / cpiG : bacTot;
+    const vacTot = arrondi2(bacTot - eacTot);
+    // aide de lecture : le seuil TCPI cité est celui que règlent les règles d'alerte (2 − seuil CPI)
+    const aideEvmV = EF('SPI = acquis ÷ prévu · CPI = acquis ÷ réel · EAC = budget ÷ CPI (coût final si rien ne change) · VAC = budget − EAC · TCPI = travail restant ÷ argent restant. Au-delà de ' + fmtNombre(tcpiMax, 2) + ' (2 − seuil CPI des règles d’alerte), le TCPI dit que l’objectif n’est plus atteignable : la décision n’est plus « faire un effort » mais « re-baseliner ». Attention au SPI en fin de projet : il remonte mécaniquement vers 1,00 même sur un projet en retard — c’est la date de jalon qui tranche, pas l’indice.',
+      'SPI = earned ÷ planned · CPI = earned ÷ actual · EAC = budget ÷ CPI (final cost if nothing changes) · VAC = budget − EAC · TCPI = remaining work ÷ remaining money. Above ' + fmtNombre(tcpiMax, 2) + ' (2 − CPI threshold of the alert rules), TCPI says the objective can no longer be reached: the decision is no longer “make an effort” but “re-baseline”. Beware of SPI at the end of a project: it mechanically climbs back towards 1,00 even on a late project — the milestone date decides, not the index.');
     const evmKpis = [
-      { valeur: spiG.toFixed(2).replace('.', ','), libelle: 'SPI portefeuille', couleur: spiG < 0.9 ? RED : AMBER, filet: spiG < 0.9 ? RED : AMBER, source: 'valeur acquise ÷ valeur prévue, sur les ' + PROJETS.length + ' projets' },
-      { valeur: cpiG.toFixed(2).replace('.', ','), libelle: 'CPI portefeuille', couleur: cpiG < 0.9 ? RED : AMBER, filet: cpiG < 0.9 ? RED : AMBER, source: 'valeur acquise ÷ coût réel, CRA de la période inclus' },
-      { valeur: eacTot.toFixed(1).replace('.', ',') + ' M€', libelle: 'coût final prévu (EAC)', couleur: eacTot > bacTot ? RED : GREEN, filet: eacTot > bacTot ? RED : GREEN, source: 'budget à terminaison ÷ CPI portefeuille — ce que le portefeuille coûtera si rien ne change' },
-      { valeur: ((bacTot - eacTot) > 0 ? '+' : '−') + Math.abs(bacTot - eacTot).toFixed(2).replace('.', ',') + ' M€', libelle: 'écart à terminaison (VAC)', couleur: eacTot > bacTot ? RED : GREEN, filet: eacTot > bacTot ? RED : GREEN, source: 'budget initial − coût final prévu, à performance de coût constante' },
-      { valeur: String(nbAlertes), libelle: 'décisions déclenchées', couleur: CYAN, filet: CYAN, source: 'projets sous 0,90 en SPI ou CPI, ou dont le TCPI dépasse 1,10' },
+      { valeur: fmtNombre(spiG, 2), libelle: 'SPI portefeuille', couleur: sousSpi(spiG) ? RED : AMBER, filet: sousSpi(spiG) ? RED : AMBER, source: EF('valeur acquise ÷ valeur prévue, sur les ' + actifsPf.length + ' ' + pluriel(actifsPf.length, 'projet suivi', 'projets suivis') + ' en valeur acquise', 'earned value ÷ planned value, over the ' + actifsPf.length + ' ' + plurielEn(actifsPf.length, 'project', 'projects') + ' tracked in earned value') },
+      { valeur: fmtNombre(cpiG, 2), libelle: 'CPI portefeuille', couleur: sousCpi(cpiG) ? RED : AMBER, filet: sousCpi(cpiG) ? RED : AMBER, source: EF('valeur acquise ÷ coût réel, feuilles de temps de la période comprises', 'earned value ÷ actual cost, timesheets of the period included') },
+      { valeur: fmtMEur(eacTot, 1), libelle: 'coût final prévu (EAC)', couleur: vacTot < 0 ? RED : GREEN, filet: vacTot < 0 ? RED : GREEN, source: 'budget à terminaison ÷ CPI portefeuille — ce que le portefeuille coûtera si rien ne change' },
+      { valeur: fmtMEurSigne(vacTot), libelle: 'écart à terminaison (VAC)', couleur: vacTot < 0 ? RED : (vacTot > 0 ? GREEN : NEUTRE_ECO), filet: vacTot < 0 ? RED : (vacTot > 0 ? GREEN : NEUTRE_ECO), source: 'budget initial − coût final prévu, à performance de coût constante' },
+      { valeur: String(nbAlertes), libelle: 'décisions déclenchées', couleur: CYAN, filet: CYAN, source: (regleActive('spi') || regleActive('cpi'))
+        ? EF('projets actifs sous ' + fmtNombre(seuilDe('spi'), 2) + ' en SPI ou ' + fmtNombre(seuilDe('cpi'), 2) + ' en CPI, ou dont le TCPI dépasse ' + fmtNombre(tcpiMax, 2) + ' (seuils des règles d\u2019alerte)', 'active projects below ' + fmtNombre(seuilDe('spi'), 2) + ' SPI or ' + fmtNombre(seuilDe('cpi'), 2) + ' CPI, or whose TCPI exceeds ' + fmtNombre(tcpiMax, 2) + ' (alert rule thresholds)')
+        : EF('règles SPI et CPI désactivées dans la Stratégie', 'SPI and CPI rules disabled in Strategy') },
     ];
 
     // ---------- CRA ----------
@@ -2078,9 +3103,17 @@ export class Moteur extends LogiqueBase {
     const enteteJours = joursVus.map((d) => ({
       num: d < 10 ? ('0' + d) : String(d),
       lettre: LETTRES[(moisCra.premier - 1 + d - 1) % 7],
-      couleur: moisCra.feries[d] ? AMBER : 'rgba(255,255,255,0.5)',
-      titre: moisCra.feries[d] ? (moisCra.feries[d] + ' — jour chômé') : '',
+      couleur: ferieDe(moisCra, d) ? AMBER : 'rgba(255,255,255,0.5)',
+      titre: ferieDe(moisCra, d) ? (ferieDe(moisCra, d) + EF(' — jour chômé', ' — public holiday')) : '',
     }));
+    // Droits de la feuille, revérifiés au clic : on ne saisit que SA feuille (droit « Feuille de temps »),
+    // on ne valide, ne renvoie ni ne rouvre que celle d'un autre (droit « Valider »).
+    const maFeuille = craQui.nom === moi;
+    const peutSaisir = droitDe(s, 'cra') && maFeuille;
+    const peutValiderCra = droitDe(s, 'validerCra') && !maFeuille;
+    // projet sorti du portefeuille : gelCra rend la PREMIÈRE semaine fermée, celle qui suit la semaine de gel (règle 10b ;
+    // semaine du comité si la décision ne la précise pas) ; 99 si le projet n'est pas sorti
+    const gelCra = (id) => (sortieAppliquee(id) ? ((s.scenApplique[id].gel !== undefined ? s.scenApplique[id].gel : SEMAINE_COMITE_ARB) + 1) : 99);
     const craFige = etatCra === 'Soumis' || etatCra === 'Validé';
     const teinte = { 'Projet': ['rgba(0,217,255,0.16)', 'rgba(0,217,255,0.45)'], 'Run': ['rgba(159,122,234,0.20)', 'rgba(159,122,234,0.5)'], 'Hors production': ['rgba(245,158,11,0.16)', 'rgba(245,158,11,0.45)'] };
     const couleurCat = { 'Projet': CYAN, 'Run': '#9F7AEA', 'Hors production': AMBER };
@@ -2088,8 +3121,9 @@ export class Moteur extends LogiqueBase {
       const lignes = craLignes.filter((l) => l.cat === cat).map((l) => {
         const cells = joursVus.map((d) => {
           const v = valCra(s.craMois, l.id, d);
-          const fer = !!moisCra.feries[d];
-          const verrou = craFige || l.auto || fer;
+          const fer = !!ferieDe(moisCra, d);
+          const gele = isoSem(mmCra, d) >= gelCra(l.id);
+          const verrou = craFige || l.auto || fer || !peutSaisir || !moisCra.rempli || gele;
           const k = NS + s.craMois + '|' + l.id + '|' + d;
           return {
             val: fmtJ(v),
@@ -2097,7 +3131,11 @@ export class Moteur extends LogiqueBase {
             bord: v > 0 ? teinte[cat][1] : 'rgba(255,255,255,0.07)',
             texte: v > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
             curseur: verrou ? 'default' : 'pointer',
-            titre: fer ? (moisCra.feries[d] + ' — jour chômé, non saisissable') : (verrou ? EF('saisie verrouillée', 'entry locked') : EF('clic : 0,25 · 0,50 · 0,75 · 1 · vide', 'click: 0.25 · 0.50 · 0.75 · 1 · empty')),
+            titre: fer ? (ferieDe(moisCra, d) + EF(' — jour chômé, non saisissable', ' — public holiday, no entry'))
+              : (!moisCra.rempli ? EF('période non ouverte — saisie impossible', 'period not open yet — no entry')
+                : (gele ? EF('projet sorti du portefeuille 2026 — saisie fermée à partir de la semaine ' + gelCra(l.id), 'project out of the 2026 portfolio — no entry from week ' + gelCra(l.id))
+                  : (!peutSaisir ? EF('lecture seule — feuille ' + deNom(craQui.nom), 'read-only — ' + craQui.nom + '’s timesheet')
+                    : (verrou ? EF('saisie verrouillée', 'entry locked') : EF('clic : 0,25 · 0,50 · 0,75 · 1 · vide', 'click: 0.25 · 0.50 · 0.75 · 1 · empty'))))),
             cliquer: verrou ? null : () => this.cycleCra(k, v),
           };
         });
@@ -2118,8 +3156,9 @@ export class Moteur extends LogiqueBase {
       return { val: t === 0 ? '·' : fmtT(t), couleur: t === 1 ? 'rgba(255,255,255,0.75)' : (t === 0 ? 'rgba(255,255,255,0.22)' : (t < 1 ? AMBER : RED)) };
     });
     const jOuvres = joursOuvres(moisCra);
-    const jFeries = Object.keys(moisCra.feries).filter((d) => estOuvre(moisCra, Number(d))).length;
-    const jSaisis = joursMois.reduce((t, d) => t + totalJourCra(s.craMois, d), 0);
+    const jFeries = joursMois.filter((d) => ferieDe(moisCra, d)).length;
+    // jours saisis sur les jours ouvrés, hors fériés : la ligne « Jour férié » est comptée à part
+    const jSaisis = joursMois.filter((d) => !ferieDe(moisCra, d)).reduce((t, d) => t + totalJourCra(s.craMois, d), 0);
     const jProjet = craLignes.filter((l) => l.cat === 'Projet').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
     const jRun = craLignes.filter((l) => l.cat === 'Run').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
     const jHors = craLignes.filter((l) => l.cat === 'Hors production').reduce((t, l) => t + totalLigne(s.craMois, l.id), 0);
@@ -2153,6 +3192,24 @@ export class Moteur extends LogiqueBase {
     const allerMois = (pas) => { const n = MOIS_CRA[idxMois + pas]; if (n) this.setState({ craMois: n.id, craSem: 0, craRenvoi: false }); };
     const moisSaisis = MOIS_CRA.filter((m) => m.rempli).length;
     const LIB_MOIS = {"2026-06":"juin","2026-07":"juillet","2026-08":"août","2026-09":"septembre","2026-10":"octobre","2026-11":"novembre"};
+    // saisie en cours de la personne connectée : celle d'une autre personne (autre rôle, autre contributeur) n'est pas montrée
+    const saisieEnCours = saisieTempsDe(s);
+    // Réestimation du reste à faire (0 à 9 999 j) : datée du mois en cours, quel que soit le mois affiché.
+    const validerRaf = (id, nom, ancien) => {
+      const st0 = this.state;
+      const brut = saisieTempsDe(st0).raf[id];
+      if (brut === undefined) return;
+      const oter = (st) => { const o = Object.assign({}, saisieTempsDe(st).raf); delete o[id]; return o; };
+      if (!droitDe(st0, 'cra') || !maFeuille || sortieAppliquee(id)) { this.setState((st) => ({ rafSaisie: oter(st) })); return; }
+      const n = lireNombre(brut, 0, 9999);
+      if (n === null) {
+        this.setState({ saisieErreur: { cle: 'raf|' + id, texte: EF('« ' + brut + ' » n’est pas pris : saisissez un nombre de jours de 0 à 9 999.', '“' + brut + '” not taken: enter a number of days from 0 to 9,999.') } });
+        return;
+      }
+      const courant = (MOIS_CRA.filter((m) => m.courant)[0] || MOIS_CRA[2]).id;
+      this.setState((st) => ({ rafEdits: Object.assign({}, st.rafEdits, { ['raf|' + id]: n }), rafDepuis: Object.assign({}, st.rafDepuis, { [id]: courant }), rafSaisie: oter(st), saisieErreur: null }));
+      if (n !== ancien) this.tracer('Reste à faire de « ' + nom + ' » réestimé (modifié : ' + fmtT(ancien) + ' j → ' + fmtT(n) + ' j)', undefined, { projet: id });
+    };
     const rafLignes = craLignes.filter((l) => l.cat === 'Projet').map((l) => {
       const id = l.id;
       const init = chargeInit(id), conso = consoJours(id), raf = rafJours(id), att = conso + raf;
@@ -2162,8 +3219,12 @@ export class Moteur extends LogiqueBase {
         nom: l.nom,
         init: jFr(init),
         conso: jFr(conso),
-        consoDetail: EF('dont ' + fmtT(joursValides(id)) + ' j de vos feuilles valid\u00e9es', 'incl. ' + fmtT(joursValides(id)) + ' d from your approved sheets'),
-        raf: raf,
+        consoDetail: EF('dont ' + fmtT(joursValides(id)) + ' j des feuilles validées de l’équipe', 'incl. ' + fmtT(joursValides(id)) + ' d from the team’s approved timesheets'),
+        raf: (saisieEnCours.raf[id] !== undefined) ? saisieEnCours.raf[id] : fmtT(raf),
+        lecture: !peutSaisir || sortieAppliquee(id),
+        titre: sortieAppliquee(id) ? EF('projet sorti du portefeuille 2026 : reste à faire porté à 2027', 'project out of the 2026 portfolio: remaining work carried to 2027') : (!peutSaisir ? EF('lecture seule : le reste à faire se réestime depuis sa propre feuille', 'read-only: remaining work is re-estimated from one’s own timesheet') : EF('jours de 0 à 9 999 · Entrée ou sortie du champ pour valider', 'days from 0 to 9,999 · Enter or leave the field to confirm')),
+        erreur: (saisieEnCours.erreur && saisieEnCours.erreur.cle === 'raf|' + id) ? saisieEnCours.erreur.texte : '',
+        aErreur: !!(saisieEnCours.erreur && saisieEnCours.erreur.cle === 'raf|' + id),
         deduit: ded > 0 ? EF('\u2212 ' + fmtT(ded) + ' j d\u00e9duits depuis la r\u00e9estimation de ' + (LIB_MOIS[rafDepuis(id)] || ''), '\u2212 ' + fmtT(ded) + ' d deducted since the ' + (LIB_MOIS[rafDepuis(id)] || '') + ' re-estimate') : EF('aucune consommation valid\u00e9e depuis la derni\u00e8re r\u00e9estimation', 'no approved time since the last re-estimate'),
         att: jFr(att),
         cout: (att * TJM / 1000000).toFixed(2).replace('.', ',') + ' M\u20ac',
@@ -2171,45 +3232,84 @@ export class Moteur extends LogiqueBase {
         barreCouleur: pct >= 80 ? GREEN : (pct >= 40 ? CYAN : AMBER),
         ecart: (ec > 0 ? '+' : (ec < 0 ? '\u2212' : '')) + jFr(Math.abs(ec)),
         ecartCouleur: ec > 30 ? RED : (ec > 0 ? AMBER : GREEN),
-        setRaf: (e) => { const n = Math.max(0, Number(e.target.value) || 0); this.setState((st) => ({ rafEdits: Object.assign({}, st.rafEdits, { ['raf|' + id]: n }), rafDepuis: Object.assign({}, st.rafDepuis, { [id]: st.craMois }) })); },
+        // le texte tapé est gardé tel quel (rafSaisie) ; il est lu à la sortie du champ ou sur Entrée
+        taper: (e) => { if (!peutSaisir || sortieAppliquee(id)) return; const v = e.target.value; this.setState((st) => saisieTempsAvec(st, 'rafSaisie', id, v)); },
+        valider: () => validerRaf(id, l.nom, raf),
+        touche: (e) => { if (e.key === 'Enter') validerRaf(id, l.nom, raf); },
       };
     });
     const idF = p0.id;
     const monRoleFiche = s.persona === 'Contributeur' ? contribCourant.role : (ROLE_MOI[s.persona] || s.persona);
+    // droits lus dans la matrice (Fiche, Challenger) ; un projet sorti du portefeuille 2026 a sa fiche close : lecture seule
+    const sortiF = estSorti(idF);
     const jeTiens = peutRenseignerFiche(idF);
-    const jeChallenge = peutChallenger() && !jeTiens;
+    const jeChallenge = peutChallenger() && !jeTiens && !jeSuisCp(idF) && !sortiF;
+    const pourCpF = CP_PROJET[idF] === MOI.PMO ? 'PMO' : 'Contributeur|' + CP_PROJET[idF];
     const champsFiche = CHAMPS_FICHE.map((c) => {
       const ch = champChall(idF, c.cle), ok = champOk(idF, c.cle);
       const etat = ch ? 'Contest\u00e9' : (ok ? 'Renseign\u00e9' : 'Manquant');
       const coul = ch ? RED : (ok ? GREEN : AMBER);
       const k = idF + '|' + c.cle;
+      // une zone de saisie par champ : « Renseigner » ou « Répondre » l'ouvre, on n'enregistre qu'un texte non vide
+      const saisie = String(((s.ficheSaisie || {})[k]) || '');
+      const ouverte = jeTiens && s.ficheOuverte === k;
       return {
         nom: c.nom, pourquoi: c.pourquoi, etat: etat, couleur: coul, challenge: ch, conteste: ch !== '',
-        actionVisible: (jeTiens && (!ok || ch)) || (jeChallenge && ok && !ch),
+        actionVisible: (jeTiens && (!ok || ch) && !ouverte) || (jeChallenge && ok && !ch),
         actionNom: jeTiens ? (ch ? EF('R\u00e9pondre', 'Answer') : EF('Renseigner', 'Fill in')) : EF('Challenger', 'Challenge'),
         actionCouleur: jeTiens ? CYAN : AMBER,
         agir: jeTiens
-          ? () => { this.setState((st) => ({ ficheChamps: Object.assign({}, st.ficheChamps, { [k]: true }), ficheChall: Object.assign({}, st.ficheChall, { [k]: '' }), challOuvert: null })); this.tracer((ch ? 'R\u00e9ponse au challenge PMO sur \u00ab ' : 'Champ renseign\u00e9 : \u00ab ') + c.nom + ' \u00bb \u2014 ' + p0.nom, moi); }
-          : () => this.setState({ challOuvert: s.challOuvert === k ? null : k }),
-        picker: s.challOuvert === k,
+          ? () => { if (!peutRenseignerFiche(idF)) return; this.setState({ ficheOuverte: k, ficheErreur: null, challOuvert: null }); }
+          : () => { if (!jeChallenge) return; this.setState({ challOuvert: s.challOuvert === k ? null : k }); },
+        saisieOuverte: ouverte,
+        saisieTitre: ch ? EF('Votre réponse au challenge', 'Your answer to the challenge') : EF('Ce que vous renseignez', 'What you fill in'),
+        saisieAide: EF('Écrivez le contenu du champ « ', 'Write the content of the field “') + c.nom + EF(' »', '”'),
+        saisieTexte: saisie,
+        saisir: (e) => { const v = e.target.value; this.setState((st) => ({ ficheSaisie: Object.assign({}, st.ficheSaisie, { [k]: v }), ficheErreur: null })); },
+        saisieErreur: ouverte && s.ficheErreur === k,
+        validerNom: ch ? EF('Envoyer la réponse', 'Send the answer') : EF('Enregistrer', 'Save'),
+        valider: () => {
+          if (!peutRenseignerFiche(idF)) return;
+          const v = String(((this.state.ficheSaisie || {})[k]) || '').trim();
+          if (!v) { this.setState({ ficheErreur: k }); return; }
+          this.setState((st) => ({ ficheChamps: Object.assign({}, st.ficheChamps, { [k]: true }), ficheChall: Object.assign({}, st.ficheChall, { [k]: '' }), ficheOuverte: null, ficheErreur: null, challOuvert: null }));
+          this.tracer(EF('Fiche projet « ' + p0.nom + ' » : ' + (ch ? 'réponse au challenge sur « ' + c.nom + ' » — ' : 'champ « ' + c.nom + ' » renseigné — '), 'Project sheet “' + tr(p0.nom) + '”: ' + (ch ? 'answer to the challenge on “' + tr(c.nom) + '” — ' : 'field “' + tr(c.nom) + '” filled in — ')) + v, null, { projet: idF });
+        },
+        annuler: () => this.setState({ ficheOuverte: null, ficheErreur: null }),
+        // ce qui a été saisi reste lisible sous le champ
+        valeurVisible: ok && !ch && !ouverte && saisie.trim() !== '',
+        valeurTexte: saisie.trim(),
+        picker: jeChallenge && s.challOuvert === k,
         motifs: MOTIFS_CHALLENGE.map((m) => ({
           texte: m,
-          choisir: () => { this.setState((st) => ({ ficheChall: Object.assign({}, st.ficheChall, { [k]: m }), challOuvert: null })); this.tracer('Fiche \u00ab ' + p0.nom + ' \u00bb : le PMO challenge \u00ab ' + c.nom + ' \u00bb \u2014 ' + m, moi); this.notifier('Contributeur|' + CP_PROJET[idF], moi, EF('Le PMO conteste « ' + c.nom + ' » sur la fiche « ' + p0.nom + ' » : ' + m, 'The PMO challenges “' + tr(c.nom) + '” on the sheet “' + tr(p0.nom) + '”: ' + tr(m)), 'relance', null, EF('Répondre au challenge', 'Answer the challenge'), 'fiche', { fiche: idF }); this.confirmer('Challenge envoyé', c.nom, 'le chef de projet est notifié'); },
+          choisir: () => {
+            if (!jeChallenge || !peutChallenger()) return;
+            this.setState((st) => ({ ficheChall: Object.assign({}, st.ficheChall, { [k]: m }), challOuvert: null }));
+            this.tracer(EF('Fiche projet « ' + p0.nom + ' » : ' + moi + ' challenge « ' + c.nom + ' » — ' + m, 'Project sheet “' + tr(p0.nom) + '”: ' + moi + ' challenges “' + tr(c.nom) + '” — ' + tr(m)), null, { projet: idF });
+            this.notifier(pourCpF, moi, EF(moi + ' conteste « ' + c.nom + ' » sur la fiche « ' + p0.nom + ' » : ' + m, moi + ' challenges “' + tr(c.nom) + '” on the sheet “' + tr(p0.nom) + '”: ' + tr(m)), 'relance', null, EF('Répondre au challenge', 'Answer the challenge'), 'fiche', { fiche: idF });
+            this.confirmer('Challenge envoyé', c.nom, 'le chef de projet est notifié');
+          },
         })),
       };
     });
-    const ficheProprio = jeTiens
-      ? EF('Vous tenez cette fiche. Le PMO peut la challenger, il ne la remplit pas \u00e0 votre place.', 'You own this sheet. The PMO can challenge it, never fill it for you.')
-      : (jeChallenge
-        ? EF('Fiche tenue par ' + CP_PROJET[idF] + '. Vous pouvez challenger un champ, pas le corriger \u2014 la correction lui revient.', 'Sheet owned by ' + CP_PROJET[idF] + '. You may challenge a field, not correct it \u2014 that is up to them.')
-        : EF('Fiche tenue par ' + CP_PROJET[idF] + '. Ce projet ne vous est pas attribu\u00e9 : lecture seule.', 'Sheet owned by ' + CP_PROJET[idF] + '. This project is not assigned to you: read only.'));
-    const ficheProprioCouleur = jeTiens ? CYAN : (jeChallenge ? AMBER : 'rgba(255,255,255,0.45)');
+    const ficheProprio = sortiF
+      ? EF('Projet sorti du portefeuille 2026 par la décision du comité du 18.09 : fiche close, lecture seule.', 'Project removed from the 2026 portfolio by the 18.09 committee decision: sheet closed, read only.')
+      : (jeTiens
+        ? (s.persona === 'PMO'
+          ? EF('Vous tenez cette fiche : vous êtes le chef de projet de ce projet. Les autres rôles ne la remplissent pas à votre place.', 'You own this sheet: you are the project manager of this project. No other role fills it in for you.')
+          : EF('Vous tenez cette fiche. Le PMO peut la challenger, il ne la remplit pas à votre place.', 'You own this sheet. The PMO can challenge it, never fill it for you.'))
+        : (jeChallenge
+          ? EF('Fiche tenue par ' + CP_PROJET[idF] + '. Vous pouvez challenger un champ, pas le corriger — la correction lui revient.', 'Sheet owned by ' + CP_PROJET[idF] + '. You may challenge a field, not correct it — that is up to them.')
+          : (jeSuisCp(idF)
+            ? EF('Vous êtes chef de projet, mais votre rôle n’a pas le droit « Fiche » dans l’Administration : lecture seule.', 'You are the project manager, but your role lacks the “Sheet” right in Administration: read only.')
+            : EF('Fiche tenue par ' + CP_PROJET[idF] + '. Ce projet ne vous est pas attribué : lecture seule.', 'Sheet owned by ' + CP_PROJET[idF] + '. This project is not assigned to you: read only.'))));
+    const ficheProprioCouleur = sortiF ? 'rgba(255,255,255,0.45)' : (jeTiens ? CYAN : (jeChallenge ? AMBER : 'rgba(255,255,255,0.45)'));
     const attributions = PROJETS.map((p) => ({
       nom: p.nom, cp: CP_PROJET[p.id],
       moi: CP_PROJET[p.id] === moi ? EF('vous', 'you') : '',
       pct: completude(p.id) + ' %', barre: completude(p.id) + '%',
       couleur: completude(p.id) >= 85 ? GREEN : (completude(p.id) >= 60 ? AMBER : RED),
-      chall: nbChallenges(p.id) > 0 ? (nbChallenges(p.id) + EF(' challenge(s) ouvert(s)', ' open challenge(s)')) : EF('aucun challenge', 'no challenge'),
+      chall: nbChallenges(p.id) > 0 ? (nbChallenges(p.id) + EF(' ' + pluriel(nbChallenges(p.id), 'challenge ouvert', 'challenges ouverts'), ' open ' + plurielEn(nbChallenges(p.id), 'challenge', 'challenges'))) : EF('aucun challenge', 'no challenge'),
       challCouleur: nbChallenges(p.id) > 0 ? RED : 'rgba(255,255,255,0.4)',
       ouvrir: () => this.aller('fiche', { fiche: p.id }),
     }));
@@ -2218,7 +3318,7 @@ export class Moteur extends LogiqueBase {
       { val: fmtT(jSaisis) + ' / ' + jOuvres, lib: EF('jours saisis sur jours ouvrés', 'days entered of working days'), couleur: jSaisis === jOuvres ? GREEN : AMBER },
       { val: jTravail > 0 ? Math.round((jProjet / jTravail) * 100) + ' %' : '—', lib: EF('taux d’imputation projet', 'project charge rate'), couleur: CYAN },
       { val: jTravail > 0 ? Math.round((jRun / jTravail) * 100) + ' %' : '—', lib: EF('part run & maintenance', 'run & maintenance share'), couleur: '#9F7AEA' },
-      { val: fmtT(jHors) + ' j', lib: jFeries > 0 ? EF('hors production · dont ' + jFeries + ' férié', 'non-productive · incl. ' + jFeries + ' public holiday') : EF('hors production · aucun férié ce mois', 'non-productive · no public holiday'), couleur: AMBER },
+      { val: fmtT(jHors) + ' j', lib: jFeries > 0 ? EF('hors production · dont ' + jFeries + ' ' + pluriel(jFeries, 'férié', 'fériés'), 'non-productive · incl. ' + jFeries + ' ' + pluriel(jFeries, 'public holiday', 'public holidays')) : EF('hors production · aucun férié ce mois', 'non-productive · no public holiday'), couleur: AMBER },
     ];
     const moisCraListe = MOIS_CRA.map((m) => {
       const st = statutMois(m.id);
@@ -2231,12 +3331,29 @@ export class Moteur extends LogiqueBase {
         choisir: () => this.setState({ craMois: m.id, craRenvoi: false }),
       };
     });
-    const histoBase = (mid) => (NS ? ((CRA_HISTO_INIT[craQui.id] || {})[mid]) : CRA_HISTO_BASE[mid]) || [];
+    const fmtTen = (v) => String(Math.round(v * 100) / 100);
+    const joursProjetMois = (mid) => craLignes.filter((l) => l.cat === 'Projet').reduce((t, l) => t + totalLigne(mid, l.id), 0);
+    const joursRunMois = (mid) => craLignes.filter((l) => l.cat === 'Run').reduce((t, l) => t + totalLigne(mid, l.id), 0);
+    // Historique de départ : celui des données ; sinon, pour un mois soumis ou validé, la soumission et la validation
+    // sont reconstituées avec les jours que la feuille calcule (plus de « jamais soumise » sur un mois validé).
+    const histoBase = (mid) => {
+      const h = NS ? ((CRA_HISTO_INIT[craQui.id] || {})[mid]) : CRA_HISTO_BASE[mid];
+      if (h) return h;
+      const st = statutDe(craQui, mid);
+      if (st !== 'Soumis' && st !== 'Validé') return [];
+      const mo = MOISO(mid); const mm = mid.slice(5, 7);
+      let dl = mo.n; while (dl > 1 && !estOuvre(mo, dl)) dl--;
+      const jT = joursDe(craQui, mid), jP = joursProjetMois(mid), jR = joursRunMois(mid);
+      const ev = [{ quand: pad2(dl) + '.' + mm + ' · 17:30', qui: craQui.nom, quoi: 'Feuille de temps soumise — ' + fmtT(jT) + ' jours', quoiEn: 'Timesheet submitted — ' + fmtTen(jT) + ' days', type: 'soumis' }];
+      if (st === 'Validé') ev.push({ quand: '03.' + pad2(parseInt(mm, 10) + 1) + ' · 09:10', qui: MOI.PMO + ' (manager)', quoi: 'Validée — ' + fmtT(jP) + ' j projet passent en consommé · ' + fmtT(jR) + ' j de run hors projets', quoiEn: 'Approved — ' + fmtTen(jP) + ' project days become actuals · ' + fmtTen(jR) + ' run days outside projects', type: 'valide' });
+      return ev;
+    };
     const histoBrut = s.craHisto[NS + s.craMois] || histoBase(s.craMois);
     const histoCra = histoBrut.map((e) => ({
-      quand: e.quand, qui: e.qui, quoi: e.quoi,
-      couleur: e.type === 'renvoi' ? RED : (e.type === 'valide' ? GREEN : CYAN),
+      quand: e.quand, qui: e.qui, quoi: (s.langue === 'en' && e.quoiEn) ? e.quoiEn : e.quoi,
+      couleur: e.type === 'renvoi' ? RED : (e.type === 'valide' ? GREEN : (e.type === 'rouvre' ? AMBER : CYAN)),
     }));
+    const rouverte = etatCra === 'Brouillon' && (histoBrut.slice(-1)[0] || {}).type === 'rouvre';
     const nbSoumissions = histoBrut.filter((e) => e.type === 'soumis').length;
     const versionCra = nbSoumissions === 0 ? EF('jamais soumise', 'never submitted') : EF('version ' + nbSoumissions, 'version ' + nbSoumissions);
     const finMois = (moisCra.n < 10 ? '0' : '') + moisCra.n + '.' + moisCra.id.slice(5, 7) + '.2026';
@@ -2244,91 +3361,126 @@ export class Moteur extends LogiqueBase {
       ? EF('validée — les jours sont passés en consommé', 'approved — the days are now actuals')
       : (etatCra === 'Soumis'
         ? EF('soumise — en attente de validation du manager', 'submitted — awaiting manager approval')
-        : (etatCra === 'Renvoyé'
-          ? EF('à corriger et resoumettre avant le ' + finMois, 'to correct and resubmit before ' + finMois)
+        : ((etatCra === 'Renvoyé' || rouverte)
+          ? (moisCra.courant
+            ? EF((rouverte ? 'rouverte par le manager — ' : '') + 'à corriger et resoumettre avant le ' + finMois, (rouverte ? 'reopened by the manager — ' : '') + 'to correct and resubmit before ' + finMois)
+            : EF((rouverte ? 'rouverte par le manager — ' : '') + 'à corriger et resoumettre dès que possible (période close le ' + finMois + ')', (rouverte ? 'reopened by the manager — ' : '') + 'to correct and resubmit as soon as possible (period ended on ' + finMois + ')'))
           : (moisCra.courant
             ? EF('à soumettre avant le ' + finMois + ' — il reste 21 jours', 'due before ' + finMois + ' — 21 days left')
-            : (moisCra.rempli ? EF('période close le ' + finMois, 'period closed on ' + finMois) : EF('période non ouverte — ouverture le 01.' + moisCra.id.slice(5, 7) + '.2026', 'period not open — opens 01.' + moisCra.id.slice(5, 7) + '.2026')))));
+            : (moisCra.rempli ? EF('période close le ' + finMois, 'period ended on ' + finMois) : EF('période non ouverte — ouverture le 01.' + moisCra.id.slice(5, 7) + '.2026', 'period not open — opens 01.' + moisCra.id.slice(5, 7) + '.2026')))));
     const echeanceCouleur = etatCra === 'Validé' ? GREEN : (etatCra === 'Renvoyé' ? RED : ((etatCra === 'Brouillon' && moisCra.courant) ? AMBER : 'rgba(255,255,255,0.5)'));
-    const peutSaisir = s.persona !== 'Direction';
-    const peutValiderCra = s.persona === 'PMO';
     const soumettable = (etatCra === 'Brouillon' || etatCra === 'Renvoyé') && moisCra.rempli && peutSaisir;
-    const blocage = incomplets.length > 0
-      ? EF(incomplets.length + (incomplets.length > 1 ? ' journées incomplètes' : ' journée incomplète') + ' (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — un mois ne se soumet pas incomplet : chaque jour ouvré doit totaliser 1.', incomplets.length + ' incomplete day(s) (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — a month cannot be submitted incomplete: every working day must total 1.')
-      : (craSurcharges.length > 0 ? EF('des journées dépassent 1 : un jour ne se déclare pas deux fois.', 'some days exceed 1: a day cannot be declared twice.') : '');
+    const blocage = !soumettable ? '' : (incomplets.length > 0
+      ? EF(incomplets.length + ' ' + pluriel(incomplets.length, 'journée incomplète', 'journées incomplètes') + ' (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — un mois ne se soumet pas incomplet : chaque jour ouvré doit totaliser 1.', incomplets.length + ' ' + pluriel(incomplets.length, 'incomplete day', 'incomplete days') + ' (' + incomplets.slice(0, 6).join(', ') + (incomplets.length > 6 ? '…' : '') + ') — a month cannot be submitted incomplete: every working day must total 1.')
+      : (craSurcharges.length > 0 ? EF('des journées dépassent 1 : un jour ne se déclare pas deux fois.', 'some days exceed 1: a day cannot be declared twice.') : ''));
     const pousserHisto = (st, mid, ev) => { const h = Object.assign({}, st.craHisto); h[NS + mid] = (h[NS + mid] || histoBase(mid)).concat([ev]); return h; };
     const craSoumissionPossible = soumettable && incomplets.length === 0 && craSurcharges.length === 0;
+    // Refus du droit « Valider » (revérifié au clic) : reçu de refus à la formule commune (règles 8 et 10a), jamais un retour muet.
+    const refusValiderYtt = (qui) => this.confirmer(EF('Action réservée', 'Action reserved'),
+      EF('Feuille de temps ' + deNom(qui), qui + '\u2019s timesheet') + ' · ' + EF(moisCra.nom, moisCra.nomEn),
+      EF('votre rôle n\u2019a pas le droit « ' + NOM_DROIT.validerCra + ' » — à demander à l\u2019administrateur', 'your role lacks the \u201c' + REFUS_DROIT_EN.validerCra + '\u201d right — ask the administrator'), 'refus');
     const soumettreCra = () => {
-      if (!craSoumissionPossible) return false;
+      if (!craSoumissionPossible || !droitDe(this.state, 'cra')) return false;
       const v = nbSoumissions + 1;
       this.setState((st) => ({
         craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Soumis' }),
-        craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Vous', quoi: (v > 1 ? 'Corrigée et resoumise — ' : 'Feuille de temps soumise — ') + fmtT(jSaisis) + ' jours', type: 'soumis' }),
+        craHisto: pousserHisto(st, st.craMois, { quand: this.maintenant(), qui: moi, quoi: (v > 1 ? 'Corrigée et resoumise — ' : 'Feuille de temps soumise — ') + fmtT(jSaisis) + ' jours', quoiEn: (v > 1 ? 'Corrected and resubmitted — ' : 'Timesheet submitted — ') + fmtTen(jSaisis) + ' days', type: 'soumis' }),
         craRenvoi: false,
       }));
-      this.tracer('Feuille de temps ' + moisCra.nom + ' soumise (v' + v + ') : ' + fmtT(jSaisis) + ' jours, dont ' + fmtT(jRun) + ' j de run', identite.nom);
-      if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, 'Feuille de temps de ' + moisCra.nom + ' soumise' + (v > 1 ? ' (corrigée, v' + v + ')' : '') + ' — ' + fmtT(jSaisis) + ' jours, en attente de votre validation', 'validation', null, 'Ouvrir la validation', 'cra', { craPersonne: craQui.id, craMois: s.craMois });
-      this.confirmer('Feuille de temps soumise', moisCra.nom + ' · ' + fmtT(jSaisis) + ' jours', 'en attente de validation du manager');
+      this.tracer('Feuille de temps ' + deNom(moisCra.nom) + ' soumise (v' + v + ') : ' + fmtT(jSaisis) + ' jours, dont ' + fmtT(jRun) + ' j de run');
+      if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, EF('Feuille de temps ' + deNom(moisCra.nom) + ' soumise' + (v > 1 ? ' (corrigée, v' + v + ')' : '') + ' — ' + fmtT(jSaisis) + ' jours, en attente de votre validation', 'Timesheet for ' + moisCra.nomEn + ' submitted' + (v > 1 ? ' (corrected, v' + v + ')' : '') + ' — ' + fmtTen(jSaisis) + ' days, awaiting your approval'), 'validation', null, EF('Ouvrir la validation', 'Open the approval'), 'cra', { craPersonne: craQui.id, craMois: s.craMois });
+      this.confirmer(EF('Feuille de temps soumise', 'Timesheet submitted'), EF(moisCra.nom, moisCra.nomEn) + ' · ' + fmtT(jSaisis) + EF(' jours', ' days'), EF('en attente de validation du manager', 'awaiting manager approval'));
       return true;
     };
     const validerCra = () => {
+      if (!droitDe(this.state, 'validerCra')) { refusValiderYtt(craQui.nom); return; }
+      if (maFeuille || etatCra !== 'Soumis' || incomplets.length > 0) return;
+      const kE = fmtNombre(jProjet * TJM / 1000, 1);
       this.setState((st) => ({
         craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Validé' }),
-        craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Manager', quoi: 'Validée — ' + fmtT(jTravail) + ' jours passent en consommé', type: 'valide' }),
+        craHisto: pousserHisto(st, st.craMois, { quand: this.maintenant(), qui: moi + ' (manager)', quoi: 'Validée — ' + fmtT(jProjet) + ' j projet passent en consommé · ' + fmtT(jRun) + ' j de run hors projets', quoiEn: 'Approved — ' + fmtTen(jProjet) + ' project days become actuals · ' + fmtTen(jRun) + ' run days outside projects', type: 'valide' }),
         craRenvoi: false,
       }));
-      this.tracer('Feuille de temps de ' + craQui.nom + ' · ' + moisCra.nom + ' validée — ' + fmtT(jTravail) + ' jours passent en consommé (' + Math.round(jTravail * TJM / 1000) + ' k€)');
-      this.notifier('Contributeur|' + craQui.nom, identite.nom, 'Votre feuille de temps de ' + moisCra.nom + ' est validée — ' + fmtT(jTravail) + ' jours passent en consommé', 'validation', null, 'Ouvrir ma feuille', 'cra', { craMois: s.craMois });
-      this.confirmer('Mois validé', moisCra.nom + ' · ' + fmtT(jTravail) + ' jours', 'consommé et CPI mis à jour');
+      this.tracer('Feuille de temps ' + deNom(craQui.nom) + ' · ' + moisCra.nom + ' validée — ' + fmtT(jProjet) + ' j projet passent en consommé (' + kE + ' k€) · ' + fmtT(jRun) + ' j de run hors projets');
+      this.notifier('Contributeur|' + craQui.nom, identite.nom, EF('Votre feuille de temps ' + deNom(moisCra.nom) + ' est validée — ' + fmtT(jProjet) + ' j projet passent en consommé, ' + fmtT(jRun) + ' j de run à part', 'Your timesheet for ' + moisCra.nomEn + ' is approved — ' + fmtTen(jProjet) + ' project days become actuals, ' + fmtTen(jRun) + ' run days apart'), 'validation', null, EF('Ouvrir ma feuille', 'Open my timesheet'), 'cra', { craMois: s.craMois });
+      this.confirmer(EF('Mois validé', 'Month approved'), EF(moisCra.nom, moisCra.nomEn) + ' · ' + fmtT(jProjet) + EF(' j projet · ', ' project days · ') + kE + ' k€', EF('consommé et CPI mis à jour · ' + fmtT(jRun) + ' j de run à part', 'actuals and CPI updated · ' + fmtTen(jRun) + ' run days apart'));
     };
     const motifsRenvoi = MOTIFS_RENVOI.map((m) => ({
       texte: m,
       choisir: () => {
+        if (!droitDe(this.state, 'validerCra')) { refusValiderYtt(craQui.nom); return; }
+        if (maFeuille || etatCra !== 'Soumis') return;
         this.setState((st) => ({
           craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Renvoyé' }),
-          craHisto: pousserHisto(st, st.craMois, { quand: 'à l\u2019instant', qui: 'Manager', quoi: 'Renvoyée pour correction : ' + m, type: 'renvoi' }),
+          craHisto: pousserHisto(st, st.craMois, { quand: this.maintenant(), qui: moi + ' (manager)', quoi: 'Renvoyée pour correction : ' + m, quoiEn: 'Returned for correction: ' + tr(m), type: 'renvoi' }),
           craRenvoi: false,
         }));
-        this.tracer('Feuille de temps de ' + craQui.nom + ' · ' + moisCra.nom + ' renvoyée pour correction : ' + m);
-        this.notifier('Contributeur|' + craQui.nom, identite.nom, 'Votre feuille de temps de ' + moisCra.nom + ' est renvoyée pour correction : ' + m, 'relance', null, 'Corriger ma feuille', 'cra', { craMois: s.craMois });
-        this.confirmer('Renvoyée pour correction', moisCra.nom, 'le collaborateur est notifié, rien ne passe en consommé');
+        this.tracer('Feuille de temps ' + deNom(craQui.nom) + ' · ' + moisCra.nom + ' renvoyée pour correction : ' + m);
+        this.notifier('Contributeur|' + craQui.nom, identite.nom, EF('Votre feuille de temps ' + deNom(moisCra.nom) + ' est renvoyée pour correction : ' + m, 'Your timesheet for ' + moisCra.nomEn + ' is returned for correction: ' + tr(m)), 'relance', null, EF('Corriger ma feuille', 'Correct my timesheet'), 'cra', { craMois: s.craMois });
+        this.confirmer(EF('Renvoyée pour correction', 'Returned for correction'), EF(moisCra.nom, moisCra.nomEn), EF(craQui.nom + ' est notifié, rien ne passe en consommé', craQui.nom + ' is notified, nothing becomes actuals'));
       },
     }));
-    const correctionDemandee = etatCra === 'Renvoyé' ? (histoBrut.filter((e) => e.type === 'renvoi').slice(-1)[0] || {}).quoi || '' : '';
-    const nsDe = (cid) => (cid === 'diallo' ? '' : cid + '#');
-    const statutDe = (c, mid) => s.craStatuts[nsDe(c.id) + mid] || (CRA_STATUT_INIT[c.id] || {})[mid] || (MOISO(mid).rempli ? 'Brouillon' : 'À venir');
-    const joursDe = (c, mid) => {
-      const mo = MOISO(mid); const mp = CRA_MAPPE[c.id] || null;
-      const lig = c.craProjets.concat(CRA_LIGNES.filter((l) => l.cat !== 'Projet').map((l) => l.id));
-      let t = 0;
-      for (let d = 1; d <= mo.n; d++) {
-        if (!estOuvre(mo, d)) continue;
-        const b = remapAvec(baseJourBrut(mo, d), mp);
-        lig.forEach((lid) => { const k = nsDe(c.id) + mid + '|' + lid + '|' + d; t += s.craEdits[k] !== undefined ? s.craEdits[k] : ((b && b[lid]) || 0); });
-      }
-      return t;
-    };
-    const equipeCra = [{ nom: 'Marc Leroy', role: 'PMO', jours: fmtT(22) + ' j', etat: 'Validé', couleur: GREEN, relancable: false, ouvrable: false, actif: false, bord: 'transparent', relancer: null, ouvrir: null }].concat(CONTRIBUTEURS.map((c) => {
+    const dernierRenvoi = histoBrut.filter((e) => e.type === 'renvoi').slice(-1)[0] || {};
+    const correctionDemandee = etatCra === 'Renvoyé' ? ((s.langue === 'en' && dernierRenvoi.quoiEn) ? dernierRenvoi.quoiEn : (dernierRenvoi.quoi || '')) : '';
+    // Panneau d'équipe : réservé au droit « Valider les CRA » ; statuts et jours calculés pour chaque feuille.
+    const equipeVisible = droitDe(s, 'validerCra');
+    const equipeCra = CONTRIBUTEURS.map((c) => {
       const et = statutDe(c, s.craMois); const j = joursDe(c, s.craMois);
       const etAff = et === 'Brouillon' ? 'Non soumis' : et;
-      const actif = s.persona !== 'Contributeur' && craQui.id === c.id;
+      const actif = craQui.id === c.id;
       return {
         nom: c.nom, role: c.role, jours: j > 0 ? fmtT(j) + ' j' : '—', etat: etAff,
         couleur: ({ 'Validé': GREEN, 'Soumis': AMBER, 'Renvoyé': RED, 'Non soumis': RED })[etAff] || 'rgba(255,255,255,0.45)',
-        relancable: etAff === 'Non soumis' && MOISO(s.craMois).rempli && s.persona === 'PMO',
-        relancer: () => { this.tracer('Relance envoyée à ' + c.nom + ' — feuille de temps de ' + moisCra.nom + ' non soumise'); this.notifier('Contributeur|' + c.nom, identite.nom, 'Relance : votre feuille de temps de ' + moisCra.nom + ' n\u2019est pas soumise', 'relance', null, 'Ouvrir ma feuille', 'cra', { craMois: s.craMois }); this.confirmer('Relance envoyée', c.nom, 'feuille de temps ' + moisCra.nom + ' · alerte déposée dans sa cloche'); },
-        ouvrable: s.persona !== 'Contributeur' && !actif, actif: actif, bord: actif ? CYAN : 'transparent',
-        ouvrir: () => this.setState({ craPersonne: c.id, craRenvoi: false }),
+        relancable: etAff === 'Non soumis' && MOISO(s.craMois).rempli && equipeVisible && c.nom !== moi,
+        relancer: () => { if (!droitDe(this.state, 'validerCra')) { refusValiderYtt(c.nom); return; } if (c.nom === moi) return; this.tracer('Relance envoyée à ' + c.nom + ' — feuille de temps ' + deNom(moisCra.nom) + ' non soumise'); this.notifier('Contributeur|' + c.nom, identite.nom, EF('Relance : votre feuille de temps ' + deNom(moisCra.nom) + ' n’est pas soumise', 'Reminder: your timesheet for ' + moisCra.nomEn + ' is not submitted'), 'relance', null, EF('Ouvrir ma feuille', 'Open my timesheet'), 'cra', { craMois: s.craMois }); this.confirmer(EF('Relance envoyée', 'Reminder sent'), c.nom, EF('feuille de temps ' + moisCra.nom + ' · alerte déposée dans sa cloche', 'timesheet ' + moisCra.nomEn + ' · alert placed in their bell')); },
+        // le droit « Valider » ouvre les feuilles de l'équipe, quel que soit le rôle ; un contributeur garde son choix pour lui seul
+        ouvrable: equipeVisible && !actif, actif: actif, bord: actif ? CYAN : 'transparent',
+        ouvrir: () => this.setState(s.persona === 'Contributeur' ? { craConsultee: { par: s.contrib, qui: c.id }, craRenvoi: false } : { craPersonne: c.id, craRenvoi: false }),
       };
-    }));
+    });
     const enAttenteEquipe = equipeCra.filter((e) => e.etat === 'Soumis').length;
     const manquantsEquipe = equipeCra.filter((e) => e.etat === 'Non soumis').length;
+    const resumeEquipeCra = EF(enAttenteEquipe + ' ' + pluriel(enAttenteEquipe, 'feuille', 'feuilles') + ' en attente de votre validation · ' + manquantsEquipe + ' ' + pluriel(manquantsEquipe, 'non soumise', 'non soumises'), enAttenteEquipe + ' ' + pluriel(enAttenteEquipe, 'sheet', 'sheets') + ' awaiting your approval · ' + manquantsEquipe + ' not submitted');
+    // Titre de la feuille : « Feuille de Yanis Bouaziz », « Feuille d'Aïcha Diallo »
+    const libelleMoisCra = maFeuille ? EF('Feuille de temps · ' + moisCra.nom, 'Timesheet · ' + moisCra.nomEn) : EF('Feuille ' + deNom(craQui.nom) + ' · ' + moisCra.nom, craQui.nom + '’s timesheet · ' + moisCra.nomEn);
+    const titrePeriodeGrille = vueSemaine ? EF('Semaine ' + semainesMois[semIdx].no + ' · ' + semainesMois[semIdx].label, 'Week ' + semainesMois[semIdx].no + ' · ' + semainesMois[semIdx].label) : EF('Mois complet · ' + jOuvres + ' jours ouvrés' + (jFeries > 0 ? ' · ' + jFeries + ' ' + pluriel(jFeries, 'férié', 'fériés') : ''), 'Full month · ' + jOuvres + ' working days' + (jFeries > 0 ? ' · ' + jFeries + ' ' + pluriel(jFeries, 'public holiday', 'public holidays') : ''));
+    // Feuille validée : son auteur peut demander UNE réouverture ; ensuite « Demande envoyée le … »
+    const cleDemande = NS + s.craMois;
+    const demandeFaite = (s.craDemandes || {})[cleDemande] || '';
+    const craVerrouille = etatCra === 'Validé' && maFeuille && droitDe(s, 'cra');
+    const demanderReouverture = () => {
+      const st0 = this.state;
+      if ((st0.craDemandes || {})[cleDemande] || !droitDe(st0, 'cra') || !maFeuille || etatCra !== 'Validé') return;
+      const quand = this.maintenant();
+      this.setState((st) => ({ craDemandes: Object.assign({}, st.craDemandes, { [cleDemande]: quand }) }));
+      this.tracer('Feuille de temps ' + deNom(moisCra.nom) + ' : demande de réouverture adressée au manager');
+      this.notifier('PMO', craQui.nom, EF('Demande de réouverture de la feuille de temps ' + deNom(moisCra.nom) + ' — ' + craQui.nom, 'Request to reopen the timesheet for ' + moisCra.nomEn + ' — ' + craQui.nom), 'relance', null, EF('Ouvrir la feuille', 'Open the timesheet'), 'cra', { craPersonne: craQui.id, craMois: s.craMois });
+      this.confirmer(EF('Demande envoyée', 'Request sent'), EF(moisCra.nom, moisCra.nomEn), EF('seul le manager peut rouvrir une feuille validée', 'only the manager can reopen an approved timesheet'));
+    };
+    const texteDemande = demandeFaite ? EF('Demande de réouverture envoyée le ' + demandeFaite + ' — en attente du manager', 'Reopening request sent on ' + demandeFaite + ' — awaiting the manager') : '';
+    // Rouvrir une feuille validée : valideur seulement ; l'événement entre dans l'historique, l'auteur est prévenu
+    const rouvrirCra = () => {
+      if (!droitDe(this.state, 'validerCra')) { refusValiderYtt(craQui.nom); return; }
+      if (maFeuille || etatCra !== 'Validé') return;
+      const kE = fmtNombre(jProjet * TJM / 1000, 1);
+      this.setState((st) => {
+        const dm = Object.assign({}, st.craDemandes); delete dm[NS + st.craMois];
+        return {
+          craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Brouillon' }),
+          craHisto: pousserHisto(st, st.craMois, { quand: this.maintenant(), qui: moi + ' (manager)', quoi: 'Rouverte par le manager — ' + fmtT(jProjet) + ' j projet sortent du consommé jusqu’à la prochaine validation', quoiEn: 'Reopened by the manager — ' + fmtTen(jProjet) + ' project days leave actuals until the next approval', type: 'rouvre' }),
+          craDemandes: dm,
+        };
+      });
+      this.tracer('Feuille de temps ' + deNom(craQui.nom) + ' · ' + moisCra.nom + ' rouverte par le manager — ' + fmtT(jProjet) + ' j projet retirés du consommé (' + kE + ' k€)');
+      this.notifier('Contributeur|' + craQui.nom, identite.nom, EF('Votre feuille de temps ' + deNom(moisCra.nom) + ' est rouverte : corrigez-la puis resoumettez-la', 'Your timesheet for ' + moisCra.nomEn + ' is reopened: correct it, then submit it again'), 'relance', null, EF('Corriger ma feuille', 'Correct my timesheet'), 'cra', { craMois: s.craMois });
+      this.confirmer(EF('Feuille rouverte', 'Timesheet reopened'), craQui.nom + ' · ' + EF(moisCra.nom, moisCra.nomEn), EF(craQui.nom + ' est notifié · ' + fmtT(jProjet) + ' j projet sortent du consommé', craQui.nom + ' is notified · ' + fmtTen(jProjet) + ' project days leave actuals'));
+    };
 
     // ---------- administration ----------
-    const permissions = PERMISSIONS.map((pm) => pm.nom);
+    const permissions = PERMISSIONS.map((pm) => EF(pm.nom, REFUS_DROIT_EN[pm.cle] || pm.nom));
     const rolesMatrice = ['Lecteur', 'Demandeur métier', 'Contributeur projet', 'Direction', 'PMO', 'Administrateur'].map((nom) => {
       const d = s.droits[nom] || {};
-      const qui = { 'Lecteur': 'sponsors, COMEX, direction financière', 'Demandeur métier': 'directions métier qui déposent un besoin', 'Contributeur projet': 'chefs de projet, prestataires', 'Direction': 'COMEX, direction générale', 'PMO': 'équipe PMO', 'Administrateur': 'référent outil' }[nom];
+      const qui = { 'Lecteur': EF('sponsors, COMEX, direction financière', 'sponsors, executive committee, finance department'), 'Demandeur métier': EF('directions métier qui déposent un besoin', 'business units that file a need'), 'Contributeur projet': EF('chefs de projet, prestataires', 'project managers, contractors'), 'Direction': EF('COMEX, direction générale', 'Executive committee, general management'), 'PMO': EF('équipe PMO', 'PMO team'), 'Administrateur': EF('référent outil', 'tool owner') }[nom];
       return {
         nom: nom, qui: qui,
         nb: PERMISSIONS.filter((pm) => d[pm.cle]).length + '/' + PERMISSIONS.length,
@@ -2349,51 +3501,105 @@ export class Moteur extends LogiqueBase {
       opacite: u.actif ? 1 : 0.55,
       alerte: (!u.actif || u.vu.indexOf('46') !== -1) ? 'compte dormant' : '',
     }));
+    // Délégation d'arbitrage : nominative, datée, tracée au journal des droits, réservée au droit Admin.
+    const basculerDeleg = () => {
+      if (!autorise('param')) { this.confirmer(GARDE_ADMIN.reserve, EF('Délégation d\u2019arbitrage', 'Arbitration delegation'), GARDE_ADMIN.sansDroit, 'refus'); return; }
+      const on = !s.delegation;
+      this.setState({ delegation: on });
+      this.tracer(on ? TRACE_DELEGATION.on : TRACE_DELEGATION.off);
+    };
+    const etatDeleg = s.delegation ? EF('Active — ' + DELEGATION.a + ', jusqu\u2019au ' + DELEGATION.jusquau, 'Active — ' + DELEGATION.a + ', until ' + DELEGATION.jusquau) : EF('Aucune délégation en cours', 'No delegation in force');
+    // Écran de refus : un retour vers un écran vraiment ouvert au rôle, et un texte de périmètre juste.
+    const accueilRole = ACCUEIL_PERSONA[s.persona] || 'journee';
+    const premierOuvert = menu.flatMap((g) => g.items)[0] || menuBas[0] || null;
+    const refusRetourFn = autorise(accueilRole) ? (() => this.aller(accueilRole)) : (premierOuvert ? premierOuvert.aller : null);
+    const refusQuiNom = (UTILISATEURS.filter((u) => u.role === 'Administrateur')[0] || { nom: EF('un administrateur', 'an administrator') }).nom;
+    const refusSansEcranTxt = refusRetourFn ? '' : EF('Votre rôle n\u2019a plus aucun écran ouvert : demandez à ' + refusQuiNom + ' de rétablir un droit dans la matrice.', 'Your role no longer has any screen open: ask ' + refusQuiNom + ' to restore a right in the matrix.');
+    const refusPerimetreTxt = !droitDe(s, 'lire')
+      ? EF('Cet écran n\u2019est pas ouvert à votre rôle : vous ne voyez que vos propres demandes.', 'This screen is not open to your role: you only see your own requests.')
+      : (perim ? (EF('Cet écran n\u2019est pas ouvert à votre rôle. Votre périmètre : ', 'This screen is not open to your role. Your scope: ') + mesProjets.map((p) => p.nom).join(' · ')) : EF('Votre périmètre couvre tout le portefeuille.', 'Your scope covers the whole portfolio.'));
 
     // ---------- focus ----------
-    const pire = PROJETS.slice().sort((a, b) => b.ecart - a.ecart)[0];
-    const focus = {
+    // carte prioritaire : le projet actif de mon périmètre qui dérive le plus ; ses risques en retard, pas ceux de tout le portefeuille
+    const pire = pfActifs.slice().sort((a, b) => b.ecart - a.ecart)[0] || null;
+    const retardsPire = pire ? RISQUES.filter((r) => r.retard && !s.clos[r.id] && r.projet === PROJET_RISQUE[pire.id]).length : 0;
+    const focus = pire ? {
       nom: pire.nom,
-      texte: '+' + pire.ecart + ' j sur le référentiel, charge à ' + pire.charge + ' % et ' + (retards > 0 ? retards + ' risque(s) en revue dépassée' : 'aucun risque en retard') + '. C\u2019est le sujet qui coûte le plus cher si rien n\u2019est décidé au comité du 18.',
+      texte: EF(fmtSigne(pire.ecart, 0) + ' j sur le référentiel, charge à ' + pire.charge + ' % et ' + (retardsPire > 0 ? retardsPire + ' ' + pluriel(retardsPire, 'risque', 'risques') + ' de ce projet en revue dépassée' : 'aucun risque en retard sur ce projet') + '. C\u2019est le sujet qui coûte le plus cher si rien n\u2019est décidé au comité du 18.09.',
+        fmtSigne(pire.ecart, 0) + ' d against baseline, load at ' + pire.charge + ' % and ' + (retardsPire > 0 ? retardsPire + ' ' + pluriel(retardsPire, 'risk', 'risks') + ' of this project past review' : 'no overdue risk on this project') + '. It is the costliest issue if nothing is decided at the 18.09 committee.'),
       ouvrir: () => this.aller('fiche', { fiche: pire.id }),
+    } : {
+      nom: EF('Aucun projet actif', 'No active project'),
+      texte: EF('Aucun projet actif dans votre périmètre : rien à prioriser pour le comité du 18.09.', 'No active project in your scope: nothing to prioritise for the 18.09 committee.'),
+      ouvrir: () => {},
     };
 
     // ---------- plan de charge ----------
+    // droit « Projet » (clé saisir, nom lu dans NOM_DROIT ; revérifié à la validation) ; la colonne d'un projet sorti reste ouverte la semaine de gel
+    // et se gèle après elle (règle 10b ; semaine du comité si la décision ne la précise pas)
+    const planModifiable = droitDe(s, 'saisir');
+    const planGele = (id) => sortieAppliquee(id) && s.semaine > (s.scenApplique[id].gel !== undefined ? s.scenApplique[id].gel : SEMAINE_COMITE_ARB);
+    const sansCle = (o, k) => { const c = Object.assign({}, o); delete c[k]; return c; };
     const planLignes = RESSOURCES.map((r, ri) => {
       const cells = PLAN_PROJETS.map((p, pi) => {
         const k = 'plan|' + s.semaine + '|' + ri + '|' + pi;
+        const lecture = !planModifiable || planGele(p.id);
+        const texte = saisieEnCours.plan[k];
+        // le texte tapé est gardé tel quel ; il est lu à la sortie du champ ou sur Entrée (0 à 100 %)
+        const valider = () => {
+          const st0 = this.state;
+          const brut = saisieTempsDe(st0).plan[k];
+          if (brut === undefined) return;
+          if (!droitDe(st0, 'saisir') || planGele(p.id)) { this.setState((st) => ({ planSaisie: sansCle(saisieTempsDe(st).plan, k) })); return; }
+          const n = lireNombre(String(brut).replace(/%/g, ''), 0, 100);
+          if (n === null) {
+            this.setState({ saisieErreur: { cle: k, texte: EF('« ' + brut + ' » n\u2019est pas pris pour ' + r + ' · ' + p.court + ' : saisissez un pourcentage de 0 à 100.', '“' + brut + '” not taken for ' + tr(r) + ' · ' + p.court + ': enter a percentage from 0 to 100.') } });
+            return;
+          }
+          const ancien = cellePlan(ri, pi);
+          this.setState((st) => {
+            const pp = Object.assign({}, st.plan); pp[k] = n;
+            // l'autre version part de la valeur d'avant la saisie ; tant qu'on reste sur la même case, « la mienne » suit
+            const autreQui = CP_PROJET[p.id] !== identite.nom ? CP_PROJET[p.id] : (MOI.PMO !== identite.nom ? MOI.PMO : 'Sophie Bertin');
+            const change = n !== ancien;
+            const nouveau = (st.conflit && st.conflit.k === k)
+              ? Object.assign({}, st.conflit, { mienne: n })
+              : ((!st.conflitDejaVu && !st.conflit && n > 0 && change)
+                ? { k: k, ligne: r, col: p.court, mienne: n, sienne: Math.min(100, ancien + 12), qui: autreQui, quand: 'il y a 12 s', par: st.persona }
+                : st.conflit);
+            return { plan: pp, planSaisie: sansCle(saisieTempsDe(st).plan, k), saisieErreur: null, conflit: nouveau, conflitDejaVu: !!st.conflitDejaVu || change };
+          });
+        };
         return {
-          valeur: cellePlan(ri, pi),
-          set: (e) => {
-            const n = Math.max(0, Math.min(100, Number(e.target.value) || 0));
-            this.setState((st) => {
-              const pp = Object.assign({}, st.plan); pp[k] = n;
-              // l'autre version part de la valeur d'avant la saisie ; tant qu'on tape dans la même case, « la mienne » suit
-              const autreQui = CP_PROJET[p.id] !== identite.nom ? CP_PROJET[p.id] : (MOI.PMO !== identite.nom ? MOI.PMO : 'Sophie Bertin');
-              const nouveau = (st.conflit && st.conflit.k === k)
-                ? Object.assign({}, st.conflit, { mienne: n })
-                : ((!st.conflitDejaVu && !st.conflit && n > 0)
-                  ? { k: k, ligne: r, col: p.court, mienne: n, sienne: Math.min(100, cellePlan(ri, pi) + 12), qui: autreQui, quand: 'il y a 12 s', par: st.persona }
-                  : st.conflit);
-              return { plan: pp, conflit: nouveau, conflitDejaVu: true };
-            });
-          },
+          valeur: texte !== undefined ? texte : fmtNombre(cellePlan(ri, pi), cellePlan(ri, pi) % 1 ? 1 : 0),
+          nombre: cellePlan(ri, pi),
+          lecture: lecture,
+          titre: planGele(p.id) ? EF('projet sorti du portefeuille 2026 : plan gelé', 'project out of the 2026 portfolio: plan frozen') : (!planModifiable ? EF('lecture seule : votre rôle n\u2019a pas le droit « ' + NOM_DROIT.saisir + ' »', 'read-only: your role does not have the \u201c' + REFUS_DROIT_EN.saisir + '\u201d right') : EF('0 à 100 % · Entrée ou sortie du champ pour valider', '0 to 100% · Enter or leave the field to confirm')),
+          taper: (e) => { if (lecture) return; const v = e.target.value; this.setState((st) => saisieTempsAvec(st, 'planSaisie', k, v)); },
+          valider: valider,
+          touche: (e) => { if (e.key === 'Enter') valider(); },
         };
       });
-      const tot = cells.reduce((t, c) => t + c.valeur, 0);
+      const tot = cells.reduce((t, c) => t + c.nombre, 0);
       return {
-        nom: r, cellules: cells, total: tot + ' %',
+        nom: r, cellules: cells, total: fmtPct(tot),
         couleur: tot > 100 ? RED : (tot >= 90 ? AMBER : (tot === 0 ? 'rgba(255,255,255,0.35)' : CYAN)),
         fond: tot > 100 ? 'rgba(239,68,68,0.10)' : 'transparent',
       };
     });
     const planColonnes = PLAN_PROJETS.map((p, pi) => {
       const t = RESSOURCES.reduce((u, _r, ri) => u + cellePlan(ri, pi), 0);
-      return { court: p.court, etp: (t / 100).toFixed(1).replace('.', ',') + ' ETP', couleur: t > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.35)' };
+      const gele = planGele(p.id);
+      return { court: p.court, etp: gele ? EF('gelé', 'frozen') : fmtNombre(t / 100, 1) + EF(' ETP', ' FTE'), couleur: (t > 0 && !gele) ? '#FFFFFF' : 'rgba(255,255,255,0.35)' };
     });
     const planTotal = RESSOURCES.reduce((t, _r, ri) => t + PLAN_PROJETS.reduce((u, _p, pi) => u + cellePlan(ri, pi), 0), 0);
-    const planEtp = (planTotal / 100).toFixed(1).replace('.', ',');
-    const planLibre = (CAPACITE_NETTE - planTotal / 100).toFixed(1).replace('.', ',');
+    // décision n°9 : même base que les scénarios (demande des projets actifs sur la capacité nette) ; un projet sorti rend ses ETP
+    const planEtp = fmtNombre(etpDemandes, 1);
+    const planLibre = fmtNombre(CAPACITE_NETTE - etpDemandes, 1);
+    const planErreur = (saisieEnCours.erreur && String(saisieEnCours.erreur.cle).indexOf('plan|') === 0) ? saisieEnCours.erreur.texte : '';
+    const planNote = !planModifiable
+      ? EF('Lecture seule : votre rôle n\u2019a pas le droit « ' + NOM_DROIT.saisir + ' » sur le plan de charge.', 'Read-only: your role does not have the \u201c' + REFUS_DROIT_EN.saisir + '\u201d right on the workload plan.')
+      : (PLAN_PROJETS.some((p) => planGele(p.id)) ? EF('Les colonnes « gelé » sont des projets sortis du portefeuille 2026 : plus de saisie.', 'The “frozen” columns are projects out of the 2026 portfolio: no more entries.') : '');
 
     // ---------- matrice de risques ----------
     const zone = (n) => (n >= 15 ? RED : (n >= 8 ? AMBER : (n >= 4 ? 'rgba(0,217,255,0.85)' : 'rgba(255,255,255,0.14)')));
@@ -2401,7 +3607,7 @@ export class Moteur extends LogiqueBase {
     const matriceRisques = [5, 4, 3, 2, 1].map((pr) => ({
       prob: String(pr),
       cases: [1, 2, 3, 4, 5].map((im) => {
-        const dedans = RISQUES.filter((r) => mienRisque(r) && r.prob === pr && r.impact === im && !s.clos[r.id]);
+        const dedans = RISQUES.filter((r) => risqueActif(r) && r.prob === pr && r.impact === im);
         const n = pr * im;
         return {
           nb: dedans.length ? String(dedans.length) : '',
@@ -2414,7 +3620,8 @@ export class Moteur extends LogiqueBase {
     }));
     const expoDe = (r) => (r.prob / 5) * EXPO[r.id].impact;
     const expoApres = (r) => (r.cibleProb / 5) * EXPO[r.id].impact;
-    const ouverts = RISQUES.filter((r) => mienRisque(r) && !s.clos[r.id]);
+    // risques ouverts de mon périmètre, hors projets sortis du portefeuille 2026
+    const ouverts = RISQUES.filter(risqueActif);
     const expoBrute = ouverts.reduce((t, r) => t + expoDe(r), 0);
     const expoResid = ouverts.reduce((t, r) => t + expoApres(r), 0);
     const coutMitig = ouverts.reduce((t, r) => t + EXPO[r.id].cout, 0);
@@ -2425,7 +3632,7 @@ export class Moteur extends LogiqueBase {
       { valeur: meR(coutMitig), libelle: 'coût des mitigations', couleur: CYAN, source: 'budget des actions de réduction inscrites au registre' },
       { valeur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)).toFixed(1).replace('.', ',') + '×', libelle: 'retour sur mitigation', couleur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)) >= 1 ? GREEN : RED, source: 'exposition évitée ÷ coût des mitigations — sous 1, on dépense plus que ce qu\u2019on évite' },
     ];
-    const risquesCotes = RISQUES.filter((r) => mienRisque(r) && !s.clos[r.id]).map((r) => {
+    const risquesCotes = RISQUES.filter(risqueActif).map((r) => {
       const avant = r.prob * r.impact, apres = r.cibleProb * r.cibleImpact;
       const gainE = expoDe(r) - expoApres(r), coutE = EXPO[r.id].cout;
       const ratio = gainE / Math.max(0.001, coutE);
@@ -2442,56 +3649,69 @@ export class Moteur extends LogiqueBase {
         verdictMitig: ratio >= 2 ? 'mitigation rentable' : (ratio >= 1 ? 'gain à peine supérieur au coût' : 'la mitigation coûte plus que le risque évité'),
       };
     });
-    const mitigations = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return r && mienRisque(r); }).map((m) => {
+    const mitigations = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return r && mienRisque(r) && !risqueSorti(r); }).map((m) => {
       const r = RISQUES.filter((x) => x.id === m.risque)[0];
       const c = { 'Faite': GREEN, 'En cours': CYAN, 'Planifiée': 'rgba(255,255,255,0.6)', 'En retard': RED, 'À décider': AMBER }[m.etat];
       return { action: m.action, risque: r.nom, owner: m.owner, date: m.date, etat: m.etat, couleur: c };
     });
-    const mitigEnRetard = MITIGATIONS.filter((m) => m.etat === 'En retard' || m.etat === 'À décider').length;
+    const mitigEnRetard = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return (m.etat === 'En retard' || m.etat === 'À décider') && !(r && risqueSorti(r)); }).length;
 
     // ---------- stratégie ----------
-    const fmt = (cle, v) => (cle === 'qualite' ? v.toFixed(2).replace('.', ',') : (cle === 'ressources' ? Math.round(v) + ' %' : v.toFixed(1).replace('.', ',') + ' M€'));
-    const gainNature = (axe) => LEVIERS.filter((l) => s.leviers[l.id]).reduce((t, l) => t + (l[axe] || 0), 0);
-    const capexStrat = capexBrut + gainNature('capex') + bGain('capex');
-    const opexStrat = opexBrut + gainNature('opex') + bGain('opex');
+    // budget : le même réel CAPEX / OPEX que l'écran Économie (projets actifs, consommé des sortis, leviers des deux écrans)
+    const fmt = (cle, v) => (cle === 'qualite' ? fmtNombre(v, 2) : (cle === 'ressources' ? fmtNombre(Math.round(v), 0) + ' %' : fmtMEur(v, 2)));
+    const capexStrat = capexReel;
+    const opexStrat = opexReel;
+    const carteNature = (nom, val, env, trait, note) => {
+      const ec = arrondi2(val - env);
+      return { nom: nom, valeur: fmtMEur(val, 2), cible: 'cible ' + fmtMEur(env, 1), ecart: fmtMEurSigne(ec), couleur: couleurEcartEnv(ec), barre: pctBarre(val, env), trait: trait, note: note };
+    };
     const axes = STRATEGIE.map((a) => {
       const reel = reelAxe[a.cle], ok = dansLaCible(a.cle);
-      const ecart = a.cle === 'qualite' ? (reel - a.cible) : (reel - a.cible);
+      const ecart = reel - a.cible;
       return {
         nom: a.nom, objectif: a.objectif, detail: a.detail,
-        cible: fmt(a.cle, a.cible), reel: fmt(a.cle, reel),
-        ecart: (ecart > 0 ? '+' : '') + (a.cle === 'qualite' ? ecart.toFixed(2).replace('.', ',') : (a.cle === 'ressources' ? Math.round(ecart) + ' pts' : ecart.toFixed(1).replace('.', ',') + ' M€')),
+        cible: a.cle === 'budget' ? fmtMEur(a.cible, 1) : fmt(a.cle, a.cible), reel: fmt(a.cle, reel),
+        ecart: a.cle === 'qualite' ? fmtSigne(arrondi2(ecart), 2) : (a.cle === 'ressources' ? fmtSigne(Math.round(ecart), 0) + ' pts' : fmtMEurSigne(ecart)),
         etat: ok ? 'Dans la cible' : 'En dérive',
         couleur: ok ? GREEN : RED,
         barre: Math.min(100, Math.round((a.cle === 'qualite' ? (reel / a.cible) : (a.cible / Math.max(reel, 0.01))) * 100)) + '%',
         natures: a.cle !== 'budget' ? [] : [
-          { nom: 'CAPEX', valeur: capexStrat.toFixed(2).replace('.', ',') + ' M€', cible: 'cible ' + ENVELOPPE.capex.toFixed(1).replace('.', ',') + ' M€', ecart: ((capexStrat - ENVELOPPE.capex) > 0 ? '+' : '−') + Math.abs(capexStrat - ENVELOPPE.capex).toFixed(2).replace('.', ',') + ' M€', couleur: capexStrat > ENVELOPPE.capex ? RED : GREEN, barre: Math.min(100, Math.round((capexStrat / ENVELOPPE.capex) * 100)) + '%', trait: CYAN, note: 'immobilisé, amorti sur 5 ans' },
-          { nom: 'OPEX', valeur: opexStrat.toFixed(2).replace('.', ',') + ' M€', cible: 'cible ' + ENVELOPPE.opex.toFixed(1).replace('.', ',') + ' M€', ecart: ((opexStrat - ENVELOPPE.opex) > 0 ? '+' : '−') + Math.abs(opexStrat - ENVELOPPE.opex).toFixed(2).replace('.', ',') + ' M€', couleur: opexStrat > ENVELOPPE.opex ? RED : GREEN, barre: Math.min(100, Math.round((opexStrat / ENVELOPPE.opex) * 100)) + '%', trait: '#9F7AEA', note: 'charge de l\u2019exercice, reconduite chaque année' },
+          carteNature('CAPEX', capexStrat, ENVELOPPE.capex, CYAN, 'immobilisé, amorti sur 5 ans'),
+          carteNature('OPEX', opexStrat, ENVELOPPE.opex, '#9F7AEA', 'charge de l\u2019exercice, reconduite chaque année'),
         ],
-        source: a.cle === 'budget' ? 'somme des budgets engagés des ' + PROJETS.length + ' projets, leviers appliqués' : (a.cle === 'qualite' ? 'valeur acquise ÷ valeur prévue du portefeuille' : 'ETP demandés ÷ capacité nette de ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP (18 déclarés × 80 % de disponibilité)'),
+        source: a.cle === 'budget'
+          ? EF('CAPEX + OPEX des ' + nbPortefeuilleYch + ' ' + pluriel(nbPortefeuilleYch, 'projet actif', 'projets actifs') + ', leviers de la Stratégie et de l\u2019Économie compris · tenu si chaque nature tient son enveloppe', 'CAPEX + OPEX of the ' + nbPortefeuilleYch + ' active ' + plurielEn(nbPortefeuilleYch, 'project', 'projects') + ', Strategy and Economics levers included · held if each nature holds its envelope') + noteSortis
+          : (a.cle === 'qualite' ? EF('valeur acquise ÷ valeur prévue des ' + actifsPf.length + ' ' + pluriel(actifsPf.length, 'projet suivi', 'projets suivis') + ' en valeur acquise', 'earned value ÷ planned value of the ' + actifsPf.length + ' ' + plurielEn(actifsPf.length, 'project', 'projects') + ' tracked in earned value') : 'ETP demandés ÷ capacité nette de ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP (18 déclarés × 80 % de disponibilité)'),
       };
     });
     const leviersVues = LEVIERS.map((l) => {
       const on = !!s.leviers[l.id];
-      const sgn = (v, u) => (v === 0 ? '—' : ((v > 0 ? '+' : '') + (u === '%' ? Math.round(v) + ' pts' : (u === 'q' ? v.toFixed(2).replace('.', ',') : v.toFixed(2).replace('.', ',') + ' M€'))));
+      const vivant = levierVivant(l);
+      const sgn = (v, u) => (!vivant || v === 0 ? '—' : (u === '%' ? fmtSigne(Math.round(v), 0) + ' pts' : (u === 'q' ? fmtSigne(v, 2) : fmtMEurSigne(v))));
       return {
-        nom: l.nom, type: l.type, note: l.note, delai: l.delai,
+        nom: l.nom, type: l.type, note: vivant ? l.note : EF('Sans effet : le projet concerné est déjà sorti du portefeuille 2026.', 'No effect: the project concerned has already left the 2026 portfolio.'), delai: l.delai,
         budget: sgn(l.budget, 'e'), qualite: sgn(l.qualite, 'q'), ressources: sgn(l.ressources, '%'),
         capex: sgn(l.capex || 0, 'e'), opex: sgn(l.opex || 0, 'e'),
-        capexCouleur: (l.capex || 0) < 0 ? GREEN : ((l.capex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
-        opexCouleur: (l.opex || 0) < 0 ? GREEN : ((l.opex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
-        budgetCouleur: l.budget < 0 ? GREEN : (l.budget > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
-        qualiteCouleur: l.qualite > 0 ? GREEN : (l.qualite < 0 ? RED : 'rgba(255,255,255,0.45)'),
-        ressourcesCouleur: l.ressources < 0 ? GREEN : (l.ressources > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
+        capexCouleur: vivant && (l.capex || 0) < 0 ? GREEN : (vivant && (l.capex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        opexCouleur: vivant && (l.opex || 0) < 0 ? GREEN : (vivant && (l.opex || 0) > 0 ? AMBER : 'rgba(255,255,255,0.42)'),
+        budgetCouleur: vivant && l.budget < 0 ? GREEN : (vivant && l.budget > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
+        qualiteCouleur: vivant && l.qualite > 0 ? GREEN : (vivant && l.qualite < 0 ? RED : 'rgba(255,255,255,0.45)'),
+        ressourcesCouleur: vivant && l.ressources < 0 ? GREEN : (vivant && l.ressources > 0 ? AMBER : 'rgba(255,255,255,0.45)'),
         typeCouleur: l.type === 'Projet' ? CYAN : AMBER,
         etat: on ? 'Retenu' : 'Simuler',
         etatCouleur: on ? GREEN : 'rgba(255,255,255,0.55)',
         etatFond: on ? 'rgba(16,185,129,0.18)' : 'transparent',
-        basculer: () => this.setState((st) => { const ll = Object.assign({}, st.leviers); ll[l.id] = !st.leviers[l.id]; return { leviers: ll }; }),
+        basculer: () => {
+          if (!droitDe(this.state, 'arbitrer')) { refuserYch('arbitrer', EF('levier « ' + l.nom + ' »', 'lever “' + tr(l.nom) + '”')); return; }
+          this.setState((st) => { const ll = Object.assign({}, st.leviers); ll[l.id] = !st.leviers[l.id]; return { leviers: ll }; });
+        },
+        lecture: !peutArbitrerYch, curseur: peutArbitrerYch ? 'pointer' : 'not-allowed', opacite: peutArbitrerYch ? 1 : 0.6, titreGeste: peutArbitrerYch ? '' : titreReserveYch('arbitrer'),
       };
     });
-    const nbLeviers = Object.keys(s.leviers).filter((k) => s.leviers[k]).length;
+    const nbLeviers = LEVIERS.filter((l) => s.leviers[l.id] && levierVivant(l)).length;
     const tousDansCible = axesEnDerive === 0;
+    const nbLeviersTexteV = EF(nbLeviers + ' ' + pluriel(nbLeviers, 'levier simulé', 'leviers simulés'), nbLeviers + ' ' + plurielEn(nbLeviers, 'lever simulated', 'levers simulated'));
+    const titreVerdictStratV = tousDansCible ? EF('Les trois axes reviennent dans la cible', 'All three axes are back on target') : EF(axesEnDerive + ' ' + pluriel(axesEnDerive, 'axe encore en dérive', 'axes encore en dérive'), axesEnDerive + ' ' + plurielEn(axesEnDerive, 'axis still drifting', 'axes still drifting'));
 
     // ---------- export ----------
     const formats = ['PowerPoint', 'Excel', 'PDF'].map((f) => ({
@@ -2501,7 +3721,7 @@ export class Moteur extends LogiqueBase {
       fond: s.exportFormat === f ? 'rgba(0,217,255,0.14)' : 'transparent',
       choisir: () => this.setState({ exportFormat: f, exportPret: false }),
     }));
-    const contenuDef = ['Vue COMEX et courbe d\u2019avancement', 'Portefeuille détaillé', 'Grille d\u2019arbitrage et décisions', 'Charge et capacité', 'Registre des risques et mitigations', 'Stratégie DSI et leviers'];
+    const contenuDef = ['Vue COMEX et courbe d\u2019avancement', 'Portefeuille détaillé', 'Grille d\u2019arbitrage et décisions', 'Charge et capacité', 'Registre des risques et mitigations', 'Stratégie DSI et leviers', EF('Économie du portefeuille (budget, valeur acquise, bénéfices)', 'Portfolio economics (budget, earned value, benefits)')];
     const contenus = contenuDef.map((c, idx) => {
       const on = s.exportContenu[idx] === undefined ? idx < 3 : s.exportContenu[idx];
       return {
@@ -2513,99 +3733,194 @@ export class Moteur extends LogiqueBase {
       };
     });
     const nbContenus = contenus.filter((c) => c.actif).length;
-    const extension = s.exportFormat === 'PowerPoint' ? '.pptx' : (s.exportFormat === 'Excel' ? '.csv' : '.pdf');
+    // démonstration : quel que soit le format choisi, le fichier réellement téléchargé est un CSV des sections cochées
+    const extension = '.csv';
+    const detailExportV = EF(nbContenus + ' ' + pluriel(nbContenus, 'section', 'sections') + ' · fichier CSV à ouvrir dans Excel · relevé du 09.09.2026 14:20 · démonstration : la mise en page ' + s.exportFormat + ' n\u2019est pas générée',
+      nbContenus + ' ' + plurielEn(nbContenus, 'section', 'sections') + ' · CSV file to open in Excel · snapshot of 09.09.2026 14:20 · demo: the ' + s.exportFormat + ' layout is not generated');
 
     // ---------- matrice de portefeuille ----------
-    const matrice = PROJETS.filter((p) => !s.focus || p.id === s.focus).map((p) => {
-      const taille = 18 + (parseFloat(p.budget.replace(',', '.')) / 5.4) * 34;
-      const quadrant = p.valeur >= 7
+    // projets de mon périmètre et projets créés (valeur tirée de leur demande) ; un projet sorti reste visible, grisé, hors décompte
+    const valeurCree = (p) => { const d = DEMANDES.concat(s.nouvelles || []).filter((x) => x.id === p.demande)[0]; return d ? valeurDe(d) : 5; };
+    const sourceMatrice = mesProjets.filter((p) => !s.focus || p.id === s.focus)
+      .concat(s.focus ? [] : mesCrees.map((p) => Object.assign({}, p, { valeur: valeurCree(p), _cree: true })));
+    const matrice = sourceMatrice.map((p) => {
+      const sorti = !p._cree && estSorti(p.id);
+      const taille = 18 + ((parseFloat(String(p.budget).replace(',', '.')) || 0) / 5.4) * 34;
+      const rayon = Math.round(taille / 2);
+      const quadrant = sorti ? EF('Sorti du portefeuille 2026', 'Out of the 2026 portfolio') : (p.valeur >= 7
         ? (p.charge <= 90 ? 'Faire maintenant' : 'Sécuriser la capacité')
-        : (p.charge <= 90 ? 'Optimiser' : 'Sortir du portefeuille');
+        : (p.charge <= 90 ? 'Optimiser' : 'Sortir du portefeuille'));
       return {
         nom: p.nom, court: p.nom.split(' ')[0] + ' ' + (p.nom.split(' ')[1] || ''),
-        x: (Math.min(120, p.charge) / 120 * 100).toFixed(1) + '%',
-        y: (100 - (p.valeur / 10 * 100)).toFixed(1) + '%',
+        // la bulle reste entière dans le cadre et sous les étiquettes de coin (26 px en haut et en bas)
+        x: 'clamp(' + rayon + 'px, ' + (Math.min(120, p.charge) / 120 * 100).toFixed(1) + '%, calc(100% - ' + rayon + 'px))',
+        y: 'clamp(' + (26 + rayon) + 'px, ' + (100 - (p.valeur / 10 * 100)).toFixed(1) + '%, calc(100% - ' + (26 + rayon) + 'px))',
         taille: Math.round(taille) + 'px',
-        decalage: '-' + Math.round(taille / 2) + 'px',
-        couleur: ETAT_COULEUR[p.etat],
-        quadrant: quadrant,
-        etiquette: p.valeur + '/10 · ' + p.charge + ' % · ' + p.budget,
-        ouvrir: () => this.aller('fiche', { fiche: p.id }),
+        decalage: '-' + rayon + 'px',
+        couleur: sorti ? 'rgba(255,255,255,0.35)' : (ETAT_COULEUR[p.etat] || CYAN),
+        quadrant: quadrant, compte: !sorti,
+        etiquette: p.valeur + '/10 · ' + p.charge + ' % · ' + p.budget + (p._cree ? EF(' · projet né d\u2019une demande', ' · project born from a request') : ''),
+        ouvrir: p._cree ? ouvrirCree(p) : () => this.aller('fiche', { fiche: p.id }),
       };
     });
     const parQuadrant = ['Faire maintenant', 'Sécuriser la capacité', 'Optimiser', 'Sortir du portefeuille'].map((q) => ({
       nom: q,
-      nb: String(matrice.filter((m) => m.quadrant === q).length),
+      nb: String(matrice.filter((m) => m.compte && m.quadrant === q).length),
       couleur: q === 'Faire maintenant' ? GREEN : (q === 'Sécuriser la capacité' ? AMBER : (q === 'Sortir du portefeuille' ? RED : 'rgba(255,255,255,0.6)')),
     }));
 
     // ---------- bénéfices ----------
-    const benefices = PROJETS.map((p) => {
+    // le Contributeur ne voit que les bénéfices qu'il porte (son périmètre) ; projets sortis en ligne grisée, hors totaux
+    const benefBase = actifsPf.filter((p) => s.persona !== 'Contributeur' || dansPerim(p.id));
+    const benefSortis = sortisEco.filter((p) => s.persona !== 'Contributeur' || dansPerim(p.id));
+    const ligneBenef = (p, sorti) => {
       const b = BENEFICES[p.id];
       const mesure = b.constate !== null;
       const tenu = mesure && b.constate >= b.attendu * 0.9;
-      const ecart = mesure ? (b.constate - b.attendu) : null;
+      const ecart = mesure ? arrondi2(b.constate - b.attendu) : null;
       return {
-        nom: p.nom, indicateur: b.indicateur, owner: b.owner, echeance: b.echeance,
-        attendu: b.attendu.toFixed(2).replace('.', ',') + ' M€',
-        constate: mesure ? (b.constate.toFixed(2).replace('.', ',') + ' M€') : '—',
-        constateCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.4)',
-        ecart: mesure ? ((ecart > 0 ? '+' : '') + ecart.toFixed(2).replace('.', ',')) : '—',
-        ecartCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.4)',
-        etat: mesure ? (tenu ? 'Tenu' : 'Non tenu') : 'À mesurer',
-        etatCouleur: mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.5)',
-        barre: Math.min(100, mesure ? Math.round((b.constate / b.attendu) * 100) : 0) + '%',
-        barreCouleur: tenu ? GREEN : RED,
+        nom: p.nom, indicateur: b.indicateur, owner: b.owner, echeance: EF(b.echeance, echeanceEnYch(b.echeance)),
+        sorti: sorti, opacite: sorti ? '0.5' : '1',
+        attendu: fmtMEur(b.attendu, 2),
+        constate: mesure ? fmtMEur(b.constate, 2) : '—',
+        constateCouleur: sorti ? NEUTRE_ECO : (mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.4)'),
+        ecart: mesure ? fmtMEurSigne(ecart) : '—',
+        ecartCouleur: sorti ? NEUTRE_ECO : (mesure ? (ecart === 0 ? NEUTRE_ECO : (tenu ? GREEN : RED)) : 'rgba(255,255,255,0.4)'),
+        etat: sorti ? EF('Sorti', 'Left') : (mesure ? (tenu ? 'Tenu' : 'Non tenu') : 'À mesurer'),
+        etatCouleur: sorti ? NEUTRE_ECO : (mesure ? (tenu ? GREEN : RED) : 'rgba(255,255,255,0.5)'),
+        barre: Math.min(100, mesure && b.attendu > 0 ? Math.round((b.constate / b.attendu) * 100) : 0) + '%',
+        barreCouleur: sorti ? NEUTRE_ECO : (tenu ? GREEN : RED),
       };
-    });
-    const promis = PROJETS.reduce((t, p) => t + BENEFICES[p.id].attendu, 0);
-    const mesureTot = PROJETS.reduce((t, p) => t + (BENEFICES[p.id].constate || 0), 0);
-    const aMesurer = PROJETS.filter((p) => BENEFICES[p.id].constate === null).length;
+    };
+    const benefices = benefBase.map((p) => ligneBenef(p, false)).concat(benefSortis.map((p) => ligneBenef(p, true)));
+    const promis = benefBase.reduce((t, p) => t + BENEFICES[p.id].attendu, 0);
+    const mesureTot = benefBase.reduce((t, p) => t + (BENEFICES[p.id].constate || 0), 0);
+    const aMesurer = benefBase.filter((p) => BENEFICES[p.id].constate === null).length;
+    const nonTenusBase = benefBase.filter((p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+    const perimBenef = s.persona === 'Contributeur'
+      ? EF(' · ' + pluriel(benefBase.length, 'le projet que vous portez', 'les ' + benefBase.length + ' projets que vous portez'), ' · ' + plurielEn(benefBase.length, 'the project you carry', 'the ' + benefBase.length + ' projects you carry'))
+      : EF(' · ' + benefBase.length + ' ' + pluriel(benefBase.length, 'projet actif', 'projets actifs') + ' du référentiel des bénéfices', ' · ' + benefBase.length + ' active ' + plurielEn(benefBase.length, 'project', 'projects') + ' in the benefits baseline');
     const beneficesKpis = [
-      { valeur: promis.toFixed(1).replace('.', ',') + ' M€', libelle: 'bénéfices promis', couleur: '#FFFFFF', filet: CYAN, source: 'somme des bénéfices annoncés dans les dossiers d\u2019engagement' },
-      { valeur: mesureTot.toFixed(2).replace('.', ',') + ' M€', libelle: 'constatés à ce jour', couleur: CYAN, filet: CYAN, source: 'mesures réalisées par les propriétaires de bénéfice' },
-      { valeur: String(aMesurer), libelle: 'jamais mesurés', couleur: AMBER, filet: AMBER, source: 'projets dont l\u2019échéance de mesure n\u2019est pas encore atteinte' },
-      { valeur: String(beneficesNonTenus), libelle: 'promesses non tenues', couleur: RED, filet: RED, source: 'constaté inférieur à 90 % de l\u2019attendu' },
+      { valeur: fmtMEur(promis, 1), libelle: 'bénéfices promis', couleur: '#FFFFFF', filet: CYAN, source: EF('somme des bénéfices annoncés dans les dossiers d\u2019engagement', 'sum of the benefits announced in the commitment files') + perimBenef },
+      { valeur: fmtMEur(mesureTot, 2), libelle: 'constatés à ce jour', couleur: CYAN, filet: CYAN, source: 'mesures réalisées par les propriétaires de bénéfice' },
+      { valeur: String(aMesurer), libelle: EF(pluriel(aMesurer, 'jamais mesuré', 'jamais mesurés'), 'never measured'), couleur: AMBER, filet: AMBER, source: 'projets dont l\u2019échéance de mesure n\u2019est pas encore atteinte' },
+      { valeur: String(nonTenusBase), libelle: EF(pluriel(nonTenusBase, 'promesse non tenue', 'promesses non tenues'), plurielEn(nonTenusBase, 'promise not kept', 'promises not kept')), couleur: RED, filet: RED, source: 'constaté inférieur à 90 % de l\u2019attendu' },
     ];
 
     // ---------- règles d'alerte ----------
+    // chaque compteur applique la règle de l'alerte qu'il annonce : projets actifs, seuil réglé, règle désactivée = 0
+    // reste à faire : semaines complètes depuis la dernière réestimation, comparées au seuil réglé
+    const semRaf = (id) => Math.floor(semainesDepuisMois(rafDepuis(id)));
+    const rafPerime = (id) => semRaf(id) > seuilDe('raf');
+    const semRafMax = actifsPf.filter((p) => CRA_PROJETS.indexOf(p.id) !== -1).reduce((m, p) => Math.max(m, semRaf(p.id)), -1);
+    // le compteur RAF dépend surtout des données : on dit l'âge de la plus ancienne réestimation, pour que le réglage se comprenne
+    const noteRaf = semRafMax < 0 ? null : [' Aujourd’hui, la plus ancienne réestimation des projets suivis en feuille de temps date de ' + semRafMax + ' ' + pluriel(semRafMax, 'semaine', 'semaines') + '.', ' Today, the oldest re-estimate of the projects tracked in timesheets is ' + semRafMax + ' ' + plurielEn(semRafMax, 'week', 'weeks') + ' old.'];
     const declenchees = {
-      spi: PROJETS.filter((p) => (EVM[p.id].ev / EVM[p.id].pv) < seuilDe('spi')).length,
-      cpi: PROJETS.filter((p) => (EVM[p.id].ev / (EVM[p.id].ac + craKe(p.id) / 1000)) < seuilDe('cpi')).length,
+      spi: actifsPf.filter((p) => sousSpi(evmProjet(p).spi)).length,
+      cpi: actifsPf.filter((p) => sousCpi(evmProjet(p).cpi)).length,
       charge: listeCharge.filter((c) => c[1] > seuilDe('charge')).length,
       revue: retards,
-      raf: 2,
+      raf: actifsPf.filter((p) => CRA_PROJETS.indexOf(p.id) !== -1 && rafPerime(p.id)).length,
     };
-    const regles = REGLES_BASE.map((r) => ({
-      nom: r.nom, texte: r.texte, unite: r.unite,
-      seuil: seuilDe(r.cle),
-      setSeuil: (e) => { const v = Number(e.target.value); this.setState((st) => { const ss = Object.assign({}, st.seuils); ss[r.cle] = v; return { seuils: ss }; }); },
-      actif: regleActive(r.cle),
-      fond: regleActive(r.cle) ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.05)',
-      bord: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.18)',
-      pos: regleActive(r.cle) ? '18px' : '2px',
-      pion: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.4)',
-      basculer: () => this.setState((st) => { const rr = Object.assign({}, st.reglesActives); rr[r.cle] = !regleActive(r.cle); return { reglesActives: rr }; }),
-      nb: regleActive(r.cle) ? (declenchees[r.cle] + ' déclenchement(s)') : 'règle désactivée',
-      nbCouleur: regleActive(r.cle) ? (declenchees[r.cle] > 0 ? AMBER : GREEN) : 'rgba(255,255,255,0.4)',
-    }));
+    const regles = REGLES_BASE.map((r) => {
+      const dec = r.dec || 0;
+      const saisie = (s.seuilsSaisie || {})[r.cle];
+      const refuse = !!(s.seuilsErreur || {})[r.cle];
+      // le texte tapé reste tel quel ; il n'est lu et validé qu'en quittant le champ ou avec Entrée
+      const valider = (brut) => {
+        if (!droitDe(this.state, 'param')) { refuserYch('param', EF('seuil « ' + r.nom + ' »', 'threshold “' + tr(r.nom) + '”')); return; }
+        const lu = lireNombre(brut, r.min, r.max);
+        if (lu === null) { this.setState((st) => ({ seuilsErreur: Object.assign({}, st.seuilsErreur, { [r.cle]: true }) })); return; }
+        // bornes contrôlées sur la valeur tapée ; on enregistre la valeur arrondie comme elle s'affiche (« 99.5 » % devient 100)
+        const v = Number(lu.toFixed(dec));
+        const ancien = seuilEtat(this.state, r.cle);
+        this.setState((st) => {
+          const sa = Object.assign({}, st.seuilsSaisie); delete sa[r.cle];
+          const se = Object.assign({}, st.seuilsErreur); delete se[r.cle];
+          return { seuils: Object.assign({}, st.seuils, { [r.cle]: v }), seuilsSaisie: sa, seuilsErreur: se };
+        });
+        if (fmtNombre(v, dec) !== fmtNombre(ancien, dec)) this.tracer('Seuil d\u2019alerte « ' + r.nom + ' » réglé (modifié : ' + fmtNombre(ancien, dec) + ' → ' + fmtNombre(v, dec) + (r.unite ? ' ' + r.unite : '') + ')');
+      };
+      return {
+        nom: r.nom, texte: (r.cle === 'raf' && noteRaf) ? EF(r.texte + noteRaf[0], tr(r.texte) + noteRaf[1]) : r.texte, unite: EF(r.unite, UNITE_EN_YCH[r.unite] !== undefined ? UNITE_EN_YCH[r.unite] : r.unite),
+        lecture: !peutParamYch, curseur: peutParamYch ? 'pointer' : 'not-allowed', opacite: peutParamYch ? 1 : 0.6, titreGeste: peutParamYch ? '' : titreReserveYch('param'),
+        seuil: saisie !== undefined ? saisie : fmtNombre(seuilDe(r.cle), dec),
+        setSeuil: (e) => {
+          if (!droitDe(this.state, 'param')) { refuserYch('param', EF('seuil « ' + r.nom + ' »', 'threshold “' + tr(r.nom) + '”')); return; }
+          const t = e.target.value; this.setState((st) => ({ seuilsSaisie: Object.assign({}, st.seuilsSaisie, { [r.cle]: t }) }));
+        },
+        // un champ seulement traversé (rien tapé) ne règle rien
+        quitterSeuil: (e) => { if ((this.state.seuilsSaisie || {})[r.cle] !== undefined) valider(e.target.value); },
+        toucheSeuil: (e) => { if (e.key === 'Enter' && (this.state.seuilsSaisie || {})[r.cle] !== undefined) valider(e.target.value); },
+        erreur: refuse,
+        erreurTexte: EF('Valeur refusée : saisissez un nombre entre ' + fmtNombre(r.min, dec) + ' et ' + fmtNombre(r.max, dec) + (r.unite ? ' ' + r.unite : '') + '. Le seuil reste à ' + fmtNombre(seuilDe(r.cle), dec) + '.',
+          'Value refused: enter a number between ' + fmtNombre(r.min, dec) + ' and ' + fmtNombre(r.max, dec) + (r.unite ? ' ' + (UNITE_EN_YCH[r.unite] !== undefined ? UNITE_EN_YCH[r.unite] : r.unite) : '') + '. The threshold stays at ' + fmtNombre(seuilDe(r.cle), dec) + '.'),
+        bordSeuil: refuse ? AMBER : 'rgba(0,217,255,0.3)',
+        actif: regleActive(r.cle),
+        fond: regleActive(r.cle) ? 'rgba(0,217,255,0.22)' : 'rgba(255,255,255,0.05)',
+        bord: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.18)',
+        pos: regleActive(r.cle) ? '18px' : '2px',
+        pion: regleActive(r.cle) ? CYAN : 'rgba(255,255,255,0.4)',
+        basculer: () => {
+          if (!droitDe(this.state, 'param')) { refuserYch('param', EF('règle « ' + r.nom + ' »', 'rule “' + tr(r.nom) + '”')); return; }
+          this.setState((st) => { const rr = Object.assign({}, st.reglesActives); rr[r.cle] = !regleActive(r.cle); return { reglesActives: rr }; });
+        },
+        nb: regleActive(r.cle) ? EF(declenchees[r.cle] + ' ' + pluriel(declenchees[r.cle], 'déclenchement', 'déclenchements'), declenchees[r.cle] + ' ' + plurielEn(declenchees[r.cle], 'trigger', 'triggers')) : 'règle désactivée',
+        nbCouleur: regleActive(r.cle) ? (declenchees[r.cle] > 0 ? AMBER : GREEN) : 'rgba(255,255,255,0.4)',
+      };
+    });
 
     // ---------- ce qui a changé ----------
     const heuresPeriode = CRA_PROJETS.reduce((t, id) => t + joursValides(id), 0);
     const clos = Object.keys(s.clos).filter((k) => s.clos[k]).length;
     const spark = (serie, couleur) => serie.map((v, i) => ({ h: Math.max(8, v) + '%', c: i === serie.length - 1 ? couleur : 'rgba(255,255,255,0.16)' }));
+    // décisions prises par la personne connectée : grille du comité, séance du cycle (cyFige, jamais vidé) et engagement d'une demande
+    const mesDecisionsYjo = Object.keys(s.decideurs || {}).filter((id) => { const e = s.decideurs[id]; return e && e.nom === moi && !!s.decisions[id] && (!e.decision || e.decision === s.decisions[id]); }).length
+      + Object.keys(s.cyFige || {}).filter((k) => !!s.cyFige[k] && s.cyFige[k].par === moi).length
+      + Object.keys(s.bc || {}).filter((id) => { const b = s.bc[id] || {}; return !!b.decision && b.decision !== '—' && b.decisionPar === moi; }).length;
     const changements = [
       { quoi: 'projets passés en dérive depuis le 02.09', valeur: '+2', signe: '↗', couleur: RED, barres: spark([20, 20, 35, 35, 55, 80, 100], RED) },
       { quoi: 'de budget engagé en plus', valeur: '+1,2 M€', signe: '↗', couleur: AMBER, barres: spark([46, 52, 55, 61, 70, 78, 100], AMBER) },
       { quoi: 'nouveau risque critique ouvert', valeur: '+1', signe: '↗', couleur: RED, barres: spark([30, 30, 30, 45, 45, 60, 100], RED) },
-      { quoi: 'jours projet validés en feuille de temps', valeur: heuresPeriode + ' j', signe: '↗', couleur: CYAN, barres: spark([38, 55, 72, 60, 84, 66, 100], CYAN) },
-      { quoi: 'décisions que vous avez enregistrées', valeur: String(Object.keys(s.decisions).length), signe: Object.keys(s.decisions).length ? '↗' : '·', couleur: Object.keys(s.decisions).length ? CYAN : 'rgba(255,255,255,0.45)', barres: spark([8, 8, 8, 8, 8, 8, Math.min(100, 12 + Object.keys(s.decisions).length * 18)], Object.keys(s.decisions).length ? CYAN : 'rgba(255,255,255,0.28)') },
+      { quoi: EF('jours projet validés en feuille de temps', 'project days approved in timesheets'), valeur: fmtNombre(heuresPeriode, 2).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + EF(' j', ' d'), signe: '↗', couleur: CYAN, barres: spark([38, 55, 72, 60, 84, 66, 100], CYAN) },
+      { quoi: EF(pluriel(mesDecisionsYjo, 'décision que vous avez enregistrée', 'décisions que vous avez enregistrées'), plurielEn(mesDecisionsYjo, 'decision you recorded', 'decisions you recorded')), valeur: String(mesDecisionsYjo), signe: mesDecisionsYjo ? '↗' : '·', couleur: mesDecisionsYjo ? CYAN : 'rgba(255,255,255,0.45)', barres: spark([8, 8, 8, 8, 8, 8, Math.min(100, 12 + mesDecisionsYjo * 18)], mesDecisionsYjo ? CYAN : 'rgba(255,255,255,0.28)') },
       { quoi: 'risques que vous avez clos', valeur: String(clos), signe: clos ? '↘' : '·', couleur: clos ? GREEN : 'rgba(255,255,255,0.45)', barres: spark([8, 8, 8, 8, 8, 8, Math.min(100, 12 + clos * 22)], clos ? GREEN : 'rgba(255,255,255,0.28)') },
     ];
 
     // ---------- ma journée ----------
     const actions = [];
-    const saisinesPretes = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8).length;
+    // Séance du cycle : même porte que la station Séance (règle 10c) ; on ne compte que les dossiers prêts et pas encore tranchés.
+    const porteYjo = porteSeanceYjo(s);
+    const saisinesPretes = porteYjo.prets.filter((x) => !s.cyIssue[x.id]).length;
+    const nbRetenusYjo = porteYjo.retenus.length;
+    // trancher, arrêter un scénario, engager : réservé au droit « Arbitrer » (règle 8 du plan)
+    const arbitreYjo = droitDe(s, 'arbitrer');
+    // mentions tournées vers l'avenir : la séance du cycle en cours, « prochain comité » si elle n'est pas fixée
+    const seanceProchaineYjo = seanceYjo(s);
+    const comiteFrYjo = seanceProchaineYjo ? 'comité du ' + seanceProchaineYjo : 'prochain comité';
+    const comiteEnYjo = seanceProchaineYjo ? seanceProchaineYjo + ' committee' : 'next committee';
+    const enSeanceFrYjo = seanceProchaineYjo ? 'en séance du ' + seanceProchaineYjo : 'au prochain comité';
+    const enSeanceEnYjo = seanceProchaineYjo ? 'in the ' + seanceProchaineYjo + ' session' : 'at the next committee';
+    // projets soumis encore à trancher (ni décidés, ni sortis) : même nombre que « restantes » ; l'attente se calcule sur eux seuls
+    const restantsYjo = soumis.filter((p) => !s.decisions[p.id] && !estSorti(p.id));
+    const attentesYjo = restantsYjo.map((p) => ATTENTE[p.id] || 0);
+    const attenteMoyYjo = attentesYjo.length ? Math.round(attentesYjo.reduce((t, v) => t + v, 0) / attentesYjo.length) : 0;
+    const attenteMaxYjo = attentesYjo.length ? Math.max.apply(null, attentesYjo) : 0;
+    const nbDecidesYjo = soumis.filter((p) => !!s.decisions[p.id] && !estSorti(p.id)).length;
+    const nbSortisYjo = soumis.filter((p) => estSorti(p.id)).length;
+    const libRestantsYjo = EF(pluriel(restantes, 'projet soumis à trancher au comité', 'projets soumis à trancher au comité'), plurielEn(restantes, 'submitted project to decide at the committee', 'submitted projects to decide at the committee'));
+    const sourceRestantsYjo = EF('projets soumis (' + soumis.length + ') − décidés (' + nbDecidesYjo + ') − sortis par scénario (' + nbSortisYjo + ') = ' + restantes, 'submitted projects (' + soumis.length + ') − decided (' + nbDecidesYjo + ') − removed by a scenario (' + nbSortisYjo + ') = ' + restantes);
+    // seuils SPI et CPI réglés dans l'Administration (0,90 par défaut)
+    const seuilSpiYjo = fmtNombre(seuilDe('spi'), 2), seuilCpiYjo = fmtNombre(seuilDe('cpi'), 2);
+    // Destinataires des gestes : un chef de projet reçoit l'alerte à son nom, le PMO et la Direction par leur rôle ; jamais la personne qui agit.
+    const versNom = (nom) => (nom === MOI.PMO ? 'PMO' : (CONTRIBUTEURS.some((c) => c.nom === nom) ? 'Contributeur|' + nom : null));
+    const nomDuSigle = (abr) => CONTRIBUTEURS.map((c) => c.nom).concat([MOI.PMO]).filter((n) => n.charAt(0) + '. ' + n.split(' ').slice(1).join(' ') === abr)[0] || null;
+    const pasMoi = (pour) => { const p = String(pour).split('|'); return !(p[0] === s.persona && (!p[1] || p[1] === moi)); };
+    const destFR = (pour) => { const p = String(pour).split('|'); return p[0] === 'PMO' ? 'le PMO' : (p[0] === 'Direction' ? 'la Direction' : (p[1] || (p[0] === 'Demandeur' ? DEMANDEUR_MOI.nom : p[0]))); };
+    const destEN = (pour) => { const p = String(pour).split('|'); return p[0] === 'PMO' ? 'the PMO' : (p[0] === 'Direction' ? 'the Executive' : (p[1] ? (EN[p[1]] || p[1]) : (p[0] === 'Demandeur' ? DEMANDEUR_MOI.nom : p[0]))); };
+    const listeNoms = (l, et) => { const u = l.filter((v, i, a) => a.indexOf(v) === i); return u.length < 2 ? u.join('') : u.slice(0, -1).join(', ') + et + u[u.length - 1]; };
+    const nomEN = (t) => EN[t] || t;
+    // chaque action porte une clé stable (cle) : les gestes, la priorité de station et la marque « fait » la lisent, jamais le libellé affiché
     if (s.persona === 'Contributeur') {
       const manquantsDe = (id) => CHAMPS_FICHE.filter((c) => !champOk(id, c.cle)).length;
       const manquants = mesProjets.reduce((t, p) => t + manquantsDe(p.id), 0);
@@ -2613,108 +3928,170 @@ export class Moteur extends LogiqueBase {
       const ficheManquante = mesProjets.filter((p) => manquantsDe(p.id) > 0)[0], ficheContestee = mesProjets.filter((p) => nbChallenges(p.id) > 0)[0];
       const decidesMoi = mesDossiers.filter((x) => x.decision).length;
       const enCoursMoi = mesDossiers.filter((x) => !x.decision).length;
-      if (etatCra === 'Brouillon') actions.push({ nb: '1', libelle: 'feuille de temps à soumettre', texte: 'Tant qu\u2019elle n\u2019est pas soumise, le reste à faire de vos projets ne se déduit pas et votre charge réelle reste invisible au comité.', couleur: AMBER, cible: 'cra', cta: 'Ouvrir ma feuille de temps', source: 'statut du mois en cours sur votre CRA', aller: () => this.aller('cra') });
-      if (contestes > 0) actions.push({ nb: String(contestes), libelle: 'champ(s) contesté(s) par le PMO', texte: 'Un champ contesté bloque l\u2019instruction du projet : le PMO ne peut pas le porter en comité tant que vous n\u2019avez pas répondu.', couleur: RED, cible: 'fiche', cta: 'Répondre au challenge', source: 'challenges ouverts sur les fiches de votre périmètre', aller: () => this.aller('fiche', { fiche: ficheContestee.id }) });
-      if (manquants > 0) actions.push({ nb: String(manquants), libelle: 'champ(s) manquant(s) sur vos fiches', texte: 'Un champ vide n\u2019est pas un oubli administratif : c\u2019est une décision que le comité ne pourra pas prendre sur votre projet.', couleur: AMBER, cible: 'fiche', cta: 'Compléter ma fiche', source: 'complétude des fiches dont vous êtes chef de projet', aller: () => this.aller('fiche', { fiche: ficheManquante.id }) });
-      if (enCoursMoi > 0) actions.push({ nb: String(enCoursMoi), libelle: 'décision(s) en préparation sur vos projets', texte: 'Un arbitrage se prépare sur un projet que vous portez. Vous pouvez lire le dossier et ses options avant qu\u2019il passe en séance.', couleur: CYAN, cible: 'registre', cta: 'Lire le dossier', source: 'dossiers ouverts sur les projets de votre périmètre', aller: () => this.aller('registre') });
-      if (decidesMoi > 0) actions.push({ nb: String(decidesMoi), libelle: 'décision(s) prise(s) sur vos projets', texte: 'Le comité a tranché. Le motif, les options écartées et les engagements qui vous reviennent sont au dossier.', couleur: VIOLET, cible: 'registre', cta: 'Voir la décision', source: 'dossiers décidés sur les projets de votre périmètre', aller: () => this.aller('registre') });
+      if (etatCra === 'Brouillon') actions.push({ cle: 'cra', nb: '1', libelle: EF('feuille de temps à soumettre', 'timesheet to submit'), texte: EF('Tant qu’elle n’est pas soumise, le reste à faire de vos projets ne se déduit pas et votre charge réelle reste invisible au comité.', 'Until it is submitted, the remaining work of your projects is not deducted and your actual load stays invisible to the committee.'), couleur: AMBER, cible: 'cra', cta: EF('Ouvrir ma feuille de temps', 'Open my timesheet'), source: EF('statut du mois en cours sur votre feuille de temps', 'status of the current month on your timesheet'), aller: () => this.aller('cra') });
+      if (contestes > 0) actions.push({ cle: 'contestes', nb: String(contestes), libelle: EF(pluriel(contestes, 'champ contesté par le PMO', 'champs contestés par le PMO'), plurielEn(contestes, 'field challenged by the PMO', 'fields challenged by the PMO')), texte: EF('Un champ contesté bloque l’instruction du projet : le PMO ne peut pas le porter en comité tant que vous n’avez pas répondu.', 'A challenged field blocks the project assessment: the PMO cannot take it to the committee until you have answered.'), couleur: RED, cible: 'fiche', cta: EF('Répondre au challenge', 'Answer the challenge'), source: EF('challenges ouverts sur les fiches de votre périmètre', 'open challenges on the sheets in your scope'), aller: () => this.aller('fiche', { fiche: ficheContestee.id }) });
+      if (manquants > 0) actions.push({ cle: 'manquants', nb: String(manquants), libelle: EF(pluriel(manquants, 'champ manquant sur vos fiches', 'champs manquants sur vos fiches'), plurielEn(manquants, 'missing field on your sheets', 'missing fields on your sheets')), texte: EF('Un champ vide n’est pas un oubli administratif : c’est une décision que le comité ne pourra pas prendre sur votre projet.', 'An empty field is not an administrative oversight: it is a decision the committee will not be able to take on your project.'), couleur: AMBER, cible: 'fiche', cta: EF('Compléter ma fiche', 'Complete my sheet'), source: EF('complétude des fiches dont vous êtes chef de projet', 'completeness of the sheets you manage as project manager'), aller: () => this.aller('fiche', { fiche: ficheManquante.id }) });
+      if (enCoursMoi > 0) actions.push({ cle: 'enCoursMoi', nb: String(enCoursMoi), libelle: EF(pluriel(enCoursMoi, 'décision en préparation sur vos projets', 'décisions en préparation sur vos projets'), plurielEn(enCoursMoi, 'decision being prepared on your projects', 'decisions being prepared on your projects')), texte: EF('Un arbitrage se prépare sur un projet que vous portez. Vous pouvez lire le dossier et ses options avant qu’il passe en séance.', 'An arbitration is being prepared on a project you lead. You can read the case and its options before it goes to the session.'), couleur: CYAN, cible: 'registre', cta: EF('Lire le dossier', 'Read the case'), source: EF('dossiers ouverts sur les projets de votre périmètre', 'open cases on the projects in your scope'), aller: () => this.aller('registre') });
+      if (decidesMoi > 0) actions.push({ cle: 'decidesMoi', nb: String(decidesMoi), libelle: EF(pluriel(decidesMoi, 'décision prise sur vos projets', 'décisions prises sur vos projets'), plurielEn(decidesMoi, 'decision taken on your projects', 'decisions taken on your projects')), texte: EF('Le comité a tranché. Le motif, les options écartées et les engagements qui vous reviennent sont au dossier.', 'The committee has decided. The reason, the options set aside and the commitments that fall to you are in the case.'), couleur: VIOLET, cible: 'registre', cta: EF('Voir la décision', 'See the decision'), source: EF('dossiers décidés sur les projets de votre périmètre', 'decided cases on the projects in your scope'), aller: () => this.aller('registre') });
       const aLireMoi = sortis.filter((id) => CP_PROJET[id] === identite.nom && !sortieLue(id));
-      if (aLireMoi.length > 0) actions.push({ nb: String(aLireMoi.length), libelle: 'ajustement(s) appliqué(s) sur vos projets par décision du comité', texte: 'Le comité du 18.09 a arrêté le scénario « ' + scenArrete.nom + ' » : ' + nomsDe(aLireMoi) + ' sort(ent) du portefeuille 2026. Le système a déjà gelé le plan de charge (' + F1(etpDe(aLireMoi)) + ' ETP rendus), clos la fiche, porté le reste à faire à 2027 et rendu le budget non engagé. Rien à décider : prenez-en connaissance.', couleur: CYAN, cible: 'fiche', cta: 'Prendre connaissance', source: 'projets de votre périmètre sortis par décision de comité, ajustements appliqués, lecture non tracée', aller: () => this.aller('fiche', { fiche: aLireMoi[0] }) });
-      if (surcharges > 0) actions.push({ nb: String(surcharges), libelle: 'semaine(s) au-delà de votre capacité', texte: 'Votre charge projetée dépasse la capacité nette. Signalez-le avant le comité : après, c\u2019est un jalon qui saute.', couleur: RED, cible: 'charge', cta: 'Voir ma charge', source: 'plan de charge projeté sur votre profil', aller: () => this.aller('charge') });
+      const nbLireMoi = aLireMoi.length, nomArreteMoi = nomScenarioArb(scenArrete, EF);
+      // le comité du 18.09 est un fait passé : sa date reste
+      if (nbLireMoi > 0) actions.push({ cle: 'aLireMoi', nb: String(nbLireMoi), libelle: EF(pluriel(nbLireMoi, 'projet sorti par décision du comité, ajustements appliqués', 'projets sortis par décision du comité, ajustements appliqués'), plurielEn(nbLireMoi, 'project removed by committee decision, adjustments applied', 'projects removed by committee decision, adjustments applied')), texte: EF('Le comité du 18.09 a arrêté le scénario « ' + nomArreteMoi + ' » : ' + nomsDe(aLireMoi) + pluriel(nbLireMoi, ' sort', ' sortent') + ' du portefeuille 2026. Le système a déjà gelé le plan de charge (' + F1(etpDe(aLireMoi)) + ' ETP rendus), ' + pluriel(nbLireMoi, 'clos la fiche', 'clos les fiches') + ', porté le reste à faire à 2027 et rendu le budget non engagé. Rien à décider : prenez-en connaissance.', 'The 18.09 committee settled the “' + nomArreteMoi + '” scenario: ' + nomsDe(aLireMoi) + plurielEn(nbLireMoi, ' leaves', ' leave') + ' the 2026 portfolio. The system has already frozen the load plan (' + F1(etpDe(aLireMoi)) + ' FTE released), closed the ' + plurielEn(nbLireMoi, 'sheet', 'sheets') + ', moved the remaining work to 2027 and released the uncommitted budget. Nothing to decide: please acknowledge it.'), couleur: CYAN, cible: 'fiche', cta: EF('Prendre connaissance', 'Acknowledge'), source: EF('projets de votre périmètre sortis par décision de comité, ajustements appliqués, lecture non tracée', 'projects in your scope removed by committee decision, adjustments applied, reading not logged'), aller: () => this.aller('fiche', { fiche: aLireMoi[0] }) });
+      if (surcharges > 0) actions.push({ cle: 'surchargeMoi', nb: String(surcharges), libelle: EF(pluriel(surcharges, 'semaine au-delà de votre capacité', 'semaines au-delà de votre capacité'), plurielEn(surcharges, 'week above your capacity', 'weeks above your capacity')), texte: EF('Votre charge projetée dépasse la capacité nette. Signalez-le avant le comité : après, c’est un jalon qui saute.', 'Your projected load exceeds your net capacity. Flag it before the committee: afterwards, a milestone slips.'), couleur: RED, cible: 'charge', cta: EF('Voir ma charge', 'See my load'), source: EF('plan de charge projeté sur votre profil', 'projected load plan on your profile'), aller: () => this.aller('charge') });
     } else if (s.persona === 'Direction') {
-      if (scenSoumis && !scenArrete) actions.push({ nb: '1', libelle: 'scénario soumis à arrêter en séance', texte: '« ' + scenSoumis.nom + ' » — charge crête ' + scenSoumis.pct + ' %, ' + scenSoumis.exclus.length + ' projet(s) sortiraient du portefeuille 2026. Tant qu\u2019il n\u2019est pas arrêté, rien ne change pour les équipes.', couleur: CYAN, cible: 'arbitrage', cta: 'Ouvrir la séance', source: 'scénario soumis par le PMO, non arrêté', aller: () => this.aller('arbitrage', { etapeComite: 2 }) });
-      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'dossier(s) instruit(s) attendent votre arbitrage', texte: 'Chacun arrive avec des options chiffrées et une recommandation motivée. Vous tranchez, le motif est tracé.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir la séance', source: 'saisines instruites du cycle en cours', aller: () => this.aller('cycle') });
-      if (beneficesNonTenus > 0) actions.push({ nb: String(beneficesNonTenus), libelle: 'promesse(s) non tenue(s)', texte: 'Un bénéfice annoncé en comité et non constaté à l\u2019échéance. C\u2019est la seule mesure qui juge vos décisions passées.', couleur: RED, cible: 'benefices', cta: 'Voir les promesses', source: 'constaté inférieur à 90 % de l\u2019attendu à échéance dépassée', aller: () => this.aller('benefices') });
-      if (!budgetTenu) actions.push({ nb: '1', libelle: 'enveloppe 2026 dépassée', texte: 'Le cumul CAPEX + OPEX passe au-dessus des 18,0 M€ votés au COMEX de décembre.', couleur: AMBER, cible: 'budget', cta: 'Ouvrir le budget', source: 'atterrissage projeté contre enveloppe votée', aller: () => this.aller('budget') });
-      if (axesEnDerive > 0) actions.push({ nb: String(axesEnDerive), libelle: 'axe(s) stratégique(s) en dérive', texte: 'Un objectif que vous avez fixé n\u2019est plus tenu par le portefeuille tel qu\u2019il est engagé.', couleur: AMBER, cible: 'strategie', cta: 'Voir la stratégie', source: 'axes dont la cible n\u2019est plus atteinte', aller: () => this.aller('strategie') });
-      if (restantes > 0) actions.push({ nb: String(restantes), libelle: 'projet(s) soumis sans décision', texte: 'En attente depuis ' + Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length)) + ' jours en moyenne. Un sujet qui attend consomme du budget sans produire de valeur.', couleur: 'rgba(255,255,255,0.7)', cible: 'arbitrage', cta: 'Ouvrir la grille', source: 'projets soumis moins décisions enregistrées', aller: () => this.aller('arbitrage') });
+      // un comité clos sans arrêt laisse le scénario soumis, non traité : il n'est plus « à arrêter en séance »
+      if (arbitreYjo && scenSoumis && !scenArrete && !s.comiteClos) {
+        const nbSortiraient = scenSoumis.exclus.length;
+        actions.push({ cle: 'scenario', nb: '1', libelle: EF('scénario soumis à arrêter en séance', 'submitted scenario to settle in session'), texte: EF('« ' + nomScenarioArb(scenSoumis, EF) + ' » — charge crête ' + scenSoumis.pct + ' %, ' + nbSortiraient + ' ' + pluriel(nbSortiraient, 'projet sortirait', 'projets sortiraient') + ' du portefeuille 2026. Tant qu’il n’est pas arrêté, rien ne change pour les équipes.', '“' + nomScenarioArb(scenSoumis, EF) + '” — peak load ' + scenSoumis.pct + ' %, ' + nbSortiraient + ' ' + plurielEn(nbSortiraient, 'project would leave', 'projects would leave') + ' the 2026 portfolio. Until it is settled, nothing changes for the teams.'), couleur: CYAN, cible: 'arbitrage', cta: EF('Ouvrir la grille du comité', 'Open the committee grid'), source: EF('scénario soumis par le PMO, non arrêté', 'scenario submitted by the PMO, not settled'), aller: () => this.aller('arbitrage', { etapeComite: 2 }) });
+      }
+      // la séance ne s'ouvre que porte ouverte ; sinon le geste mène à l'instruction, jamais à la séance
+      if (arbitreYjo && saisinesPretes > 0) {
+        if (porteYjo.ouverte) actions.push({ cle: 'dossiersDir', nb: String(saisinesPretes), libelle: EF(pluriel(saisinesPretes, 'dossier instruit attend votre arbitrage', 'dossiers instruits attendent votre arbitrage'), plurielEn(saisinesPretes, 'assessed case awaits your decision', 'assessed cases await your decision')), texte: EF('Chacun arrive avec des options chiffrées et une recommandation motivée. Vous tranchez ' + enSeanceFrYjo + ', le motif est tracé.', 'Each one comes with costed options and a reasoned recommendation. You decide ' + enSeanceEnYjo + ', and the reason is logged.'), couleur: CYAN, cible: 'cycle', cta: EF('Ouvrir la séance', 'Open the session'), source: EF('saisines retenues, toutes instruites, du cycle en cours', 'referrals kept and all assessed, current cycle'), aller: () => this.aller('cycle', { cyStation: 'seance' }) });
+        else actions.push({ cle: 'dossiersDirInstruction', nb: String(saisinesPretes), libelle: EF(pluriel(saisinesPretes, 'dossier instruit, séance pas encore ouverte', 'dossiers instruits, séance pas encore ouverte'), plurielEn(saisinesPretes, 'assessed case, session not open yet', 'assessed cases, session not open yet')), texte: EF(saisinesPretes + ' ' + pluriel(saisinesPretes, 'dossier instruit', 'dossiers instruits') + ' sur ' + nbRetenusYjo + ' ' + pluriel(nbRetenusYjo, 'retenu', 'retenus') + ' : la séance ouvrira quand tous le seront.', saisinesPretes + ' ' + plurielEn(saisinesPretes, 'case', 'cases') + ' assessed out of ' + nbRetenusYjo + ' kept: the session will open once all of them are.'), couleur: 'rgba(255,255,255,0.7)', cible: 'cycle', cta: EF('Voir l’instruction', 'See the assessment'), source: EF('saisines retenues avec option recommandée et motif écrit', 'kept referrals with a recommended option and a written reason'), aller: () => this.aller('cycle', { cyStation: 'instruire' }) });
+      }
+      if (beneficesNonTenus > 0) actions.push({ cle: 'promesses', nb: String(beneficesNonTenus), libelle: EF(pluriel(beneficesNonTenus, 'promesse non tenue', 'promesses non tenues'), plurielEn(beneficesNonTenus, 'promise not kept', 'promises not kept')), texte: EF('Un bénéfice annoncé en comité et non constaté à l’échéance. C’est la seule mesure qui juge vos décisions passées.', 'A benefit announced in committee and not observed at its due date. It is the only measure that judges your past decisions.'), couleur: RED, cible: 'benefices', cta: EF('Voir les promesses', 'See the promises'), source: EF('constaté inférieur à 90 % de l’attendu à échéance dépassée', 'observed below 90 % of the expected value, due date passed'), aller: () => this.aller('benefices') });
+      // budgetTenu juge le total, le CAPEX et l'OPEX chacun contre son enveloppe
+      if (!budgetTenu) actions.push({ cle: 'enveloppe', nb: '1', libelle: EF('enveloppe 2026 non tenue', '2026 envelope not held'), texte: EF('L’enveloppe 2026 n’est pas tenue : le total, le CAPEX ou l’OPEX dépasse l’enveloppe votée au COMEX de décembre.', 'The 2026 envelope is not held: the total, CAPEX or OPEX is above the envelope voted at the December COMEX.'), couleur: AMBER, cible: 'budget', cta: EF('Ouvrir le budget', 'Open the budget'), source: EF('atterrissage projeté contre enveloppe votée, nature par nature', 'projected landing against the voted envelope, item by item'), aller: () => this.aller('budget') });
+      if (axesEnDerive > 0) actions.push({ cle: 'axes', nb: String(axesEnDerive), libelle: EF(pluriel(axesEnDerive, 'axe stratégique en dérive', 'axes stratégiques en dérive'), plurielEn(axesEnDerive, 'strategic axis drifting', 'strategic axes drifting')), texte: EF('Un objectif que vous avez fixé n’est plus tenu par le portefeuille tel qu’il est engagé.', 'A goal you set is no longer met by the portfolio as committed.'), couleur: AMBER, cible: 'strategie', cta: EF('Voir la stratégie', 'See the strategy'), source: EF('axes dont la cible n’est plus atteinte', 'axes whose target is no longer met'), aller: () => this.aller('strategie') });
+      if (arbitreYjo && restantes > 0) actions.push({ cle: 'aTrancherDir', nb: String(restantes), libelle: libRestantsYjo, texte: EF('En attente depuis ' + attenteMoyYjo + ' ' + pluriel(attenteMoyYjo, 'jour', 'jours') + ' en moyenne. Un sujet qui attend consomme du budget sans produire de valeur.', 'Waiting for ' + attenteMoyYjo + ' ' + plurielEn(attenteMoyYjo, 'day', 'days') + ' on average. An item that waits burns budget without producing value.'), couleur: 'rgba(255,255,255,0.7)', cible: 'arbitrage', cta: EF('Ouvrir la grille', 'Open the grid'), source: sourceRestantsYjo, aller: () => this.aller('arbitrage') });
     } else {
       const nonLus = sortis.filter((id) => !sortieLue(id));
-      if (nonLus.length > 0) actions.push({ nb: String(nonLus.length), libelle: 'sortie(s) de projet dont le chef de projet n\u2019a pas encore pris connaissance', texte: 'Le scénario « ' + scenArrete.nom + ' » est arrêté et ses ajustements sont appliqués (charge gelée, fiches closes, reste à faire porté à 2027). Reste la lecture : ' + nonLus.map((id) => CP_PROJET[id]).filter((v, i, a) => a.indexOf(v) === i).join(', ') + ' n\u2019a/ont pas encore tracé la sienne.', couleur: AMBER, cible: 'scenarios', cta: 'Suivre la prise de connaissance', source: 'projets sortis par décision de comité − lectures tracées par les chefs de projet', aller: () => this.aller('scenarios', { scenario: scenArrete.id }) });
-      if (saisinesPretes > 0) actions.push({ nb: String(saisinesPretes), libelle: 'saisine(s) prêtes pour la séance', texte: 'Instruites, chiffrées et motivées. Les autres ne passeront pas la porte du comité du 18/09.', couleur: CYAN, cible: 'cycle', cta: 'Ouvrir le cycle', source: 'saisines retenues avec recommandation et motif écrits', aller: () => this.aller('cycle') });
-      if (restantes > 0) actions.push({ nb: String(restantes), libelle: 'décisions à prendre', texte: 'En attente depuis ' + Math.round(soumis.reduce((t, p) => t + (ATTENTE[p.id] || 0), 0) / Math.max(1, soumis.length)) + ' jours en moyenne, ' + Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0)) + ' pour le plus ancien. Un sujet qui attend une décision consomme du budget sans produire de valeur.', couleur: CYAN, cible: 'arbitrage', cta: 'Ouvrir la séance', source: 'projets soumis (' + soumis.length + ') − décisions enregistrées (' + Object.keys(s.decisions).length + ')', aller: () => this.aller('arbitrage') });
-      if (retards > 0) actions.push({ nb: String(retards), libelle: 'risques en revue dépassée', texte: 'Une mitigation dont la date est passée n\u2019est plus une mitigation, c\u2019est un problème.', couleur: RED, cible: 'risques', cta: 'Voir le registre', source: 'risques non clos dont la date de revue est passée', aller: () => this.aller('risques') });
-      if (surcharges > 0) actions.push({ nb: String(surcharges), libelle: 'profils en surcharge', texte: 'Au-delà de la capacité déclarée sur la semaine du ' + libSem(s.semaine) + ' : un jalon va sauter si rien ne bouge.', couleur: AMBER, cible: 'charge', cta: 'Voir la charge', source: 'profils dont la charge saisie dépasse la capacité déclarée', aller: () => this.aller('charge') });
-      if (evmAlertes > 0) actions.push({ nb: String(evmAlertes), libelle: 'écarts SPI ou CPI', texte: 'Sous 0,90, la décision correspondante est inscrite d\u2019office à l\u2019ordre du jour.', couleur: AMBER, cible: 'evm', cta: 'Voir la valeur acquise', source: 'projets sous 0,90 en SPI ou en CPI, CRA inclus', aller: () => this.aller('evm') });
-      if (aNoter > 0) actions.push({ nb: String(aNoter), libelle: 'demande(s) déposée(s) à noter', texte: 'Recevables et non notées : sans note de valeur et de coût sur la grille du comité, elles n\u2019ont pas de rang au portefeuille et n\u2019entreront pas en séance.', couleur: CYAN, cible: 'demandes', cta: 'Noter les demandes', source: 'demandes recevables sans notation valeur / coût', aller: () => this.aller('demandes') });
-      if (aInstruire > 0) actions.push({ nb: String(aInstruire), libelle: 'demandes à instruire', texte: 'En attente de cadrage ou de faisabilité : une porte non franchie bloque le pipeline.', couleur: 'rgba(255,255,255,0.7)', cible: 'demandes', cta: 'Ouvrir le pipeline', source: 'demandes positionnées en G1 (cadrage) ou G2 (faisabilité)', aller: () => this.aller('demandes') });
+      // le PMO ne se relance pas lui-même : s'il porte un projet sorti, sa propre lecture lui est rappelée à part
+      const autresCp = nonLus.map((id) => CP_PROJET[id]).filter((v, i, a) => a.indexOf(v) === i && v !== moi);
+      const laMienne = nonLus.some((id) => CP_PROJET[id] === moi);
+      const resteLecture = (autresCp.length ? listeNoms(autresCp, EF(' et ', ' and ')) + EF(pluriel(autresCp.length, ' n’a pas encore tracé la sienne', ' n’ont pas encore tracé la leur'), pluriel(autresCp.length, ' has not logged theirs yet', ' have not logged theirs yet')) + (laMienne ? EF(' ; la vôtre', '; yours') : '') : (laMienne ? EF('la vôtre', 'yours') : '')) + (laMienne ? EF(' reste à tracer sur la fiche.', ' is still to log on the sheet.') : '.');
+      const nomArretePmo = nomScenarioArb(scenArrete, EF);
+      if (nonLus.length > 0) actions.push({ cle: 'sortiesNonLues', nb: String(nonLus.length), libelle: EF(pluriel(nonLus.length, 'sortie de projet dont le chef de projet n’a pas encore pris connaissance', 'sorties de projet dont les chefs de projet n’ont pas encore pris connaissance'), plurielEn(nonLus.length, 'project exit not yet acknowledged by its project manager', 'project exits not yet acknowledged by their project managers')), texte: EF('Le scénario « ' + nomArretePmo + ' » est arrêté et ses ajustements sont appliqués (charge gelée, fiches closes, reste à faire porté à 2027). Reste la lecture : ', 'The “' + nomArretePmo + '” scenario is settled and its adjustments are applied (load frozen, sheets closed, remaining work moved to 2027). Reading remains: ') + resteLecture, couleur: AMBER, cible: 'scenarios', cta: EF('Suivre la prise de connaissance', 'Track the acknowledgements'), source: EF('projets sortis par décision de comité − lectures tracées par les chefs de projet', 'projects removed by committee decision − readings logged by project managers'), aller: () => this.aller('scenarios', { scenario: scenArrete.id }) });
+      // porte ouverte : la séance ; porte fermée : finir l'instruction (jamais la séance)
+      if (arbitreYjo && saisinesPretes > 0) {
+        if (porteYjo.ouverte) actions.push({ cle: 'saisines', nb: String(saisinesPretes), libelle: EF(pluriel(saisinesPretes, 'saisine prête pour la séance', 'saisines prêtes pour la séance'), plurielEn(saisinesPretes, 'referral ready for the session', 'referrals ready for the session')), texte: EF('Instruites, chiffrées et motivées. Les signaux non retenus ne passeront pas la porte du ' + comiteFrYjo + '.', 'Assessed, costed and reasoned. Signals not kept will not pass the gate of the ' + comiteEnYjo + '.'), couleur: CYAN, cible: 'cycle', cta: EF('Ouvrir la séance', 'Open the session'), source: EF('saisines retenues avec recommandation et motif écrits', 'kept referrals with a written recommendation and reason'), aller: () => this.aller('cycle', { cyStation: 'seance' }) });
+        else actions.push({ cle: 'saisinesInstruction', nb: String(saisinesPretes), libelle: EF(pluriel(saisinesPretes, 'saisine instruite, instruction à finir', 'saisines instruites, instruction à finir'), plurielEn(saisinesPretes, 'referral assessed, assessment to finish', 'referrals assessed, assessment to finish')), texte: EF(saisinesPretes + ' ' + pluriel(saisinesPretes, 'saisine instruite', 'saisines instruites') + ' sur ' + nbRetenusYjo + ' ' + pluriel(nbRetenusYjo, 'retenue', 'retenues') + ' : la séance ouvrira quand toutes le seront.', saisinesPretes + ' ' + plurielEn(saisinesPretes, 'referral', 'referrals') + ' assessed out of ' + nbRetenusYjo + ' kept: the session will open once all of them are.'), couleur: AMBER, cible: 'cycle', cta: EF('Finir l’instruction', 'Finish the assessment'), source: EF('saisines retenues avec recommandation et motif écrits', 'kept referrals with a written recommendation and reason'), aller: () => this.aller('cycle', { cyStation: 'instruire' }) });
+      }
+      if (arbitreYjo && restantes > 0) actions.push({ cle: 'aTrancherPmo', nb: String(restantes), libelle: libRestantsYjo, texte: EF('En attente depuis ' + attenteMoyYjo + ' ' + pluriel(attenteMoyYjo, 'jour', 'jours') + ' en moyenne, ' + attenteMaxYjo + ' pour le plus ancien. Un sujet qui attend une décision consomme du budget sans produire de valeur.', 'Waiting for ' + attenteMoyYjo + ' ' + plurielEn(attenteMoyYjo, 'day', 'days') + ' on average, ' + attenteMaxYjo + ' for the oldest. An item waiting for a decision burns budget without producing value.'), couleur: CYAN, cible: 'arbitrage', cta: EF('Ouvrir la grille', 'Open the grid'), source: sourceRestantsYjo, aller: () => this.aller('arbitrage') });
+      if (retards > 0) actions.push({ cle: 'risquesRetard', nb: String(retards), libelle: EF(pluriel(retards, 'risque en revue dépassée', 'risques en revue dépassée'), plurielEn(retards, 'risk past its review date', 'risks past their review date')), texte: EF('Une mitigation dont la date est passée n’est plus une mitigation, c’est un problème.', 'A mitigation past its date is no longer a mitigation, it is a problem.'), couleur: RED, cible: 'risques', cta: EF('Voir le registre', 'See the register'), source: EF('risques non clos dont la date de revue est passée', 'open risks whose review date has passed'), aller: () => this.aller('risques') });
+      if (surcharges > 0) actions.push({ cle: 'surchargesPmo', nb: String(surcharges), libelle: EF(pluriel(surcharges, 'profil en surcharge', 'profils en surcharge'), plurielEn(surcharges, 'overloaded profile', 'overloaded profiles')), texte: EF('Au-delà de la capacité déclarée sur la semaine du ' + libSem(s.semaine) + ' : un jalon va sauter si rien ne bouge.', 'Above the declared capacity in the week of ' + libSem(s.semaine) + ': a milestone will slip if nothing moves.'), couleur: AMBER, cible: 'charge', cta: EF('Voir la charge', 'See the load'), source: EF('profils dont la charge saisie dépasse la capacité déclarée', 'profiles whose entered load exceeds the declared capacity'), aller: () => this.aller('charge') });
+      if (evmAlertes > 0) actions.push({ cle: 'evm', nb: String(evmAlertes), libelle: EF(pluriel(evmAlertes, 'écart SPI ou CPI', 'écarts SPI ou CPI'), plurielEn(evmAlertes, 'SPI or CPI variance', 'SPI or CPI variances')), texte: EF('Sous ' + seuilSpiYjo + ' en SPI ou ' + seuilCpiYjo + ' en CPI, l’écart mérite d’être porté au comité : signalez-le à la Direction avant la séance.', 'Below ' + seuilSpiYjo + ' in SPI or ' + seuilCpiYjo + ' in CPI, the variance deserves to go to the committee: flag it to the Executive before the session.'), couleur: AMBER, cible: 'evm', cta: EF('Voir la valeur acquise', 'See earned value'), source: EF('projets sous ' + seuilSpiYjo + ' en SPI ou sous ' + seuilCpiYjo + ' en CPI, feuilles de temps validées incluses', 'projects below ' + seuilSpiYjo + ' in SPI or below ' + seuilCpiYjo + ' in CPI, approved timesheets included'), aller: () => this.aller('evm') });
+      if (aNoter > 0) actions.push({ cle: 'aNoter', nb: String(aNoter), libelle: EF(pluriel(aNoter, 'demande déposée à noter', 'demandes déposées à noter'), plurielEn(aNoter, 'filed request to score', 'filed requests to score')), texte: EF('Recevables et non notées : sans note de valeur et de coût sur la grille du comité, elles n’ont pas de rang au portefeuille et n’entreront pas en séance.', 'Admissible and not scored: without a value and cost score on the committee grid, they have no rank in the portfolio and will not go to the session.'), couleur: CYAN, cible: 'demandes', cta: EF('Noter les demandes', 'Score the requests'), source: EF('demandes recevables sans notation valeur / coût', 'admissible requests without a value / cost score'), aller: () => this.aller('demandes') });
+      if (aInstruire > 0) actions.push({ cle: 'aInstruire', nb: String(aInstruire), libelle: EF(pluriel(aInstruire, 'demande à instruire', 'demandes à instruire'), plurielEn(aInstruire, 'request to assess', 'requests to assess')), texte: EF('En attente de cadrage ou de faisabilité : une porte non franchie bloque le pipeline.', 'Awaiting scoping or feasibility: an uncrossed gate blocks the pipeline.'), couleur: 'rgba(255,255,255,0.7)', cible: 'demandes', cta: EF('Ouvrir le pipeline', 'Open the pipeline'), source: EF('demandes positionnées en G1 (cadrage) ou G2 (faisabilité)', 'requests at G1 (scoping) or G2 (feasibility)'), aller: () => this.aller('demandes') });
     }
 
+    // Chaque geste prévient vraiment quelqu'un : une alerte chez chaque destinataire (jamais la personne qui agit) et une ligne de journal.
+    // [clé de l'action, [[bouton, journal, journal EN, suite du reçu, suite EN, destinataires]]] ; {qui} = les destinataires.
+    // Les mentions tournées vers l'avenir lisent la séance du cycle en cours ; les faits passés (comité du 18.09) gardent leur date.
+    // Un destinataire = { pour, fr, en, type, action, cible, extra, demande } ; sans destinataire possible, le bouton n'apparaît pas.
+    const nonTenu = (p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; };
+    const enRetard = RISQUES.filter((r) => r.retard && !s.clos[r.id]);
     const GESTES_JOURNEE = [
-      ['pas encore pris connaissance', [['Relancer les chefs de projet', 'Relance envoyée aux chefs de projet des projets sortis — ajustements du 18.09 à lire', 'lecture attendue sous 48 h']]],
-      ['feuille de temps à soumettre', [['Soumettre la feuille', '', 'la feuille part en validation, sans ouvrir l\u2019écran']]],
-      ['au-delà de votre capacité', [['Signaler ma surcharge', 'Surcharge signalée au PMO depuis Aujourd\u2019hui', 'le PMO la voit dans son plan de charge']]],
-      ['promesse(s) non tenue(s)', [['Demander un plan de rattrapage', 'Plan de rattrapage demandé au porteur du bénéfice', 'réponse attendue avant le prochain comité']]],
-      ['enveloppe 2026 dépassée', [['Convoquer un arbitrage budgétaire', 'Arbitrage budgétaire convoqué hors séance', 'inscrit à l\u2019ordre du jour du comité']]],
-      ['projet(s) soumis sans décision', [['Fixer une date limite', 'Date limite de décision fixée sur les dossiers en attente', 'les porteurs sont notifiés']]],
-      ['saisine(s) prêtes', [['Inscrire à l\u2019ordre du jour', 'Saisines instruites inscrites à l\u2019ordre du jour de la séance', 'la séance s\u2019ouvrira sur ces dossiers']]],
-      ['risques en revue dépassée', [['Relancer les propriétaires', 'Relance envoyée aux propriétaires des risques en revue dépassée', 'réponse attendue sous 48 h'], ['Escalader au comité', 'Risques en revue dépassée escaladés au comité', 'un point est créé à l\u2019ordre du jour']]],
-      ['profils en surcharge', [['Signaler au comité', 'Surcharges de la semaine signalées au comité', 'le point est créé avec les profils concernés']]],
-      ['écarts SPI ou CPI', [['Inscrire d\u2019office à l\u2019ordre du jour', 'Écarts SPI/CPI inscrits d\u2019office à l\u2019ordre du jour', 'la règle s\u2019applique sans arbitrage']]],
-      ['demandes à instruire', [['Relancer les demandeurs', 'Relance envoyée aux demandeurs des dossiers non instruits', 'la porte reste fermée sans instruction']]],
+      ['sortiesNonLues', [['Relancer les chefs de projet', 'Relance envoyée à {qui} \u2014 ajustements du 18.09 à lire', 'Follow-up sent to {qui} \u2014 18.09 adjustments to read', 'lecture attendue sous 48 h', 'reading expected within 48 h',
+        () => sortis.filter((id) => !sortieLue(id) && versNom(CP_PROJET[id])).map((id) => ({ pour: versNom(CP_PROJET[id]), fr: 'Relance : prenez connaissance de la sortie de « ' + projetDe(id).nom + ' » décidée au comité du 18.09', en: 'Follow-up: read the exit of \u201c' + nomEN(projetDe(id).nom) + '\u201d decided by the 18.09 committee', type: 'relance', action: 'Prendre connaissance', cible: 'fiche', extra: { fiche: id } }))]]],
+      ['cra', [['Soumettre la feuille', '', '', 'la feuille part en validation, sans ouvrir l\u2019écran', '', null]]],
+      ['surchargeMoi', [['Signaler ma surcharge', 'Surcharge signalée au PMO', 'Overload flagged to the PMO', 'il la voit dans ses alertes et dans le plan de charge', 'they see it in their alerts and in the load plan',
+        () => [{ pour: 'PMO', fr: 'Surcharge signalée par ' + identite.nom + ' : ' + surcharges + ' ' + pluriel(surcharges, 'semaine', 'semaines') + ' au-delà de sa capacité', en: 'Overload flagged by ' + identite.nom + ': ' + surcharges + ' ' + pluriel(surcharges, 'week', 'weeks') + ' above capacity', type: 'risque', action: 'Voir la charge', cible: 'charge' }]]]],
+      ['promesses', [['Demander un plan de rattrapage', 'Plan de rattrapage demandé à {qui}', 'Recovery plan requested from {qui}', 'réponse attendue avant le prochain comité', 'answer expected before the next committee',
+        () => PROJETS.filter((p) => nonTenu(p) && versNom(CP_PROJET[p.id])).map((p) => ({ pour: versNom(CP_PROJET[p.id]), fr: 'Plan de rattrapage demandé sur « ' + p.nom + ' » : bénéfice non tenu à l\u2019échéance', en: 'Recovery plan requested on \u201c' + nomEN(p.nom) + '\u201d: benefit not delivered at due date', type: 'demande', action: 'Ouvrir la fiche', cible: 'fiche', extra: { fiche: p.id } }))]]],
+      ['enveloppe', [['Demander un arbitrage budgétaire', 'Arbitrage budgétaire demandé au PMO \u2014 enveloppe 2026 non tenue', 'Budget arbitration requested from the PMO \u2014 2026 envelope not held', 'demande d\u2019arbitrage transmise au PMO, à inscrire au prochain comité', 'arbitration request sent to the PMO, to put on the next committee agenda',
+        () => [{ pour: 'PMO', fr: 'Arbitrage budgétaire demandé par la Direction : enveloppe 2026 non tenue, à inscrire au prochain comité', en: 'Budget arbitration requested by the Executive: 2026 envelope not held, to put on the next committee agenda', type: 'demande', action: 'Ouvrir le budget', cible: 'budget' }]]]],
+      ['aTrancherDir', [['Fixer une date limite', 'Date limite posée au ' + comiteFrYjo + ' pour les dossiers en attente \u2014 alerte à {qui}', 'Deadline set at the ' + comiteEnYjo + ' for pending files \u2014 alert to {qui}', 'décision attendue au ' + comiteFrYjo, 'decision expected at the ' + comiteEnYjo,
+        () => soumis.filter((p) => !s.decisions[p.id] && !estSorti(p.id) && versNom(CP_PROJET[p.id])).map((p) => ({ pour: versNom(CP_PROJET[p.id]), fr: 'Date limite : décision attendue au ' + comiteFrYjo + ' sur « ' + p.nom + ' », dossier à compléter avant la séance', en: 'Deadline: decision expected at the ' + comiteEnYjo + ' on \u201c' + nomEN(p.nom) + '\u201d, complete the file before the session', type: 'demande', action: 'Ouvrir la fiche', cible: 'fiche', extra: { fiche: p.id } }))]]],
+      ['saisines', [['Prévenir la Direction', 'Direction prévenue : saisines prêtes ' + (seanceProchaineYjo ? 'pour la séance du ' + seanceProchaineYjo : 'pour le prochain comité'), 'Executive notified: referrals ready ' + (seanceProchaineYjo ? 'for the ' + seanceProchaineYjo + ' session' : 'for the next committee'), 'la séance reste à ouvrir par la Direction', 'the Executive still opens the session',
+        () => [{ pour: 'Direction', fr: saisinesPretes + ' ' + pluriel(saisinesPretes, 'saisine instruite prête', 'saisines instruites prêtes') + (seanceProchaineYjo ? ' pour la séance du ' + seanceProchaineYjo : ' pour le prochain comité'), en: saisinesPretes + ' assessed ' + plurielEn(saisinesPretes, 'referral', 'referrals') + (seanceProchaineYjo ? ' ready for the ' + seanceProchaineYjo + ' session' : ' ready for the next committee'), type: 'demande', action: 'Ouvrir la séance', cible: 'cycle', extra: { cyStation: 'seance' } }]]]],
+      ['risquesRetard', [['Relancer les propriétaires', 'Relance envoyée aux propriétaires des risques en revue dépassée : {qui}', 'Follow-up sent to the owners of overdue risks: {qui}', 'réponse attendue sous 48 h', 'answer expected within 48 h',
+        () => enRetard.filter((r) => versNom(nomDuSigle(r.owner))).map((r) => ({ pour: versNom(nomDuSigle(r.owner)), fr: 'Relance : la revue du risque « ' + r.nom + ' » est dépassée (échéance ' + r.echeance + ')', en: 'Follow-up: the review of risk \u201c' + nomEN(r.nom) + '\u201d is overdue (due ' + r.echeance + ')', type: 'relance', action: 'Ouvrir le registre', cible: 'risques' }))],
+        ['Escalader à la Direction', 'Risques en revue dépassée escaladés à la Direction \u2014 à porter au ' + comiteFrYjo, 'Overdue risks escalated to the Executive \u2014 to bring to the ' + comiteEnYjo, 'inscrit au journal, à porter au comité', 'logged in the journal, to bring to the committee',
+        () => [{ pour: 'Direction', fr: 'Escalade du PMO : ' + enRetard.length + ' ' + pluriel(enRetard.length, 'risque', 'risques') + ' en revue dépassée (' + enRetard.map((r) => r.nom).join(', ') + '), à porter au comité', en: 'PMO escalation: ' + enRetard.length + ' overdue ' + pluriel(enRetard.length, 'risk', 'risks') + ' (' + enRetard.map((r) => nomEN(r.nom)).join(', ') + '), to bring to the committee', type: 'risque', action: 'Ouvrir le registre', cible: 'risques' }]]]],
+      ['surchargesPmo', [['Signaler à la Direction', 'Surcharges de la semaine signalées à la Direction \u2014 à porter au comité', 'Overloads of the week flagged to the Executive \u2014 to bring to the committee', 'inscrit au journal, à porter au comité', 'logged in the journal, to bring to the committee',
+        () => [{ pour: 'Direction', fr: surcharges + ' ' + pluriel(surcharges, 'profil en surcharge', 'profils en surcharge') + ' sur la semaine du ' + libSem(s.semaine) + ', à porter au comité', en: surcharges + ' overloaded ' + pluriel(surcharges, 'profile', 'profiles') + ' in the week of ' + libSem(s.semaine) + ', to bring to the committee', type: 'risque', action: 'Voir la charge', cible: 'charge' }]]]],
+      ['evm', [['Signaler à la Direction', 'Écarts SPI/CPI signalés à la Direction \u2014 à porter au comité', 'SPI/CPI variances flagged to the Executive \u2014 to bring to the committee', 'inscrit au journal, à porter au comité', 'logged in the journal, to bring to the committee',
+        () => [{ pour: 'Direction', fr: evmAlertes + ' ' + pluriel(evmAlertes, 'projet', 'projets') + ' sous ' + seuilSpiYjo + ' en SPI ou ' + seuilCpiYjo + ' en CPI, à porter au comité', en: evmAlertes + ' ' + plurielEn(evmAlertes, 'project', 'projects') + ' below ' + seuilSpiYjo + ' in SPI or ' + seuilCpiYjo + ' in CPI, to bring to the committee', type: 'risque', action: 'Voir la valeur acquise', cible: 'evm' }]]]],
+      ['aInstruire', [['Relancer les demandeurs', 'Relance envoyée aux demandeurs des dossiers non instruits : {qui}', 'Follow-up sent to the requesters of unassessed files: {qui}', 'la porte reste fermée sans instruction', 'the gate stays closed without assessment',
+        () => DEM_TOUTES.filter((d) => { const g = gateDe(d); return (g === 1 || g === 2) && etatDe(d) !== 'refusee'; }).map((d) => ({ pour: pourDe(d), fr: 'Relance du PMO : la demande « ' + d.nom + ' » attend ses compléments pour passer la porte G' + gateDe(d), en: 'PMO follow-up: the request \u201c' + nomEN(d.nom) + '\u201d needs details to pass gate G' + gateDe(d), type: 'relance', action: 'Ouvrir la demande', cible: 'demande', demande: d.id }))]]],
     ];
     const STATION_PRIORITE = {
-      preparer: ['demandes à instruire', 'champ', 'feuille de temps'],
-      instruire: ['saisine', 'risques en revue', 'écarts SPI'],
-      seance: ['décisions à prendre', 'attendent votre arbitrage', 'projet(s) soumis'],
-      tracer: ['enveloppe 2026', 'profils en surcharge'],
-      mesurer: ['promesse', 'axe(s) stratégique'],
+      preparer: ['aInstruire', 'contestes', 'manquants', 'cra'],
+      instruire: ['saisines', 'saisinesInstruction', 'dossiersDirInstruction', 'risquesRetard', 'evm'],
+      seance: ['aTrancherPmo', 'dossiersDir', 'aTrancherDir'],
+      tracer: ['enveloppe', 'surchargesPmo'],
+      mesurer: ['promesses', 'axes'],
     };
     const motsStation = STATION_PRIORITE[s.cyStation] || [];
-    const prioritaire = (a) => motsStation.filter((w) => a.libelle.indexOf(w) !== -1).length > 0;
+    const prioritaire = (a) => motsStation.indexOf(a.cle) !== -1;
     const actionsVues = actions.filter((a) => autorise(a.cible)).slice().sort((x, y) => (prioritaire(y) ? 1 : 0) - (prioritaire(x) ? 1 : 0)).map((a) => {
-      const cle = a.libelle;
-      const fait = !!s.actesFaits[cle];
-      let def = GESTES_JOURNEE.filter((g) => cle.indexOf(g[0]) !== -1)[0];
-      const estCra = cle.indexOf('feuille de temps à soumettre') !== -1;
+      // chacun ses gestes : la marque « fait » vaut pour la personne connectée, pour ce nombre et pour CE geste ; un élément nouveau rouvre le geste
+      const cleAction = moi + '|' + a.cle + '|' + a.nb;
+      const cleGeste = (gg) => cleAction + '|' + gg[0];
+      const gesteFait = (gg) => !!s.actesFaits[cleGeste(gg)];
+      let def = GESTES_JOURNEE.filter((g) => g[0] === a.cle)[0];
+      const estCra = a.cle === 'cra';
       const empeche = estCra && !craSoumissionPossible ? (blocage || EF('la feuille n\u2019est pas soumettable en l\u2019état', 'the sheet cannot be submitted as it stands')) : '';
       if (empeche) def = null;
-      const marquer = () => this.setState((st) => ({ actesFaits: Object.assign({}, st.actesFaits, { [cle]: true }) }));
-      const gestes = (fait || !def) ? [] : def[1].map((gg, i) => ({
-        nom: gg[0],
+      const faitsNoms = def ? def[1].filter(gesteFait).map((gg) => gg[0]) : [];
+      const possibles = !def ? [] : def[1].filter((gg) => !gesteFait(gg)).map((gg) => ({ gg: gg, envois: gg[5] ? gg[5]().filter((x) => x.pour && pasMoi(x.pour)) : null })).filter((x) => x.envois === null || x.envois.length > 0);
+      // l'action est « faite » quand au moins un geste l'est et qu'il n'en reste aucun à faire
+      const fait = faitsNoms.length > 0 && possibles.length === 0;
+      const gestes = possibles.map((x, i) => ({
+        nom: x.gg[0],
         primaire: i === 0,
         bord: i === 0 ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.2)',
         fond: i === 0 ? 'rgba(0,217,255,0.12)' : 'transparent',
         faire: (e) => {
+          const gg = x.gg, envois = x.envois || [];
+          const marquer = () => this.setState((st) => ({ actesFaits: Object.assign({}, st.actesFaits, { [cleGeste(gg)]: true }) }));
           if (e && e.stopPropagation) e.stopPropagation();
           if (gg[1] === '') { if (soumettreCra()) marquer(); return; }
+          const quiFR = listeNoms(envois.map((v) => destFR(v.pour)), ' et ');
+          const quiEN = listeNoms(envois.map((v) => destEN(v.pour)), ' and ');
+          envois.forEach((v) => this.notifier(v.pour, identite.nom, ditEN(v.fr, v.en), v.type, v.demande || null, v.action, this.autorisePour(v.cible, String(v.pour).split('|')[0]) ? v.cible : 'journee', v.extra || null));
           marquer();
-          this.tracer(gg[1]);
-          this.confirmer(gg[0], a.libelle, gg[2]);
+          this.tracer(ditEN(gg[1].split('{qui}').join(quiFR), gg[2].split('{qui}').join(quiEN)));
+          this.confirmer(gg[0], a.libelle, ditEN(pluriel(envois.length, 'alerte déposée chez ', 'alertes déposées chez ') + quiFR + ' \u00b7 ' + gg[3], pluriel(envois.length, 'alert placed with ', 'alerts placed with ') + quiEN + ' \u00b7 ' + gg[4]));
         },
       }));
       return Object.assign({}, a, {
         empeche: empeche,
         empecheVisible: empeche !== '',
         prioritaire: prioritaire(a),
-        marqueStation: prioritaire(a) ? 'station en cours' : '',
+        marqueStation: prioritaire(a) ? EF('station en cours', 'current station') : '',
         gestes: gestes,
         gestesVisibles: gestes.length > 0,
         fait: fait,
         opacite: fait ? 0.62 : 1,
-        traceFaite: fait ? 'fait · inscrit au journal' : '',
+        traceVisible: faitsNoms.length > 0,
+        traceFaite: fait ? EF('fait · inscrit au journal', 'done · logged in the journal') : (faitsNoms.length ? EF(faitsNoms.join(', ') + ' : fait · inscrit au journal', faitsNoms.map(nomEN).join(', ') + ': done · logged in the journal') : ''),
       });
     });
 
     // le badge « Pilotage du mois » compte exactement les sujets listés ci-dessus
     menu.forEach((g) => g.items.forEach((it) => { if (it.cle === 'pilotage') it.badge = actionsVues.length ? String(actionsVues.length) : ''; }));
     const echeances = [
-      { date: '12.09', nom: 'Revue de risque — reprise de données SAP', couleur: RED },
-      { date: '18.09', nom: 'Comité de direction — 5 arbitrages', couleur: CYAN },
-      { date: '24.09', nom: 'Mitigation attendue — M. Leroy', couleur: AMBER },
-      { date: '30.09', nom: 'Jalon recette métier SIRH', couleur: AMBER },
+      { date: '12.09', nom: EF('Revue de risque — reprise de données SAP', 'Risk review — SAP data migration'), couleur: RED },
+      { date: '18.09', nom: EF('Comité de direction — 5 arbitrages', 'Executive committee — 5 arbitrations'), couleur: CYAN },
+      { date: '24.09', nom: EF('Mitigation attendue — M. Leroy', 'Mitigation due — M. Leroy'), couleur: AMBER },
+      { date: '30.09', nom: EF('Jalon recette métier SIRH', 'HRIS business acceptance milestone'), couleur: AMBER },
     ];
 
     // ---------- palette de commandes ----------
-    const pq = s.paletteQ.trim().toLowerCase();
+    // la recherche ignore les accents et la casse ; elle lit le titre affiché (français et anglais), la clé interne et quelques mots-clés
+    const pq = sansAccent(s.paletteQ);
     const cibles = [];
-    Object.keys(titres).forEach((k) => { if (['fiche', 'demande', 'refus'].indexOf(k) === -1) cibles.push({ type: 'écran', nom: titres[k], ecranCible: k, id: null }); });
-    PROJETS.forEach((p) => cibles.push({ type: 'projet', nom: p.nom, ecranCible: 'fiche', id: p.id }));
-    (autorise('demandes') ? DEM_TOUTES : mesDepots).forEach((d) => cibles.push({ type: 'demande', nom: d.nom, ecranCible: 'demande', id: d.id, cleId: 'demande' }));
-    const resultats = cibles.filter((c) => autorise(c.ecranCible)).filter((c) => !pq || c.nom.toLowerCase().indexOf(pq) !== -1).slice(0, 8).map((c) => ({
+    Object.keys(titres).forEach((k) => { if (['fiche', 'demande', 'refus'].indexOf(k) === -1) cibles.push({ type: 'écran', nom: titres[k], ecranCible: k, id: null, cles: k + ' ' + (TITRES_GROUPE[groupeDe(k)] || '') + ' ' + (MOTS_PALETTE[k] || '') }); });
+    PROJETS.forEach((p) => cibles.push({ type: 'projet', nom: p.nom, ecranCible: 'fiche', id: p.id, cles: p.id }));
+    // projets nés d'une demande passée en G4 : trouvés par leur nom et par leur demande d'origine ; ils s'ouvrent comme
+    // dans le portefeuille (leur demande d'origine si elle est consultable, sinon un reçu qui le dit)
+    projetsCreesTous.forEach((p) => {
+      const dOrigineYco = DEM_TOUTES.filter((d) => d.id === p.demande)[0];
+      const versDemandeYco = this.demandeAccessible(p.demande);
+      cibles.push({ type: 'projet', nom: p.nom, ecranCible: versDemandeYco ? 'demande' : 'fiche', id: null, ouvrirYco: ouvrirCree(p), cles: p.id + ' ' + p.demande + ' ' + (dOrigineYco ? dOrigineYco.nom : '') });
+    });
+    (autorise('demandes') ? DEM_TOUTES : mesDepots).forEach((d) => cibles.push({ type: 'demande', nom: d.nom, ecranCible: 'demande', id: d.id, cleId: 'demande', cles: d.id }));
+    const trouves = cibles.filter((c) => autorise(c.ecranCible)).filter((c) => !pq || sansAccent(c.nom + ' ' + tr(c.nom) + ' ' + c.cles).indexOf(pq) !== -1).slice(0, 8);
+    // le résultat choisi aux flèches ; il revient au premier dès que la recherche change
+    const selPalette = (s.paletteSel && s.paletteSel.q === s.paletteQ) ? Math.max(0, Math.min(s.paletteSel.i, trouves.length - 1)) : 0;
+    const resultats = trouves.map((c, i) => ({
       type: c.type, nom: c.nom,
       typeCouleur: c.type === 'écran' ? CYAN : (c.type === 'projet' ? 'rgba(255,255,255,0.6)' : AMBER),
-      aller: () => { this.setState({ paletteOuverte: false, paletteQ: '' }); this.aller(c.ecranCible, c.id ? (c.cleId === 'demande' ? { demande: c.id } : { fiche: c.id }) : {}); },
+      fond: i === selPalette ? 'rgba(0,217,255,0.08)' : 'transparent',
+      ombre: i === selPalette ? 'inset 3px 0 0 #00D9FF' : 'none',
+      aller: () => { this.setState({ paletteOuverte: false, paletteQ: '', paletteSel: null }); if (c.ouvrirYco) { c.ouvrirYco(); return; } this.aller(c.ecranCible, c.id ? (c.cleId === 'demande' ? { demande: c.id } : { fiche: c.id }) : {}); },
     }));
 
     // ---------- comité guidé ----------
@@ -2727,58 +4104,105 @@ export class Moteur extends LogiqueBase {
       filet: s.etapeComite === e.n ? CYAN : 'transparent',
       couleur: s.etapeComite === e.n ? '#FFFFFF' : (e.n < s.etapeComite ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.42)'),
       numCouleur: e.n <= s.etapeComite ? CYAN : 'rgba(255,255,255,0.35)',
-      aller: () => { if (e.n < 3 || complet) this.setState({ etapeComite: e.n }); },
+      // l'onglet « Compte rendu » passe par la même clôture que le bouton (trace et reçu)
+      aller: () => { if (e.n === 3) { clore(); return; } this.setState({ etapeComite: e.n }); },
     }));
     const PARTICIPE = { 'Financer': 'Financé', 'Conditionner': 'Conditionné', 'Reporter': 'Reporté' };
     const minutes = soumis.map((p) => ({
       nom: p.nom,
-      decision: PARTICIPE[s.decisions[p.id]] || 'Non tranché',
-      couleur: s.decisions[p.id] === 'Financer' ? GREEN : (s.decisions[p.id] === 'Conditionner' ? AMBER : 'rgba(255,255,255,0.6)'),
+      decision: sortiParScenario(p.id) ? EF('Sorti par décision du scénario', 'Out by scenario decision') : (PARTICIPE[s.decisions[p.id]] || 'Non tranché'),
+      couleur: sortiParScenario(p.id) ? 'rgba(255,255,255,0.45)' : (s.decisions[p.id] === 'Financer' ? GREEN : (s.decisions[p.id] === 'Conditionner' ? AMBER : 'rgba(255,255,255,0.6)')),
     }));
 
+    // Bandeau « Étape suivante » (vague 2). Chaque écran propose une ou plusieurs suites, de la plus juste à la plus
+    // générale : [texte, bouton, écran visé, rôles (facultatif)]. On retient la première dont l'écran est autorisé ET
+    // présent dans le menu visible de la personne (dansMenuYco), sinon un repli, lui aussi pris dans son menu.
+    // Import, fiche et demande s'ouvrent depuis une entrée du menu (Premier jour, Portefeuille, demandes) : ils comptent
+    // comme présents quand cette entrée l'est. Textes et boutons dans les deux langues.
+    const sousEcransYco = { import: ['amorcage'], fiche: ['portefeuille'], demande: ['mesdemandes', 'demandes'] };
+    const dansMenuYco = (cle) => autorise(cle) && (
+      NAV.concat([{ items: BAS_NAV }]).some((g) => g.items.some((it) => ouvert(it) && (it[0] === cle || (!!GROUPES[it[0]] && membresGroupe(it[0], s.persona).indexOf(cle) !== -1))))
+      || (sousEcransYco[cle] || []).some((p) => dansMenuYco(p)));
+    const choixSuiteYco = (liste) => (liste || []).filter((x) => (!x[3] || x[3].indexOf(s.persona) !== -1) && x[2] !== ecran && dansMenuYco(x[2]))[0];
+    const porteProjetYco = methoOn ? porteDe(4).code : 'G4';
+    const vosDecisionsYco = [EF('Voir les décisions', 'See the decisions'), 'registre'];
+    const mesProjetsYco = [EF('Voir mes projets', 'See my projects'), 'portefeuille'];
     const SUITES = {
-      journee: ['Le comité du 18 se prépare depuis le portefeuille : vérifiez les états, puis ouvrez la séance.', 'Ouvrir le portefeuille', 'portefeuille'],
-      depot: ['Une fois déposée, la demande suit son instruction : c\u2019est là que vous voyez sa porte et son état.', 'Voir mes demandes', 'mesdemandes'],
-      mesdemandes: ['Un autre besoin à faire entrer dans le circuit se dépose ici, en quatre champs.', 'Déposer une demande', 'depot'],
-      strategie: ['Les leviers retenus doivent être actés : ils deviennent des décisions de comité.', 'Ouvrir la séance', 'arbitrage'],
-      demandes: ['Une demande franchie en ' + (methoOn ? porteDe(3).code : 'G3') + ' devient un projet : elle rejoint le portefeuille et le plan de charge.', 'Voir le portefeuille', 'portefeuille'],
-      portefeuille: ['Les projets en dérive attendent une décision. Le comité du 18 est à J-9.', 'Préparer le comité', 'arbitrage'],
-      fiche: ['Un écart de délai se traite par un levier : décaler, réduire le périmètre ou renforcer.', 'Voir les leviers', 'strategie'],
-      route: ['Un décalage se paie en charge : vérifiez le plan avant de l\u2019annoncer.', 'Ouvrir le plan de charge', 'charge'],
-      matrice: ['Les projets à sortir ou à sécuriser se testent en scénario avant d\u2019être proposés.', 'Simuler un scénario', 'scenarios'],
-      arbitrage: ['Une fois les décisions prises, le compte rendu se diffuse et les bénéfices se suivent.', 'Suivre les bénéfices', 'benefices'],
-      scenarios: ['Un scénario faisable se soumet au comité, avec la liste des projets qui sortent.', 'Ouvrir la séance', 'arbitrage'],
-      charge: ['Le plan est une prévision : le consommé réel remonte des CRA de l\u2019équipe.', 'Voir Mon CRA', 'cra'],
-      risques: ['Les mitigations en retard ou non décidées remontent à l\u2019ordre du jour du comité.', 'Ouvrir la séance', 'arbitrage'],
-      cra: ['Vos heures alimentent le coût réel : l\u2019écart de coût se lit dans la valeur acquise.', 'Voir la valeur acquise', 'evm'],
-      evm: ['Un projet livré ne prouve rien : le bénéfice se mesure à son échéance.', 'Voir les bénéfices', 'benefices'],
-      benefices: ['Une promesse non tenue doit corriger la stratégie, pas seulement le projet.', 'Revoir la stratégie', 'strategie'],
-      comex: ['Le mode projection sert la séance : revenez à la grille pour trancher.', 'Retour à la séance', 'arbitrage'],
-      import: ['Une fois les projets importés, affectez les ressources dans le plan de charge.', 'Ouvrir le plan de charge', 'charge'],
-      param: ['Les critères et les seuils se règlent avec les engagements qu\u2019ils servent.', 'Ouvrir la stratégie', 'strategie'],
-      budget: ['Une nature de coût n\u2019est pas l\u2019autre : ce qui tient l\u2019enveloppe peut charger le compte de résultat.', 'Revoir la stratégie', 'strategie'],
-      retro: ['Une décision se juge à ce qu\u2019elle a produit, pas à la qualité de la séance.', 'Revoir les bénéfices', 'benefices'],
-      amorcage: ['Un espace vide se remplit par le haut : le fichier d\u2019abord, les décisions ensuite.', 'Importer un fichier', 'import'],
-      mobile: ['Le mobile sert la saisie et l\u2019alerte ; l\u2019arbitrage se joue au bureau, en séance.', 'Ouvrir la séance', 'arbitrage'],
+      journee: [
+        [EF('Le comité du 18 se prépare depuis le portefeuille : vérifiez les états, puis ouvrez la séance.', 'The committee on the 18th is prepared from the portfolio: check the statuses, then open the session.'), EF('Ouvrir le portefeuille', 'Open the portfolio'), 'portefeuille', ['PMO', 'Direction']],
+        [EF('Vos projets passent au comité du 18 : vérifiez leur état dans Mes projets.', 'Your projects go before the committee on the 18th: check their status in My projects.')].concat(mesProjetsYco),
+      ],
+      cycle: [
+        [EF('Le mois se conclut en séance : les écarts relevés y deviennent des décisions.', 'The month ends in session: the gaps found there become decisions.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage'],
+        [EF('Vos projets passent au comité du 18 : vérifiez leur état dans Mes projets.', 'Your projects go before the committee on the 18th: check their status in My projects.')].concat(mesProjetsYco),
+      ],
+      depot: [[EF('Une fois déposée, la demande suit son instruction : c\u2019est là que vous voyez sa porte et son état.', 'Once filed, the request goes through assessment: that is where you see its gate and status.'), EF('Voir mes demandes', 'See my requests'), 'mesdemandes']],
+      mesdemandes: [[EF('Un autre besoin à faire entrer dans le circuit se dépose ici, en quatre champs.', 'Another need to bring into the process is filed here, in four fields.'), EF('Déposer une demande', 'File a request'), 'depot']],
+      demande: [
+        [EF('Une demande suit son instruction porte après porte : retrouvez les vôtres dans vos demandes.', 'A request is assessed gate by gate: find yours in your requests.'), EF('Voir mes demandes', 'See my requests'), 'mesdemandes', ['Demandeur', 'Contributeur']],
+        [EF('La demande avance porte après porte : la liste des demandes montre où chacune en est.', 'The request moves on gate by gate: the request list shows where each one stands.'), s.persona === 'Direction' ? EF('Demandes & engagements', 'Requests & commitments') : EF('Demandes & portes', 'Demands & gates'), 'demandes'],
+      ],
+      strategie: [[EF('Les leviers retenus doivent être actés : ils deviennent des décisions de comité.', 'The levers you keep must be formally decided: they become committee decisions.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage']],
+      demandes: [[EF('Une demande qui franchit ' + porteProjetYco + ' devient un projet : elle rejoint le portefeuille et le plan de charge.', 'A request that clears ' + porteProjetYco + ' becomes a project: it joins the portfolio and the capacity plan.'), EF('Voir le portefeuille', 'See the portfolio'), 'portefeuille']],
+      portefeuille: [
+        [EF('Les projets en dérive attendent une décision. Le comité du 18 est à J-9.', 'Projects off track are waiting on a decision. The committee sits in 9 days.'), EF('Préparer le comité', 'Prepare the committee'), 'arbitrage'],
+        [EF('Vos projets en dérive attendent une décision : suivez celles qui les concernent.', 'Your projects off track are waiting on a decision: follow the ones that concern them.')].concat(vosDecisionsYco),
+      ],
+      fiche: [
+        [EF('Un écart de délai se traite par un levier : décaler, réduire le périmètre ou renforcer.', 'A schedule gap is closed with a lever: shift it, cut the scope, or add people.'), EF('Voir les leviers', 'See the levers'), 'strategie'],
+        [EF('Un écart de délai se traite par une décision : suivez celles de vos projets.', 'A schedule gap is handled by a decision: follow the ones on your projects.')].concat(vosDecisionsYco),
+      ],
+      route: [[EF('Un décalage se paie en charge : vérifiez le plan avant de l\u2019annoncer.', 'A slip is paid for in capacity: check the plan before you announce it.'), EF('Ouvrir le plan de charge', 'Open the capacity plan'), 'charge']],
+      matrice: [[EF('Les projets à sortir ou à sécuriser se testent en scénario avant d\u2019être proposés.', 'Projects to drop or protect are tested as a scenario before being proposed.'), EF('Simuler un scénario', 'Simulate a scenario'), 'scenarios']],
+      arbitrage: [[EF('Une fois les décisions prises, le compte rendu se diffuse et les bénéfices se suivent.', 'Once the decisions are made, the minutes go out and the benefits get tracked.'), EF('Suivre les bénéfices', 'Track the benefits'), 'benefices']],
+      registre: [[EF('Une décision prise se juge à ses effets : suivez les bénéfices qu\u2019elle engage.', 'A decision is judged by its effects: track the benefits it commits.'), EF('Suivre les bénéfices', 'Track the benefits'), 'benefices']],
+      scenarios: [[EF('Un scénario faisable se soumet au comité, avec la liste des projets qui sortent.', 'A feasible scenario goes to the committee with the list of projects being dropped.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage']],
+      charge: [
+        [EF('Le plan est une prévision : le consommé réel remonte des feuilles de temps de l\u2019équipe.', 'The plan is a forecast: actuals come up from the team timesheets.'), s.persona === 'PMO' ? EF('Voir les feuilles de temps', 'See the timesheets') : EF('Voir ma feuille de temps', 'See my timesheet'), 'cra'],
+        [EF('Les écarts de charge se tranchent en séance : un renfort ou un décalage s\u2019y décide.', 'Capacity gaps are settled in session: extra staff or a slip is decided there.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage'],
+      ],
+      risques: [
+        [EF('Les mitigations en retard ou non décidées remontent à l\u2019ordre du jour du comité.', 'Overdue or undecided mitigations go straight onto the committee agenda.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage'],
+        [EF('Les mitigations en retard ou non décidées remontent en décision : suivez celles de vos projets.', 'Overdue or undecided mitigations come up for decision: follow the ones on your projects.')].concat(vosDecisionsYco),
+      ],
+      cra: [
+        [EF('Les jours déclarés alimentent le coût réel : l\u2019écart de coût se lit dans la valeur acquise.', 'The days declared feed actual cost: the cost variance shows up in earned value.'), EF('Voir la valeur acquise', 'See earned value'), 'evm'],
+        [EF('Vos jours alimentent le coût réel de vos projets : leur avancement se lit dans Mes projets.', 'Your days feed the actual cost of your projects: their progress shows in My projects.')].concat(mesProjetsYco),
+      ],
+      evm: [[EF('Un projet livré ne prouve rien : le bénéfice se mesure à son échéance.', 'A delivered project proves nothing: the benefit is measured at its due date.'), EF('Voir les bénéfices', 'See the benefits'), 'benefices']],
+      benefices: [
+        [EF('Une promesse non tenue doit corriger la stratégie, pas seulement le projet.', 'A promise not kept must correct the strategy, not just the project.'), EF('Revoir la stratégie', 'Revisit the strategy'), 'strategie'],
+        [EF('Une promesse non tenue se corrige sur le projet : reprenez-le dans Mes projets.', 'A promise not kept is corrected on the project: pick it up again in My projects.')].concat(mesProjetsYco),
+      ],
+      comex: [[EF('Le mode projection sert la séance : revenez à la grille pour trancher.', 'Projection mode serves the room: go back to the grid to decide.'), EF('Retour à la séance', 'Back to session'), 'arbitrage']],
+      import: [[EF('Une fois les projets importés, affectez les ressources dans le plan de charge.', 'Once projects are imported, assign resources in the capacity plan.'), EF('Ouvrir le plan de charge', 'Open the capacity plan'), 'charge']],
+      param: [[EF('Les critères et les seuils se règlent avec les engagements qu\u2019ils servent.', 'Criteria and thresholds are set together with the commitments they serve.'), EF('Ouvrir la stratégie', 'Open the strategy'), 'strategie']],
+      budget: [[EF('Une nature de coût n\u2019est pas l\u2019autre : ce qui tient l\u2019enveloppe peut charger le compte de résultat.', 'One cost nature is not the other: what fits the envelope can still hit the P&L.'), EF('Revoir la stratégie', 'Revisit the strategy'), 'strategie']],
+      retro: [[EF('Une décision se juge à ce qu\u2019elle a produit, pas à la qualité de la séance.', 'A decision is judged on what it produced, not on how good the meeting was.'), EF('Revoir les bénéfices', 'Revisit the benefits'), 'benefices']],
+      amorcage: [[EF('Un espace vide se remplit par le haut : le fichier d\u2019abord, les décisions ensuite.', 'An empty space fills from the top: the file first, the decisions after.'), EF('Importer un fichier', 'Import a file'), 'import']],
+      mobile: [[EF('Le mobile sert la saisie et l\u2019alerte ; l\u2019arbitrage se joue au bureau, en séance.', 'Mobile carries entry and alerts; arbitration happens at the desk, in session.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage']],
     };
-    let sui = SUITES[ecran] || SUITES.journee;
-    if (!autorise(sui[2]) || sui[2] === ecran) {
-      const REPLIS = [
-        ['portefeuille', 'Votre périmètre s\u2019arrête ici : le portefeuille reste consultable pour situer votre projet.', 'Voir le portefeuille'],
-        ['strategie', 'La suite de cet écran sort de votre périmètre : reprenez par les engagements de la DSI.', 'Ouvrir la stratégie'],
-        ['arbitrage', 'La suite se joue en séance : c\u2019est là que les écarts deviennent des décisions.', 'Ouvrir la séance'],
-        ['matrice', 'Situez les projets les uns par rapport aux autres avant d\u2019aller plus loin.', 'Voir la matrice'],
-        ['cra', 'Votre feuille de temps du mois reste le geste utile du jour.', 'Ouvrir mon CRA'],
-        ['depot', 'Le geste utile depuis ce rôle : faire entrer un besoin dans le circuit.', 'Déposer une demande'],
-        ['journee', 'Rien d\u2019autre ne vous attend ici.', 'Revenir à ma journée'],
-      ];
-      const r = REPLIS.filter((x) => autorise(x[0]) && x[0] !== ecran)[0] || REPLIS[REPLIS.length - 1];
-      sui = [r[1], r[2], r[0]];
-    }
+    const REPLIS = [
+      [EF('Votre périmètre s\u2019arrête ici : le portefeuille reste consultable pour situer votre projet.', 'Your scope ends here: the portfolio is still open for you to place your project.'), EF('Voir le portefeuille', 'See the portfolio'), 'portefeuille'],
+      [EF('La suite de cet écran sort de votre périmètre : reprenez par les engagements de la DSI.', 'What follows this screen is outside your scope: start again from the IT commitments.'), EF('Ouvrir la stratégie', 'Open the strategy'), 'strategie'],
+      [EF('La suite se joue en séance : c\u2019est là que les écarts deviennent des décisions.', 'What comes next happens in session: that is where gaps become decisions.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage'],
+      [EF('Situez les projets les uns par rapport aux autres avant d\u2019aller plus loin.', 'Place the projects against one another before going further.'), EF('Voir la matrice', 'See the matrix'), 'matrice'],
+      [EF('Votre feuille de temps du mois reste le geste utile du jour.', 'Your timesheet for the month is still the useful step today.'), EF('Ouvrir ma feuille de temps', 'Open my timesheet'), 'cra'],
+      [EF('Le geste utile depuis ce rôle : faire entrer un besoin dans le circuit.', 'The useful step from this role: bring a need into the process.'), EF('Déposer une demande', 'File a request'), 'depot'],
+      [EF('Rien d\u2019autre ne vous attend ici.', 'Nothing else is waiting for you here.'), EF('Revenir à ma journée', 'Back to my day'), 'journee'],
+    ];
+    // dernier recours : la première entrée du menu de la personne
+    const premierEcranYco = menu.length ? cleReelle(menu[0].items[0].cle) : ecran;
+    const sui = choixSuiteYco(SUITES[ecran]) || choixSuiteYco(REPLIS) || [EF('Rien d\u2019autre ne vous attend ici.', 'Nothing else is waiting for you here.'), EF('Revenir à mon accueil', 'Back to my home'), premierEcranYco];
     const suiteTexte = sui[0], suiteCta = sui[1];
     const suiteAller = () => this.aller(sui[2]);
 
     // ---------- visite guidée ----------
+    // en-tête « relevé 09.09.2026 · hh:mm » : la date reste fixe, l'heure est celle de l'horloge du journal,
+    // lue sans la faire avancer (dernière heure donnée à un geste ; 14:20 avant le premier)
+    const releveYco = EF('relevé ', 'as of ') + AUJOURDHUI + ' · ' + this.horodatage(Math.max(0, (this._rangSuivant || 0) - 1)).slice(-5);
+    // droit qui manque pour l'écran refusé (avis de l'en-tête)
+    const droitRefusYco = this.droitManquant(s.refus) || 'lire';
     const chapCourant = CHAPITRES[s.visChap] || CHAPITRES[0];
     const etapeVis = chapCourant.steps[s.visEtape] || chapCourant.steps[0];
     const dureeVis = (etapeVis && etapeVis.d) || this.dureeEtape();
@@ -2796,11 +4220,16 @@ export class Moteur extends LogiqueBase {
     }));
 
     // ---------- journal vivant ----------
-    const journalVues = s.journal.concat(AUDIT.map((a) => ({ quand: a.quand, quoi: a.quoi, qui: a.qui, frais: false }))).map((j) => ({
+    // sans le droit « Lire » (le Demandeur), on ne lit que les lignes de ses propres demandes : ni l'audit, ni les lignes sans référence
+    const lireJournal = droitDe(s, 'lire');
+    const journalSession = lireJournal ? s.journal : s.journal.filter((j) => !!(j.ref && j.ref.demande && this.demandeAccessible(j.ref.demande, s.persona)));
+    const journalLisible = lireJournal ? journalSession.concat(AUDIT.map((a) => ({ quand: a.quand, quoi: a.quoi, qui: a.qui, frais: false }))) : journalSession;
+    const nbJournalSession = journalSession.length;
+    const journalVues = journalLisible.map((j) => ({
       quand: j.quand, quoi: j.quoi, qui: j.qui,
       filet: j.frais ? CYAN : 'rgba(255,255,255,0.10)',
       fond: j.frais ? 'rgba(0,217,255,0.06)' : 'transparent',
-      marque: j.frais ? 'cette session' : '',
+      marque: j.frais ? EF('cette session', 'this session') : '',
     }));
 
     // ---------- alertes & relances ----------
@@ -2809,15 +4238,23 @@ export class Moteur extends LogiqueBase {
       return {
         quand: n.quand, qui: n.qui, quoi: n.quoi,
         type: n.type, couleur: NOTIF_COULEUR[n.type],
-        action: faite ? 'Relance envoyée' : n.action,
+        action: faite ? (n.type === 'relance' ? EF('Relance envoyée', 'Follow-up sent') : EF('Alerte ouverte', 'Alert opened')) : n.action,
         actionCouleur: faite ? GREEN : '#FFFFFF',
         actionBord: faite ? GREEN : 'rgba(255,255,255,0.22)',
         opacite: faite ? 0.6 : 1,
         agir: () => {
           if (faite) return;
-          this.setState((st) => ({ notifsFaites: Object.assign({}, st.notifsFaites, { [n.id]: true }) }));
-          this.tracer(n.type === 'relance' ? ('Relance envoyée à ' + n.qui + ' — CRA du 07/09 au 11/09') : ('Alerte prise en charge : ' + n.quoi));
-          this.confirmer(n.type === 'relance' ? 'Relance envoyée' : 'Alerte prise en charge', n.qui, 'inscrite au journal · réponse attendue sous 48 h');
+          if (n.type === 'relance') {
+            // une vraie relance : l'alerte arrive chez la personne relancée, et le journal le dit
+            this.notifier((n.pour || 'Contributeur') + '|' + n.qui, identite.nom, n.relance, 'relance', null, 'Ouvrir ma feuille', n.cible, n.extra || null);
+            this.tracer(ditEN('Relance envoyée à ' + n.qui + ' — ' + n.quoi, 'Follow-up sent to ' + n.qui + ' — ' + (EN[n.quoi] || n.quoi)));
+            this.setState((st) => ({ notifsFaites: Object.assign({}, st.notifsFaites, { [n.id]: true }) }));
+            this.confirmer(EF('Relance envoyée', 'Follow-up sent'), n.qui, EF('alerte déposée chez ' + n.qui + ' · inscrite au journal', 'alert placed with ' + n.qui + ' · logged in the journal'));
+            return;
+          }
+          // les autres alertes ouvrent l'écran qu'elles annoncent ; l'alerte est alors marquée ouverte et le volet se ferme
+          this.aller(n.cible, n.extra || {});
+          this.setState((st) => ({ notifsFaites: Object.assign({}, st.notifsFaites, { [n.id]: true }), notifsOuvert: false }));
         },
       };
     });
@@ -2834,14 +4271,20 @@ export class Moteur extends LogiqueBase {
     });
     const notifsDirection = [];
     if (s.persona === 'Direction') {
-      const pousseDir = (quoi, type, action, cible, extra) => notifsDirection.push({ quand: 'ce matin', qui: 'PMO · ' + MOI.PMO, quoi: quoi, type: type, couleur: NOTIF_COULEUR[type] || CYAN, action: action, actionCouleur: '#FFFFFF', actionBord: 'rgba(255,255,255,0.22)', opacite: 1, agir: () => { this.setState({ notifsOuvert: false }); this.aller(cible, extra || {}); } });
-      if (scenSoumis && !scenArrete) pousseDir(EF('Scénario « ', 'Scenario “') + scenSoumis.nom + EF(' » soumis par ', '” submitted by ') + scenSoumis.par + EF(' — à arrêter en séance du 18/09 : ', ' — to settle in the 18/09 session: ') + scenSoumis.exclus.length + EF(' projet(s) sortiraient', ' project(s) would leave'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'arbitrage', { etapeComite: 2 });
-      const pretsDir = SIGNAUX_P.filter((x) => s.cySais[x.id] && s.cyReco[x.id] && (s.cyMotif[x.id] || '').trim().length > 8 && !s.cyIssue[x.id]).length;
-      if (pretsDir > 0) pousseDir(pretsDir + EF(' dossier(s) instruit(s) attendent votre arbitrage en séance du 18/09', ' assessed file(s) await your decision in the 18/09 session'), 'demande', EF('Ouvrir la séance', 'Open the session'), 'cycle', { cyStation: 'seance' });
-      DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && !decisionPrise(d.id)).forEach((d) => pousseDir(EF('« ', '“') + d.nom + EF(' » a franchi G3 : la décision d\u2019engagement vous revient', '” crossed G3: the commitment decision is yours'), 'validation', EF('Engager', 'Commit'), 'demande', { demande: d.id }));
-      if (beneficesNonTenus > 0) pousseDir(beneficesNonTenus + EF(' promesse(s) faite(s) en comité non tenue(s) à l\u2019échéance', ' promise(s) made in committee not kept at due date'), 'risque', EF('Voir les promesses', 'See the promises'), 'benefices');
-      if (!budgetTenu) pousseDir(EF('Enveloppe 2026 dépassée : CAPEX + OPEX au-dessus des 18,0 M€ votés', '2026 envelope exceeded: CAPEX + OPEX above the voted €18.0M'), 'risque', EF('Ouvrir le budget', 'Open the budget'), 'budget');
-      if (axesEnDerive > 0) pousseDir(axesEnDerive + EF(' axe(s) stratégique(s) hors de la cible votée', ' strategic axis/axes off the voted target'), 'relance', EF('Voir la stratégie', 'See the strategy'), 'strategie');
+      const pousseDir = (quoi, type, action, cible, extra) => notifsDirection.push({ quand: EF('ce matin', 'this morning'), qui: 'PMO · ' + MOI.PMO, quoi: quoi, type: type, couleur: NOTIF_COULEUR[type] || CYAN, action: action, actionCouleur: '#FFFFFF', actionBord: 'rgba(255,255,255,0.22)', opacite: 1, agir: () => { this.setState({ notifsOuvert: false }); this.aller(cible, extra || {}); } });
+      // trancher, arrêter un scénario, engager : seulement avec le droit « Arbitrer » ; un comité clos sans arrêt n'a plus de scénario « à arrêter »
+      if (arbitreYjo && scenSoumis && !scenArrete && !s.comiteClos) { const nbSortDir = scenSoumis.exclus.length; pousseDir(EF('Scénario « ' + nomScenarioArb(scenSoumis, EF) + ' » soumis par ' + scenSoumis.par + ' — à arrêter ' + enSeanceFrYjo + ' : ' + nbSortDir + ' ' + pluriel(nbSortDir, 'projet sortirait', 'projets sortiraient'), 'Scenario \u201c' + nomScenarioArb(scenSoumis, EF) + '\u201d submitted by ' + scenSoumis.par + ' — to settle ' + enSeanceEnYjo + ': ' + nbSortDir + ' ' + plurielEn(nbSortDir, 'project would leave', 'projects would leave')), 'demande', EF('Ouvrir la grille du comité', 'Open the committee grid'), 'arbitrage', { etapeComite: 2 }); }
+      // même compte que Ma journée : dossiers prêts et non tranchés ; la séance n'est proposée que porte ouverte (règle 10c)
+      const pretsDir = saisinesPretes;
+      if (arbitreYjo && pretsDir > 0) {
+        if (porteYjo.ouverte) pousseDir(pretsDir + ' ' + EF(pluriel(pretsDir, 'dossier instruit attend', 'dossiers instruits attendent') + ' votre arbitrage ' + enSeanceFrYjo, plurielEn(pretsDir, 'assessed case awaits', 'assessed cases await') + ' your decision ' + enSeanceEnYjo), 'demande', EF('Ouvrir la séance', 'Open the session'), 'cycle', { cyStation: 'seance' });
+        else pousseDir(EF(pretsDir + ' ' + pluriel(pretsDir, 'dossier instruit', 'dossiers instruits') + ' sur ' + nbRetenusYjo + ' ' + pluriel(nbRetenusYjo, 'retenu', 'retenus') + ' : la séance ouvrira quand tous le seront', pretsDir + ' ' + plurielEn(pretsDir, 'case', 'cases') + ' assessed out of ' + nbRetenusYjo + ' kept: the session will open once all of them are'), 'demande', EF('Voir l\u2019instruction', 'See the assessment'), 'cycle', { cyStation: 'instruire' });
+      }
+      // une demande renvoyée attend ses compléments : la décision d'engagement n'est pas encore à prendre (même compte que le menu « Demandes & engagements »)
+      if (arbitreYjo) DEM_TOUTES.filter((d) => gateDe(d) === 3 && etatDe(d) !== 'refusee' && etatDe(d) !== 'renvoyee' && !decisionPrise(d.id)).forEach((d) => pousseDir(EF('« ', '“') + d.nom + EF(' » a franchi G3 : la décision d\u2019engagement vous revient', '” crossed G3: the commitment decision is yours'), 'validation', EF('Engager', 'Commit'), 'demande', { demande: d.id }));
+      if (beneficesNonTenus > 0) pousseDir(beneficesNonTenus + ' ' + EF(pluriel(beneficesNonTenus, 'promesse faite en comité non tenue', 'promesses faites en comité non tenues') + ' à l\u2019échéance', plurielEn(beneficesNonTenus, 'promise', 'promises') + ' made in committee not kept at due date'), 'risque', EF('Voir les promesses', 'See the promises'), 'benefices');
+      if (!budgetTenu) pousseDir(EF('Enveloppe 2026 non tenue : le total, le CAPEX ou l\u2019OPEX dépasse l\u2019enveloppe votée', '2026 envelope not held: the total, CAPEX or OPEX is above the voted envelope'), 'risque', EF('Ouvrir le budget', 'Open the budget'), 'budget');
+      if (axesEnDerive > 0) pousseDir(axesEnDerive + ' ' + EF(pluriel(axesEnDerive, 'axe stratégique hors de la cible votée', 'axes stratégiques hors de la cible votée'), plurielEn(axesEnDerive, 'strategic axis off the voted target', 'strategic axes off the voted target')), 'relance', EF('Voir la stratégie', 'See the strategy'), 'strategie');
     }
     const notifsToutes = notifsDemVues.concat((s.persona === 'Demandeur' || s.persona === 'Contributeur') ? [] : (s.persona === 'Direction' ? notifsDirection : notifs));
     const nbNotifs = ((s.persona === 'Demandeur' || s.persona === 'Contributeur') ? 0 : (s.persona === 'Direction' ? notifsDirection.length : NOTIFS_BASE.filter((n) => !s.notifsFaites[n.id]).length)) + (s.notifsDem || []).filter((n) => pourMoi(n) && !notifPerimee(n) && !s.notifsFaites[n.id]).length;
@@ -2850,15 +4293,16 @@ export class Moteur extends LogiqueBase {
     const douteuses = DOUTEUSES.map((d) => {
       const et = s.douteuses[d.id];
       return {
-        ligne: d.ligne, projet: d.projet, champ: d.champ, valeur: d.valeur, probleme: d.probleme, propose: d.propose,
-        etat: et === 'corrige' ? 'Corrigée' : (et === 'brut' ? 'Importée telle quelle' : 'À trancher'),
+        ligne: d.ligne, projet: d.projet, valeur: d.valeur, propose: d.propose,
+        champ: EF(d.champ, (DOUTEUSES_EN_YJO[d.id] || {}).champ || d.champ), probleme: EF(d.probleme, (DOUTEUSES_EN_YJO[d.id] || {}).probleme || d.probleme),
+        etat: et === 'corrige' ? EF('Corrigée', 'Corrected') : (et === 'brut' ? EF('Importée telle quelle', 'Imported as is') : EF('À trancher', 'To settle')),
         etatCouleur: et === 'corrige' ? GREEN : (et === 'brut' ? AMBER : 'rgba(255,255,255,0.55)'),
         bordCorrige: et === 'corrige' ? GREEN : 'rgba(255,255,255,0.20)',
         fondCorrige: et === 'corrige' ? 'rgba(16,185,129,0.18)' : 'transparent',
         bordBrut: et === 'brut' ? AMBER : 'rgba(255,255,255,0.20)',
         fondBrut: et === 'brut' ? 'rgba(245,158,11,0.18)' : 'transparent',
-        corriger: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'corrige' }) })); this.tracer('Ligne ' + d.ligne + ' corrigée à l\u2019import : ' + d.champ + ' → ' + d.propose); },
-        garder: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'brut' }) })); this.tracer('Ligne ' + d.ligne + ' importée telle quelle malgré l\u2019alerte : ' + d.champ); },
+        corriger: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'corrige' }) })); this.tracer(ditEN('Ligne ' + d.ligne + ' corrigée à l\u2019import : ' + d.champ + ' → ' + d.propose, 'Row ' + d.ligne + ' corrected at import: ' + ((DOUTEUSES_EN_YJO[d.id] || {}).champ || d.champ) + ' → ' + (EN[d.propose] || d.propose))); },
+        garder: () => { this.setState((st) => ({ douteuses: Object.assign({}, st.douteuses, { [d.id]: 'brut' }) })); this.tracer(ditEN('Ligne ' + d.ligne + ' importée telle quelle malgré l\u2019alerte : ' + d.champ, 'Row ' + d.ligne + ' imported as is despite the alert: ' + ((DOUTEUSES_EN_YJO[d.id] || {}).champ || d.champ))); },
       };
     });
     const nbTraitees = DOUTEUSES.filter((d) => s.douteuses[d.id]).length;
@@ -2868,27 +4312,64 @@ export class Moteur extends LogiqueBase {
 
     // ---------- amorçage ----------
     const gestes = [
-      { titre: 'Partir de votre fichier', texte: 'Le tableau Excel que le PMO tient déjà à la main. Une dizaine de lignes suffit pour commencer.', duree: '≈ 15 min', cta: 'Importer un fichier', cible: 'import' },
-      { titre: 'Partir des demandes métier', texte: 'Aucun portefeuille formalisé ? On commence par le pipeline : les demandes entrent, les portes filtrent.', duree: '≈ 30 min', cta: 'Ouvrir le pipeline', cible: 'demandes' },
-      { titre: 'Reprendre un modèle', texte: 'Le référentiel DSI industrie : phases, portes, rôles et seuils déjà réglés. Vous ajustez ensuite.', duree: '≈ 5 min', cta: 'Voir le paramétrage', cible: 'param' },
-    ].map((g) => Object.assign({}, g, { aller: () => this.aller(g.cible) }));
+      { titre: EF('Partir de votre fichier', 'Start from your file'), texte: EF('Le tableau Excel que le PMO tient déjà à la main. Une dizaine de lignes suffit pour commencer.', 'The Excel sheet the PMO already keeps by hand. About ten rows are enough to start.'), duree: '≈ 15 min', cta: EF('Importer un fichier', 'Import a file'), cible: 'import' },
+      { titre: EF('Partir des demandes métier', 'Start from business requests'), texte: EF('Aucun portefeuille formalisé ? On commence par le pipeline : les demandes entrent, les portes filtrent.', 'No formal portfolio? Start with the pipeline: requests come in, gates filter them.'), duree: '≈ 30 min', cta: EF('Ouvrir le pipeline', 'Open the pipeline'), cible: 'demandes' },
+      { titre: EF('Reprendre un modèle', 'Use a template'), texte: EF('Le modèle de fichier de l\u2019outil : douze colonnes, dont cinq obligatoires. Vous le remplissez, puis vous l\u2019importez.', 'The tool\u2019s file template: twelve columns, five of them required. You fill it in, then you import it.'), duree: '≈ 5 min', cta: EF('Ouvrir le modèle', 'Open the template'), cible: 'import', extra: { voie: 'modele' } },
+    ].map((g) => Object.assign({}, g, droitPremierJour(g.cible, g.cta), { aller: autorise(g.cible) ? (() => this.aller(g.cible, g.extra || {})) : null }));
+    // une étape réservée à un droit qu'on n'a pas reste visible, grisée et sans lien
+    function droitPremierJour(cible, cta) { const d = DROIT_ECRAN[cible]; return autorise(cible) ? { curseur: 'pointer', opacite: 1, cta: cta } : { curseur: 'default', opacite: 0.5, cta: EF('Droit « ' + NOM_DROIT[d] + ' » requis', 'Requires the \u201c' + (EN[NOM_DROIT[d]] || NOM_DROIT[d]) + '\u201d right') }; }
+    // une décision compte d'où qu'elle vienne : grille du comité, séance du cycle ou engagement d'une demande
+    // cyFige n'est jamais vidé (ouvrirSuivant vide cyIssue) : le jalon reste fait après l'ouverture du cycle suivant
+    const decisionPrisePj = Object.keys(s.decisions).length > 0 || Object.keys(s.cyIssue || {}).length > 0 || Object.keys(s.cyFige || {}).length > 0 || Object.keys(s.bc || {}).some((id) => !!((s.bc[id] || {}).decision) && s.bc[id].decision !== '\u2014');
     const jalonsAmorce = [
-      { nom: 'Portefeuille importé', detail: PROJETS.length + ' projets, 2 lignes rejetées', fait: s.etapeImport === 4, cible: 'import' },
-      { nom: 'Lignes douteuses tranchées', detail: DOUTEUSES.length + ' anomalies détectées à l\u2019import', fait: toutesTraitees, cible: 'import' },
-      { nom: 'Seuils d\u2019alerte réglés', detail: 'SPI, CPI, charge, revue de risque', fait: Object.keys(s.seuils).length > 0, cible: 'param' },
-      { nom: 'Première décision enregistrée', detail: 'le premier comité tenu dans l\u2019outil', fait: Object.keys(s.decisions).length > 0, cible: 'arbitrage' },
-    ].map((j) => ({
-      nom: j.nom, detail: j.detail,
-      marque: j.fait ? '✓' : '',
-      couleur: j.fait ? GREEN : 'rgba(255,255,255,0.30)',
-      texte: j.fait ? '#FFFFFF' : 'rgba(255,255,255,0.62)',
-      etat: j.fait ? 'fait' : 'à faire',
-      aller: () => this.aller(j.cible),
-    }));
-    const nbFaits = jalonsAmorce.filter((j) => j.marque).length;
+      { nom: EF('Portefeuille importé', 'Portfolio imported'), detail: EF(PROJETS.length + ' projets, 2 lignes rejetées', PROJETS.length + ' projects, 2 rows rejected'), fait: !!s.importFait || s.etapeImport === 4, cible: 'import' },
+      { nom: EF('Lignes douteuses tranchées', 'Questionable rows settled'), detail: EF(DOUTEUSES.length + ' ' + pluriel(DOUTEUSES.length, 'anomalie détectée', 'anomalies détectées') + ' à l\u2019import', DOUTEUSES.length + ' ' + plurielEn(DOUTEUSES.length, 'anomaly', 'anomalies') + ' detected at import'), fait: toutesTraitees, cible: 'import' },
+      { nom: EF('Seuils d\u2019alerte réglés', 'Alert thresholds set'), detail: EF('SPI, CPI, charge, revue de risque', 'SPI, CPI, load, risk review'), fait: Object.keys(s.seuils).length > 0, cible: 'strategie' },
+      { nom: EF('Première décision enregistrée', 'First decision recorded'), detail: EF('le premier comité tenu dans l\u2019outil', 'the first committee held in the tool'), fait: decisionPrisePj, cible: 'cycle' },
+    ].map((j) => {
+      // un jalon réservé à un droit qu'on n'a pas : grisé et expliqué, comme les cartes d'entrée (droitPremierJour)
+      const dr = droitPremierJour(j.cible, '');
+      const permis = autorise(j.cible);
+      return {
+        nom: j.nom, detail: j.detail,
+        marque: j.fait ? '✓' : '',
+        couleur: j.fait ? GREEN : 'rgba(255,255,255,0.30)',
+        texte: j.fait ? '#FFFFFF' : 'rgba(255,255,255,0.62)',
+        etat: j.fait ? EF('fait', 'done') : EF('à faire', 'to do'),
+        curseur: dr.curseur,
+        opacite: dr.opacite,
+        droitVisible: !permis,
+        droitTexte: permis ? '' : dr.cta,
+        aller: permis ? (() => this.aller(j.cible)) : null,
+      };
+    });
+    const nbJalonsFaits = jalonsAmorce.filter((j) => j.marque).length;
+    // les explications se replient quand tous les jalons sont faits
+    const nbFaits = nbJalonsFaits;
 
     // ---------- mobilité ----------
-    const telephones = ECRANS_MOBILE.map((m) => ({
+    // m1 lit la vraie feuille du mois courant d'Aïcha Diallo (même calcul que l'écran Feuille de temps) et le reste à faire SAP
+    // de l'écran Charge ; les valeurs écrites dans ECRANS_MOBILE ne servent plus que de repli.
+    const fmtJourYjo = (v) => { const r = Math.round(v * 100) / 100; return fmtNombre(r, r % 1 ? 2 : 0).replace(/(,\d)0$/, '$1'); };
+    const m1Yjo = (() => {
+      const c = contribDe('diallo');
+      const mo = MOIS_CRA.filter((m) => m.courant)[0] || MOISO(s.craMois);
+      const lids = lignesDe(c);
+      let saisis = 0;
+      for (let d = 1; d <= mo.n; d++) { if (estOuvre(mo, d) && !ferieDe(mo, d)) saisis += lids.reduce((t, lid) => t + valCraDe(c, mo.id, lid, d), 0); }
+      const toutes = CRA_LIGNES.concat(CRA_LIGNES_EXTRA);
+      const lignes = lids.filter((lid) => lid !== 'ferie').map((lid) => ({ lid: lid, l: toutes.filter((x) => x.id === lid)[0], v: totalLigneDe(c, mo.id, lid) }))
+        .filter((x) => x.l && x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3)
+        .map((x) => ({ nom: x.l.nom.split(' \u2014 ')[0], v: fmtJourYjo(x.v) + EF(' j', ' d'), c: x.l.cat === 'Projet' ? CYAN : 'rgba(255,255,255,0.5)' }));
+      return {
+        entete: EF('Ma feuille · ' + mo.nom.split(' ')[0], 'My timesheet · ' + mo.nomEn.split(' ')[0]),
+        valeur: fmtJourYjo(saisis) + EF(' j', ' d'),
+        legende: EF('saisis sur ' + joursOuvres(mo) + ' jours ouvrés · ' + mo.nom, 'entered out of ' + joursOuvres(mo) + ' working days · ' + mo.nomEn),
+        lignes: lignes,
+        pied: EF('reste à faire SAP · ', 'SAP remaining work · ') + fmtJourYjo(rafJours('sap')) + EF(' j réestimés', ' d re-estimated'),
+      };
+    })();
+    const telephones = ECRANS_MOBILE.map((m) => Object.assign({}, m, m.id === 'm1' ? m1Yjo : {})).map((m) => ({
       titre: m.titre, sous: m.sous, entete: m.entete, valeur: m.valeur, legende: m.legende,
       lignes: m.lignes, cta: m.cta, ctaFond: m.ctaFond, ctaTexte: m.ctaTexte, pied: m.pied,
       bord: s.mobileFocus === m.id ? 'rgba(0,217,255,0.55)' : 'rgba(255,255,255,0.14)',
@@ -2902,26 +4383,40 @@ export class Moteur extends LogiqueBase {
     const resoudre = (mode) => () => {
       if (!cf) return;
       const v = cf ? (mode === 'sienne' ? cf.sienne : (mode === 'fusion' ? Math.round((cf.mienne + cf.sienne) / 2) : cf.mienne)) : 0;
-      const libelle = mode === 'sienne' ? 'version de ' + cf.qui + ' retenue' : (mode === 'fusion' ? 'versions fusionnées à ' + v + ' %' : 'votre version conservée à ' + v + ' %');
+      if (!droitDe(this.state, 'saisir')) return;
+      const vTxt = fmtNombre(v, v % 1 ? 1 : 0);
+      // « votre version » ne vaut que pour le reçu de celui qui résout ; l'autre auteur et le journal lisent le nom de la personne dont la version est gardée
+      const libFr = mode === 'sienne' ? 'version ' + deNom(cf.qui) + ' retenue' : (mode === 'fusion' ? 'versions fusionnées à ' + vTxt + ' %' : 'version ' + deNom(identite.nom) + ' conservée à ' + vTxt + ' %');
+      const libEn = mode === 'sienne' ? cf.qui + '\u2019s version kept' : (mode === 'fusion' ? 'versions merged at ' + vTxt + '%' : identite.nom + '\u2019s version kept at ' + vTxt + '%');
+      const libelle = (mode !== 'sienne' && mode !== 'fusion') ? EF('votre version conservée à ' + vTxt + ' %', 'your version kept at ' + vTxt + '%') : EF(libFr, libEn);
       this.setState((st) => ({ conflit: null, plan: cf.k ? Object.assign({}, st.plan, { [cf.k]: v }) : st.plan }));
-      this.tracer('Conflit d\u2019édition sur ' + cf.ligne + ' · ' + cf.col + ' — ' + libelle);
-      this.confirmer('Conflit résolu', cf.ligne + ' · ' + cf.col + ' — ' + v + ' %', libelle + ' · ' + cf.qui + ' est notifié');
+      // l'autre auteur est prévenu dans sa cloche (PMO ou contributeur nommé) ; sinon le texte ne promet rien
+      const dest = cf.qui === MOI.PMO ? 'PMO' : (CONTRIBUTEURS.some((c) => c.nom === cf.qui) ? 'Contributeur|' + cf.qui : '');
+      this.tracer('Conflit d\u2019édition sur ' + cf.ligne + ' · ' + cf.col + ' — ' + libFr + (dest ? ' · ' + cf.qui + ' prévenu' : ''));
+      if (dest) this.notifier(dest, identite.nom, EF('Plan de charge, ' + cf.ligne + ' · ' + cf.col + ' : conflit d\u2019édition résolu par ' + identite.nom + ' — ' + libFr, 'Workload plan, ' + tr(cf.ligne) + ' · ' + cf.col + ': editing conflict settled by ' + identite.nom + ' — ' + libEn), 'relance', null, EF('Ouvrir le plan de charge', 'Open the workload plan'), 'charge', { semaine: s.semaine });
+      this.confirmer(EF('Conflit résolu', 'Conflict settled'), EF(cf.ligne, tr(cf.ligne)) + ' · ' + cf.col + ' — ' + EF(vTxt + ' %', vTxt + '%'), libelle + (dest ? EF(' · ' + cf.qui + ' est notifié', ' · ' + cf.qui + ' is notified') : EF(' · inscrit au journal', ' · logged')));
     };
 
 
     // ---------- blueprint ----------
     const nomProjet = (id) => { const p = PROJETS.filter((x) => x.id === id)[0]; return p ? p.nom : id; };
-    const etatBp = (b) => (b.livre.length > 0 ? 'En trajectoire' : (b.prepare.length > 0 ? 'Instruit, non livré' : 'Non couvert'));
+    // un projet sorti du portefeuille 2026 ne livre plus et n'instruit plus l'enjeu
+    const vivants = (ids) => ids.filter((id) => !estSorti(id));
+    const etatBp = (b) => (vivants(b.livre).length > 0 ? 'En trajectoire' : (vivants(b.prepare).length > 0 ? 'Instruit, non livré' : 'Non couvert'));
     const couleurBp = { 'En trajectoire': GREEN, 'Instruit, non livré': AMBER, 'Non couvert': RED };
     const blueprint = DIMENSIONS.map((d) => {
       const lignes = BLUEPRINT.filter((b) => b.dim === d).map((b) => {
         const et = etatBp(b);
+        const liv = vivants(b.livre), pre = vivants(b.prepare);
+        const partis = b.livre.concat(b.prepare).filter((id) => estSorti(id));
         return {
-          enjeu: b.enjeu, actuel: b.actuel, cible: b.cible, echeance: b.echeance, owner: b.owner,
+          enjeu: b.enjeu, actuel: b.actuel, cible: b.cible, echeance: EF(b.echeance, echeanceEnYch(b.echeance)), owner: b.owner,
           etat: et, couleur: couleurBp[et],
-          projets: b.livre.length > 0 ? b.livre.map(nomProjet).join(' · ') : (b.prepare.length > 0 ? (b.prepare.map(nomProjet).join(' · ') + ' — instruction seulement') : 'aucun projet ne porte cet enjeu'),
-          projetsCouleur: b.livre.length > 0 ? 'rgba(255,255,255,0.78)' : (b.prepare.length > 0 ? AMBER : RED),
-          aller: () => this.aller(b.livre.length > 0 ? 'fiche' : 'demandes', b.livre.length > 0 ? { fiche: b.livre[0] } : {}),
+          projets: liv.length > 0 ? liv.map(nomProjet).join(' · ') : (pre.length > 0 ? EF(pre.map(nomProjet).join(' · ') + ' — instruction seulement', pre.map(nomProjet).join(' · ') + ' — assessment only')
+            : (partis.length > 0 ? EF(partis.map(nomProjet).join(' · ') + ' — sorti du portefeuille 2026 : plus aucun projet ne porte cet enjeu', partis.map(nomProjet).join(' · ') + ' — left the 2026 portfolio: no project carries this stake any more') : EF('aucun projet ne porte cet enjeu', 'no project carries this stake'))),
+          projetsCouleur: liv.length > 0 ? 'rgba(255,255,255,0.78)' : (pre.length > 0 ? AMBER : RED),
+          // enjeu livré : fiche du projet qui le livre ; enjeu instruit : fiche du projet qui l'instruit ; sinon les demandes
+          aller: () => (liv.length > 0 ? this.aller('fiche', { fiche: liv[0] }) : (pre.length > 0 ? this.aller('fiche', { fiche: pre[0] }) : this.aller('demandes', {}))),
         };
       });
       const ok = lignes.filter((l) => l.etat === 'En trajectoire').length;
@@ -2930,37 +4425,79 @@ export class Moteur extends LogiqueBase {
         barre: Math.round((ok / Math.max(1, lignes.length)) * 100) + '%' };
     });
     const portes_ = BLUEPRINT.reduce((t, b) => t.concat(b.livre, b.prepare), []);
-    const horsBlueprint = PROJETS.filter((p) => portes_.indexOf(p.id) === -1);
+    const horsBlueprint = actifsPf.filter((p) => portes_.indexOf(p.id) === -1);
     const budgetHors = horsBlueprint.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
     const nonCouverts = BLUEPRINT.filter((b) => etatBp(b) !== 'En trajectoire').length;
+    // « non couvert » (aucun projet) et « instruit, non livré » (un projet le prépare) ne disent pas la même chose
+    const sansPorteur = BLUEPRINT.filter((b) => etatBp(b) === 'Non couvert');
+    const instruits = BLUEPRINT.filter((b) => etatBp(b) === 'Instruit, non livré');
+    const nomsInstruits = instruits.map((b) => vivants(b.prepare).map(nomProjet).join(' · ')).join(' ; ');
+    const nomsInstruitsEn = instruits.map((b) => vivants(b.prepare).map((id) => tr(nomProjet(id))).join(' · ')).join('; ');
+    const texteSansPorteur = 'Un enjeu sans projet n\u2019est pas un enjeu : c\u2019est une intention. Tant que personne ne le porte, l\u2019état cible ne sera pas atteint — et aucun arbitrage de séance ne le rattrapera.';
+    const texteInstruits = EF(pluriel(instruits.length, 'Un enjeu est instruit', instruits.length + ' enjeux sont instruits') + ' par ' + nomsInstruits + ' sans être livré : le projet prépare le terrain, il ne produit pas l\u2019état cible. Le comité doit décider qui le livrera, et quand.',
+      plurielEn(instruits.length, 'One stake is being assessed', instruits.length + ' stakes are being assessed') + ' by ' + nomsInstruitsEn + ' without being delivered: the project prepares the ground, it does not produce the target state. The committee must decide who will deliver it, and when.');
+    const bpTitreV = sansPorteur.length > 0 && instruits.length > 0
+      ? EF(nonCouverts + ' enjeux que le portefeuille ne livre pas : ' + sansPorteur.length + ' sans aucun projet, ' + instruits.length + ' ' + pluriel(instruits.length, 'instruit seulement', 'instruits seulement'), nonCouverts + ' stakes the portfolio does not deliver: ' + sansPorteur.length + ' with no project, ' + instruits.length + ' only assessed')
+      : (sansPorteur.length > 0
+        ? EF(sansPorteur.length + ' ' + pluriel(sansPorteur.length, 'enjeu que le portefeuille ne livre pas', 'enjeux que le portefeuille ne livre pas'), sansPorteur.length + ' ' + plurielEn(sansPorteur.length, 'stake the portfolio does not deliver', 'stakes the portfolio does not deliver'))
+        : EF(instruits.length + ' ' + pluriel(instruits.length, 'enjeu instruit, pas encore livré', 'enjeux instruits, pas encore livrés'), instruits.length + ' ' + plurielEn(instruits.length, 'stake assessed, not yet delivered', 'stakes assessed, not yet delivered')));
+    const texteSansPorteurV = EF(texteSansPorteur, 'A stake with no project is not a stake: it is an intention. As long as nobody carries it, the target state will not be reached — and no committee arbitration will make up for it.');
+    const bpTexteV = sansPorteur.length > 0 ? (instruits.length > 0 ? texteSansPorteurV + ' ' + texteInstruits : texteSansPorteurV) : texteInstruits;
+    const bpHorsTitreV = EF(horsBlueprint.length + ' ' + pluriel(horsBlueprint.length, 'projet hors blueprint', 'projets hors blueprint') + ' · ' + fmtMEur(budgetHors, 1), horsBlueprint.length + ' ' + plurielEn(horsBlueprint.length, 'project outside the blueprint', 'projects outside the blueprint') + ' · ' + fmtMEur(budgetHors, 1));
 
-    const totCapexL = LIGNES_CAPEX.reduce((t, l) => t + l.montant, 0);
-    const totOpexL = LIGNES_OPEX.reduce((t, l) => t + l.montant, 0);
-    const recurrent = LIGNES_OPEX.filter((l) => l.recurrent).reduce((t, l) => t + l.montant, 0);
+    // détail CAPEX / OPEX : les lignes de coût votées, puis ce qui les ajuste (projets sortis, leviers simulés) jusqu'au réel des cartes
+    const totCapexL = capexReel;
+    const totOpexL = opexReel;
+    const renduNature = (nat) => sortisEco.reduce((t, p) => t + BUDGET[p.id][nat] - partConso(p, nat), 0);
+    const effetLeviers = (nat) => gainLevier(nat) + bGain(nat);
+    const nomsSortis = sortisEco.map((p) => p.nom).join(' · ');
+    // OPEX récurrent reconduit en 2027 : la part d'une ligne portée par un projet sorti (répartie à parts égales entre les projets cités) ne se reconduit pas
+    const partActiveLigne = (l) => { const ids = idsLigneEco(l); return ids.length ? ids.filter((id) => !estSorti(id)).length / ids.length : 1; };
+    const recurrent = LIGNES_OPEX.filter((l) => l.recurrent).reduce((t, l) => t + l.montant * partActiveLigne(l), 0)
+      + LEVIERS_BUDGET.filter((l) => l.recurrent && s.bLeviers && s.bLeviers[l.id] && levierVivant(l)).reduce((t, l) => t + l.opex, 0);
+    const pctRecurrent = totOpexL > 0 ? Math.round((recurrent / totOpexL) * 100) : 0;
+    const partRecurrentV = EF(pctRecurrent + ' % de l\u2019OPEX 2026', pctRecurrent + '% of 2026 OPEX');
+    const ajustements = (nat) => {
+      const r = [];
+      const rendu = arrondi2(renduNature(nat)), effet = arrondi2(effetLeviers(nat));
+      const ouverts = arrondi2(projetsCreesTous.reduce((t, p) => t + montantCreeYch(p[nat]), 0));
+      if (ouverts !== 0) r.push({ nom: EF('Projets ouverts depuis une demande', 'Projects opened from a request'), valeur: ouverts, projets: projetsCreesTous.filter((p) => montantCreeYch(p[nat]) !== 0).map((p) => p.nom).join(' · '), regle: EF('budget voté à la porte G4, compté dans le réel', 'budget voted at gate G4, counted in the actuals') });
+      if (rendu !== 0) r.push({ nom: EF('Projets sortis du portefeuille 2026', 'Projects that left the 2026 portfolio'), valeur: -rendu, projets: nomsSortis, regle: EF('budget non engagé rendu ; le consommé reste dans le réel', 'uncommitted budget returned; the spend stays in the actuals') });
+      if (effet !== 0) r.push({ nom: EF('Effet des leviers simulés', 'Effect of simulated levers'), valeur: effet, projets: EF('Stratégie et Économie', 'Strategy and Economics'), regle: EF('total après leviers = carte ' + nat.toUpperCase() + ' engagé', 'total after levers = committed ' + nat.toUpperCase() + ' card') });
+      return r;
+    };
     const detailCapex = LIGNES_CAPEX.map((l) => ({
-      nom: l.nom, montant: me(l.montant), projets: l.projets, regle: l.regle, duree: l.duree,
-      part: Math.round((l.montant / totCapexL) * 100) + '%',
+      nom: l.nom, montant: me(l.montant), projets: l.projets, regle: l.regle, duree: EF(l.duree, dureeEnYch(l.duree)),
+      part: pctBarre(l.montant, LIGNES_CAPEX.reduce((t, x) => t + x.montant, 0)),
       amorti: me(l.montant / (parseInt(l.duree, 10) || 5)),
-    }));
+      couleurMontant: '#FFFFFF',
+    })).concat(ajustements('capex').map((a) => ({
+      nom: a.nom, montant: fmtMEurSigne(a.valeur), projets: a.projets, regle: a.regle, duree: '—', part: '—',
+      amorti: fmtMEurSigne(a.valeur / ENVELOPPE.amort), couleurMontant: a.valeur < 0 ? GREEN : AMBER,
+    })));
     const detailOpex = LIGNES_OPEX.map((l) => ({
       nom: l.nom, montant: me(l.montant), projets: l.projets, regle: l.regle,
-      part: Math.round((l.montant / totOpexL) * 100) + '%',
+      part: pctBarre(l.montant, LIGNES_OPEX.reduce((t, x) => t + x.montant, 0)),
       recurrence: l.recurrent ? 'Récurrent' : 'Non récurrent',
       couleur: l.recurrent ? AMBER : 'rgba(255,255,255,0.55)',
-    }));
+      couleurMontant: '#FFFFFF',
+    })).concat(ajustements('opex').map((a) => ({
+      nom: a.nom, montant: fmtMEurSigne(a.valeur), projets: a.projets, regle: a.regle, part: '—',
+      recurrence: '—', couleur: 'rgba(255,255,255,0.55)', couleurMontant: a.valeur < 0 ? GREEN : AMBER,
+    })));
 
     const COURT = { sap: 'SAP', sirh: 'SIRH', dc: 'Data centre', sdsi: 'Schéma dir.', four: 'Portail', crm: 'CRM', data: 'Socle données', cyber: 'NIS2' };
-    const colsBp = PROJETS.map((p) => ({ court: COURT[p.id] || p.nom, hors: portes_.indexOf(p.id) === -1 }));
+    const colsBp = PROJETS.map((p) => ({ court: (COURT[p.id] || p.nom) + (estSorti(p.id) ? EF(' (sorti)', ' (left)') : ''), hors: portes_.indexOf(p.id) === -1 }));
     const lignesBp = BLUEPRINT.map((b) => ({
       enjeu: b.enjeu, dim: b.dim,
       etat: etatBp(b), couleur: couleurBp[etatBp(b)],
       cases: PROJETS.map((p) => {
-        const l = b.livre.indexOf(p.id) !== -1, pr = b.prepare.indexOf(p.id) !== -1;
+        const l = b.livre.indexOf(p.id) !== -1, pr = b.prepare.indexOf(p.id) !== -1, so = estSorti(p.id);
         return {
-          fond: l ? CYAN : 'transparent',
-          bord: l ? CYAN : (pr ? AMBER : 'rgba(255,255,255,0.10)'),
+          fond: l && !so ? CYAN : 'transparent',
+          bord: so && (l || pr) ? 'rgba(255,255,255,0.35)' : (l ? CYAN : (pr ? AMBER : 'rgba(255,255,255,0.10)')),
           taille: l ? '13px' : (pr ? '11px' : '5px'),
-          titre: l ? (p.nom + ' livre cet enjeu') : (pr ? (p.nom + ' instruit cet enjeu sans le livrer') : ''),
+          titre: so && (l || pr) ? EF(p.nom + ' est sorti du portefeuille 2026', tr(p.nom) + ' left the 2026 portfolio') : (l ? EF(p.nom + ' livre cet enjeu', tr(p.nom) + ' delivers this stake') : (pr ? EF(p.nom + ' instruit cet enjeu sans le livrer', tr(p.nom) + ' assesses this stake without delivering it') : '')),
         };
       }),
     }));
@@ -2968,9 +4505,9 @@ export class Moteur extends LogiqueBase {
     // ---------- point de départ import ----------
     const voie = s.voie || null;
     const voies = [
-      { cle: 'modele', titre: 'Partir du modèle', texte: 'Douze colonnes, dont cinq obligatoires. Vous le remplissez, vous le déposez.', duree: 'modèle CSV prêt' },
-      { cle: 'ppm', titre: 'Reprendre votre PPM', texte: 'Un export de votre outil actuel suffit. La correspondance des champs est déjà écrite.', duree: SOURCES_PPM.length + ' outils couverts' },
-      { cle: 'manuel', titre: 'Saisir à la main', texte: 'Sous quinze projets, la saisie directe est plus rapide qu\u2019un fichier.', duree: '≈ 3 min par projet' },
+      { cle: 'modele', titre: EF('Partir du modèle', 'Start from the template'), texte: EF('Douze colonnes, dont cinq obligatoires. Vous le remplissez, vous le déposez.', 'Twelve columns, five of them required. You fill it in, you drop it in.'), duree: EF('modèle CSV prêt', 'CSV template ready') },
+      { cle: 'ppm', titre: EF('Reprendre votre PPM', 'Take over your PPM'), texte: EF('Un export de votre outil actuel suffit. La correspondance des champs est déjà écrite.', 'An export from your current tool is enough. The field mapping is already written.'), duree: EF(SOURCES_PPM.length + ' outils couverts', SOURCES_PPM.length + ' tools covered') },
+      { cle: 'manuel', titre: EF('Saisir à la main', 'Enter by hand'), texte: EF('Sous quinze projets, remplissez le modèle à la main, ligne par ligne : c\u2019est le même import, sans export à préparer.', 'Under fifteen projects, fill in the template by hand, row by row: the same import, with no export to prepare.'), duree: EF('≈ 3 min par projet', '≈ 3 min per project') },
     ].map((v) => ({
       titre: v.titre, texte: v.texte, duree: v.duree,
       fond: voie === v.cle ? 'rgba(0,217,255,0.10)' : '#100A20',
@@ -3017,14 +4554,33 @@ export class Moteur extends LogiqueBase {
     const telechargerExport = () => {
       const nom = 'PMO-Lab_Comite_18-09-2026.csv';
       try {
-        const n2 = (v) => v.toFixed(2).replace('.', ',');
-        const entete = (s.langue === 'en' ? ['Project', 'Owner', 'Phase', 'Status', 'Budget (M€)', 'Spent (M€)', 'Forecast (M€)', 'Delay (days)', 'Load (%)'] : ['Projet', 'Porteur', 'Phase', 'État', 'Budget (M€)', 'Consommé (M€)', 'Atterrissage (M€)', 'Écart (jours)', 'Charge (%)']).join(';');
-        const corps = actifsPf.map((p) => [(s.langue === 'en' ? tr : String)(p.nom), (s.langue === 'en' ? tr : String)(p.owner), (s.langue === 'en' ? tr : String)(p.phase), (s.langue === 'en' ? tr : String)(p.etat), n2(BUDGET[p.id].capex + BUDGET[p.id].opex), n2(CONSO_BASE[p.id] + craKe(p.id) / 1000), n2(atterrissageDe(p)), p.ecart, p.charge].join(';'));
+        // chiffres lisibles par Excel : virgule décimale, tiret simple, jamais « -0,00 »
+        const n2 = (v) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2).replace('.', ',');
+        const en = s.langue === 'en', T = (v) => (en ? tr(String(v)) : String(v)), E = (fr, an) => (en ? an : fr);
+        const sec = (titre, entete, lignes) => [titre, entete.join(';')].concat(lignes.map((l) => l.join(';'))).concat(['']);
+        const blocs = [];
+        const coche = (idx) => contenus[idx] && contenus[idx].actif;
+        if (coche(0)) blocs.push(sec(T(contenuDef[0]), [E('Indicateur', 'Indicator'), E('Valeur', 'Value')], comexKpis.map((k) => [T(k.libelle), T(k.valeur)]).concat([[E('Avancement prévu (%)', 'Planned progress (%)'), avPrevu], [E('Avancement réalisé (%)', 'Actual progress (%)'), avReel]])));
+        if (coche(1)) blocs.push(sec(T(contenuDef[1]), en ? ['Project', 'Owner', 'Phase', 'Status', 'Budget (M€)', 'Spent (M€)', 'Forecast (M€)', 'Delay (days)', 'Load (%)'] : ['Projet', 'Porteur', 'Phase', 'État', 'Budget (M€)', 'Consommé (M€)', 'Atterrissage (M€)', 'Écart (jours)', 'Charge (%)'],
+          actifsPf.map((p) => [T(p.nom), T(p.owner), T(p.phase), T(p.etat), n2(BUDGET[p.id].capex + BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), p.ecart, p.charge])));
+        if (coche(2)) blocs.push(sec(T(contenuDef[2]), [E('Projet soumis', 'Submitted project'), E('Décision', 'Decision')], soumis.map((p) => [T(p.nom), estSorti(p.id) ? E('Sorti du portefeuille 2026', 'Left the 2026 portfolio') : (s.decisions[p.id] ? T(s.decisions[p.id]) : E('À trancher', 'To settle'))])));
+        if (coche(3)) blocs.push(sec(T(contenuDef[3]), [E('Projet', 'Project'), E('ETP demandés', 'FTE requested'), E('Charge (%)', 'Load (%)')], actifsPf.map((p) => [T(p.nom), n2(ETP[p.id] || 0), p.charge])));
+        if (coche(4)) blocs.push(sec(T(contenuDef[4]), [E('Risque', 'Risk'), E('Projet', 'Project'), E('Responsable', 'Owner'), E('Revue', 'Review'), E('Niveau', 'Level')], RISQUES.filter((r) => !s.clos[r.id] && !risqueHorsPf(r)).map((r) => [T(r.nom), T(r.projet), T(r.owner), r.echeance, T(r.niveau)])));
+        if (coche(5)) blocs.push(sec(T(contenuDef[5]), [E('Axe ou levier', 'Axis or lever'), E('Cible', 'Target'), E('Constaté', 'Actual'), E('État', 'Status')], axes.map((a) => [T(a.nom), T(a.cible), T(a.reel), T(a.etat)]).concat(leviersVues.filter((l) => l.etat === 'Retenu').map((l) => [T(l.nom), '', T(l.budget), T(l.etat)]))));
+        if (coche(6)) {
+          blocs.push(sec(E('Économie du portefeuille — budget', 'Portfolio economics — budget'), [E('Projet', 'Project'), 'CAPEX (M€)', 'OPEX (M€)', E('Consommé (M€)', 'Spent (M€)'), E('Atterrissage (M€)', 'Forecast (M€)'), E('Statut', 'Status')],
+            actifsPf.map((p) => [T(p.nom), n2(BUDGET[p.id].capex), n2(BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), E('Actif', 'Active')])
+              .concat(sortisEco.map((p) => [T(p.nom), n2(partConso(p, 'capex')), n2(partConso(p, 'opex')), n2(consoProjet(p)), n2(consoProjet(p)), E('Sorti du portefeuille 2026', 'Left the 2026 portfolio')]))
+              .concat([[E('Total réel (leviers simulés compris)', 'Total actuals (simulated levers included)'), n2(capexReel), n2(opexReel), '', n2(attTot), budgetTenu ? E('Enveloppe tenue', 'Envelope holds') : E('Enveloppe non tenue', 'Envelope does not hold')]])));
+          blocs.push(sec(E('Économie du portefeuille — valeur acquise', 'Portfolio economics — earned value'), [E('Projet', 'Project'), 'SPI', 'CPI', E('Décision proposée', 'Proposed decision')], evm.map((v) => [T(v.nom), T(v.spi), T(v.cpi), T(v.decision)])));
+          blocs.push(sec(E('Économie du portefeuille — bénéfices', 'Portfolio economics — benefits'), [E('Projet', 'Project'), E('Attendu', 'Expected'), E('Constaté', 'Measured'), E('État', 'Status')], benefices.map((b) => [T(b.nom), T(b.attendu), T(b.constate), T(b.etat)])));
+        }
+        const tete = [E('PMO Lab — relevé du 09.09.2026 14:20 · démonstration, données fictives', 'PMO Lab — snapshot of 09.09.2026 14:20 · demo, fictitious data'), ''];
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + [entete].concat(corps).join('\n')], { type: 'text/csv;charset=utf-8' }));
+        a.href = URL.createObjectURL(new Blob([String.fromCharCode(65279) + tete.concat([].concat.apply([], blocs)).join('\n')], { type: 'text/csv;charset=utf-8' }));
         a.download = nom;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        this.confirmer(EF('Données téléchargées', 'Data downloaded'), nom, EF(actifsPf.length + ' projets, à ouvrir dans Excel · démonstration : la mise en page du support n’est pas générée', actifsPf.length + ' projects, to open in Excel · demo: the deck layout is not generated'));
+        this.confirmer(EF('Données téléchargées', 'Data downloaded'), nom, EF(blocs.length + ' ' + pluriel(blocs.length, 'tableau', 'tableaux') + ' des sections cochées, à ouvrir dans Excel · démonstration : la mise en page ' + s.exportFormat + ' n’est pas générée', blocs.length + ' ' + plurielEn(blocs.length, 'table', 'tables') + ' from the ticked sections, to open in Excel · demo: the ' + s.exportFormat + ' layout is not generated'));
       } catch (e) { this.confirmer(EF('Téléchargement indisponible', 'Download unavailable'), nom, EF('l’aperçu bloque les téléchargements', 'the preview blocks downloads')); }
     };
     const envoyerExport = () => this.confirmer(EF('Envoi simulé', 'Simulated sending'), 'PMO-Lab_Comite_18-09-2026', EF('démonstration : aucun message n’est parti', 'demo: no message was sent'));
@@ -3038,37 +4594,44 @@ export class Moteur extends LogiqueBase {
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
         a.download = 'PMO-Lab_modele-portefeuille.csv';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        this.confirmer('Modèle téléchargé', 'PMO-Lab_modele-portefeuille.csv', '12 colonnes · 2 lignes d\u2019exemple à remplacer');
-      } catch (e) { this.confirmer('Téléchargement indisponible', 'copiez les colonnes du tableau ci-dessous', 'l\u2019aperçu bloque les téléchargements'); }
+        this.confirmer(EF('Modèle téléchargé', 'Template downloaded'), 'PMO-Lab_modele-portefeuille.csv', EF('12 colonnes · 2 lignes d\u2019exemple à remplacer', '12 columns · 2 sample rows to replace'));
+      } catch (e) { this.confirmer(EF('Téléchargement indisponible', 'Download unavailable'), EF('copiez les colonnes du tableau ci-dessous', 'copy the columns from the table below'), EF('l\u2019aperçu bloque les téléchargements', 'the preview blocks downloads')); }
     };
 
     // ---------- logo vivant ----------
     const reporte = (p) => s.decisions[p.id] === 'Reporter' || estSorti(p.id);
-    const actifs = actifsPf;
+    // même compte que le menu et le COMEX : projets actifs du référentiel et projets ouverts depuis une demande
+    const actifs = actifsPf.concat(projetsCreesTous);
     const parEtat = { 'Tenu': 0, 'Surveiller': 0, 'Dérive': 0 };
-    actifs.forEach((p) => { parEtat[p.etat] = (parEtat[p.etat] || 0) + 1; });
-    const pouls = PROJETS.map((p) => ({
-      largeur: (100 / PROJETS.length) + '%',
-      couleur: reporte(p) ? 'rgba(255,255,255,0.22)' : ETAT_COULEUR[p.etat],
-      opacite: reporte(p) ? 1 : (p.etat === 'Tenu' ? 0.5 : 1),
-      titre: p.nom + ' — ' + (estSorti(p.id) ? 'sorti — comité du 18.09' : (reporte(p) ? 'reporté au comité' : p.etat)),
+    actifs.forEach((p) => { const e = etatPfYch(p); parEtat[e] = (parEtat[e] || 0) + 1; });
+    // Sans le droit « Lire », le logo reste neutre : il ne montre pas l'état du portefeuille.
+    const logoNeutre = !droitDe(s, 'lire');
+    const poulsYch = PROJETS.concat(projetsCreesTous);
+    const pouls = poulsYch.map((p) => ({
+      largeur: (100 / poulsYch.length) + '%',
+      couleur: (logoNeutre || reporte(p)) ? 'rgba(255,255,255,0.22)' : ETAT_COULEUR[etatPfYch(p)],
+      opacite: (logoNeutre || reporte(p)) ? 1 : (etatPfYch(p) === 'Tenu' ? 0.5 : 1),
+      titre: logoNeutre ? '' : (p.nom + ' — ' + (estSorti(p.id) ? EF('sorti — comité du 18.09', 'out — 18.09 committee') : (reporte(p) ? EF('reporté au comité', 'deferred by the committee') : etatPfYch(p)))),
     }));
-    const teintePouls = parEtat['Dérive'] > 0 ? RED : (parEtat['Surveiller'] > 0 ? AMBER : GREEN);
+    const teintePouls = logoNeutre ? 'rgba(255,255,255,0.55)' : (parEtat['Dérive'] > 0 ? RED : (parEtat['Surveiller'] > 0 ? AMBER : GREEN));
     const enAttente = NOTIFS_BASE.filter((n) => !s.notifsFaites[n.id]).length;
-    const alertePouls = parEtat['Dérive'] > 0 || enAttente > 0;
-    const etatLogo = parEtat['Dérive'] > 0
-      ? (parEtat['Dérive'] + ' en dérive · ' + actifs.length + ' projets')
-      : (parEtat['Surveiller'] > 0 ? (parEtat['Surveiller'] + ' à surveiller · ' + actifs.length + ' projets') : (actifs.length + ' projets tenus'));
+    const alertePouls = !logoNeutre && (parEtat['Dérive'] > 0 || enAttente > 0);
+    const etatLogo = logoNeutre ? EF('Vos demandes', 'Your requests') : (parEtat['Dérive'] > 0
+      ? EF(parEtat['Dérive'] + ' en dérive · ' + actifs.length + ' ' + pluriel(actifs.length, 'projet', 'projets'), parEtat['Dérive'] + ' drifting · ' + actifs.length + ' ' + plurielEn(actifs.length, 'project', 'projects'))
+      : (parEtat['Surveiller'] > 0 ? EF(parEtat['Surveiller'] + ' à surveiller · ' + actifs.length + ' ' + pluriel(actifs.length, 'projet', 'projets'), parEtat['Surveiller'] + ' to watch · ' + actifs.length + ' ' + plurielEn(actifs.length, 'project', 'projects'))
+        : EF(actifs.length + ' ' + pluriel(actifs.length, 'projet tenu', 'projets tenus'), actifs.length + ' ' + plurielEn(actifs.length, 'project on track', 'projects on track'))));
 
     // ---------- cadre client ----------
     const cli = s.client || null;
+    // le cadre du client (identité, gabarit, méthodologie) engage tout l'outil : réservé au droit Admin, vérifié au moment du clic
+    const refusCadre = () => { if (droitDe(this.state, 'param')) return false; this.confirmer(EF('Réservé à l\u2019administration', 'Reserved to administration'), EF('cadre du client', 'client framework'), EF('droit « Admin » requis', '\u201cAdmin\u201d right required')); return true; };
     const clientsEx = CLIENTS_EX.map((c) => ({
       nom: c.nom, mono: c.mono, secteur: c.secteur, accent: c.accent,
       bord: cli && cli.nom === c.nom ? c.accent : 'rgba(255,255,255,0.14)',
       fond: cli && cli.nom === c.nom ? 'rgba(255,255,255,0.05)' : '#100A20',
-      choisir: () => { this.setState({ client: c }); this.tracer('Identité client appliquée : ' + c.nom); this.confirmer('Logo appliqué', c.nom, 'visible dans l\u2019interface, les exports et les comptes rendus'); },
+      choisir: () => { if (refusCadre() || (this.state.client && this.state.client.nom === c.nom)) return; this.setState({ client: c }); this.tracer('Identité client appliquée : ' + c.nom); this.confirmer('Logo appliqué', c.nom, 'visible dans l\u2019interface, les exports et les comptes rendus'); },
     }));
-    const retirerClient = () => { this.setState({ client: null }); this.tracer('Identité client retirée'); };
+    const retirerClient = () => { if (refusCadre() || !this.state.client) return; this.setState({ client: null }); this.tracer('Identité client retirée'); };
     const identiteFaite = !!cli;
     const portees = [
       { ou: 'Interface', quoi: 'cobranding sous le logo PMO Lab, dans le rail', fait: identiteFaite },
@@ -3085,8 +4648,8 @@ export class Moteur extends LogiqueBase {
       bord: l.etat === 'trouvé' ? 'rgba(255,255,255,0.06)' : AMBER,
     }));
     const manquants = GABARIT_LAYOUTS.filter((l) => l.etat === 'absent');
-    const chargerGabarit = () => { this.setState({ gabarit: true }); this.tracer('Gabarit PowerPoint groupe importé — 2 masques, 6 dispositions'); this.confirmer('Gabarit lu', GABARIT_THEME.masques + ' masques · ' + GABARIT_LAYOUTS.length + ' dispositions', 'les exports partiront désormais au format groupe'); };
-    const retirerGabarit = () => { this.setState({ gabarit: false }); this.tracer('Gabarit PowerPoint retiré'); };
+    const chargerGabarit = () => { if (refusCadre() || this.state.gabarit) return; this.setState({ gabarit: true }); this.tracer('Gabarit PowerPoint groupe importé — 2 masques, 6 dispositions'); this.confirmer('Gabarit lu', GABARIT_THEME.masques + ' masques · ' + GABARIT_LAYOUTS.length + ' dispositions', 'les exports partiront désormais au format groupe'); };
+    const retirerGabarit = () => { if (refusCadre() || !this.state.gabarit) return; this.setState({ gabarit: false }); this.tracer('Gabarit PowerPoint retiré'); };
 
     // ---------- méthodologie ----------
     const mFormat = s.methoFormat || 'excel';
@@ -3096,10 +4659,10 @@ export class Moteur extends LogiqueBase {
       bord: x.cle === mFormat ? CYAN : 'rgba(255,255,255,0.16)',
       fond: x.cle === mFormat ? 'rgba(0,217,255,0.14)' : '#100A20',
       texte: x.cle === mFormat ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
-      choisir: () => this.setState({ methoFormat: x.cle }),
+      choisir: () => { if (refusCadre()) return; this.setState({ methoFormat: x.cle }); },
     }));
     const methoLue = !!s.metho;
-    const lireMetho = () => { this.setState({ metho: mFormat }); this.tracer('Méthodologie client lue depuis un fichier ' + mf.nom + ' — 6 phases, 5 portes, 8 livrables'); this.confirmer('Méthodologie lue', mf.nom + ' · ' + METHO_DETECTE.phases.length + ' phases, ' + METHO_DETECTE.portes.length + ' portes', 'à appliquer une fois la reprise des projets tranchée'); };
+    const lireMetho = () => { if (refusCadre()) return; this.setState({ metho: mFormat }); this.tracer('Méthodologie client lue depuis un fichier ' + mf.nom + ' — 6 phases, 5 portes, 8 livrables'); this.confirmer('Méthodologie lue', mf.nom + ' · ' + METHO_DETECTE.phases.length + ' phases, ' + METHO_DETECTE.portes.length + ' portes', EF('à relire avant de l\u2019appliquer', 'to review before applying it')); };
     const phasesMetho = METHO_DETECTE.phases.map((p, i) => ({ nom: p, num: '0' + (i + 1) }));
     const portesMetho = METHO_DETECTE.portes.map((p) => ({ nom: p.nom, crit: p.crit + ' critères', instance: p.instance }));
     const comitesMetho = METHO_DETECTE.comites;
@@ -3109,9 +4672,9 @@ export class Moteur extends LogiqueBase {
       couleur: l.obligatoire ? CYAN : 'rgba(255,255,255,0.45)',
     }));
     const migration = METHO_MIGRATION.map((m) => ({
-      projet: m.projet, avant: m.avant, apres: m.sur ? m.apres : 'à trancher',
+      projet: m.projet, avant: m.avant, apres: m.sur ? m.apres : EF('hors référentiel (reste en phase libre)', 'outside the framework (stays in a free phase)'),
       couleur: m.sur ? '#FFFFFF' : AMBER,
-      note: m.sur ? '' : 'aucune phase équivalente : ce projet n\u2019est pas un projet au sens du référentiel client',
+      note: m.sur ? '' : EF('aucune phase équivalente dans le référentiel client : le projet garde ses phases actuelles', 'no matching phase in the client framework: the project keeps its current phases'),
     }));
     const aTrancher = METHO_MIGRATION.filter((m) => !m.sur).length;
     const impacts = [
@@ -3121,7 +4684,10 @@ export class Moteur extends LogiqueBase {
       { ou: 'Fiche projet', quoi: '8 livrables attendus, rattachés à leur porte — un livrable manquant bloque le passage' },
       { ou: 'Journal', quoi: 'le changement de référentiel est daté et attribué : les décisions passées restent lues avec l\u2019ancien' },
     ];
-    const appliquerMetho = () => { this.setState({ methoAppliquee: true }); this.tracer('Référentiel client appliqué — 6 phases, 5 portes, 3 instances, 8 livrables'); this.confirmer('Référentiel appliqué', '7 projets repris automatiquement · ' + aTrancher + ' à trancher', 'le changement est daté au journal'); };
+    const nbRepris = METHO_MIGRATION.length - aTrancher;
+    const compteurReprise = nbRepris + EF(' ' + pluriel(nbRepris, 'projet repris', 'projets repris') + ' automatiquement · ' + aTrancher + ' hors référentiel (reste en phase libre)', ' ' + pluriel(nbRepris, 'project', 'projects') + ' carried over automatically · ' + aTrancher + ' outside the framework (stays in a free phase)');
+    const appliquerMetho = () => { if (refusCadre() || this.state.methoAppliquee) return; this.setState({ methoAppliquee: true }); this.tracer('Référentiel client appliqué — 6 phases, 5 portes, 3 instances, 8 livrables'); this.confirmer(EF('Référentiel appliqué', 'Framework applied'), compteurReprise, EF('le changement est daté au journal', 'the change is dated in the journal')); };
+    const retirerMetho = () => { if (refusCadre() || !this.state.methoAppliquee) return; this.setState({ methoAppliquee: false, metho: null }); this.tracer(ditEN('Référentiel client retiré — retour aux phases et aux portes de l\u2019outil', 'Client framework removed \u2014 back to the tool\u2019s phases and gates')); this.confirmer(EF('Référentiel retiré', 'Framework removed'), EF('retour aux phases et aux portes de l\u2019outil', 'back to the tool\u2019s phases and gates'), EF('le changement est daté au journal', 'the change is dated in the journal')); };
 
     // ---------- livrables de la fiche (référentiel client) ----------
     const PORTE_DE_PHASE = { 'Opportunité': 'J0', 'Faisabilité': 'J1', 'Conception': 'J2', 'Réalisation': 'J2', 'Déploiement': 'J3', 'Bilan': 'J4' };
@@ -3150,7 +4716,7 @@ export class Moteur extends LogiqueBase {
       const encours = !ok && MISSIONS.slice(0, i).every((x) => faitM[x.id]);
       return {
         num: '0' + (i + 1), titre: m.titre, geste: m.geste, pourquoi: m.pourquoi, regle: m.regle,
-        etat: ok ? 'Fait' : (encours ? 'À faire maintenant' : 'Ensuite'),
+        etat: ok ? EF('Fait', 'Done') : (encours ? EF('À faire maintenant', 'To do now') : EF('Ensuite', 'Next')),
         couleur: ok ? GREEN : (encours ? CYAN : 'rgba(255,255,255,0.4)'),
         bord: ok ? 'rgba(16,185,129,0.4)' : (encours ? CYAN : 'rgba(255,255,255,0.10)'),
         fond: ok ? 'rgba(16,185,129,0.06)' : (encours ? 'rgba(0,217,255,0.05)' : '#100A20'),
@@ -3180,7 +4746,7 @@ export class Moteur extends LogiqueBase {
     const contest = s.contest;
     const reponses = REPONSES.map((rp) => ({
       nom: rp.nom, detail: rp.detail,
-      choisir: () => { this.setState({ contest: rp.cle }); this.tracer('Contestation de la direction commerciale — ' + rp.nom.toLowerCase()); this.confirmer('Contestation traitée', rp.nom, 'la direction commerciale et le COMEX sont notifiés'); },
+      choisir: () => { this.setState({ contest: rp.cle }); this.tracer('Contestation de la direction commerciale — ' + rp.nom.toLowerCase()); this.confirmer(EF('Contestation traitée', 'Challenge handled'), rp.nom, EF('inscrite au journal · à transmettre à la direction commerciale et au COMEX', 'written to the log · to be passed on to the sales department and the COMEX')); },
     }));
     const reponseChoisie = REPONSES.filter((rp) => rp.cle === contest)[0];
 
@@ -3189,31 +4755,26 @@ export class Moteur extends LogiqueBase {
     return {
       budgetKpis, budgetLignes, leviersBudget,
       voirBudget: VIS('budget') && !s.chargement,
-      compteurBLeviers: nbBLeviers + ' levier(s) simulé(s) · CAPEX ' + me1(capexReel) + ' / OPEX ' + me1(opexReel),
-      titreBudget: budgetTenu ? 'L\u2019enveloppe 2026 est tenue' : 'L\u2019enveloppe 2026 est dépassée de ' + me(capexReel + opexReel - 18),
-      verdictBudget: budgetTenu
-        ? 'CAPEX et OPEX tiennent le plafond voté. Vérifiez tout de même la nature des leviers retenus : basculer du CAPEX vers l\u2019OPEX soulage l\u2019investissement mais alourdit le compte de résultat, chaque année, sans terme.'
-        : (ecartCapex > 0 && ecartOpex > 0
-          ? 'Le dépassement porte sur les deux natures : ' + me(ecartCapex) + ' de CAPEX et ' + me(ecartOpex) + ' d’OPEX.'
-          : (ecartCapex > 0
-            ? EF('Le dépassement vient du CAPEX seul : ' + me(ecartCapex) + ' au-dessus de son enveloppe, l’OPEX reste dans la sienne.', 'The overrun comes from CAPEX alone: ' + me(ecartCapex) + ' above its envelope, OPEX stays within its own.')
-            : EF('Le dépassement vient de l’OPEX seul : ' + me(ecartOpex) + ' au-dessus de son enveloppe, le CAPEX reste dans la sienne.', 'The overrun comes from OPEX alone: ' + me(ecartOpex) + ' above its envelope, CAPEX stays within its own.'))) + ' Un report d\u2019achat déplace la charge sur 2027, une immobilisation la lisse sur cinq ans, un passage en cloud la rend perpétuelle : ce ne sont pas des économies équivalentes.',
+      compteurBLeviers: compteurBLeviersV,
+      titreBudget: titreBudgetV,
+      verdictBudget: verdictBudgetV,
       bordBudget: budgetTenu ? GREEN : RED,
       fondBudget: budgetTenu ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
       detailCapex, detailOpex,
       totalCapexL: me(totCapexL), totalOpexL: me(totOpexL),
-      amortiAnnuel: me(LIGNES_CAPEX.reduce((t, l) => t + l.montant / (parseInt(l.duree, 10) || 5), 0)),
+      amortiAnnuel: me(capexReel / ENVELOPPE.amort),
       recurrent2027: me(recurrent),
-      partRecurrent: Math.round((recurrent / totOpexL) * 100) + ' % de l\u2019OPEX 2026',
+      partRecurrent: partRecurrentV,
       alerteRecurrent: 'Cette part se reconduit en 2027 sans nouvelle décision : elle est déjà engagée. Le seul moyen de la réduire est de sortir un service, pas de reporter un projet.',
       colsBp, lignesBp,
       voies, voirModele: voie === 'modele', voirPPM: voie === 'ppm', voirManuel: voie === 'manuel',
       colonnes, niveaux, outilsPPM: sources, correspondances, telecharger,
+      partirDuModele: () => this.setState({ voie: 'modele' }),
       etapesPPM, verifs, nomPPM: src.nom, piegePPM: src.piege,
       dureePPM: src.duree, droitsPPM: src.droits,
-      compteurVerifs: nbVerifs + ' / ' + verifs.length + ' vérifié(s)',
+      compteurVerifs: nbVerifs + ' / ' + verifs.length + EF(' ' + pluriel(nbVerifs, 'vérifié', 'vérifiés'), ' checked'),
       pretPPM,
-      libellePPM: pretPPM ? 'Déposer le fichier exporté' : ('Encore ' + (verifs.length - nbVerifs) + ' point(s) à vérifier'),
+      libellePPM: pretPPM ? EF('Déposer le fichier exporté', 'Drop the exported file') : EF('Encore ' + (verifs.length - nbVerifs) + ' ' + pluriel(verifs.length - nbVerifs, 'point à vérifier', 'points à vérifier'), (verifs.length - nbVerifs) + ' ' + plurielEn(verifs.length - nbVerifs, 'point', 'points') + ' left to check'),
       fondPPM: pretPPM ? CYAN : 'transparent',
       textePPM: pretPPM ? '#0C0618' : 'rgba(255,255,255,0.55)',
       allerFichier: () => { if (pretPPM) { this.setState({ etapeImport: 1, voie: null }); this.confirmer('Reprise préparée', src.nom + ' · ' + verifs.length + ' points vérifiés', 'déposez maintenant le fichier exporté'); } },
@@ -3226,7 +4787,7 @@ export class Moteur extends LogiqueBase {
       clientsEx, retirerClient, portees, identiteFaite, sansClient: !cli,
       livrablesFiche, referentielOn: methoOn,
       porteFiche: porteFiche + ' — ' + (METHO_DETECTE.portes[rangPorte] ? METHO_DETECTE.portes[rangPorte].nom.split(' — ')[1] : ''),
-      titreLivrables: bloquants > 0 ? (bloquants + ' livrable(s) obligatoire(s) manquant(s)') : 'Tous les livrables obligatoires sont fournis',
+      titreLivrables: bloquants > 0 ? (bloquants + ' ' + EF(pluriel(bloquants, 'livrable obligatoire manquant', 'livrables obligatoires manquants'), plurielEn(bloquants, 'required deliverable missing', 'required deliverables missing'))) : EF('Tous les livrables obligatoires sont fournis', 'All required deliverables are provided'),
       couleurLivrables: bloquants > 0 ? RED : GREEN,
       texteLivrables: bloquants > 0
         ? 'Le passage de porte est bloqué tant qu\u2019ils ne sont pas déposés. C\u2019est votre référentiel qui l\u2019exige, pas l\u2019outil.'
@@ -3250,8 +4811,8 @@ export class Moteur extends LogiqueBase {
       formatsMetho, methoLit: mf.lit, methoFiabilite: mf.fiabilite, methoCouleur: mf.couleur, methoSuite: mf.suite,
       lireMetho, methoLue, methoAbsente: !methoLue,
       phasesMetho, portesMetho, comitesMetho, livrablesMetho, migration, impacts, appliquerMetho,
+      retirerMetho, compteurReprise, cadreVisible: droitDe(s, 'param'), cadreMasque: !droitDe(s, 'param'),
       methoAppliquee: !!s.methoAppliquee, methoNonAppliquee: !s.methoAppliquee,
-      compteurMigration: (METHO_MIGRATION.length - aTrancher) + ' projet(s) repris automatiquement · ' + aTrancher + ' à trancher',
       missions, pemOuvert: !!s.pemOuvert, pemFini, pemEnCours: !pemFini,
       pemCompte: nbFaites + ' / ' + MISSIONS.length,
       pemJauge: Math.round((nbFaites / MISSIONS.length) * 100) + '%',
@@ -3260,13 +4821,13 @@ export class Moteur extends LogiqueBase {
       fermerPem: () => this.setState({ pemOuvert: false }),
       visLecon: LECONS[s.visChap] || '',
       blueprint,
-      bpCompte: BLUEPRINT.length + ' enjeux · ' + (BLUEPRINT.length - nonCouverts) + ' en trajectoire',
+      bpCompte: EF(BLUEPRINT.length + ' enjeux · ' + (BLUEPRINT.length - nonCouverts) + ' en trajectoire', BLUEPRINT.length + ' stakes · ' + (BLUEPRINT.length - nonCouverts) + ' on track'),
       bpAlerte: nonCouverts > 0,
-      bpTitre: nonCouverts + ' enjeu(x) que le portefeuille ne livre pas',
-      bpTexte: 'Un enjeu sans projet n\u2019est pas un enjeu : c\u2019est une intention. Tant que personne ne le porte, l\u2019état cible ne sera pas atteint — et aucun arbitrage de séance ne le rattrapera.',
+      bpTitre: bpTitreV,
+      bpTexte: bpTexteV,
       horsBlueprint: horsBlueprint.map((p) => ({ nom: p.nom, budget: p.budget, owner: p.owner, ouvrir: () => this.aller('fiche', { fiche: p.id }) })),
       bpHors: horsBlueprint.length > 0,
-      bpHorsTitre: horsBlueprint.length + ' projet(s) hors blueprint · ' + budgetHors.toFixed(1).replace('.', ',') + ' M€',
+      bpHorsTitre: bpHorsTitreV,
       bpHorsTexte: 'Ces projets ne rapprochent d\u2019aucun état cible. Ce n\u2019est pas interdit — mais cela doit être un choix assumé en comité, pas un oubli de cadrage.',
       retro, retroKpis, voirRetro: VIS('retro') && !s.chargement,
       contesteQui: CONTESTE.qui, contesteQuand: CONTESTE.quand, contesteQuoi: CONTESTE.quoi,
@@ -3274,10 +4835,14 @@ export class Moteur extends LogiqueBase {
       contestSuite: reponseChoisie ? reponseChoisie.suite : '',
       visActive: s.visActive, visPause: !!s.visPause, visLecture: s.visActive && !s.visPause,
       visTexte: etapeVis ? etapeVis.t : '', visChapTitre: chapCourant.titre, visChapSous: chapCourant.sous,
+      // téléphone : la barre de visite passe en une colonne et ne prend pas plus de 35 % de la hauteur
+      visGrille: etroit ? 'minmax(0,1fr)' : 'minmax(180px,215px) minmax(0,1fr) auto', visEcart: etroit ? '10px' : '22px', visMarge: etroit ? '12px 14px' : '16px 22px 15px',
+      visHauteurMax: etroit ? '35vh' : 'none', visDefile: etroit ? 'auto' : 'visible', visRetrait: etroit ? '35vh' : '104px',
+      choixBas: etroit ? 'calc(35vh + 10px)' : '118px', choixHauteur: etroit ? 'calc(65vh - 30px)' : '70vh',
       visCompte: (s.visEtape + 1) + ' / ' + chapCourant.steps.length,
       visNum: '0' + (s.visChap + 1), jauge, pastilles, chapitres,
       visChoix: s.visChoix,
-      libellePause: s.visPause ? 'Reprendre' : 'Pause',
+      libellePause: s.visPause ? EF('Reprendre', 'Resume') : EF('Pause', 'Pause'),
       basculerPause: () => this.basculerPause(),
       etapeSuivante: () => { clearTimeout(this._tv); this.setState({ visPause: true }); this.suivante(); },
       etapePrecedente: () => { clearTimeout(this._tv); this.setState({ visPause: true }); this.precedente(); },
@@ -3288,11 +4853,13 @@ export class Moteur extends LogiqueBase {
       pauseSiVisite: () => this.pauseSiVisite(),
       stopClic: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
 
-      journalVues, nbJournal: String(s.journal.length),
+      journalVues, nbJournal: String(nbJournalSession),
       journalOuvert: s.journalOuvert, journalVide: journalVues.length === 0,
+      compteurJournal: nbJournalSession + EF(pluriel(nbJournalSession, ' geste tracé', ' gestes tracés') + ' pendant cette session', pluriel(nbJournalSession, ' action', ' actions') + ' logged during this session'),
       ouvrirJournal: () => this.setState({ journalOuvert: true, notifsOuvert: false }),
       fermerJournal: () => this.setState({ journalOuvert: false }),
       notifs: notifsToutes, notifsOuvert: s.notifsOuvert,
+      aucuneAlerte: notifsToutes.length === 0,
       nbNotifs: nbNotifs ? String(nbNotifs) : '',
       notifBord: nbNotifs > 0 ? 'rgba(245,158,11,0.6)' : 'rgba(255,255,255,0.16)',
       ouvrirNotifs: () => this.setState({ notifsOuvert: true, journalOuvert: false }),
@@ -3301,24 +4868,25 @@ export class Moteur extends LogiqueBase {
       recu: s.recu, recuVisible: !!s.recu,
       recuTitre: s.recu ? s.recu.titre : '', recuDetail: s.recu ? s.recu.detail : '', recuPied: s.recu ? s.recu.pied : '',
       fermerRecu: () => this.setState({ recu: null }),
+      ycoRecuCouleur: (s.recu && s.recu.ton === 'refus') ? '#F59E0B' : '#10B981', ycoRecuFond: (s.recu && s.recu.ton === 'refus') ? '#1E1608' : '#0F1A18', ycoRecuOmbre: (s.recu && s.recu.ton === 'refus') ? 'rgba(245,158,11,0.16)' : 'rgba(16,185,129,0.16)', ycoRecuMarque: (s.recu && s.recu.ton === 'refus') ? '!' : '✓', ycoReleve: releveYco,
 
       douteuses, nbDouteuses: String(DOUTEUSES.length),
-      compteurDouteuses: nbTraitees + ' / ' + DOUTEUSES.length + ' tranchée(s)',
+      compteurDouteuses: nbTraitees + ' / ' + DOUTEUSES.length + EF(' ' + pluriel(nbTraitees, 'tranchée', 'tranchées'), ' settled'),
       toutesTraitees, resteDouteuses: !toutesTraitees,
-      libelleImport: toutesTraitees ? ('Importer les ' + PROJETS.length + ' lignes') : ('Tranchez les ' + (DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s)'),
+      libelleImport: toutesTraitees ? EF('Importer les ' + PROJETS.length + ' lignes', 'Import the ' + PROJETS.length + ' rows') : EF((DOUTEUSES.length - nbTraitees) > 1 ? 'Tranchez les ' + (DOUTEUSES.length - nbTraitees) + ' lignes douteuses' : 'Tranchez la ligne douteuse', (DOUTEUSES.length - nbTraitees) > 1 ? 'Settle the ' + (DOUTEUSES.length - nbTraitees) + ' questionable rows' : 'Settle the questionable row'),
       fondImport: toutesTraitees ? CYAN : 'transparent',
       texteImport: toutesTraitees ? '#0C0618' : 'rgba(255,255,255,0.55)',
       fiabilite: fiabilite + ' %',
       fiabiliteCouleur: fiabilite >= 96 ? GREEN : (fiabilite >= 88 ? AMBER : RED),
       rubanQualite: toutesTraitees
-        ? ('Données contrôlées · fiabilité ' + fiabilite + ' % · ' + nbBrutes + ' ligne(s) assumée(s) telle(s) quelle(s)')
-        : ((DOUTEUSES.length - nbTraitees) + ' ligne(s) douteuse(s) non tranchée(s) — le portefeuille affiche des chiffres qu\u2019il ne garantit pas'),
+        ? EF('Données contrôlées · fiabilité ' + fiabilite + ' % · ' + nbBrutes + ' ' + pluriel(nbBrutes, 'ligne assumée telle quelle', 'lignes assumées telles quelles'), 'Checked data · reliability ' + fiabilite + ' % · ' + nbBrutes + ' ' + plurielEn(nbBrutes, 'row', 'rows') + ' kept as is')
+        : EF((DOUTEUSES.length - nbTraitees) + ' ' + pluriel(DOUTEUSES.length - nbTraitees, 'ligne douteuse non tranchée', 'lignes douteuses non tranchées') + ' — le portefeuille affiche des chiffres qu\u2019il ne garantit pas', (DOUTEUSES.length - nbTraitees) + ' questionable ' + plurielEn(DOUTEUSES.length - nbTraitees, 'row', 'rows') + ' not settled — the portfolio shows figures it does not guarantee'),
       rubanCouleur: toutesTraitees ? GREEN : AMBER,
       rubanFond: toutesTraitees ? 'rgba(16,185,129,0.07)' : 'rgba(245,158,11,0.07)',
-      allerImport: () => this.aller('import', { etapeImport: 3 }),
+      allerImport: () => this.aller('import', { etapeImport: Math.max(3, s.etapeImport) }),
 
       gestes, jalonsAmorce,
-      compteurAmorce: nbFaits + ' / ' + jalonsAmorce.length + ' fait(s)',
+      compteurAmorce: nbJalonsFaits + ' / ' + jalonsAmorce.length + EF(' ' + pluriel(nbJalonsFaits, 'fait', 'faits'), ' done'),
       voirAmorcage: VIS('amorcage') && !s.chargement,
       voirMobile: VIS('mobile') && !s.chargement,
       telephones,
@@ -3331,6 +4899,13 @@ export class Moteur extends LogiqueBase {
 
       etroit, railLarge: !etroit, railCompact: etroit,
       colonnes: etroit ? 'minmax(0,1fr)' : '206px minmax(0,1fr)',
+      // téléphone : le panneau Réglages se fixe à l'écran avec 12 px de marge, pour rester entièrement visible
+      reglagesPosition: etroit ? 'fixed' : 'absolute', reglagesHaut: etroit ? '12px' : 'calc(100% + 9px)', reglagesGauche: etroit ? '12px' : 'auto', reglagesDroite: etroit ? '12px' : '0',
+      reglagesLargeur: etroit ? 'auto' : 'min(320px, 84vw)', reglagesHauteurMax: etroit ? 'calc(100vh - 24px)' : 'none',
+      raccourcisActifs: s.raccourcis !== false,
+      raccourcisEtat: s.raccourcis !== false ? EF('activés', 'on') : EF('désactivés', 'off'),
+      bordRaccourcis: s.raccourcis !== false ? 'rgba(0,217,255,0.45)' : 'rgba(255,255,255,0.18)',
+      basculerRaccourcis: () => this.setState({ raccourcis: s.raccourcis === false }),
 
       L: LABELS, langue: s.langue,
       estFr: s.langue !== 'en', estEn: s.langue === 'en',
@@ -3347,20 +4922,21 @@ export class Moteur extends LogiqueBase {
       basculerClair: () => { const v = !s.clair; try { document.body.setAttribute('data-clair', v ? '1' : '0'); } catch (e) {} this.setState({ clair: v }); },
       menu, titreEcran: TITRES_GROUPE[groupeDe(ecran)] || titres[ecran], chargement: s.chargement,
       onglets, ongletsVisibles,
-      explications: s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel,
-      explicationsEtat: (s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) ? 'affichées' : 'repliées',
-      bordExplications: (s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) ? 'rgba(0,217,255,0.45)' : 'rgba(255,255,255,0.18)',
-      basculerExplications: () => this.setState({ explicationsManuel: !(s.explicationsManuel === null ? (nbFaits < 5) : s.explicationsManuel) }),
+      explications: s.explicationsManuel === null ? (nbFaits < jalonsAmorce.length) : s.explicationsManuel,
+      explicationsEtat: (s.explicationsManuel === null ? (nbFaits < jalonsAmorce.length) : s.explicationsManuel) ? 'affichées' : 'repliées',
+      bordExplications: (s.explicationsManuel === null ? (nbFaits < jalonsAmorce.length) : s.explicationsManuel) ? 'rgba(0,217,255,0.45)' : 'rgba(255,255,255,0.18)',
+      basculerExplications: () => this.setState({ explicationsManuel: !(s.explicationsManuel === null ? (nbFaits < jalonsAmorce.length) : s.explicationsManuel) }),
       reglagesOuverts: s.reglagesOuverts,
       bordReglages: s.reglagesOuverts ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.16)',
       ouvrirReglages: () => this.setState({ reglagesOuverts: !s.reglagesOuverts }),
       focusActif: !!s.focus && ['portefeuille', 'matrice', 'route', 'fiche', 'risques'].indexOf(ecran) !== -1,
       focusNom: s.focus ? ((PROJETS.filter((p) => p.id === s.focus)[0] || {}).nom || '') : '',
+      risquesVide: risques.length === 0, risquesVideTexte,
       retirerFocus: () => { this.setState({ focus: null }, () => this.majURL()); this.tracer('Périmètre de travail élargi à tout le portefeuille'); },
       copierLien: () => {
         const u = window.location.href;
         try { if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {}
-        this.confirmer('Lien copié', (TITRES_GROUPE[groupeDe(ecran)] || titres[ecran] || ''), 'l\u2019écran, l\u2019onglet et le périmètre sont dans l\u2019adresse');
+        this.confirmer(EF('Lien copié', 'Link copied'), (TITRES_GROUPE[groupeDe(ecran)] || titres[ecran] || ''), EF('l\u2019écran, l\u2019onglet et le périmètre sont dans l\u2019adresse', 'the screen, the tab and the scope are in the address'));
       },
       sepPilotage, sepEconomie,
       sepCycle: rangSection('cycle'), sepJournee: rangSection('journee'),
@@ -3373,28 +4949,29 @@ export class Moteur extends LogiqueBase {
       matrice, parQuadrant, benefices, beneficesKpis, regles, changements,
       voirStrategie: VIS('strategie') && !s.chargement,
       matriceRisques, risquesCotes, mitigations,
-      alerteMitigation: mitigEnRetard > 0 ? (mitigEnRetard + ' action(s) de mitigation en retard ou non décidée(s)') : 'toutes les mitigations sont sous contrôle',
+      alerteMitigation: mitigEnRetard > 0 ? EF(mitigEnRetard + ' ' + pluriel(mitigEnRetard, 'action de mitigation en retard ou non décidée', 'actions de mitigation en retard ou non décidées'), mitigEnRetard + ' ' + plurielEn(mitigEnRetard, 'mitigation action late or undecided', 'mitigation actions late or undecided')) : EF('toutes les mitigations sont sous contrôle', 'all mitigations are under control'),
       alerteMitigCouleur: mitigEnRetard > 0 ? AMBER : GREEN,
       axes, leviers: leviersVues,
-      nbLeviers: nbLeviers + ' levier(s) simulé(s)',
-      titreVerdictStrat: tousDansCible ? 'Les trois axes reviennent dans la cible' : (axesEnDerive + ' axe(s) encore en dérive'),
       verdictStrat: tousDansCible
         ? 'Avec les leviers retenus, budget, qualité et ressources tiennent la stratégie votée. Reste à faire acter les décisions correspondantes au comité — elles ne sont pas gratuites : relisez les notes de chaque levier.'
         : 'Aucune combinaison de leviers retenue ne ramène encore les trois axes dans la cible. Cochez des leviers ci-dessous : l\u2019écart se recalcule à chaque clic, et vous verrez lesquels suffisent.',
       bordVerdictStrat: tousDansCible ? GREEN : RED,
       fondVerdictStrat: tousDansCible ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
       exportOuvert: s.exportOuvert, exportFormat: s.exportFormat, formats, contenus,
-      exportVisible: !!((s.droits[ROLE_PERSONA[s.persona]] || {}).exporter),
-      ouvrirExport: () => this.setState({ exportOuvert: true, exportPret: false }),
+      exportVisible: droitDe(s, 'exporter'),
+      ouvrirExport: () => this.setState(Object.assign({ exportOuvert: true, exportPret: false }, (s.ecran === 'comex' || s.ecran === 'arbitrage') ? { exportFormat: 'PDF' } : {})),
       fermerExport: () => this.setState({ exportOuvert: false }),
       genererExport: () => { if (nbContenus > 0) this.setState((st) => ({ exportPret: true, mFait: Object.assign({}, st.mFait, { m5: true }) })); },
       exportPret: s.exportPret, exportAttente: !s.exportPret,
+      detailExport: detailExportV,
+      nbLeviersTexte: nbLeviersTexteV, titreVerdictStratTexte: titreVerdictStratV, aideEvm: aideEvmV,
       libelleGenerer: nbContenus > 0 ? ('Générer le fichier ' + extension) : 'Choisissez au moins une section',
       fondGenerer: nbContenus > 0 ? CYAN : 'transparent',
       texteGenerer: nbContenus > 0 ? '#0C0618' : 'rgba(255,255,255,0.55)',
       telechargerExport, envoyerExport,
       nomFichier: 'PMO-Lab_Comite_18-09-2026' + extension,
-      detailFichier: nbContenus + ' section(s) · ' + (s.exportFormat === 'PowerPoint' ? (nbContenus * 4 + ' planches') : (s.exportFormat === 'Excel' ? (nbContenus + ' feuilles') : (nbContenus * 3 + ' pages'))) + ' · relevé du 09.09.2026 14:20',
+      detailFichier: EF(nbContenus + ' ' + pluriel(nbContenus, 'section', 'sections') + ' · ' + (s.exportFormat === 'PowerPoint' ? (nbContenus * 4 + ' ' + pluriel(nbContenus * 4, 'planche', 'planches')) : (s.exportFormat === 'Excel' ? (nbContenus + ' ' + pluriel(nbContenus, 'feuille', 'feuilles')) : (nbContenus * 3 + ' ' + pluriel(nbContenus * 3, 'page', 'pages')))) + ' · relevé du 09.09.2026 14:20',
+        nbContenus + ' ' + plurielEn(nbContenus, 'section', 'sections') + ' · ' + (s.exportFormat === 'PowerPoint' ? (nbContenus * 4 + ' ' + plurielEn(nbContenus * 4, 'slide', 'slides')) : (s.exportFormat === 'Excel' ? (nbContenus + ' ' + plurielEn(nbContenus, 'sheet', 'sheets')) : (nbContenus * 3 + ' ' + plurielEn(nbContenus * 3, 'page', 'pages')))) + ' · snapshot of 09.09.2026 14:20'),
       craGroupes, enteteJours, totauxJour, equipeCra, moisCraListe, craKpis, histoCra, motifsRenvoi,
       histoVide: histoCra.length === 0,
       texteHistoVide: EF('Aucun aller-retour sur ce mois : la feuille n\u2019a pas encore \u00e9t\u00e9 soumise. Chaque soumission, chaque renvoi et chaque validation viendra s\u2019inscrire ici, dat\u00e9 et attribu\u00e9.', 'No round-trip on this month: the sheet has not been submitted yet. Every submission, return and approval will be recorded here, dated and attributed.'),
@@ -3402,12 +4979,12 @@ export class Moteur extends LogiqueBase {
       largeurCra: vueSemaine ? '520px' : ((220 + joursVus.length * 43 + 140) + 'px'),
       semStrip, vuesCra, rafLignes,
       craVueSemaine: vueSemaine,
-      titrePeriodeGrille: vueSemaine ? EF('Semaine ' + semainesMois[semIdx].no + ' \u00b7 ' + semainesMois[semIdx].label, 'Week ' + semainesMois[semIdx].no + ' \u00b7 ' + semainesMois[semIdx].label) : EF('Mois complet \u00b7 ' + joursMois.length + ' jours ouvr\u00e9s', 'Full month \u00b7 ' + joursMois.length + ' working days'),
+      titrePeriodeGrille,
       moisPrecedent: () => allerMois(-1), moisSuivant: () => allerMois(1),
       aPrecedent: idxMois > 0, aSuivant: idxMois < MOIS_CRA.length - 1,
       historiqueMois: EF(moisSaisis + ' mois de saisie disponibles \u2014 les mois clos restent consultables en lecture', moisSaisis + ' months of entries available \u2014 closed months stay readable'),
-      titreEquipeCra: EF('Feuilles de temps de l\u2019équipe · ' + moisCra.nom, 'Team timesheets · ' + moisCra.nom),
-      libelleMoisCra: s.persona === 'Contributeur' ? EF('Feuille de temps · ' + moisCra.nom, 'Timesheet · ' + moisCra.nom) : EF((/^[AEIOUY\u00c9\u00c8\u00c0]/i.test(craQui.nom) ? 'Feuille d\u2019' : 'Feuille de ') + craQui.nom + ' · ' + moisCra.nom, craQui.nom + '\u2019s timesheet · ' + moisCra.nom),
+      titreEquipeCra: EF('Feuilles de temps de l\u2019équipe · ' + moisCra.nom, 'Team timesheets · ' + moisCra.nomEn),
+      libelleMoisCra,
       libelleSemaineCharge: 'Semaine du ' + libSem(s.semaine),
       echeanceCra, echeanceCouleur, versionCra,
       etatCra: etatCra,
@@ -3415,8 +4992,8 @@ export class Moteur extends LogiqueBase {
       craSoumettable: soumettable,
       craValidable: peutValiderCra && etatCra === 'Soumis',
       craRouvrable: peutValiderCra && etatCra === 'Validé',
-      craVerrouille: etatCra === 'Validé' && !peutValiderCra,
-      demanderReouverture: () => { this.tracer('Demande de r\u00e9ouverture de la feuille de temps ' + moisCra.nom + ' adressée au manager'); this.notifier('PMO', craQui.nom, EF('Demande de réouverture de la feuille de temps de ' + moisCra.nom, 'Request to reopen the timesheet for ' + moisCra.nom), 'relance', null, EF('Ouvrir la feuille', 'Open the timesheet'), 'cra', { craPersonne: craQui.id, craMois: s.craMois }); this.confirmer('Demande envoyée', moisCra.nom, 'seul le manager peut rouvrir une feuille valid\u00e9e'); },
+      craVerrouille,
+      demanderReouverture,
       craBloque: blocage !== '',
       blocageCra: blocage,
       fondSoumettre: blocage === '' ? CYAN : 'transparent',
@@ -3424,24 +5001,27 @@ export class Moteur extends LogiqueBase {
       bordSoumettre: blocage === '' ? CYAN : 'rgba(255,255,255,0.2)',
       curseurSoumettre: blocage === '' ? 'pointer' : 'not-allowed',
       correctionDemandee, craCorrige: correctionDemandee !== '',
-      renvoiOuvert: !!s.craRenvoi,
+      demandePossible: craVerrouille && !demandeFaite, demandeEnvoyee: craVerrouille && !!demandeFaite, texteDemande, equipeVisible,
+      renvoiOuvert: !!s.craRenvoi && peutValiderCra && etatCra === 'Soumis',
       ouvrirRenvoi: () => this.setState({ craRenvoi: !s.craRenvoi }),
       soumettreCra, validerCra,
-      rouvrirCra: () => { this.setState((st) => ({ craStatuts: Object.assign({}, st.craStatuts, { [NS + st.craMois]: 'Brouillon' }) })); this.tracer('Feuille de temps ' + moisCra.nom + ' rouverte par le manager — le consommé correspondant est retiré'); },
-      resumeEquipeCra: EF(enAttenteEquipe + ' feuille(s) en attente de votre validation · ' + manquantsEquipe + ' non soumise(s)', enAttenteEquipe + ' sheet(s) awaiting your approval · ' + manquantsEquipe + ' not submitted'),
+      rouvrirCra,
+      resumeEquipeCra,
       consommePeriode: Math.round(CRA_PROJETS.reduce((t, id) => t + craKe(id), 0)) + ' k€',
       attenteValidation: Math.round(CRA_PROJETS.reduce((t, id) => t + joursAttente(id), 0) * TJM / 1000) + ' k€',
       runPeriode: fmtT(jRun) + ' j · ' + Math.round(jRun * TJM / 1000) + ' k€',
       permissions, rolesMatrice, utilisateurs, audit: s.journal.filter((j) => (j.quoi || '').indexOf('Droit \u00ab') === 0).concat(AUDIT),
       delegation: s.delegation,
-      basculerDelegation: () => this.setState({ delegation: !s.delegation }),
+      basculerDelegation: basculerDeleg,
       libelleDelegation: s.delegation ? 'Révoquer la délégation' : 'Déléguer l\u2019arbitrage',
-      etatDelegation: s.delegation ? 'Active jusqu\u2019au 30.09' : 'Aucune délégation en cours',
+      etatDelegation: etatDeleg,
       couleurDelegation: s.delegation ? AMBER : 'rgba(255,255,255,0.5)',
 
       menuBas, reglagesVisibles: menuBas.length > 0, personas, contributeurs, contribVisible: s.persona === 'Contributeur', cycle: 'Cycle de septembre · J-9 avant le comité',
-      roleAffiche: s.persona === 'Contributeur' ? contribCourant.role : (s.persona === 'PMO' ? 'PMO · portefeuille DSI' : ((IDENTITES[s.persona] || {}).role || ROLE_PERSONA[s.persona] || '')),
+      roleAffiche: s.persona === 'Contributeur' ? contribCourant.role : (s.persona === 'PMO' ? EF('PMO · portefeuille DSI', 'PMO · IT portfolio') : ((IDENTITES[s.persona] || {}).role || ROLE_PERSONA[s.persona] || '')),
       nomMoiAffiche: nomMoi(s.persona, s.contrib),
+      lienInconnu: !!s.lienInconnu,
+      lienInconnuTexte: s.lienInconnu ? EF('Adresse non reconnue (' + s.lienInconnu + ') : voici votre écran d\u2019accueil.', 'Unrecognised address (' + s.lienInconnu + '): here is your home screen.') : '',
       initialesMoi: nomMoi(s.persona, s.contrib).split(' ').map((m) => m.charAt(0)).join('').slice(0, 2).toUpperCase(),
       roleCouleur: s.persona === 'PMO' ? 'rgba(255,255,255,0.55)' : CYAN,
       voirRefus: VIS('refus') && !s.chargement,
@@ -3452,16 +5032,17 @@ export class Moteur extends LogiqueBase {
       refusQui: (UTILISATEURS.filter((u) => u.role === 'Administrateur')[0] || { nom: 'un administrateur' }).nom,
       refusPeutAdmin: autorise('param'),
       refusAllerParam: () => this.aller('param'),
-      refusRetour: () => this.aller(ACCUEIL_PERSONA[s.persona] || 'journee'),
-      refusPerimetre: perim ? ('Votre périmètre : ' + mesProjets.map((p) => p.nom).join(' · ')) : 'Votre périmètre couvre tout le portefeuille.',
+      refusRetour: refusRetourFn,
+      refusRetourVisible: !!refusRetourFn, refusSansEcran: refusSansEcranTxt, refusSansEcranVisible: !refusRetourFn,
+      refusPerimetre: refusPerimetreTxt,
       refus: !!s.refus,
-      refusTexte: 'Droit manquant : cet écran exige « ' + (NOM_DROIT[this.droitManquant(s.refus)] || 'Lire') + ' ».',
+      refusTexte: EF('Droit manquant : cet écran exige « ' + NOM_DROIT[droitRefusYco] + ' ».', 'Missing right: this screen requires “' + (REFUS_DROIT_EN[droitRefusYco] || NOM_DROIT[droitRefusYco]) + '”.'),
       focus,
       allerStrategie: () => this.aller('strategie'),
       allerArbitrage: () => this.aller('arbitrage'),
       allerComex: () => this.aller('comex'),
       actions: actionsVues, echeances, aucuneAction: actionsVues.length === 0,
-      resumeJournee: actionsVues.length > 0 ? (actionsVues.length + ' sujet(s) demandent une décision de votre part aujourd\u2019hui.') : 'Rien ne bloque : le portefeuille est à jour et le comité est prêt.',
+      resumeJournee: actionsVues.length > 0 ? EF(actionsVues.length + ' ' + pluriel(actionsVues.length, 'sujet demande une décision', 'sujets demandent une décision') + ' de votre part aujourd\u2019hui.', actionsVues.length + ' ' + plurielEn(actionsVues.length, 'item needs', 'items need') + ' a decision from you today.') : EF('Rien ne bloque : le portefeuille est à jour et le comité est prêt.', 'Nothing is blocked: the portfolio is up to date and the committee is ready.'),
       sources: s.sources,
       basculerSources: () => this.setState({ sources: !s.sources }),
       libelleSources: s.sources ? 'Masquer les sources' : 'Afficher les sources',
@@ -3469,22 +5050,29 @@ export class Moteur extends LogiqueBase {
       fondSources: s.sources ? 'rgba(0,217,255,0.16)' : 'transparent',
       paletteOuverte: s.paletteOuverte, paletteQ: s.paletteQ, resultats,
       paletteVide: resultats.length === 0,
-      ouvrirPalette: () => this.setState({ paletteOuverte: true }),
-      fermerPalette: () => this.setState({ paletteOuverte: false, paletteQ: '' }),
+      raccourciPalette: s.raccourciPalette || 'Ctrl K',
+      // Entrée ouvre le résultat choisi (le premier par défaut) ; les flèches changent de résultat
+      clavierPalette: (e) => {
+        if (!e) return;
+        if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); if (resultats[selPalette]) resultats[selPalette].aller(); return; }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        if (e.preventDefault) e.preventDefault();
+        const n = resultats.length;
+        if (n) this.setState({ paletteSel: { q: s.paletteQ, i: (selPalette + (e.key === 'ArrowDown' ? 1 : n - 1)) % n } });
+      },
+      ouvrirPalette: () => this.ouvrirPaletteYco(),
+      fermerPalette: () => { this.setState({ paletteOuverte: false, paletteQ: '', paletteSel: null }); this.rendreFocusPaletteYco(); },
       setPaletteQ: (e) => this.setState({ paletteQ: e.target.value }),
       etapesComite, minutes,
       comitePrep: s.etapeComite <= 2, comiteCR: s.etapeComite === 3,
       comiteEtape1: s.etapeComite === 1, comiteEtape2: s.etapeComite === 2,
       boutonComite: s.etapeComite < 3,
-      actionComite: s.etapeComite === 1
-        ? () => this.setState({ etapeComite: 2 })
-        : () => { if (complet) this.setState({ etapeComite: 3, comiteClos: true }); },
       voirDemandes: VIS('demandes') && !s.chargement,
       voirDemandeFiche: VIS('demande') && !s.chargement && !!fd.nom,
       fd: fd,
       voirDepot: VIS('depot') && !s.chargement,
       voirMesDemandes: VIS('mesdemandes') && !s.chargement,
-      groupesDepot, deposerDemande: deposer, depotPossible: deposable,
+      groupesDepot, deposerDemande: deposer, depotPossible: depotActif,
       depotColonnes: s.larg >= 1100 ? 'minmax(0,1fr) 290px' : 'minmax(0,1fr)',
       progDepot, etapesDepot, relecture, champDep, champVisible: !estRelecture, estRelecture,
       libEtapeDepot: EF('Étape ', 'Step ') + (etapeDep + 1) + ' / ' + nbEtapesDep + ' · ' + (cDep ? nomGroupeDep(cDep.groupe) : EF('Relecture', 'Review')),
@@ -3495,22 +5083,23 @@ export class Moteur extends LogiqueBase {
       suivantNom: cDepRempli ? (etapeDep === ETAPES_DEP.length - 1 ? EF('Relire →', 'Review →') : EF('Suivant →', 'Next →')) : EF('Passer pour l\u2019instant →', 'Skip for now →'),
       suivantBord: cDepRempli ? CYAN : 'rgba(255,255,255,0.24)', suivantFond: cDepRempli ? 'rgba(0,217,255,0.16)' : 'transparent', suivantCouleur: cDepRempli ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
       doublonIci: !!doublon && (estRelecture || (!!cDep && cDep.cle === 'intitule')),
-      blocageDepotVisible: !deposable,
-      bordDeposer: deposable ? CYAN : 'rgba(255,255,255,0.18)',
-      fondDeposer: deposable ? 'rgba(0,217,255,0.16)' : 'transparent',
-      texteDeposer: deposable ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
-      curseurDeposer: deposable ? 'pointer' : 'not-allowed',
-      blocageDepot: deposable ? '' : (EF('Il manque : ', 'Missing: ') + nomsManquants),
+      blocageDepotVisible: !depotActif,
+      bordDeposer: depotActif ? CYAN : 'rgba(255,255,255,0.18)',
+      fondDeposer: depotActif ? 'rgba(0,217,255,0.16)' : 'transparent',
+      texteDeposer: depotActif ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
+      curseurDeposer: depotActif ? 'pointer' : 'not-allowed',
+      blocageDepot: blocageDepotTxt,
       moiDemandeur: identite.nom, serviceDemandeur: identite.service,
       roleDemandeur: identite.role, contactDemandeur: identite.mail + ' · ' + identite.tel,
       mesDemandes: mesDemandesVues, aucuneDemande: mesDemandesVues.length === 0,
-      compteurMesDemandes: mesDepots.length + EF(' demande(s) déposée(s)', ' request(s) filed') + ((s.brouillons || []).length ? ' · ' + (s.brouillons || []).length + EF(' brouillon(s)', ' draft(s)') : ''),
+      mesDemandesColonnes, mesDemandesAlign,
+      compteurMesDemandes: compteurMesDem,
       titreDepot: modeEdit ? (EF('Compléter « ', 'Complete “') + demEdit.nom + EF(' »', '”')) : (modeBrouillon ? EF('Reprise du brouillon — rien n\u2019est encore déposé', 'Resuming the draft — nothing is filed yet') : EF(LABELS.dp2, LABELS_EN.dp2)),
       libelleDeposer: modeEdit ? EF('Enregistrer les compléments', 'Save the additions') : EF(LABELS.dp7, LABELS_EN.dp7),
-      brouillonVisible: !modeEdit, enregistrerBrouillon: enregistrerBrouillon, supprimerBrouillonVisible: modeBrouillon, supprimerBrouillon: supprimerBrouillon,
+      brouillonVisible: brouillonPossible, enregistrerBrouillon: enregistrerBrouillon, supprimerBrouillonVisible: modeBrouillon && brouillonAMoi, supprimerBrouillon: supprimerBrouillon,
       abandonVisible: modeEdit || modeBrouillon, abandonner: abandonner,
       modeEditVisible: modeEdit,
-      noteEdit: modeEdit ? EF('Vous complétez une demande déjà déposée : ce qui est renseigné est repris tel quel, le PMO sera notifié des compléments et le renvoi éventuel sera levé.', 'You are completing a request already filed: what is filled in is carried over as is, the PMO will be notified of the additions and any send-back will be lifted.') : '',
+      noteEdit: modeEdit ? EF('Vous complétez une demande déjà déposée : l\u2019intitulé reste celui du dépôt, le reste est repris tel quel, le PMO sera notifié des compléments et le renvoi éventuel sera levé.', 'You are completing a request already filed: the title stays as filed, the rest is carried over as is, the PMO will be notified of the additions and any send-back will be lifted.') : '',
       piecesDepot: piecesDepot, joindre: joindre,
       doublonVisible: !!doublon, doublonNom: doublon ? doublon.nom : '', doublonSous: doublon ? doublon.sous : '', doublonOuvrir: doublon ? doublon.ouvrir : null, doublonLien: !!(doublon && doublon.ouvrir),
       voirRoute: VIS('route') && !s.chargement,
@@ -3518,27 +5107,38 @@ export class Moteur extends LogiqueBase {
       voirEvm: VIS('evm') && !s.chargement,
 
       portes, demandes: demandesVues, porteVide: demandesVues.length === 0,
-      porteOuverte: !!dPorte, critVues, critOk,
-      titreCrit: dPorte ? EF('Franchir la porte ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nom, 'Cross gate ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nom) : '',
+      porteOuverte: !!dPorte && peutInstruire && etatDe(dPorte) !== 'renvoyee' && etatDe(dPorte) !== 'refusee', critVues, critOk,
+      titreCrit: dPorte ? EF('Franchir la porte ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nom, 'Cross gate ' + PORTES[gSuiv].code + ' — ' + PORTES[gSuiv].nomEn) : '',
       demandeCrit: dPorte ? dPorte.nom : '',
-      compteurCrit: nbCrit + ' / ' + critVues.length + ' critère(s) rempli(s)' + (nbCritMain ? EF(' · ' + nbCritMain + ' à la main', ' · ' + nbCritMain + ' by hand') : ''),
-      libelleCrit: critOk ? ('Confirmer le passage en ' + (dPorte ? PORTES[gSuiv].code : '')) : 'Tous les critères doivent être remplis',
+      compteurCrit: nbCrit + ' / ' + critVues.length + EF(pluriel(critVues.length, ' critère rempli', ' critères remplis'), pluriel(critVues.length, ' criterion met', ' criteria met')) + (nbCritMain ? EF(' · ' + nbCritMain + ' à la main', ' · ' + nbCritMain + ' by hand') : ''),
+      libelleCrit: critOk ? EF('Confirmer le passage en ', 'Confirm the move to ') + (dPorte ? PORTES[gSuiv].code : '') : EF('Tous les critères doivent être remplis', 'All criteria must be met'),
       fondCrit: critOk ? CYAN : 'transparent',
       texteCrit: critOk ? '#0C0618' : 'rgba(255,255,255,0.55)',
       annulerPorte: () => this.setState({ porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }),
       confirmerPorte: () => {
+        // Revérifié au clic : droit d'instruire, demande ni renvoyée ni refusée, financement décidé pour G4.
+        if (dPorte && !droitDe(this.state, 'porte')) { refusDroitYdm('porte', dPorte.nom); return; }
         if (!critOk || !dPorte) return;
+        if (etatDe(dPorte) === 'renvoyee' || etatDe(dPorte) === 'refusee') return;
+        if (gSuiv === 4 && !xinFinance(bcDe(dPorte.id).decision)) return;
         const id = dPorte.id, gn = gSuiv, bcx = bcDe(id);
-        const projet = gn === 4 ? { id: 'p_' + id, demande: id, nom: dPorte.nom, owner: dPorte.demandeur, phase: 'Cadrage', etat: 'Tenu', charge: 0, ecart: 0, budget: bcx.capex ? String(bcx.capex).replace('.', ',') + ' M€' : '—', cp: bcx.cp || '—', jalon: bcx.jalon || '—' } : null;
+        // Budget du projet : CAPEX plus la première année d'OPEX.
+        const cx = lireNombre(bcx.capex, 0.01, 500), ox = lireNombre(bcx.opex, 0.01, 500);
+        const totalBudget = cx !== null ? cx + (ox !== null ? ox : 0) : null;
+        const projet = gn === 4 ? { id: 'p_' + id, demande: id, nom: dPorte.nom, owner: dPorte.demandeur, phase: 'Cadrage', etat: 'Tenu', charge: 0, ecart: 0, budget: totalBudget !== null ? xinMontant(totalBudget) + ' M€' : '—', cp: bcx.cp || '—', jalon: bcx.jalon || '—', capex: cx, opex: ox, condition: (xinFinance(bcx.decision) && String(bcx.decision).indexOf('Financ\u00e9 \u2014') !== 0) ? (bcx.decisionMotif || '—') : null } : null;
         this.setState((st) => {
           const gg = Object.assign({}, st.gates); gg[id] = gn;
           const de = Object.assign({}, st.demEtats); delete de[id];
           return { gates: gg, demEtats: de, porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '', projetsCrees: projet ? (st.projetsCrees || []).filter((p) => p.demande !== id).concat([projet]) : (st.projetsCrees || []) };
         });
-        this.ajouterEtape(id, 'Porte ' + PORTES[gn].code + ' \u00b7 ' + PORTES[gn].nom + ' franchie \u2014 ' + critVues.length + ' crit\u00e8res v\u00e9rifi\u00e9s' + (nbCritMain ? ', ' + nbCritMain + ' \u00e0 la main' : '') + (gn === 4 ? ' \u2014 projet cr\u00e9\u00e9 au portefeuille' : ''));
-        this.tracer('Porte ' + PORTES[gn].code + ' franchie : ' + dPorte.nom + ' — ' + critVues.length + ' critères vérifiés' + (nbCritMain ? ' (' + nbCritMain + ' à la main)' : '') + (gn === 4 ? ' — projet créé au portefeuille, CP ' + (bcx.cp || '—') : ''));
-        this.notifier(pourDe(dPorte), identite.nom, EF('« ', '“') + dPorte.nom + EF(' » franchit la porte ', '” crosses gate ') + PORTES[gn].code + ' · ' + PORTES[gn].nom + (gn === 4 ? EF(' — la demande devient un projet du portefeuille', ' — the request becomes a portfolio project') : ''), 'validation', id);
-        this.confirmer('Porte ' + PORTES[gn].code + ' franchie', dPorte.nom, gn === 4 ? 'la demande devient un projet du portefeuille' : ('instruction attendue de ' + dPorte.demandeur));
+        this.ajouterEtape(id, ['Porte ' + PORTES[gn].code + ' \u00b7 ' + PORTES[gn].nom + ' franchie \u2014 ' + critVues.length + ' crit\u00e8res v\u00e9rifi\u00e9s' + (nbCritMain ? ', ' + nbCritMain + ' \u00e0 la main' : '') + (gn === 4 ? ' \u2014 projet cr\u00e9\u00e9 au portefeuille' : ''), 'Gate ' + PORTES[gn].code + ' \u00b7 ' + (PORTES[gn].nomEn || PORTES[gn].nom) + ' crossed \u2014 ' + critVues.length + ' criteria checked' + (nbCritMain ? ', ' + nbCritMain + ' by hand' : '') + (gn === 4 ? ' \u2014 project created in the portfolio' : '')]);
+        this.tracer('Porte ' + PORTES[gn].code + ' franchie : ' + dPorte.nom + ' — ' + critVues.length + ' critères vérifiés' + (nbCritMain ? ' (' + nbCritMain + ' à la main)' : '') + (gn === 4 ? ' — projet créé au portefeuille, CP ' + (bcx.cp || '—') + ', budget ' + projet.budget + (projet.condition ? ', sous condition : ' + projet.condition : '') : ''), undefined, { demande: id });
+        // Le demandeur est prévenu ; en G4, le chef de projet affecté reçoit le projet qui lui est confié.
+        const cpG4 = gn === 4 ? cpDest(dPorte) : null;
+        pourDe(dPorte).forEach((p) => this.notifier(p, identite.nom, (p === cpG4 && p !== demandeurDest(dPorte))
+          ? EF('« ', '“') + dPorte.nom + EF(' » devient un projet du portefeuille et vous est confié comme chef de projet — lancement ', '” becomes a portfolio project and is entrusted to you as project manager — launch ') + (bcx.jalon || '—')
+          : EF('« ', '“') + dPorte.nom + EF(' » franchit la porte ', '” crosses gate ') + PORTES[gn].code + ' · ' + EF(PORTES[gn].nom, PORTES[gn].nomEn) + (gn === 4 ? EF(' — la demande devient un projet du portefeuille', ' — the request becomes a portfolio project') : ''), 'validation', id));
+        this.confirmer(EF('Porte ' + PORTES[gn].code + ' franchie', 'Gate ' + PORTES[gn].code + ' crossed'), dPorte.nom, gn === 4 ? EF('la demande devient un projet du portefeuille', 'the request becomes a portfolio project') : EF('instruction attendue de ' + dPorte.demandeur, 'assessment awaited from ' + dPorte.demandeur));
       },
       issueRenvoi: s.porteIssue === 'renvoi', issueRefus: s.porteIssue === 'refus', motifVisible: !!s.porteIssue,
       motifPorte: s.porteMotif || '', saisirMotif: (e) => this.setState({ porteMotif: e.target.value }),
@@ -3551,19 +5151,23 @@ export class Moteur extends LogiqueBase {
       fondIssue: motifOk ? (s.porteIssue === 'refus' ? RED : AMBER) : 'transparent', texteIssue: motifOk ? '#0C0618' : 'rgba(255,255,255,0.55)', bordIssue: s.porteIssue === 'refus' ? RED : AMBER,
       aideMotif: motifOk ? '' : EF('Dix caractères minimum : un motif vide n\u2019est pas un motif.', 'Ten characters minimum: an empty reason is not a reason.'),
       confirmerIssue: () => {
-        if (!dPorte || !motifOk) return;
+        if (dPorte && !droitDe(this.state, 'porte')) { refusDroitYdm('porte', dPorte.nom); return; }
+        if (!dPorte || !motifOk || etatDe(dPorte) === 'refusee') return;
         const id = dPorte.id, refus = s.porteIssue === 'refus', motif = String(s.porteMotif || '').trim();
         this.setState((st) => ({ demEtats: Object.assign({}, st.demEtats, { [id]: { etat: refus ? 'refusee' : 'renvoyee', motif: motif, date: AUJOURDHUI } }), porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }));
-        this.ajouterEtape(id, (refus ? 'Demande refus\u00e9e par le PMO \u2014 motif : ' : 'Demande renvoy\u00e9e au demandeur \u2014 compl\u00e9ments attendus : ') + motif);
-        this.tracer((refus ? 'Demande refusée : ' : 'Demande renvoyée au demandeur : ') + dPorte.nom + ' — ' + motif);
-        this.notifier(pourDe(dPorte), identite.nom, EF('Votre demande « ', 'Your request “') + dPorte.nom + (refus ? EF(' » est refusée — ', '” is refused — ') : EF(' » est renvoyée pour compléments — ', '” is sent back for additions — ')) + motif, refus ? 'risque' : 'relance', id, refus ? EF('Lire le motif', 'Read the reason') : EF('Compléter la demande', 'Complete the request'));
-        this.confirmer(refus ? 'Demande refusée' : 'Demande renvoyée', dPorte.nom, refus ? 'motif transmis au demandeur et inscrit au journal' : 'le demandeur est notifié · la demande attend ses compléments');
+        this.ajouterEtape(id, [(refus ? 'Demande refus\u00e9e par le PMO \u2014 motif : ' : 'Demande renvoy\u00e9e au demandeur \u2014 compl\u00e9ments attendus : ') + motif, (refus ? 'Request refused by the PMO \u2014 reason: ' : 'Request sent back to the requester \u2014 additions expected: ') + motif]);
+        this.tracer((refus ? 'Demande refusée : ' : 'Demande renvoyée au demandeur : ') + dPorte.nom + ' — ' + motif, undefined, { demande: id });
+        pourDe(dPorte).forEach((p) => this.notifier(p, identite.nom, votreDem(dPorte, p) + dPorte.nom + (refus ? EF(' » est refusée — ', '” is refused — ') : EF(' » est renvoyée pour compléments — ', '” is sent back for additions — ')) + motif, refus ? 'risque' : 'relance', id, refus ? EF('Lire le motif', 'Read the reason') : (p === demandeurDest(dPorte) ? EF('Lire le motif et compléter', 'Read the reason and complete') : EF('Lire le motif', 'Read the reason'))));
+        // Une demande refusée s'annonce en reçu ambre (règle 10a) ; un renvoi reste un reçu normal.
+        if (refus) this.confirmer(EF('Demande refusée', 'Request refused'), dPorte.nom, EF('motif transmis au demandeur et inscrit au journal', 'reason sent to the requester and recorded in the log'), 'refus');
+        else this.confirmer(EF('Demande renvoyée', 'Request sent back'), dPorte.nom, EF('le demandeur est notifié · la demande attend ses compléments', 'the requester is notified · the request awaits its additions'));
       },
       titrePorte: s.porte === 'Toutes' ? EF('Toutes les portes', 'All gates') : EF('Porte ' + s.porte, 'Gate ' + s.porte),
-      compteurDemandes: EF(demandesVues.length + ' demande(s) · ' + enPorte + ' encore en instruction', demandesVues.length + ' request(s) · ' + enPorte + ' still under assessment'),
+      compteurDemandes: EF(demandesVues.length + pluriel(demandesVues.length, ' demande', ' demandes') + ' · ' + enPorte + ' encore en instruction', demandesVues.length + plurielEn(demandesVues.length, ' request', ' requests') + ' · ' + enPorte + ' still under assessment'),
 
       route, decale: s.decale,
       basculerDecalage: () => this.setState({ decale: !s.decale }),
+      texteDecalage,
       libelleDecalage: s.decale ? 'Annuler la simulation' : 'Simuler +4 semaines sur la vague 2',
       bordDecalage: s.decale ? AMBER : 'rgba(0,217,255,0.45)',
       fondDecalage: s.decale ? 'rgba(245,158,11,0.18)' : 'transparent',
@@ -3571,8 +5175,8 @@ export class Moteur extends LogiqueBase {
       scenarios, arbitrageScenario, capacite: CAPACITE_NETTE.toFixed(1).replace('.', ','),
       SC: scenVals,
       capaciteTexte: 'capacité brute ' + CAPACITE + ' ETP · disponibilité ' + Math.round(DISPO * 100) + ' % (congés, run, réunions, absences) · capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP',
-      titreVerdict: okCourant ? (serreCourant ? 'Ce scénario tient, sans marge' : 'Ce scénario tient') : ('Ce scénario ne tient pas encore — ' + jCourant.badge.toLowerCase()),
-      verdict: 'Charge crête à ' + cCourant.pct + ' % de la capacité nette, pour ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ et ' + cCourant.val + ' points de valeur. ' + jCourant.chemin + (okCourant ? '' : ' Une fois l\u2019écart couvert, le scénario se soumet au comité avec la liste de ce qui sort.'),
+      titreVerdict: okCourant ? (serreCourant ? EF('Ce scénario tient, sans marge', 'This scenario holds, with no margin') : EF('Ce scénario tient', 'This scenario holds')) : (EF('Ce scénario ne tient pas encore — ', 'This scenario does not hold yet — ') + jCourant.badge.toLowerCase()),
+      verdict: EF('Charge crête à ' + cCourant.pct + ' % de la capacité nette, pour ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ et ' + cCourant.val + ' points de valeur. ', 'Peak load at ' + cCourant.pct + '% of net capacity, for ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ and ' + cCourant.val + ' value points. ') + jCourant.chemin + (okCourant ? '' : EF(' Une fois l\u2019écart couvert, le scénario se soumet au comité avec la liste de ce qui sort.', ' Once the gap is covered, the scenario goes to the committee with the list of what leaves.')),
       bordVerdict: jCourant.couleur,
       fondVerdict: jCourant.niveau <= 0 ? 'rgba(16,185,129,0.08)' : (jCourant.niveau <= 2 ? 'rgba(245,158,11,0.08)' : (jCourant.niveau === 3 ? 'rgba(249,115,22,0.08)' : 'rgba(239,68,68,0.08)')),
 
@@ -3586,6 +5190,7 @@ export class Moteur extends LogiqueBase {
       P: this.pv(s, ecran),
       voirComex: VIS('comex') && !s.chargement,
       comexTitre, comexPrevu, comexReel, comexX, comexYPlan, comexYReel, comexEcart, comexLegende, comexDossiers, comexMois: 'SEPT',
+      comexPlus, comexPlusVoir: !!comexPlus, comexAucun: comexDossiers.length === 0, comexPlusAller: () => this.aller('registre', { cyDossier: null, cyFiltre: 'tous' }),
       comexXTexte: comexX + 22, comexYTexte: comexYReel + 34,
       voirImport: VIS('import') && !s.chargement,
       voirParam: VIS('param') && !s.chargement,
@@ -3596,56 +5201,64 @@ export class Moteur extends LogiqueBase {
       flNom: fleche('nom'), flCharge: fleche('charge'), flEcart: fleche('ecart'),
       aucunResultat: lignesVues.length === 0,
       parNature, horsCible: horsCible > 0,
-      titreMix: horsCible > 0 ? (horsCible + ' nature(s) de dépense hors de la cible votée') : 'La composition du portefeuille tient la cible',
+      titreMix: horsCible > 0 ? EF(horsCible + ' ' + pluriel(horsCible, 'nature de dépense hors de la cible votée', 'natures de dépense hors de la cible votée'), horsCible + ' ' + plurielEn(horsCible, 'nature of spend outside the voted target', 'natures of spend outside the voted target')) : EF('La composition du portefeuille tient la cible', 'The portfolio mix is on target'),
       verdictMix: horsCible > 0
         ? 'Un portefeuille ne se pilote pas projet par projet : c\u2019est sa composition qui engage la DSI. Un écart durable sur une nature de dépense se corrige à l\u2019entrée du pipeline, pas en séance d\u2019arbitrage.'
         : 'Réglementaire, dette technique, efficacité et croissance restent dans les proportions votées. La composition n\u2019appelle pas d\u2019arbitrage.',
       mixCouleur: horsCible > 0 ? AMBER : GREEN,
       attenteMoy: attenteMoy + ' j', attenteMax: attenteMax + ' j',
-      compteur: lignesVues.length + ' projet(s) affiché(s) sur ' + (PROJETS.length + (s.projetsCrees || []).filter((p) => s.persona !== 'Contributeur' || p.cp === identite.nom).length),
-      reinitialiser: () => this.setState({ q: '', etatFiltre: 'Tous' }),
+      compteur: compteurPf,
+      reinitialiser: () => this.setState({ q: '', etatFiltre: 'Tous', focus: null }, () => this.majURL()),
+      messageVide: messageVidePf,
 
-      fiche, retourPortefeuille: () => this.aller('portefeuille'), allerRisques: () => this.aller('risques'), allerCra: () => this.aller('cra'),
+      fiche, retourPortefeuille: () => this.aller('portefeuille', { focus: null }), allerRisques: () => this.aller('risques'), allerCra: () => this.aller('cra'),
       champsFiche, ficheProprio, ficheProprioCouleur, monRoleFiche, attributions,
-      resumeAttributions: EF(fichesIncompletes + ' fiche(s) sur ' + PROJETS.length + ' incompl\u00e8te(s) \u2014 une fiche incompl\u00e8te ne passe pas en comit\u00e9', fichesIncompletes + ' of ' + PROJETS.length + ' sheets incomplete \u2014 an incomplete sheet does not reach the committee'),
+      resumeAttributions: EF(fichesIncompletes + ' ' + pluriel(fichesIncompletes, 'fiche', 'fiches') + ' sur ' + PROJETS.length + ' ' + pluriel(fichesIncompletes, 'incompl\u00e8te', 'incompl\u00e8tes') + ' \u2014 une fiche incompl\u00e8te ne passe pas en comit\u00e9', fichesIncompletes + ' of ' + PROJETS.length + ' sheets incomplete \u2014 an incomplete sheet does not reach the committee'),
 
       semaines, profils, alerteCharge,
       planLignes, planColonnes, planProjets: PLAN_PROJETS,
-      planEtp: planEtp + ' ETP planifiés', planLibre: planLibre + ' ETP disponibles',
-      planLibreCouleur: (CAPACITE_NETTE - planTotal / 100) < 0 ? RED : GREEN,
+      planEtp: EF(planEtp + ' ETP demandés', planEtp + ' FTE requested'), planLibre: EF(planLibre + ' ETP disponibles', planLibre + ' FTE available'),
+      planLibreCouleur: (CAPACITE_NETTE - etpDemandes) < 0 ? RED : GREEN,
+      planNote, planNoteVisible: planNote !== '', planErreur, planErreurVisible: planErreur !== '', chargePerimetre,
       alerteCouleur: surcharges > 0 ? AMBER : GREEN,
 
       risques, filtresRisque,
-      compteurRisques: risques.length + ' risque(s) · ' + nbClos + ' clos',
+      compteurRisques: EF(risques.length + ' ' + pluriel(risques.length, 'risque', 'risques') + ' · ' + nbClos + ' clos', risques.length + ' ' + plurielEn(risques.length, 'risk', 'risks') + ' · ' + nbClos + ' closed'),
 
       arbitrage, pValeur: wV, pRisque: wR, pCout: wC,
-      flottaisonTexte: rangFlottaison >= nbAFinancer
+      flottaisonTexte: aTrancherComite.length === 0 ? EF('Aucun projet ne reste à trancher : le scénario arrêté a sorti les ' + soumis.length + ' projets soumis du portefeuille 2026. Il n’y a rien à financer en séance.', 'No project is left to decide: the settled scenario took the ' + soumis.length + ' submitted projects out of the 2026 portfolio. There is nothing to fund in session.') : rangFlottaison >= nbAFinancer
         ? nbAFinancer < aTrancherComite.length
           ? EF('Les projets non reportés (' + nbAFinancer + ' sur ' + aTrancherComite.length + ') tiennent dans la capacité nette : ils peuvent être financés.', 'The projects not deferred (' + nbAFinancer + ' of ' + aTrancherComite.length + ') fit within net capacity: they can be funded.')
-          : 'Les ' + nbAFinancer + ' projets ' + ((sortisArrete.length ? 'restant à trancher' : 'soumis')) + ' tiennent dans la capacité nette' + (sortisArrete.length ? ' — le scénario arrêté a sorti ' + sortisArrete.length + ' projet(s), ils ne pèsent plus' : '') + '. Le classement peut être financé de bout en bout.'
-        : 'Capacité nette épuisée après ' + rangFlottaison + ' projet(s) finançable(s) : au-delà, financer revient à promettre sans capacité. Sortez un projet, obtenez des ETP, ou décalez — mais ne signez pas ' + ((nbAFinancer - rangFlottaison) === 1 ? 'le dernier' : ('les ' + (nbAFinancer - rangFlottaison) + ' derniers')) + ' en l\u2019état.',
-      flottaisonChiffre: 'capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP · ' + etpEngages.toFixed(1).replace('.', ',') + ' déjà engagés hors comité · ' + rangFlottaison + '/' + nbAFinancer + ' finançables' + (sortisArrete.length ? ' · ' + sortisArrete.length + ' sorti(s) par scénario' : ''),
+          : EF(pluriel(nbAFinancer, 'Le projet ', 'Les ' + nbAFinancer + ' projets ') + (sortisArrete.length ? 'restant à trancher' : 'soumis') + pluriel(nbAFinancer, ' tient', ' tiennent') + ' dans la capacité nette' + (sortisArrete.length ? ' — le scénario arrêté a sorti ' + sortisArrete.length + pluriel(sortisArrete.length, ' projet, il ne pèse plus', ' projets, ils ne pèsent plus') : '') + '. Le classement peut être financé de bout en bout.', pluriel(nbAFinancer, 'The project ', 'The ' + nbAFinancer + ' projects ') + (sortisArrete.length ? 'left to decide' : 'submitted') + pluriel(nbAFinancer, ' fits', ' fit') + ' within net capacity' + (sortisArrete.length ? ' — the settled scenario took out ' + sortisArrete.length + pluriel(sortisArrete.length, ' project, it no longer weighs', ' projects, they no longer weigh') : '') + '. The ranking can be funded end to end.')
+        : EF('Capacité nette épuisée après ' + rangFlottaison + pluriel(rangFlottaison, ' projet finançable', ' projets finançables') + ' : au-delà, financer revient à promettre sans capacité. Sortez un projet, obtenez des ETP, ou décalez — mais ne signez pas ' + ((nbAFinancer - rangFlottaison) === 1 ? 'le dernier' : ('les ' + (nbAFinancer - rangFlottaison) + ' derniers')) + ' en l\u2019état.', 'Net capacity exhausted after ' + rangFlottaison + pluriel(rangFlottaison, ' fundable project', ' fundable projects') + ': beyond that, funding means promising without capacity. Drop a project, obtain FTE, or postpone — but do not sign ' + ((nbAFinancer - rangFlottaison) === 1 ? 'the last one' : ('the last ' + (nbAFinancer - rangFlottaison))) + ' as is.'),
+      flottaisonChiffre: 'capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP · ' + etpEngages.toFixed(1).replace('.', ',') + ' déjà engagés hors comité · ' + rangFlottaison + '/' + nbAFinancer + ' finançables' + (sortisArrete.length ? ' · ' + sortisArrete.length + EF(pluriel(sortisArrete.length, ' sorti par le scénario', ' sortis par le scénario'), ' out by scenario') : ''),
       flotCouleur: rangFlottaison >= nbAFinancer ? GREEN : AMBER,
       pctValeur: pct(wV), pctRisque: pct(wR), pctCout: pct(wC),
-      setValeur: (e) => this.setState({ pValeur: Number(e.target.value) }),
-      setRisque: (e) => this.setState({ pRisque: Number(e.target.value) }),
-      setCout: (e) => this.setState({ pCout: Number(e.target.value) }),
-      compteurDecisions: nbDecisions + ' décision(s) prise(s)',
-      cloturer: () => { if (complet) this.setState({ comiteClos: true }); },
+      setValeur: majPoids('pValeur'),
+      setRisque: majPoids('pRisque'),
+      setCout: majPoids('pCout'),
+      compteurDecisions: EF(nbDecisions + ' ' + pluriel(nbDecisions, 'décision prise', 'décisions prises'), nbDecisions + ' ' + pluriel(nbDecisions, 'decision taken', 'decisions taken')),
+      cloturer: clore,
       libelleCloture: s.etapeComite === 1 ? 'Ouvrir la séance' : (complet ? 'Passer au compte rendu' : 'Décidez les ' + aTrancherComite.length + ' projets'),
       fondCloture: (s.etapeComite === 1 || complet) ? CYAN : 'transparent',
       texteCloture: (s.etapeComite === 1 || complet) ? '#0C0618' : 'rgba(255,255,255,0.6)',
       comiteClos: s.comiteClos,
-      resumeComite: compte('Financer') + ' financé(s) · ' + compte('Conditionner') + ' sous condition · ' + compte('Reporter') + ' reporté(s). Décisions horodatées et attribuées à ' + nomMoi(s.persona, s.contrib) + '.',
+      actionSeance: s.etapeComite === 1 ? () => this.setState({ etapeComite: 2 }) : clore,
+      crResume, crPied, pDerniere,
+      contesteVisible: s.decisions.sdsi === 'Reporter' && !sortiParScenario('sdsi'),
+      crScenNonTraite: scenEnAttente,
+      crScenSur: EF('Scénario soumis · non traité en séance', 'Submitted scenario · not handled in session'),
+      crScenTexte: scenEnAttente ? (EF('« ', '“') + nomScenAttente + EF(' » ', '” ') + EF('soumis par ', 'submitted by ') + s.scenSoumis.par + EF(' le ', ' on ') + s.scenSoumis.quand + EF(' n’a pas été arrêté par la séance : rien n’a changé au portefeuille 2026. Il reste à porter à un prochain comité.', ' was not settled by the session: nothing changed in the 2026 portfolio. It remains to be taken to a later committee.')) : '',
+      ydePoidsBloque: !droitDe(s, 'arbitrer'), ydePoidsCurseur: droitDe(s, 'arbitrer') ? 'pointer' : 'not-allowed', ydePoidsOpacite: droitDe(s, 'arbitrer') ? '1' : '0.5', ydeEnteteSeance: EF('Comité du 18 septembre · ' + soumis.length + ' ' + pluriel(soumis.length, 'projet soumis', 'projets soumis') + (nbSortisSoumis ? ' · ' + nbSortisSoumis + ' ' + pluriel(nbSortisSoumis, 'sorti par le scénario', 'sortis par le scénario') : '') + ' · ' + nbDecisions + ' ' + pluriel(nbDecisions, 'décision prise', 'décisions prises'), 'Committee of 18 September · ' + soumis.length + ' ' + plurielEn(soumis.length, 'project submitted', 'projects submitted') + (nbSortisSoumis ? ' · ' + nbSortisSoumis + ' left with the scenario' : '') + ' · ' + nbDecisions + ' ' + plurielEn(nbDecisions, 'decision taken', 'decisions taken')),
 
       etapes,
       import1: s.etapeImport === 1, import2: s.etapeImport === 2, import3: s.etapeImport === 3, import4: s.etapeImport === 4,
       mappings,
       deposer: () => this.setState({ etapeImport: 2 }),
       controler: () => this.setState({ etapeImport: 3 }),
-      importer: () => { if (!toutesTraitees) return; this.setState({ etapeImport: 4, qualiteCorrigee: true }); this.tracer('Import de portefeuille : ' + PROJETS.length + ' projets, 2 lignes rejetées, ' + nbBrutes + ' importée(s) telle(s) quelle(s)'); this.confirmer('24 projets importés', 'fiabilité ' + fiabilite + ' %', 'les lignes rejetées restent dans le journal d\u2019import'); },
+      importer: () => { if (!toutesTraitees) return; this.setState({ etapeImport: 4, qualiteCorrigee: true, importFait: true }); this.tracer(ditEN('Import de portefeuille : ' + PROJETS.length + ' projets, 2 lignes rejetées, ' + nbBrutes + ' ' + pluriel(nbBrutes, 'importée telle quelle', 'importées telles quelles'), 'Portfolio import: ' + PROJETS.length + ' projects, 2 rows rejected, ' + nbBrutes + ' imported as is')); this.confirmer(ditEN(PROJETS.length + ' projets importés', PROJETS.length + ' projects imported'), EF('fiabilité ', 'reliability ') + fiabilite + ' %', EF('les lignes rejetées restent dans le journal d\u2019import', 'rejected rows stay in the import log')); },
       recommencer: () => this.setState({ etapeImport: 1 }),
-      allerPortefeuille: () => this.aller('portefeuille', { etapeImport: 1 }),
+      allerPortefeuille: () => this.aller('portefeuille'),
 
       roles,
     };

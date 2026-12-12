@@ -119,6 +119,12 @@ export default function EcranPortefeuille({ vm }: { vm: Vals }) {
                     <div style={{ minWidth: "0" }}>
                       <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3" }}>{p.nom}</div>
                       <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.55)", marginTop: "2px" }}>{p.owner}</div>
+                      {p.cpVisible ? (
+                        <div style={sx({ fontSize: "11px", fontWeight: "600", color: `${p.cpCouleur ?? ""}`, marginTop: "2px" })}>{p.cpTexte}</div>
+                      ) : null}
+                      {p.conditionVisible ? (
+                        <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.55)", marginTop: "2px" }}>{p.conditionTexte}</div>
+                      ) : null}
                     </div>
                     <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.72)" }}>{p.phase}</div>
                     <div>
@@ -147,9 +153,7 @@ export default function EcranPortefeuille({ vm }: { vm: Vals }) {
                 <div style={{ padding: "56px 26px", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px", textAlign: "center" }}>
                   <div style={{ width: "44px", height: "2px", background: "rgba(0,217,255,0.5)", boxShadow: "0 0 10px #00D9FF" }} />
                   <div style={{ fontSize: "16px", fontWeight: "700" }}>{vm.L.n25}</div>
-                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.66)", maxWidth: "340px" }}>
-                    {"Le filtre « "}{vm.q}{" » ne renvoie rien avec l'état sélectionné. Élargissez la recherche ou repassez sur tous les états."}
-                  </div>
+                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.66)", maxWidth: "340px" }}>{vm.messageVide}</div>
                   <span className="pl-h8" onClick={vm.reinitialiser} role="button" tabIndex={vm.reinitialiser ? 0 : -1} aria-disabled={vm.reinitialiser ? undefined : true} onKeyDown={clavier} style={{ padding: "10px 18px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
                     {vm.L.n26}
                   </span>

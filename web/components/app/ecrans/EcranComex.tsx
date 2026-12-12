@@ -102,6 +102,16 @@ export default function EcranComex({ vm }: { vm: Vals }) {
                   </Fragment>
                 ))}
               </div>
+              {vm.comexPlusVoir ? (
+                <div onClick={vm.comexPlusAller} role="button" tabIndex={vm.comexPlusAller ? 0 : -1} aria-disabled={vm.comexPlusAller ? undefined : true} onKeyDown={clavier} style={{ padding: "14px 20px", background: "rgba(16,10,32,0.72)", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
+                  {vm.comexPlus}{" →"}
+                </div>
+              ) : null}
+              {vm.comexAucun ? (
+                <div style={{ padding: "20px", background: "rgba(16,10,32,0.72)", fontSize: "13px", lineHeight: "1.5", color: "rgba(255,255,255,0.7)" }}>
+                  {vm.L.xse2}
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

@@ -184,6 +184,16 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
+              {vm.risquesVide ? (
+                <div style={{ padding: "28px 20px", display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", minWidth: "0" }}>{vm.risquesVideTexte}</div>
+                  {vm.focusActif ? (
+                    <span onClick={vm.retirerFocus} role="button" tabIndex={vm.retirerFocus ? 0 : -1} aria-disabled={vm.retirerFocus ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 14px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                      {vm.L.xpf3}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

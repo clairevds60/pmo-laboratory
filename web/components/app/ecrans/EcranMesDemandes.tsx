@@ -31,9 +31,9 @@ export default function EcranMesDemandes({ vm }: { vm: Vals }) {
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             {liste(vm.mesDemandes).map((md, i_md) => (
               <Fragment key={i_md}>
-                <div className="pl-h17" onClick={md.ouvrir} role="button" tabIndex={md.ouvrir ? 0 : -1} aria-disabled={md.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 130px minmax(160px,220px) 110px", gap: "16px", alignItems: "center", padding: "16px 20px", background: "#100A20", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}>
+                <div className="pl-h17" onClick={md.ouvrir} role="button" tabIndex={md.ouvrir ? 0 : -1} aria-disabled={md.ouvrir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: `${vm.mesDemandesColonnes ?? ""}`, gap: "16px", alignItems: "center", padding: "16px 20px", background: "#100A20", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" })}>
                   <div style={{ minWidth: "0" }}>
-                    <div style={{ fontSize: "13.5px", fontWeight: "700", lineHeight: "1.3" }}>{md.nom}</div>
+                    <div style={{ fontSize: "13.5px", fontWeight: "700", lineHeight: "1.3", overflowWrap: "anywhere" }}>{md.nom}</div>
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.5)", marginTop: "3px" }}>
                       {md.date}
                     </div>
@@ -47,7 +47,7 @@ export default function EcranMesDemandes({ vm }: { vm: Vals }) {
                     {md.gate}
                   </div>
                   <div style={sx({ fontSize: "12px", lineHeight: "1.45", color: `${md.etatCouleur ?? ""}` })}>{md.etat}</div>
-                  <div style={{ textAlign: "right" }}>
+                  <div style={sx({ textAlign: `${vm.mesDemandesAlign ?? ""}` })}>
                     <span onClick={md.agir} role="button" tabIndex={md.agir ? 0 : -1} aria-disabled={md.agir ? undefined : true} onKeyDown={clavier} style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: `${md.actionCouleur ?? ""}`, cursor: "pointer", whiteSpace: "nowrap", borderBottom: "1px dotted currentColor" })}>
                       {md.actionNom}
                     </span>

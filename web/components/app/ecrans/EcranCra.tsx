@@ -101,9 +101,16 @@ export default function EcranCra({ vm }: { vm: Vals }) {
                     <span style={{ color: "#10B981", fontSize: "13px" }}>■</span>
                     {vm.L.cra18}
                   </span>
-                  <span className="pl-hy" onClick={vm.demanderReouverture} role="button" tabIndex={vm.demanderReouverture ? 0 : -1} aria-disabled={vm.demanderReouverture ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 17px", border: "1px solid rgba(255,255,255,0.22)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
-                    {vm.L.cra19}
-                  </span>
+                  {vm.demandePossible ? (
+                    <span className="pl-hy" onClick={vm.demanderReouverture} role="button" tabIndex={vm.demanderReouverture ? 0 : -1} aria-disabled={vm.demanderReouverture ? undefined : true} onKeyDown={clavier} style={{ padding: "11px 17px", border: "1px solid rgba(255,255,255,0.22)", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                      {vm.L.cra19}
+                    </span>
+                  ) : null}
+                  {vm.demandeEnvoyee ? (
+                    <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.5", color: "#00D9FF" }}>
+                      {vm.texteDemande}
+                    </span>
+                  ) : null}
                 </>
               ) : null}
               {vm.craRouvrable ? (
@@ -260,6 +267,9 @@ export default function EcranCra({ vm }: { vm: Vals }) {
                       <div style={sx({ height: "3px", width: `${rf.barre ?? ""}`, background: `${rf.barreCouleur ?? ""}` })} />
                     </div>
                     <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", color: "rgba(0,217,255,0.65)" }}>{rf.deduit}</span>
+                    {rf.aErreur ? (
+                      <span style={{ fontSize: "11px", lineHeight: "1.45", color: "#F59E0B" }}>{rf.erreur}</span>
+                    ) : null}
                   </div>
                   <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", textAlign: "right", color: "rgba(255,255,255,0.6)" }}>
                     {rf.init}
@@ -269,7 +279,7 @@ export default function EcranCra({ vm }: { vm: Vals }) {
                     <span style={{ fontSize: "9px", color: "rgba(255,255,255,0.38)", textAlign: "right", lineHeight: "1.3" }}>{rf.consoDetail}</span>
                   </div>
                   <div>
-                    <input className="pl-fo" type="number" min="0" value={rf.raf ?? ""} onChange={rf.setRaf} style={{ width: "100%", boxSizing: "border-box", padding: "6px 4px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(0,217,255,0.3)", color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", outline: "none" }} />
+                    <input className="pl-fo" type="text" inputMode="decimal" maxLength={8} value={rf.raf ?? ""} onChange={rf.taper} onBlur={rf.valider} onKeyDown={rf.touche} readOnly={rf.lecture} title={rf.titre} style={{ width: "100%", boxSizing: "border-box", padding: "6px 4px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(0,217,255,0.3)", color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12px", outline: "none" }} />
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-end" }}>
                     <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "12.5px", fontWeight: "700" }}>{rf.att}</span>
@@ -311,47 +321,49 @@ export default function EcranCra({ vm }: { vm: Vals }) {
                 </Fragment>
               ))}
             </div>
-            <div style={{ padding: "22px", background: "#100A20", display: "flex", flexDirection: "column", gap: "12px" }}>
-              <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" }}>
-                {vm.titreEquipeCra}
-              </div>
-              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "#F59E0B" }}>{vm.resumeEquipeCra}</div>
-              {liste(vm.equipeCra).map((eq, i_eq) => (
-                <Fragment key={i_eq}>
-                  <div style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 54px 92px", gap: "11px", alignItems: "center", padding: "9px 0 9px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)", borderLeft: `2px solid ${eq.bord ?? ""}` })}>
-                    <div style={{ minWidth: "0" }}>
-                      <div style={{ fontSize: "12.5px", fontWeight: "600" }}>{eq.nom}</div>
-                      <div style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>{eq.role}</div>
-                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "6px" }}>
-                        {eq.ouvrable ? (
-                          <span className="pl-hy" onClick={eq.ouvrir} role="button" tabIndex={eq.ouvrir ? 0 : -1} aria-disabled={eq.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "4px 9px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
-                            {vm.L.gq53}
-                          </span>
-                        ) : null}
-                        {eq.actif ? (
-                          <span style={{ display: "inline-block", padding: "4px 9px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "0.8px", textTransform: "uppercase", color: "#00D9FF" }}>
-                            {vm.L.gq54}
-                          </span>
-                        ) : null}
-                        {eq.relancable ? (
-                          <span className="pl-h11" onClick={eq.relancer} role="button" tabIndex={eq.relancer ? 0 : -1} aria-disabled={eq.relancer ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "4px 9px", border: "1px solid rgba(0,217,255,0.45)", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
-                            {vm.L.cra9}
-                          </span>
-                        ) : null}
+            {vm.equipeVisible ? (
+              <div style={{ padding: "22px", background: "#100A20", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" }}>
+                  {vm.titreEquipeCra}
+                </div>
+                <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "#F59E0B" }}>{vm.resumeEquipeCra}</div>
+                {liste(vm.equipeCra).map((eq, i_eq) => (
+                  <Fragment key={i_eq}>
+                    <div style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 54px 92px", gap: "11px", alignItems: "center", padding: "9px 0 9px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)", borderLeft: `2px solid ${eq.bord ?? ""}` })}>
+                      <div style={{ minWidth: "0" }}>
+                        <div style={{ fontSize: "12.5px", fontWeight: "600" }}>{eq.nom}</div>
+                        <div style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.5)", marginTop: "2px" }}>{eq.role}</div>
+                        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "6px" }}>
+                          {eq.ouvrable ? (
+                            <span className="pl-hy" onClick={eq.ouvrir} role="button" tabIndex={eq.ouvrir ? 0 : -1} aria-disabled={eq.ouvrir ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "4px 9px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
+                              {vm.L.gq53}
+                            </span>
+                          ) : null}
+                          {eq.actif ? (
+                            <span style={{ display: "inline-block", padding: "4px 9px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "0.8px", textTransform: "uppercase", color: "#00D9FF" }}>
+                              {vm.L.gq54}
+                            </span>
+                          ) : null}
+                          {eq.relancable ? (
+                            <span className="pl-h11" onClick={eq.relancer} role="button" tabIndex={eq.relancer ? 0 : -1} aria-disabled={eq.relancer ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "4px 9px", border: "1px solid rgba(0,217,255,0.45)", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
+                              {vm.L.cra9}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+                      <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", textAlign: "right", color: "rgba(255,255,255,0.75)" }}>
+                        {eq.jours}
+                      </div>
+                      <div style={{ textAlign: "right" }}>
+                        <span style={sx({ display: "inline-block", padding: "4px 9px", fontSize: "9px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", color: `${eq.couleur ?? ""}`, border: `1px solid ${eq.couleur ?? ""}` })}>
+                          {eq.etat}
+                        </span>
                       </div>
                     </div>
-                    <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", textAlign: "right", color: "rgba(255,255,255,0.75)" }}>
-                      {eq.jours}
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <span style={sx({ display: "inline-block", padding: "4px 9px", fontSize: "9px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", color: `${eq.couleur ?? ""}`, border: `1px solid ${eq.couleur ?? ""}` })}>
-                        {eq.etat}
-                      </span>
-                    </div>
-                  </div>
-                </Fragment>
-              ))}
-            </div>
+                  </Fragment>
+                ))}
+              </div>
+            ) : null}
             <div style={{ padding: "22px", background: "#100A20", display: "flex", flexDirection: "column", gap: "14px" }}>
               <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" }}>
                 {vm.L.n172}
@@ -384,11 +396,6 @@ export default function EcranCra({ vm }: { vm: Vals }) {
               {vm.sources ? (
                 <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", lineHeight: "1.5", color: "rgba(0,217,255,0.75)" }}>
                   {vm.L.n173}
-                </div>
-              ) : null}
-              {vm.explications ? (
-                <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", lineHeight: "1.6", color: "rgba(0,217,255,0.7)" }}>
-                  {vm.L.n175}
                 </div>
               ) : null}
             </div>

@@ -159,7 +159,7 @@ export default function EcranDossierDecision({ vm }: { vm: Vals }) {
                   <span style={{ fontSize: "15.5px", fontWeight: "800", letterSpacing: "-0.01em", color: "#FFFFFF", textWrap: "pretty" }}>
                     {vm.P?.d?.decRetenue}
                   </span>
-                  <span style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.76)", maxWidth: "660px", fontStyle: "italic", textWrap: "pretty" }}>
+                  <span style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.76)", maxWidth: "660px", fontStyle: "italic", textWrap: "pretty", overflowWrap: "anywhere", minWidth: "0" }}>
                     {vm.P?.d?.decMotif}
                   </span>
                 </div>

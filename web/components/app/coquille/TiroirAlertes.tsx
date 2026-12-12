@@ -42,6 +42,11 @@ export default function TiroirAlertes({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
+              {vm.aucuneAlerte ? (
+                <div style={{ padding: "34px 22px", textAlign: "center", fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>
+                  {vm.L.xjo1}
+                </div>
+              ) : null}
             </div>
             {vm.explications ? (
               <div style={{ marginTop: "auto", padding: "16px 22px", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: "12px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>

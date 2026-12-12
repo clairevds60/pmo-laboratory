@@ -43,7 +43,9 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
               <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "#00D9FF" }}>
                 {vm.L.fd2}
               </div>
-              <div style={{ fontSize: "24px", fontWeight: "800", letterSpacing: "-0.3px", lineHeight: "1.2", textWrap: "balance" }}>{vm.fd?.nom}</div>
+              <div style={{ fontSize: "24px", fontWeight: "800", letterSpacing: "-0.3px", lineHeight: "1.2", textWrap: "balance", overflowWrap: "anywhere" }}>
+                {vm.fd?.nom}
+              </div>
               <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: `${vm.fd?.gateCouleur ?? ""}` })}>
                 {vm.fd?.gate}{" · "}{vm.fd?.gateNom}
               </div>
@@ -209,7 +211,12 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                           <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", textAlign: "right", color: "rgba(255,255,255,0.55)" }}>
                             {nv.poids}
                           </div>
-                          <input type="number" min="0" max="10" value={nv.note ?? ""} onChange={nv.saisirNote} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px", textAlign: "right" }} />
+                          <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: "0" }}>
+                            <input type="text" inputMode="decimal" data-note={nv.cle} aria-invalid={nv.invalide} value={nv.note ?? ""} onChange={nv.saisirNote} onBlur={nv.quitterNote} onKeyDown={nv.clavierNote} placeholder="1–10" style={sx({ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: `1px solid ${nv.bord ?? ""}`, color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px", textAlign: "right" })} />
+                            {nv.erreurVisible ? (
+                              <span style={{ fontSize: "10.5px", lineHeight: "1.3", color: "#EF4444" }}>{nv.erreur}</span>
+                            ) : null}
+                          </div>
                           <input type="text" value={nv.preuve ?? ""} onChange={nv.saisirPreuve} placeholder={vm.L.gq51} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "12.5px" }} />
                           <input type="text" value={nv.source ?? ""} onChange={nv.saisirSource} placeholder={vm.L.gq52} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px" }} />
                         </div>
@@ -238,7 +245,12 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                           <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", textAlign: "right", color: "rgba(255,255,255,0.55)" }}>
                             {nc.poids}
                           </div>
-                          <input type="number" min="0" max="10" value={nc.note ?? ""} onChange={nc.saisirNote} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px", textAlign: "right" }} />
+                          <div style={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: "0" }}>
+                            <input type="text" inputMode="decimal" data-note={nc.cle} aria-invalid={nc.invalide} value={nc.note ?? ""} onChange={nc.saisirNote} onBlur={nc.quitterNote} onKeyDown={nc.clavierNote} placeholder="1–10" style={sx({ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: `1px solid ${nc.bord ?? ""}`, color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px", textAlign: "right" })} />
+                            {nc.erreurVisible ? (
+                              <span style={{ fontSize: "10.5px", lineHeight: "1.3", color: "#EF4444" }}>{nc.erreur}</span>
+                            ) : null}
+                          </div>
                           <input type="text" value={nc.preuve ?? ""} onChange={nc.saisirPreuve} placeholder={vm.L.gq51} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "12.5px" }} />
                           <input type="text" value={nc.source ?? ""} onChange={nc.saisirSource} placeholder={vm.L.gq52} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px" }} />
                         </div>
@@ -251,7 +263,9 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 <span onClick={vm.fd?.enregistrerNotation} role="button" tabIndex={vm.fd?.enregistrerNotation ? 0 : -1} aria-disabled={vm.fd?.enregistrerNotation ? undefined : true} onKeyDown={clavier} style={sx({ padding: "13px 22px", background: `${vm.fd?.fondNoter ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.texteNoter ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: `${vm.fd?.curseurNoter ?? ""}` })}>
                   {vm.L.gq17}
                 </span>
-                <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.62)", maxWidth: "560px" }}>{vm.fd?.aideNoter}</span>
+                <span style={sx({ fontSize: "12.5px", lineHeight: "1.5", color: `${vm.fd?.aideNoterCouleur ?? ""}`, maxWidth: "560px" })}>
+                  {vm.fd?.aideNoter}
+                </span>
               </div>
             </div>
           ) : null}
@@ -388,10 +402,20 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                     <Fragment key={i_cs}>
                       <div style={{ display: "grid", gridTemplateColumns: "14px minmax(0,1fr)", gap: "11px", alignItems: "baseline" }}>
                         <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>□</span>
-                        <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.84)" }}>{cs.texte}</span>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
+                          <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.84)" }}>{cs.texte}</span>
+                          {cs.detailVisible ? (
+                            <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", lineHeight: "1.5", color: "#F59E0B" }}>
+                              {cs.detail}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                     </Fragment>
                   ))}
+                  {vm.fd?.critRien ? (
+                    <div style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#10B981" }}>{vm.L.xin1}</div>
+                  ) : null}
                   {vm.fd?.promouvoirVisible ? (
                     <span className="pl-h7" onClick={vm.fd?.promouvoir} role="button" tabIndex={vm.fd?.promouvoir ? 0 : -1} aria-disabled={vm.fd?.promouvoir ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", marginTop: "4px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                       {vm.L.fd24}
@@ -411,6 +435,9 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                 <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)" }}>
                   {vm.fd?.engagerResume}
                 </div>
+                {vm.fd?.engDejaVisible ? (
+                  <div style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#F59E0B" }}>{vm.fd?.engDeja}</div>
+                ) : null}
               </div>
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
                 {liste(vm.fd?.engIssues).map((ei, i_ei) => (
@@ -428,6 +455,27 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
               <span onClick={vm.fd?.confirmerEngagement} role="button" tabIndex={vm.fd?.confirmerEngagement ? 0 : -1} aria-disabled={vm.fd?.confirmerEngagement ? undefined : true} onKeyDown={clavier} style={sx({ alignSelf: "flex-start", padding: "13px 22px", background: `${vm.fd?.engFond ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.engTexte ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
                 {vm.L.gq57}
               </span>
+            </div>
+          ) : null}
+          {vm.fd?.engagerRefusVisible ? (
+            <div style={{ border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.03)", padding: "18px 22px", display: "flex", flexDirection: "column", gap: "6px" }}>
+              <div style={{ fontSize: "13.5px", fontWeight: "700", lineHeight: "1.55", maxWidth: "760px" }}>{vm.fd?.engagerRefus}</div>
+            </div>
+          ) : null}
+          {vm.fd?.representerVisible ? (
+            <div style={{ border: "1px solid rgba(245,158,11,0.45)", background: "rgba(245,158,11,0.05)", padding: "20px 22px", display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div style={{ fontSize: "14.5px", fontWeight: "800" }}>{vm.L.xin2}</div>
+              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.6", color: "rgba(255,255,255,0.72)" }}>
+                {vm.fd?.representerTexte}
+              </div>
+              {vm.explications ? (
+                <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.66)", maxWidth: "720px" }}>{vm.L.xin4}</div>
+              ) : null}
+              {vm.fd?.representerBouton ? (
+                <span onClick={vm.fd?.representer} role="button" tabIndex={vm.fd?.representer ? 0 : -1} aria-disabled={vm.fd?.representer ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", padding: "12px 20px", border: "1px solid #F59E0B", background: "rgba(245,158,11,0.14)", color: "#FFFFFF", fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                  {vm.L.xin3}
+                </span>
+              ) : null}
             </div>
           ) : null}
           {vm.fd?.bcVisible ? (
@@ -474,13 +522,18 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                                 {bc.verrouTexte}
                               </div>
                             ) : null}
-                            {vm.fd?.bcEditable ? (
+                            {bc.editable ? (
                               <>
                                 {bc.estTexte ? (
-                                  <input type="text" value={bc.valeur ?? ""} onChange={bc.saisir} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px" }} />
+                                  <input type="text" value={bc.valeur ?? ""} onChange={bc.saisir} onBlur={bc.quitter} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px" }} />
                                 ) : null}
                                 {bc.estNombre ? (
-                                  <input type="text" value={bc.valeur ?? ""} onChange={bc.saisir} style={{ width: "140px", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px" }} />
+                                  <>
+                                    <input type="text" inputMode="decimal" value={bc.valeur ?? ""} onChange={bc.saisir} onBlur={bc.quitter} style={sx({ width: "140px", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: `1px solid ${bc.bordSaisie ?? ""}`, color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "13px" })} />
+                                    {bc.erreurVisible ? (
+                                      <div style={{ fontSize: "12px", lineHeight: "1.5", color: "#F59E0B" }}>{bc.erreur}</div>
+                                    ) : null}
+                                  </>
                                 ) : null}
                                 {bc.estChoix ? (
                                   <select value={bc.valeur ?? ""} onChange={bc.saisir} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px" }}>

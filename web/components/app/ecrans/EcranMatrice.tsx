@@ -49,19 +49,19 @@ export default function EcranMatrice({ vm }: { vm: Vals }) {
                   {vm.L.n145}
                 </div>
               </div>
-              <div style={{ position: "relative", height: "420px", borderLeft: "1px solid rgba(255,255,255,0.18)", borderBottom: "1px solid rgba(255,255,255,0.18)", background: "linear-gradient(90deg, transparent 74.9%, rgba(239,68,68,0.06) 75%), linear-gradient(0deg, transparent 29.9%, rgba(0,217,255,0.04) 30%)" }}>
+              <div style={{ position: "relative", height: "420px", borderLeft: "1px solid rgba(255,255,255,0.18)", borderBottom: "1px solid rgba(255,255,255,0.18)", background: "linear-gradient(90deg, transparent 74.9%, rgba(239,68,68,0.06) 75%), linear-gradient(180deg, rgba(0,217,255,0.04) 29.9%, transparent 30%)" }}>
                 <div style={{ position: "absolute", left: "0", right: "0", top: "30%", height: "1px", background: "rgba(255,255,255,0.1)" }} />
                 <div style={{ position: "absolute", top: "0", bottom: "0", left: "75%", width: "1px", background: "rgba(255,255,255,0.1)" }} />
-                <div style={{ position: "absolute", left: "12px", top: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(16,185,129,0.8)" }}>
+                <div style={{ position: "absolute", left: "12px", top: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(16,185,129,0.8)" }}>
                   {vm.L.n146}
                 </div>
-                <div style={{ position: "absolute", right: "12px", top: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(245,158,11,0.85)", textAlign: "right" }}>
+                <div style={{ position: "absolute", right: "12px", top: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(245,158,11,0.85)", textAlign: "right" }}>
                   {vm.L.n147}
                 </div>
-                <div style={{ position: "absolute", left: "12px", bottom: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
+                <div style={{ position: "absolute", left: "12px", bottom: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
                   {vm.L.n148}
                 </div>
-                <div style={{ position: "absolute", right: "12px", bottom: "10px", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(239,68,68,0.85)", textAlign: "right" }}>
+                <div style={{ position: "absolute", right: "12px", bottom: "10px", zIndex: "3", pointerEvents: "none", textShadow: "0 0 6px #0C0618", maxWidth: "calc(50% - 18px)", lineHeight: "1.3", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(239,68,68,0.85)", textAlign: "right" }}>
                   {vm.L.n149}
                 </div>
                 {liste(vm.matrice).map((mt, i_mt) => (

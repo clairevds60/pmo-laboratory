@@ -8,9 +8,9 @@ export default function VisiteGuidee({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.visActive ? (
-        <div onClick={vm.stopClic} style={{ position: "fixed", left: "0", right: "0", bottom: "0", zIndex: "120", background: "rgba(8,4,18,0.95)", borderTop: "1px solid rgba(0,217,255,0.45)", boxShadow: "0 -26px 70px rgba(0,0,0,0.55)", display: "flex", flexDirection: "column", animation: "barre-in .3s cubic-bezier(.4,0,.2,1) both" }}>
+        <div onClick={vm.stopClic} style={sx({ position: "fixed", left: "0", right: "0", bottom: "0", zIndex: "120", background: "rgba(8,4,18,0.95)", borderTop: "1px solid rgba(0,217,255,0.45)", boxShadow: "0 -26px 70px rgba(0,0,0,0.55)", maxHeight: `${vm.visHauteurMax ?? ""}`, overflowY: `${vm.visDefile ?? ""}`, display: "flex", flexDirection: "column", animation: "barre-in .3s cubic-bezier(.4,0,.2,1) both" })}>
           <div style={{ height: "3px", background: "rgba(255,255,255,0.08)" }}>{vm.jauge}</div>
-          <div style={{ padding: "16px 22px 15px", display: "grid", gridTemplateColumns: "minmax(180px,215px) minmax(0,1fr) auto", gap: "22px", alignItems: "center" }}>
+          <div style={sx({ padding: `${vm.visMarge ?? ""}`, display: "grid", gridTemplateColumns: `${vm.visGrille ?? ""}`, gap: `${vm.visEcart ?? ""}`, alignItems: "center" })}>
             <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: "9px" }}>
                 <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "#00D9FF" }}>{vm.visNum}</span>

@@ -8,7 +8,7 @@ export default function EcranBenefices({ vm }: { vm: Vals }) {
   return (
     <>
       {vm.voirBenefices ? (
-        <div style={{ padding: "24px 26px 40px", display: "flex", flexDirection: "column", gap: "22px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
+        <div id="section-benefices" style={{ padding: "24px 26px 40px", display: "flex", flexDirection: "column", gap: "22px", animation: "app-in .35s cubic-bezier(.4,0,.2,1) both" }}>
           {vm.sepEconomie ? (
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)", flex: "none" }}>
@@ -55,9 +55,12 @@ export default function EcranBenefices({ vm }: { vm: Vals }) {
               </div>
               {liste(vm.benefices).map((bf, i_bf) => (
                 <Fragment key={i_bf}>
-                  <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 196px 96px 96px 76px 120px 96px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" }}>
+                  <div style={sx({ display: "grid", gridTemplateColumns: "minmax(0,1fr) 196px 96px 96px 76px 120px 96px", gap: "0 12px", padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center", opacity: `${bf.opacite ?? ""}` })}>
                     <div style={{ minWidth: "0" }}>
                       <div style={{ fontSize: "13.5px", fontWeight: "600", lineHeight: "1.3" }}>{bf.nom}</div>
+                      {bf.sorti ? (
+                        <div style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.6)", marginTop: "3px" }}>{vm.L.xec2}</div>
+                      ) : null}
                       <div style={{ height: "5px", background: "rgba(255,255,255,0.09)", marginTop: "7px", position: "relative", overflow: "hidden" }}>
                         <div style={sx({ position: "absolute", left: "0", top: "0", bottom: "0", width: `${bf.barre ?? ""}`, background: `${bf.barreCouleur ?? ""}`, boxShadow: `0 0 8px ${bf.barreCouleur ?? ""}` })} />
                       </div>

@@ -210,6 +210,32 @@ export default function EcranFicheProjet({ vm }: { vm: Vals }) {
                       {cf.challenge}
                     </div>
                   ) : null}
+                  {cf.valeurVisible ? (
+                    <div style={{ borderLeft: "3px solid #10B981", background: "rgba(16,185,129,0.06)", padding: "9px 12px", fontSize: "12px", lineHeight: "1.5", color: "rgba(255,255,255,0.82)", whiteSpace: "pre-wrap" }}>
+                      {cf.valeurTexte}
+                    </div>
+                  ) : null}
+                  {cf.saisieOuverte ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px", border: "1px solid rgba(0,217,255,0.35)", background: "rgba(0,217,255,0.05)", padding: "12px 14px" }}>
+                      <span style={{ fontSize: "10px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF" }}>
+                        {cf.saisieTitre}
+                      </span>
+                      <textarea rows={3} value={cf.saisieTexte ?? ""} onChange={cf.saisir} placeholder={cf.saisieAide} aria-label={cf.saisieAide} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.5", resize: "vertical" }} />
+                      {cf.saisieErreur ? (
+                        <div style={{ borderLeft: "3px solid #F59E0B", background: "rgba(245,158,11,0.08)", padding: "8px 12px", fontSize: "11.5px", lineHeight: "1.5", color: "#F59E0B" }}>
+                          {vm.L.xpf2}
+                        </div>
+                      ) : null}
+                      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                        <span onClick={cf.annuler} role="button" tabIndex={cf.annuler ? 0 : -1} aria-disabled={cf.annuler ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "7px 13px", border: "1px solid rgba(255,255,255,0.25)", color: "rgba(255,255,255,0.75)", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                          {vm.L.xpf1}
+                        </span>
+                        <span onClick={cf.valider} role="button" tabIndex={cf.valider ? 0 : -1} aria-disabled={cf.valider ? undefined : true} onKeyDown={clavier} style={{ display: "inline-block", padding: "7px 13px", border: "1px solid #00D9FF", background: "rgba(0,217,255,0.12)", color: "#00D9FF", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.8px", textTransform: "uppercase", cursor: "pointer", whiteSpace: "nowrap" }}>
+                          {cf.validerNom}
+                        </span>
+                      </div>
+                    </div>
+                  ) : null}
                   {cf.picker ? (
                     <div style={{ display: "flex", flexDirection: "column", gap: "7px", border: "1px solid rgba(245,158,11,0.4)", background: "rgba(245,158,11,0.06)", padding: "12px 14px" }}>
                       <span style={{ fontSize: "10px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#F59E0B" }}>

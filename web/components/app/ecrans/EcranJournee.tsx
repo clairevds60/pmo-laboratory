@@ -64,7 +64,7 @@ export default function EcranJournee({ vm }: { vm: Vals }) {
                       ))}
                     </div>
                   ) : null}
-                  {ac.fait ? (
+                  {ac.traceVisible ? (
                     <div style={{ marginTop: "auto", fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", color: "#10B981" }}>
                       {ac.traceFaite}
                     </div>

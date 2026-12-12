@@ -15,7 +15,10 @@ export default function TiroirJournal({ vm }: { vm: Vals }) {
               <div>
                 <div style={{ fontSize: "16px", fontWeight: "800" }}>{vm.L.n282}</div>
                 <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.55)", marginTop: "5px" }}>
-                  {vm.nbJournal}{" geste(s) tracé(s) pendant cette session"}
+                  {vm.compteurJournal}
+                </div>
+                <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", lineHeight: "1.5", color: "rgba(255,255,255,0.45)", marginTop: "4px" }}>
+                  {vm.L.xjo2}
                 </div>
               </div>
               <span onClick={vm.fermerJournal} role="button" tabIndex={vm.fermerJournal ? 0 : -1} aria-disabled={vm.fermerJournal ? undefined : true} onKeyDown={clavier} style={{ fontSize: "20px", color: "rgba(255,255,255,0.5)", cursor: "pointer", lineHeight: "1" }}>
@@ -37,6 +40,11 @@ export default function TiroirJournal({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
+              {vm.journalVide ? (
+                <div style={{ padding: "34px 22px", textAlign: "center", fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>
+                  {vm.L.xjo3}
+                </div>
+              ) : null}
             </div>
             {vm.explications ? (
               <div style={{ marginTop: "auto", padding: "16px 22px", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: "12px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>

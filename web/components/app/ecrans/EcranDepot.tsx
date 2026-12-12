@@ -13,7 +13,7 @@ export default function EcranDepot({ vm }: { vm: Vals }) {
             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#00D9FF" }}>
               {vm.L.dp1}
             </div>
-            <h1 style={{ margin: "0", fontSize: "clamp(22px,2.9vw,31px)", lineHeight: "1.16", fontWeight: "800", letterSpacing: "-0.3px", textWrap: "balance" }}>
+            <h1 style={{ margin: "0", fontSize: "clamp(22px,2.9vw,31px)", lineHeight: "1.16", fontWeight: "800", letterSpacing: "-0.3px", textWrap: "balance", overflowWrap: "anywhere" }}>
               {vm.titreDepot}
             </h1>
             <div style={{ display: "flex", gap: "6px 14px", flexWrap: "wrap", alignItems: "baseline", fontSize: "12.5px", color: "rgba(255,255,255,0.62)" }}>
@@ -57,19 +57,19 @@ export default function EcranDepot({ vm }: { vm: Vals }) {
                     </div>
                   </div>
                   {vm.champDep?.estTexte ? (
-                    <input type="text" value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} onKeyDown={vm.champDep?.clavier} placeholder={vm.champDep?.placeholder} style={{ width: "100%", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px" }} />
+                    <input type="text" data-depot-premier="1" value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} onKeyDown={vm.champDep?.clavier} placeholder={vm.champDep?.placeholder} readOnly={vm.champDep?.lecture} maxLength={vm.champDep?.longueurMax} style={{ width: "100%", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px" }} />
                   ) : null}
                   {vm.champDep?.estLong ? (
-                    <textarea rows={7} value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} placeholder={vm.champDep?.placeholder} style={{ width: "100%", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "14.5px", lineHeight: "1.6", resize: "vertical" }} />
+                    <textarea rows={7} data-depot-premier="1" value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} placeholder={vm.champDep?.placeholder} style={{ width: "100%", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "14.5px", lineHeight: "1.6", resize: "vertical" }} />
                   ) : null}
                   {vm.champDep?.estNombre ? (
-                    <input type="number" value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} onKeyDown={vm.champDep?.clavier} style={{ width: "200px", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "16px" }} />
+                    <input type="number" min="1" max="9999999" step="1" data-depot-premier="1" value={vm.champDep?.valeur ?? ""} onChange={vm.champDep?.saisir} onKeyDown={vm.champDep?.clavier} style={{ width: "200px", boxSizing: "border-box", padding: "14px 16px", background: "#0A0416", border: "1px solid rgba(0,217,255,0.4)", color: "#FFFFFF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "16px" }} />
                   ) : null}
                   {vm.champDep?.estChoix ? (
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px,1fr))", gap: "8px" }}>
                       {liste(vm.champDep?.cartes).map((ca, i_ca) => (
                         <Fragment key={i_ca}>
-                          <div className="pl-h5" onClick={ca.choisir} role="button" tabIndex={ca.choisir ? 0 : -1} aria-disabled={ca.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "16px minmax(0,1fr)", gap: "12px", alignItems: "center", padding: "13px 16px", border: `1px solid ${ca.bord ?? ""}`, background: `${ca.fond ?? ""}`, cursor: "pointer" })}>
+                          <div className="pl-h5" onClick={ca.choisir} data-depot-premier={ca.premier} role="button" tabIndex={ca.choisir ? 0 : -1} aria-disabled={ca.choisir ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "16px minmax(0,1fr)", gap: "12px", alignItems: "center", padding: "13px 16px", border: `1px solid ${ca.bord ?? ""}`, background: `${ca.fond ?? ""}`, cursor: "pointer" })}>
                             <span style={sx({ fontSize: "12px", color: `${ca.couleur ?? ""}` })}>{ca.marque}</span>
                             <span style={{ fontSize: "13.5px", lineHeight: "1.4", color: "#FFFFFF" }}>{ca.nom}</span>
                           </div>
@@ -81,7 +81,7 @@ export default function EcranDepot({ vm }: { vm: Vals }) {
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                       {liste(vm.champDep?.puces).map((pu, i_pu) => (
                         <Fragment key={i_pu}>
-                          <span onClick={pu.basculer} role="button" tabIndex={pu.basculer ? 0 : -1} aria-disabled={pu.basculer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "11px 18px", border: `1px solid ${pu.bord ?? ""}`, background: `${pu.fond ?? ""}`, fontSize: "13px", color: "#FFFFFF", cursor: "pointer" })}>
+                          <span onClick={pu.basculer} data-depot-premier={pu.premier} role="button" tabIndex={pu.basculer ? 0 : -1} aria-disabled={pu.basculer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "11px 18px", border: `1px solid ${pu.bord ?? ""}`, background: `${pu.fond ?? ""}`, fontSize: "13px", color: "#FFFFFF", cursor: "pointer" })}>
                             {pu.nom}
                           </span>
                         </Fragment>
@@ -170,7 +170,7 @@ export default function EcranDepot({ vm }: { vm: Vals }) {
                         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B" }}>
                           {vm.L.gq8}
                         </span>
-                        <span style={{ fontSize: "13px", fontWeight: "700", color: "#FFFFFF" }}>{vm.doublonNom}</span>
+                        <span style={{ fontSize: "13px", fontWeight: "700", color: "#FFFFFF", overflowWrap: "anywhere" }}>{vm.doublonNom}</span>
                         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.6)" }}>
                           {vm.doublonSous}
                         </span>
@@ -216,7 +216,7 @@ export default function EcranDepot({ vm }: { vm: Vals }) {
                         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B" }}>
                           {vm.L.gq8}
                         </span>
-                        <span style={{ fontSize: "13px", fontWeight: "700", color: "#FFFFFF" }}>{vm.doublonNom}</span>
+                        <span style={{ fontSize: "13px", fontWeight: "700", color: "#FFFFFF", overflowWrap: "anywhere" }}>{vm.doublonNom}</span>
                         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: "rgba(255,255,255,0.6)" }}>
                           {vm.doublonSous}
                         </span>

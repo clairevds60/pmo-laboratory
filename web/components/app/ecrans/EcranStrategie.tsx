@@ -192,7 +192,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                   </div>
                   {liste(ax.natures).map((na, i_na) => (
                     <Fragment key={i_na}>
-                      <div style={{ display: "flex", gap: "14px", alignItems: "center", padding: "9px 0 0" }}>
+                      <div style={{ display: "flex", gap: "14px", alignItems: "center", padding: "9px 0 0", flexWrap: "wrap" }}>
                         <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.3px", textTransform: "uppercase", color: `${na.trait ?? ""}`, width: "44px", flex: "none" })}>
                           {na.nom}
                         </span>
@@ -205,7 +205,9 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                         <span style={{ flex: "1", minWidth: "40px", height: "4px", background: "rgba(255,255,255,0.09)" }}>
                           <span style={sx({ display: "block", height: "4px", width: `${na.barre ?? ""}`, background: `${na.trait ?? ""}` })} />
                         </span>
-                        <span style={{ fontSize: "10.5px", color: "rgba(255,255,255,0.5)", flex: "none" }}>{na.cible}{" · "}{na.note}</span>
+                        <span style={{ fontSize: "10.5px", lineHeight: "1.45", color: "rgba(255,255,255,0.5)", flex: "1 1 100%", minWidth: "0" }}>
+                          {na.cible}{" · "}{na.note}
+                        </span>
                       </div>
                     </Fragment>
                   ))}
@@ -221,11 +223,11 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
           </div>
           <div style={sx({ border: `1px solid ${vm.bordVerdictStrat ?? ""}`, background: `${vm.fondVerdictStrat ?? ""}`, padding: "22px", display: "flex", gap: "22px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" })}>
             <div style={{ minWidth: "0" }}>
-              <div style={{ fontSize: "16px", fontWeight: "800", marginBottom: "7px" }}>{vm.titreVerdictStrat}</div>
+              <div style={{ fontSize: "16px", fontWeight: "800", marginBottom: "7px" }}>{vm.titreVerdictStratTexte}</div>
               <div style={{ fontSize: "13.5px", lineHeight: "1.65", color: "rgba(255,255,255,0.84)", maxWidth: "720px" }}>{vm.verdictStrat}</div>
             </div>
             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", color: "rgba(255,255,255,0.7)", whiteSpace: "nowrap" }}>
-              {vm.nbLeviers}
+              {vm.nbLeviersTexte}
             </div>
           </div>
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
@@ -274,7 +276,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     </div>
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{lv.delai}</div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={lv.basculer} role="button" tabIndex={lv.basculer ? 0 : -1} aria-disabled={lv.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", padding: "6px 12px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer", color: `${lv.etatCouleur ?? ""}`, border: `1px solid ${lv.etatCouleur ?? ""}`, background: `${lv.etatFond ?? ""}` })}>
+                      <span onClick={lv.basculer} title={lv.titreGeste} role="button" tabIndex={lv.basculer ? 0 : -1} aria-disabled={lv.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", padding: "6px 12px", fontSize: "10.5px", fontWeight: "700", letterSpacing: "0.5px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: `${lv.curseur ?? ""}`, opacity: `${lv.opacite ?? ""}`, color: `${lv.etatCouleur ?? ""}`, border: `1px solid ${lv.etatCouleur ?? ""}`, background: `${lv.etatFond ?? ""}` })}>
                         {lv.etat}
                       </span>
                     </div>
@@ -301,7 +303,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     {vm.pctValeur}
                   </span>
                 </div>
-                <input type="range" min="0" max="100" step="5" value={vm.pValeur ?? ""} onChange={vm.setValeur} style={{ width: "100%", cursor: "pointer" }} />
+                <input type="range" min="0" max="100" step="5" value={vm.pValeur ?? ""} onChange={vm.setValeur} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 <div style={{ fontSize: "11.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.6)" }}>{vm.L.n133}</div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: "0" }}>
@@ -313,7 +315,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     {vm.pctRisque}
                   </span>
                 </div>
-                <input type="range" min="0" max="100" step="5" value={vm.pRisque ?? ""} onChange={vm.setRisque} style={{ width: "100%", cursor: "pointer" }} />
+                <input type="range" min="0" max="100" step="5" value={vm.pRisque ?? ""} onChange={vm.setRisque} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 <div style={{ fontSize: "11.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.6)" }}>{vm.L.n134}</div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: "0" }}>
@@ -325,21 +327,26 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     {vm.pctCout}
                   </span>
                 </div>
-                <input type="range" min="0" max="100" step="5" value={vm.pCout ?? ""} onChange={vm.setCout} style={{ width: "100%", cursor: "pointer" }} />
+                <input type="range" min="0" max="100" step="5" value={vm.pCout ?? ""} onChange={vm.setCout} disabled={vm.ydePoidsBloque} style={sx({ width: "100%", cursor: `${vm.ydePoidsCurseur ?? ""}`, opacity: `${vm.ydePoidsOpacite ?? ""}` })} />
                 <div style={{ fontSize: "11.5px", lineHeight: "1.5", color: "rgba(255,255,255,0.6)" }}>{vm.L.n136}</div>
               </div>
             </div>
+            {vm.ydePoidsBloque ? (
+              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.5", color: "#F59E0B" }}>
+                {vm.L.ydePoidsNote}
+              </div>
+            ) : null}
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
               <div onClick={vm.allerArbitrage} role="button" tabIndex={vm.allerArbitrage ? 0 : -1} aria-disabled={vm.allerArbitrage ? undefined : true} onKeyDown={clavier} style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#00D9FF", cursor: "pointer" }}>
                 {vm.L.n137}
               </div>
-              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{vm.L.n138}</div>
+              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{vm.pDerniere}</div>
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             <div style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "#00D9FF" }}>{vm.L.n139}</div>
             {vm.explications ? (
-              <div style={{ fontSize: "13px", lineHeight: "1.65", color: "rgba(255,255,255,0.76)", maxWidth: "780px" }}>{vm.L.n140}</div>
+              <div style={{ fontSize: "13px", lineHeight: "1.65", color: "rgba(255,255,255,0.76)", maxWidth: "780px" }}>{vm.L.xec1}</div>
             ) : null}
             <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)" }}>
               {liste(vm.regles).map((rg, i_rg) => (
@@ -348,16 +355,19 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                     <div style={{ minWidth: "0" }}>
                       <div style={{ fontSize: "13.5px", fontWeight: "700" }}>{rg.nom}</div>
                       <div style={{ fontSize: "12px", lineHeight: "1.5", color: "rgba(255,255,255,0.66)", marginTop: "4px" }}>{rg.texte}</div>
+                      {rg.erreur ? (
+                        <div style={{ fontSize: "12px", lineHeight: "1.5", color: "#F59E0B", marginTop: "6px" }}>{rg.erreurTexte}</div>
+                      ) : null}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-                      <input className="pl-fo" type="number" step="0.05" value={rg.seuil ?? ""} onChange={rg.setSeuil} style={{ width: "100%", boxSizing: "border-box", padding: "8px 6px", textAlign: "center", background: "#0D0719", border: "1px solid rgba(0,217,255,0.3)", color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12.5px", outline: "none" }} />
+                      <input className="pl-fo" type="text" inputMode="decimal" maxLength={6} value={rg.seuil ?? ""} readOnly={rg.lecture} title={rg.titreGeste} onChange={rg.setSeuil} onBlur={rg.quitterSeuil} onKeyDown={rg.toucheSeuil} style={sx({ width: "100%", boxSizing: "border-box", padding: "8px 6px", textAlign: "center", background: "#0D0719", border: `1px solid ${rg.bordSeuil ?? ""}`, color: "#00D9FF", fontFamily: "var(--font-plex-mono), monospace", fontSize: "12.5px", outline: "none" })} />
                       <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "rgba(255,255,255,0.55)" }}>{rg.unite}</span>
                     </div>
                     <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11.5px", fontWeight: "600", color: `${rg.nbCouleur ?? ""}` })}>
                       {rg.nb}
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span onClick={rg.basculer} role="button" tabIndex={rg.basculer ? 0 : -1} aria-disabled={rg.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", width: "34px", height: "18px", background: `${rg.fond ?? ""}`, border: `1px solid ${rg.bord ?? ""}`, position: "relative", cursor: "pointer" })}>
+                      <span onClick={rg.basculer} title={rg.titreGeste} role="button" tabIndex={rg.basculer ? 0 : -1} aria-disabled={rg.basculer ? undefined : true} onKeyDown={clavier} style={sx({ display: "inline-block", width: "34px", height: "18px", background: `${rg.fond ?? ""}`, border: `1px solid ${rg.bord ?? ""}`, position: "relative", cursor: `${rg.curseur ?? ""}`, opacity: `${rg.opacite ?? ""}` })}>
                         <span style={sx({ position: "absolute", top: "2px", left: `${rg.pos ?? ""}`, width: "12px", height: "12px", background: `${rg.pion ?? ""}` })} />
                       </span>
                     </div>

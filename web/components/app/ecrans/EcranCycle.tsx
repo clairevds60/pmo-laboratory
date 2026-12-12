@@ -19,7 +19,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
           ) : null}
           <div style={{ display: "flex", flexDirection: "column", gap: "7px", maxWidth: "740px" }}>
             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "#00D9FF" }}>
-              Cycle de septembre 2026 · séance du 18/09
+              {vm.P?.cycleTitre}
             </div>
             <div style={{ fontSize: "22px", fontWeight: "800", letterSpacing: "-0.02em" }}>Le mois est le parcours</div>
             {vm.explications ? (
@@ -31,7 +31,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px,1fr))", gap: "1px", background: "rgba(255,255,255,0.10)", border: "1px solid rgba(255,255,255,0.10)" }}>
             {liste(vm.P?.stations).map((st, i_st) => (
               <Fragment key={i_st}>
-                <div onClick={st.aller} role="button" tabIndex={st.aller ? 0 : -1} aria-disabled={st.aller ? undefined : true} onKeyDown={clavier} style={sx({ background: `${st.fond ?? ""}`, padding: "15px 16px 14px", display: "flex", flexDirection: "column", gap: "8px", cursor: "pointer", borderTop: `3px solid ${st.filet ?? ""}`, minWidth: "0" })}>
+                <div onClick={st.aller} role="button" tabIndex={st.aller ? 0 : -1} aria-disabled={st.aller ? undefined : true} onKeyDown={clavier} style={sx({ background: `${st.fond ?? ""}`, padding: "15px 16px 14px", display: "flex", flexDirection: "column", gap: "8px", cursor: `${st.curseur ?? ""}`, opacity: `${st.opacite ?? ""}`, borderTop: `3px solid ${st.filet ?? ""}`, minWidth: "0" })}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
                     <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.4px", color: `${st.couleurJour ?? ""}` })}>
                       {st.jour}
@@ -47,6 +47,11 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                   <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1px", textTransform: "uppercase", color: `${st.pastille ?? ""}` })}>
                     {st.etat}
                   </div>
+                  {st.bloque ? (
+                    <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", lineHeight: "1.45", color: "#F59E0B", overflowWrap: "anywhere" }}>
+                      {st.raison}
+                    </div>
+                  ) : null}
                 </div>
               </Fragment>
             ))}
@@ -201,9 +206,14 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                     </div>
                     <div style={{ padding: "0 20px 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
                       <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.5)" }}>
-                        Motif de la recommandation — obligatoire
+                        {di.motifTitre}
                       </div>
-                      <textarea value={di.motif ?? ""} onChange={di.setMotif} placeholder="Pourquoi cette option et pas les autres ?" style={sx({ width: "100%", boxSizing: "border-box", minHeight: "56px", resize: "vertical", padding: "11px 13px", background: "#0C0618", border: `1px solid ${di.motifBord ?? ""}`, color: "#FFFFFF", fontSize: "12.5px", lineHeight: "1.55", fontFamily: "var(--font-montserrat), sans-serif" })} />
+                      {di.verrouille ? (
+                        <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", lineHeight: "1.5", color: "#F59E0B" }}>
+                          {di.verrouTexte}
+                        </div>
+                      ) : null}
+                      <textarea value={di.motif ?? ""} onChange={di.setMotif} placeholder={di.motifAide} style={sx({ width: "100%", boxSizing: "border-box", minHeight: "56px", resize: "vertical", padding: "11px 13px", background: "#0C0618", border: `1px solid ${di.motifBord ?? ""}`, color: "#FFFFFF", fontSize: "12.5px", lineHeight: "1.55", fontFamily: "var(--font-montserrat), sans-serif" })} />
                       <div style={{ display: "flex", gap: "7px", flexWrap: "wrap" }}>
                         {liste(di.motifsTypes).map((mt, i_mt) => (
                           <Fragment key={i_mt}>
@@ -223,7 +233,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: "20px", flexWrap: "wrap", alignItems: "flex-end" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", maxWidth: "660px" }}>
-                  <div style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-0.02em" }}>Séance du 18 septembre</div>
+                  <div style={{ fontSize: "18px", fontWeight: "800", letterSpacing: "-0.02em" }}>{vm.P?.seanceTitre}</div>
                   {vm.explications ? (
                     <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.66)", textWrap: "pretty" }}>
                       Un dossier à la fois, un temps alloué, une décision par dossier. Rien ne sort de la séance sans un verbe, un porteur et une date.
@@ -300,18 +310,18 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                     </div>
                     {ag.ouvert ? (
                       <div style={{ padding: "0 20px 20px", display: "flex", flexDirection: "column", gap: "16px", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-                        <div style={{ paddingTop: "16px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px,1fr))", gap: "14px" }}>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        <div style={{ paddingTop: "16px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px,1fr))", gap: "14px", minWidth: "0" }}>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
                             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
                               Recommandation instruite
                             </div>
                             <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#00D9FF", textWrap: "pretty" }}>{ag.reco}</div>
                           </div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
                             <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
                               Motif porté au dossier
                             </div>
-                            <div style={{ fontSize: "12.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.76)", fontStyle: "italic", textWrap: "pretty" }}>
+                            <div style={{ fontSize: "12.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.76)", fontStyle: "italic", textWrap: "pretty", overflowWrap: "anywhere", minWidth: "0" }}>
                               {ag.motif}
                             </div>
                           </div>
@@ -330,6 +340,22 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                             </Fragment>
                           ))}
                         </div>
+                        {ag.autreOuvert ? (
+                          <div style={{ display: "flex", flexDirection: "column", gap: "9px", padding: "13px 15px", border: "1px solid rgba(167,139,250,0.4)", background: "rgba(167,139,250,0.06)" }}>
+                            <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
+                              {vm.L.xse1}
+                            </span>
+                            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                              {liste(ag.autres).map((ao, i_ao) => (
+                                <Fragment key={i_ao}>
+                                  <span onClick={ao.choisir} role="button" tabIndex={ao.choisir ? 0 : -1} aria-disabled={ao.choisir ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 13px", border: "1px solid #A78BFA", fontSize: "12px", fontWeight: "600", color: "#FFFFFF", cursor: "pointer", minWidth: "0", overflowWrap: "anywhere" }}>
+                                    {ao.nom}
+                                  </span>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
                         {ag.tranche ? (
                           <div style={sx({ borderLeft: `3px solid ${ag.decCouleur ?? ""}`, background: "rgba(255,255,255,0.035)", padding: "15px 18px", display: "flex", flexDirection: "column", gap: "12px" })}>
                             <div style={{ display: "flex", justifyContent: "space-between", gap: "14px", flexWrap: "wrap", alignItems: "baseline" }}>
@@ -341,16 +367,30 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                             <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.78)", maxWidth: "660px", textWrap: "pretty" }}>
                               {ag.decTexte}
                             </div>
+                            <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9px", letterSpacing: "1.2px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
+                              {ag.voixTitre}
+                            </span>
                             <div style={{ display: "flex", gap: "7px", flexWrap: "wrap" }}>
                               {liste(ag.voix).map((vo, i_vo) => (
                                 <Fragment key={i_vo}>
-                                  <span style={sx({ display: "flex", alignItems: "center", gap: "7px", padding: "5px 10px", border: `1px solid ${vo.bord ?? ""}`, background: "rgba(255,255,255,0.03)" })}>
-                                    <span style={sx({ width: "18px", height: "18px", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: `${vo.pastille ?? ""}`, color: "#0C0618", fontSize: "8.5px", fontWeight: "800" })}>
-                                      {vo.init}
+                                  <span style={sx({ display: "flex", flexDirection: "column", gap: "7px", padding: "7px 10px", border: `1px solid ${vo.bord ?? ""}`, background: "rgba(255,255,255,0.03)", minWidth: "0" })}>
+                                    <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
+                                      <span style={sx({ width: "18px", height: "18px", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", background: `${vo.pastille ?? ""}`, color: "#0C0618", fontSize: "8.5px", fontWeight: "800" })}>
+                                        {vo.init}
+                                      </span>
+                                      <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.72)" }}>{vo.nom}</span>
+                                      <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "0.7px", textTransform: "uppercase", color: `${vo.couleur ?? ""}` })}>
+                                        {vo.position}
+                                      </span>
                                     </span>
-                                    <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.72)" }}>{vo.nom}</span>
-                                    <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "0.7px", textTransform: "uppercase", color: `${vo.couleur ?? ""}` })}>
-                                      {vo.position}
+                                    <span style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
+                                      {liste(vo.choix).map((vc, i_vc) => (
+                                        <Fragment key={i_vc}>
+                                          <span onClick={vc.choisir} role="button" tabIndex={vc.choisir ? 0 : -1} aria-disabled={vc.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "3px 7px", border: `1px solid ${vc.bord ?? ""}`, background: `${vc.fond ?? ""}`, fontFamily: "var(--font-plex-mono), monospace", fontSize: "9px", letterSpacing: "0.6px", textTransform: "uppercase", color: `${vc.couleur ?? ""}`, cursor: `${vc.curseur ?? ""}` })}>
+                                            {vc.nom}
+                                          </span>
+                                        </Fragment>
+                                      ))}
                                     </span>
                                   </span>
                                 </Fragment>
@@ -438,7 +478,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                     ))}
                   </div>
                   <div style={{ borderLeft: "3px solid #00D9FF", background: "rgba(0,217,255,0.06)", padding: "16px 19px", display: "flex", flexDirection: "column", gap: "7px" }}>
-                    <div style={{ fontSize: "13.5px", fontWeight: "700" }}>Procès-verbal figé et horodaté</div>
+                    <div style={{ fontSize: "13.5px", fontWeight: "700" }}>Procès-verbal daté, à signer</div>
                     <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.74)", maxWidth: "700px", textWrap: "pretty" }}>
                       {vm.P?.pvTexte}
                     </div>

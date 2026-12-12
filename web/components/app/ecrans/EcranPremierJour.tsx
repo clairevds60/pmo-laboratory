@@ -23,7 +23,7 @@ export default function EcranPremierJour({ vm }: { vm: Vals }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(268px,1fr))", gap: "16px" }}>
             {liste(vm.gestes).map((ge, i_ge) => (
               <Fragment key={i_ge}>
-                <div className="pl-h17" onClick={ge.aller} role="button" tabIndex={ge.aller ? 0 : -1} aria-disabled={ge.aller ? undefined : true} onKeyDown={clavier} style={{ position: "relative", padding: "24px 22px", background: "#100A20", border: "1px solid rgba(255,255,255,0.10)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", cursor: "pointer", display: "flex", flexDirection: "column", gap: "12px" }}>
+                <div className="pl-h17" onClick={ge.aller} role="button" tabIndex={ge.aller ? 0 : -1} aria-disabled={ge.aller ? undefined : true} onKeyDown={clavier} style={sx({ position: "relative", padding: "24px 22px", background: "#100A20", border: "1px solid rgba(255,255,255,0.10)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", cursor: `${ge.curseur ?? ""}`, opacity: `${ge.opacite ?? ""}`, display: "flex", flexDirection: "column", gap: "12px" })}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
                     <div style={{ fontSize: "15px", fontWeight: "800", letterSpacing: "-0.2px" }}>{ge.titre}</div>
                     <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", color: "#00D9FF", whiteSpace: "nowrap" }}>
@@ -51,13 +51,18 @@ export default function EcranPremierJour({ vm }: { vm: Vals }) {
             <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)" }}>
               {liste(vm.jalonsAmorce).map((ja, i_ja) => (
                 <Fragment key={i_ja}>
-                  <div className="pl-h18" onClick={ja.aller} role="button" tabIndex={ja.aller ? 0 : -1} aria-disabled={ja.aller ? undefined : true} onKeyDown={clavier} style={{ display: "grid", gridTemplateColumns: "26px minmax(0,1fr) 90px", gap: "16px", alignItems: "center", padding: "15px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", cursor: "pointer" }}>
+                  <div className="pl-h18" onClick={ja.aller} role="button" tabIndex={ja.aller ? 0 : -1} aria-disabled={ja.aller ? undefined : true} onKeyDown={clavier} style={sx({ display: "grid", gridTemplateColumns: "26px minmax(0,1fr) 90px", gap: "16px", alignItems: "center", padding: "15px 20px", borderBottom: "1px solid rgba(255,255,255,0.05)", cursor: `${ja.curseur ?? ""}`, opacity: `${ja.opacite ?? ""}` })}>
                     <span style={sx({ width: "20px", height: "20px", border: `1px solid ${ja.couleur ?? ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "800", color: `${ja.couleur ?? ""}` })}>
                       {ja.marque}
                     </span>
                     <div style={{ minWidth: "0" }}>
                       <div style={sx({ fontSize: "13.5px", fontWeight: "600", color: `${ja.texte ?? ""}` })}>{ja.nom}</div>
                       <div style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", marginTop: "3px" }}>{ja.detail}</div>
+                      {ja.droitVisible ? (
+                        <div data-droit-jalon="1" style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "0.6px", textTransform: "uppercase", color: "#F59E0B", marginTop: "5px" }}>
+                          {ja.droitTexte}
+                        </div>
+                      ) : null}
                     </div>
                     <div style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", letterSpacing: "1px", textTransform: "uppercase", textAlign: "right", color: `${ja.couleur ?? ""}` })}>
                       {ja.etat}
