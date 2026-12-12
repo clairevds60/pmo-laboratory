@@ -83,11 +83,16 @@ Les données affichées dans l'outil sont fictives (démonstration).
 - `web/out`, `web/.next` et `web/node_modules` sont ignorés par git.
 
 ## L'outil PMO Lab : écrans générés
-Les écrans viennent de la maquette Claude Design « PMO Lab App » (artefact claude.ai
-https://claude.ai/code/artifact/504a1c84-eaa5-427c-b9b9-bfb16934f769, version actuelle : **v7**).
-Un script la convertit en composants React :
+Les écrans viennent de la maquette « PMO Lab App v7 » **corrigée** : branche `integration` du
+dépôt local `.claude/worktrees/maquette-git` (sur le poste de Claire, hors GitHub). Dernier commit
+converti : **012809a** (vagues 1 et 2a). Copie propre à convertir :
+`.claude/worktrees/maquette-integration/PMO Lab App v7.dc.html`.
+**Ne plus convertir depuis l'artefact Claude Design d'origine**
+(https://claude.ai/code/artifact/504a1c84-eaa5-427c-b9b9-bfb16934f769) : il est plus ancien, une
+conversion depuis lui effacerait toutes les corrections (décision de Claire du 12/12/2026 : les
+corrections vont directement sur le site). Un script convertit la maquette en composants React :
 
-    node outils/convertir-maquette.mjs "<chemin>/PMO Lab App vN.dc.html"
+    node outils/convertir-maquette.mjs "<chemin>/PMO Lab App v7.dc.html"
 
 - Fichiers **GÉNÉRÉS** (commentaire en tête ; `reglages.json` n'en a pas, il porte le nom de la
   maquette dans son champ `maquette`) dans `web/components/app/` : `Coquille.tsx`,
@@ -105,7 +110,7 @@ Un script la convertit en composants React :
 - Si le calcul d'un écran échoue une fois, `OutilPmoLab` garde le dernier affichage. Si rien
   n'a pu s'afficher, ou si la même panne revient à l'état suivant, `web/app/app/error.tsx`
   montre un message (« Réessayer » repart d'un outil neuf). `OutilPmoLab` remonte aussi la
-  page en haut à chaque changement d'écran.
+  page en haut à chaque changement d'écran, et d'une fiche projet ou de demande à une autre.
 - **Enregistrement des données** (`enregistrement.ts`, branché dans `OutilPmoLab` et
   `web/app/app/EspaceOutil.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
   par-dessus la démonstration) est enregistré une demi-seconde après chaque modification, et
@@ -132,18 +137,17 @@ Un script la convertit en composants React :
   banc Playwright, et `.claude/workflows/e2e-pmo-lab.js`, parcours confiés à des agents, dont
   un sur l'enregistrement), exclus de git par `.git/info/exclude`. Les relancer après un
   changement de l'outil ou de son enregistrement.
-- Récupérer la maquette : avec l'outil `claude-artifacts`, `list_files` puis `read_file`
-  (avec `paths`) sur le lien ci-dessus. Prendre le fichier placé directement dans `project/`
-  (`project/PMO Lab App vN.dc.html`), pas une copie du même nom rangée dans un sous-dossier
-  (par exemple `project/uploads/`) : ce n'est pas forcément le même contenu, et l'en-tête des
-  fichiers générés dirait « vN » dans les deux cas, l'erreur ne se verrait pas. Toujours
-  repartir de l'artefact : une copie locale du même nom peut être plus ancienne. Enregistrer
-  le fichier `.dc.html` où l'on veut (inutile de l'ajouter au dépôt), sous son nom
-  d'origine : l'en-tête des fichiers générés le reprend.
-- **Avant de reconvertir** : les corrections de chiffres du commit « Corriger les chiffres de
-  l'outil et son affichage sur téléphone » ont été faites dans une copie corrigée de la
-  maquette. Tant qu'elles ne sont pas reportées dans la maquette Claude Design elle-même,
-  une conversion depuis l'artefact les efface.
+- Récupérer la maquette : la copie `maquette-integration`, au commit de `integration` à publier
+  (la conversation d'audit coordonne les fusions dans `integration`). Garder le nom d'origine
+  du fichier (l'en-tête des fichiers générés le reprend) et écrire le commit de `integration`
+  dans le message du commit de conversion. La source (`*.dc.html` et historique de
+  maquette-git) n'existe que sur ce poste, sans sauvegarde : les `*.dc.html` sont exclus du
+  dépôt public, seul le résultat de la conversion y est gardé.
+- **Avant de reconvertir** : vérifier que la source vient bien de `integration` (pas de
+  l'artefact, pas d'une copie téléchargée), puis comparer les clés d'état de l'ancien et du
+  nouveau moteur avec `.claude/banc/agents/verif-enregistrement/cles-etat.cjs` (voir
+  « Enregistrement des données ») ; après la conversion, construire et repasser les contrôles
+  de l'enregistrement sur l'export.
 - La conversion s'arrête avec un message clair, sans rien écrire, sur ce qu'elle ne sait pas
   traiter : fichier qui n'est pas une maquette, nom qui ne finit pas par `.dc.html` (copie
   « (1) » du navigateur), gabarit mal formé (avec le numéro de ligne), réglages illisibles,
