@@ -151,3 +151,27 @@
     font-size: 18px;
   }
 }
+
+/* petit téléphone (moins de 390 px) : le dessin fait moins de 300 px de large, on regrossit encore un peu */
+@media (max-width: 389px) {
+  .svg text {
+    font-size: 40px;
+  }
+}
+
+/* téléphone : « relevé de juillet » descend un peu pour ne pas toucher le « p » de « −16 pts », juste au-dessus */
+@media (max-width: 520px) {
+  .svg text[y="176"] {
+    transform: translateY(12px);
+  }
+}
+
+/* grand téléphone couché, petite tablette (521 à 620 px) : 20 unités ne donnaient que 8,5 à 10 px */
+@media (min-width: 521px) and (max-width: 620px) {
+  .svg text {
+    font-size: 26px;
+  }
+  .svg text[fill="#F59E0B"] {
+    font-size: 34px;
+  }
+}

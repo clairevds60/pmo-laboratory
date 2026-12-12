@@ -258,7 +258,7 @@ function extraireSections(noeud) {
       const [dossier, nom] = NOMS[m[1]] || ["ecrans", nomAuto(m[1])];
       const cle = dossier + "/" + nom;
       if (fichiersSections.has(cle)) {
-        throw new Error(`Deux sections produiraient le même fichier ${cle}.tsx : « ${fichiersSections.get(cle)} » et « ${m[1]} ». Renommer l'une des deux dans la maquette (ou ajuster NOMS).`);
+        arreter(`Deux sections produiraient le même fichier ${cle}.tsx : « ${fichiersSections.get(cle)} » et « ${m[1]} ». Renommer l'une des deux dans la maquette (ou ajuster NOMS).`);
       }
       fichiersSections.set(cle, m[1]);
       courant = { dossier, nom, titre: m[1], noeuds: [] };
@@ -284,7 +284,7 @@ extraireSections(arbre);
  * ------------------------------------------------------------------ */
 // mots réservés du langage, et noms que le code généré utilise lui-même (une variable de boucle les masquerait)
 const RESERVES = new Set(("do in if for new var let try case else enum void with break catch class const super throw while yield delete export import return switch typeof default extends finally package private continue debugger function arguments interface protected implements instanceof static public" +
-  " vm liste sx cssDe Fragment React undefined").split(" "));
+  " vm liste sx cssDe clavier Fragment React undefined").split(" "));
 const POLICES = [
   [/'Montserrat',\s*sans-serif/g, "var(--font-montserrat), sans-serif"],
   [/'IBM Plex Mono',\s*monospace/g, "var(--font-plex-mono), monospace"],
@@ -306,7 +306,7 @@ function expr(src, portee) {
   if (/^(true|false|null|undefined)$/.test(e) || /^-?\d+(\.\d+)?$/.test(e)) return e;
   if (/^(['"]).*\1$/.test(e)) return JSON.stringify(e.slice(1, -1));
   if (e[0] === "!") return "!(" + expr(e.slice(1), portee) + ")";
-  if (!/^[A-Za-z_$][\w$]*(\.[\w$]+)*$/.test(e)) throw new Error("Trou non pris en charge : {{ " + e + " }}");
+  if (!/^[A-Za-z_$][\w$]*(\.[\w$]+)*$/.test(e)) arreter("Trou non pris en charge : {{ " + e + " }}");
   const [tete, ...suite] = e.split(".");
   let base, sur;
   if (tete === "$index") { base = portee.index; sur = 0; }
@@ -551,7 +551,7 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
     if (nom.startsWith("hint-")) continue;
     if (nom.startsWith("style-")) {
       if ((valeur || "").includes("{{")) {
-        throw new Error(`Attribut ${nom} calculé ({{ … }}) sur <${tag}> : une classe CSS ne peut pas dépendre d'une valeur. Le remplacer dans la maquette par un style en ligne calculé.`);
+        arreter(`Attribut ${nom} calculé ({{ … }}) sur <${tag}> : une classe CSS ne peut pas dépendre d'une valeur. Le remplacer dans la maquette par un style en ligne calculé.`);
       }
       classes.push(classePseudo(nom.slice(6), valeur));
       continue;
@@ -610,7 +610,14 @@ function jsxElement(el, portee, parentEl, ind, besoins, bordsExt = null) {
     props.push("style={" + s.code + "}");
   }
   const ouverture = "<" + tag + (props.length ? " " + props.join(" ") : "");
-  const sousPortee = { ...portee, svg: dansSvg, pre: preDe(el, portee.pre) };
+  // bouton natif, prévu par la maquette ou ajouté ci-dessus : ce qu'il contient ne devrait pas devenir un bouton à son tour
+  const estBouton = tag.toLowerCase() === "button" || props.includes('role="button"');
+  // un bouton dans un bouton : le clavier marche, mais un lecteur d'écran peut ne pas annoncer celui du dedans
+  if (estBouton && portee.bouton) {
+    console.warn(`! <${tag}${clic ? " " + clic : ""}> est placé dans un autre bouton, ${portee.bouton} : deux boutons imbriqués, à revoir dans la maquette (par exemple, porter le clic de la carte sur son titre plutôt que sur toute la carte).`);
+  }
+  const bouton = estBouton ? `<${tag}${clic ? " " + clic : ""}>` : portee.bouton;
+  const sousPortee = { ...portee, svg: dansSvg, pre: preDe(el, portee.pre), bouton };
   const enfants = jsxEnfants(el.enfants, sousPortee, el, ind + "  ", besoins).flat();
   if (!enfants.length) return [ind + ouverture + " />"];
   if (enfants.length === 1 && ind.length + ouverture.length + enfants[0].trim().length < 150 && !/^\s*</.test(enfants[0]) && !/^\s*\{(liste|.*\? \()/.test(enfants[0])) {
@@ -693,12 +700,12 @@ for (const st of sf.statements) {
   if (ts.isClassDeclaration(st) && st.name?.text === "Component") { classe = st; continue; }
   if (ts.isClassDeclaration(st) && st.name) noms.push(st.name.text); // classe d'aide : exportée comme une donnée
   if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) {
-    if (!ts.isIdentifier(d.name)) throw new Error("Déclaration par décomposition non prise en charge en tête du script (ligne " + (sf.getLineAndCharacterOfPosition(d.getStart()).line + 1) + ") : la réécrire en déclarations simples dans la maquette.");
+    if (!ts.isIdentifier(d.name)) arreter("Déclaration par décomposition non prise en charge en tête du script (ligne " + (sf.getLineAndCharacterOfPosition(d.getStart()).line + 1) + ") : la réécrire en déclarations simples dans la maquette.");
     noms.push(d.name.text);
   }
   if (ts.isFunctionDeclaration(st) && st.name) noms.push(st.name.text);
 }
-if (!classe) throw new Error("Classe Component introuvable dans le script de la maquette");
+if (!classe) arreter("Classe Component introuvable dans le script de la maquette");
 // Les données deviennent des imports, en lecture seule : la logique ne doit pas les réaffecter.
 {
   const exportes = new Set(noms);
@@ -761,12 +768,12 @@ if (!classe) throw new Error("Classe Component introuvable dans le script de la 
     ts.forEachChild(n, visiter);
   };
   visiter(classe);
-  if (affectees.size) throw new Error("La logique réaffecte des données du script (" + [...affectees].join(", ") + ") : impossible une fois en import. Les ranger dans l'état ou dans un objet.");
+  if (affectees.size) arreter("La logique réaffecte des données du script (" + [...affectees].join(", ") + ") : impossible une fois en import. Les ranger dans l'état ou dans un objet.");
 }
 const debutClasse = classe.getFullStart();
 const donnees = script.slice(0, debutClasse).trim();
 const suiteClasse = script.slice(classe.getEnd()).trim();
-if (suiteClasse) throw new Error("Code inattendu après la classe Component : " + suiteClasse.slice(0, 80));
+if (suiteClasse) arreter("Code inattendu après la classe Component : " + suiteClasse.slice(0, 80));
 const coupe = (liste, n) => liste.reduce((acc, x, i) => (i % n ? acc[acc.length - 1].push(x) : acc.push([x]), acc), []);
 const listeNoms = coupe(noms, 8).map((l) => "  " + l.join(", ") + ",").join("\n");
 

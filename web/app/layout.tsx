@@ -33,6 +33,26 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0c0618" };
 
+/**
+ * Politique de sécurité du contenu « de périmètre » : la page ne charge et n'envoie rien ailleurs que sur ce site,
+ * sauf les logos lus sur clairevandesype.com. Elle n'arrête pas un script injecté dans la page ('unsafe-inline'
+ * reste nécessaire : Next écrit des scripts dans chaque page). Les exports de l'outil (lien « blob: » avec
+ * « download ») et le stockage du navigateur ne dépendent pas de cette politique.
+ * En développement, Next a besoin de plus : pas de balise.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://clairevandesype.com",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,6 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${montserrat.variable} ${plexMono.variable}`}>
+      <head>{process.env.NODE_ENV === "production" ? <meta httpEquiv="Content-Security-Policy" content={CSP} /> : null}</head>
       <body>{children}</body>
     </html>
   );

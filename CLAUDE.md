@@ -9,8 +9,8 @@ Ces consignes complètent celles de Claire (répondre en français, simplement, 
   GitHub Pages sert pour toute adresse inconnue.
 - L'outil PPM **PMO Lab**, accessible après connexion : `/connexion` puis `/app`.
 - Publication : à chaque envoi sur `main` (ou lancement manuel sur GitHub), GitHub Actions
-  (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (Node 22),
-  lance le contrôle `outils/verifier-site.mjs`, et ne publie le dossier `web/out` sur GitHub
+  (`.github/workflows/deploy.yml`) fait `npm ci` puis `npm run build` dans `web/` (version de
+  Node écrite dans `web/.nvmrc`), lance le contrôle `outils/verifier-site.mjs`, et ne publie le dossier `web/out` sur GitHub
   Pages que si ce contrôle passe : sinon rien n'est publié et le site en ligne reste tel quel
   (un simple avertissement ne bloque pas). Les droits sont donnés tâche par tâche : la
   construction peut seulement lire le dépôt, seule la mise en ligne peut publier.
@@ -25,6 +25,11 @@ Ces consignes complètent celles de Claire (répondre en français, simplement, 
 - Petits textes clairs (sur-titres) posés sur un fond violet : utiliser `--cyan-clair`
   (`web/app/globals.css`) ou la classe `eyebrowSurViolet` (`web/components/section.module.css`) ;
   sur le violet clair du dégradé, le cyan pur n'atteint pas le contraste de 4,5:1.
+- Le site impose une politique de sécurité du contenu (balise `meta` dans
+  `web/app/layout.tsx`, écrite à la construction seulement, donc absente avec `npm run dev`).
+  Tout nouveau chargement venant d'un autre site (image, script, police, cadre, appel réseau)
+  doit y être ajouté, sinon le navigateur le bloque. Si les logos sont copiés dans le site,
+  retirer `https://clairevandesype.com` de la ligne `img-src`.
 - `outils/` : trois scripts (conversion de la maquette, gestion des comptes, contrôle du site).
 - `LICENSE.md` : tous droits réservés, aucune licence libre. Ne pas la remplacer.
 
@@ -47,17 +52,17 @@ Les données affichées dans l'outil sont fictives (démonstration).
 - Le dépôt n'a pas de suite de tests. Sur chaque pull request, GitHub Actions
   (`.github/workflows/verification.yml`) construit le site puis lance
   `outils/verifier-site.mjs` : pages indispensables, liens et ancres (majuscules comprises,
-  comme sur GitHub Pages), fichiers appelés par les pages (scripts, styles, polices, images,
-  image de partage), titres, adresse officielle de chaque page, `robots.txt`, plan du site,
+  comme sur GitHub Pages), fichiers appelés par les pages ou chargés à la demande par le code
+  (scripts, styles, polices, images, image de partage), titres, adresse officielle de chaque page, `robots.txt`, plan du site,
   aucun fichier privé ou inattendu publié (un nouveau type de fichier voulu s'ajoute à
   `EXTENSIONS` dans le script). Une mention « à compléter » n'est qu'un avertissement.
   Avant de proposer une pull request : `npm run build` puis `npm run verifier` dans `web/`,
   et vérifier le changement dans l'aperçu local. Ne pas relancer toute une suite de contrôles
   « pour voir ».
 - Avant une publication, à la main : `npm --prefix web run verifier -- --liens-externes`
-  vérifie en plus que les liens vers d'autres sites (logos et PDF de clairevandesype.com,
-  LinkedIn…) répondent encore. Il ne fait que prévenir et n'est jamais lancé sur les pull
-  requests.
+  vérifie en plus que les liens vers d'autres sites (logos et pages de clairevandesype.com,
+  Calendly, CNIL…) répondent encore ; LinkedIn refuse les programmes et sort en « non
+  vérifiable ». Il ne fait que prévenir et n'est jamais lancé sur les pull requests.
 - Nouvelle page publique : l'ajouter à `web/components/site.ts` (plan du site), avec un seul
   `h1` et un `<main id="contenu">`. Le contrôle refuse l'oubli.
 - Ne pas commiter `web/AGENTS.md` : `next dev` le réécrit à chaque lancement (consignes en
@@ -69,9 +74,9 @@ Les données affichées dans l'outil sont fictives (démonstration).
 - Première fois sur un poste : `npm --prefix web ci`.
 - Contrôler les types sans construire : `node web/node_modules/typescript/bin/tsc --noEmit -p web`
   depuis la racine du dépôt (`npx tsc` n'y trouve pas TypeScript, installé seulement dans `web/`).
-- La publication et le contrôle des pull requests utilisent Node 22 (écrit dans les deux
-  fichiers de `.github/workflows/`), maintenu jusqu'au 30 avril 2027 : avant cette date,
-  passer ces deux lignes à une version maintenue (et `@types/node` dans `web/package.json`).
+- La publication et le contrôle des pull requests utilisent la version de Node écrite dans
+  `web/.nvmrc` (22, maintenue jusqu'au 30 avril 2027) : avant cette date, y mettre une version
+  maintenue (et accorder `@types/node` dans `web/package.json`).
   Le poste local peut avoir une version plus récente : c'est le contrôle de la pull request
   qui fait foi.
 - Pour voir l'outil, se connecter sur `/connexion` avec un compte (voir « Connexion »).
@@ -146,7 +151,7 @@ Un script la convertit en composants React :
 - La conversion rend utilisables au clavier les éléments cliquables de la maquette :
   `role="button"`, `tabIndex`, Entrée et Espace (aide `clavier` de `outils.ts`). Elle liste à
   la fin ceux qu'elle laisse de côté (fonds de fenêtre, enveloppes) et signale un élément
-  cliquable qui contiendrait un champ ou un lien.
+  cliquable qui contiendrait un champ ou un lien, ou un bouton placé dans un autre bouton.
 - Les polices (Montserrat, IBM Plex Mono) passent par les variables `next/font` du site
   (`--font-montserrat`, `--font-plex-mono`, définies dans `web/app/layout.tsx`).
 - Après une conversion : `npm run build` dans `web/`, puis regarder `/app`.
@@ -181,7 +186,9 @@ Un script la convertit en composants React :
   format** (sans `version`) reste accepté tel quel, mais ses valeurs publiées suffisent à
   fabriquer une session. Lui donner un nouveau mot de passe (`node outils/compte.mjs
   <identifiant>`) le passe en version 2 : le faire pour chaque ancien compte, en prévenant son
-  titulaire (le mot de passe change). Une version inconnue est refusée.
+  titulaire (le mot de passe change). Le faire juste avant de publier : jusqu'à la publication,
+  le site en ligne ne reconnaît que l'ancien mot de passe, que le script retire des notes. Une
+  version inconnue est refusée.
 - Les identifiants et mots de passe **en clair** vivent UNIQUEMENT dans `acces.local.txt`, à la
   racine du **dossier principal** (même quand on travaille dans une copie). Il est ignoré par
   git : ne jamais le commiter, ne jamais l'afficher ni en recopier le contenu (réponse, commit,
@@ -236,4 +243,6 @@ Typographie des textes affichés : « e-mail » (jamais « email » ni « courri
 entre les milliers, entre un nombre et son unité (`€`, `%`, `h`…) et devant `HT` et `TTC`. Jamais
 dans une URL, un attribut technique (`href`, `className`, `id`), les `metadata` ni l'objet ou le
 corps d'un courriel préparé. Un texte lu par les lecteurs d'écran (`aria-label`, `aria-valuetext`)
-peut en avoir.
+peut en avoir. Apostrophe courbe (’) dans tous les textes affichés et les textes alternatifs ;
+jamais dans le code (chaînes techniques, clés, classes, adresses), ni dans l'objet ou le corps
+d'un courriel préparé.

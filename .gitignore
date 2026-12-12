@@ -3,12 +3,15 @@
 acces.local.txt
 
 # Toute variante du fichier des mots de passe : copie faite dans l'Explorateur
-# (« acces.local - Copie.txt »), sauvegarde d'éditeur (« acces.local.txt~ », « .bak »),
-# fichier provisoire de outils/compte.mjs (« .….provisoire.local »)
+# (« acces.local - Copie.txt », « acces (1).txt »), sauvegarde d'éditeur (« acces.local.txt~ »,
+# « .bak »), fichier provisoire de outils/compte.mjs (« .….provisoire.local.txt »).
+# À la racine, seuls « acces.… » et « acces … » sont visés : « accessibilite.md » reste suivi.
 *.local.*
 *.local
 *.local~
-/acces*
+*.local *
+/acces.*
+/acces *
 
 # Secrets d'environnement : jamais dans un dépôt public
 .env

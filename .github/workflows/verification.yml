@@ -25,7 +25,7 @@ jobs:
       - name: Installer Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22 # même version que dans deploy.yml
+          node-version-file: web/.nvmrc # la version de Node est écrite une seule fois, dans web/.nvmrc
           cache: npm
           cache-dependency-path: web/package-lock.json
       - name: Installer les dépendances

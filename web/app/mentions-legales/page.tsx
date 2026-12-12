@@ -23,7 +23,7 @@ export default function MentionsLegales() {
         <div className={styles.inner}>
           <div className={styles.eyebrow}>Informations légales</div>
           <h1 className={styles.title}>Mentions légales</h1>
-          <p className={styles.lead}>Qui édite ce site, qui l&apos;héberge, et comment nous joindre.</p>
+          <p className={styles.lead}>Qui édite ce site, qui l’héberge, et comment nous joindre.</p>
           <p className={styles.date}>Dernière mise à jour&nbsp;: 10 décembre 2026</p>
 
           <section className={styles.section}>
@@ -68,7 +68,7 @@ export default function MentionsLegales() {
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Hébergeur</h2>
-            <p>Le site et l&apos;outil de démonstration sont hébergés par le service GitHub Pages.</p>
+            <p>Le site et l’outil de démonstration sont hébergés par le service GitHub Pages.</p>
             <dl className={styles.fiche}>
               <dt>Société</dt>
               <dd>GitHub, Inc.</dd>
@@ -82,30 +82,30 @@ export default function MentionsLegales() {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.h2}>L&apos;outil en ligne</h2>
+            <h2 className={styles.h2}>L’outil en ligne</h2>
             <p>
               La version de PMO Lab accessible depuis ce site est une démonstration. Les projets, les personnes et les
-              montants qu&apos;elle affiche sont fictifs. N&apos;y saisissez pas d&apos;information confidentielle.
+              montants qu’elle affiche sont fictifs. N’y saisissez pas d’information confidentielle.
             </p>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles.h2}>Propriété intellectuelle</h2>
             <p>
-              Les textes, les modèles, les écrans et le code de ce site sont l&apos;œuvre de {EDITEUR.nom}, sauf mention
+              Les textes, les modèles, les écrans et le code de ce site sont l’œuvre de {EDITEUR.nom}, sauf mention
               contraire. Tous droits réservés&nbsp;: les copier, les rediffuser ou les revendre demande un accord écrit.
-              L&apos;accès au code sur GitHub ne vaut pas autorisation.
+              L’accès au code sur GitHub ne vaut pas autorisation.
             </p>
             <p>
-              Les noms et les logos d&apos;entreprises cités appartiennent à leurs propriétaires. Ils illustrent le parcours
-              de {EDITEUR.nom}&nbsp;; ils n&apos;indiquent ni partenariat, ni recommandation de l&apos;outil.
+              Les noms et les logos d’entreprises cités appartiennent à leurs propriétaires. Ils illustrent le parcours
+              de {EDITEUR.nom}&nbsp;; ils n’indiquent ni partenariat, ni recommandation de l’outil.
             </p>
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.h2}>Liens vers d&apos;autres sites</h2>
+            <h2 className={styles.h2}>Liens vers d’autres sites</h2>
             <p>
-              Certains liens mènent vers d&apos;autres sites (clairevandesype.com, LinkedIn, Calendly). Chacun applique ses
+              Certains liens mènent vers d’autres sites (clairevandesype.com, LinkedIn, Calendly). Chacun applique ses
               propres conditions.
             </p>
           </section>
@@ -121,7 +121,7 @@ export default function MentionsLegales() {
             <h2 className={styles.h2}>Signaler un problème</h2>
             <p>
               Une erreur, un contenu qui vous concerne, une question&nbsp;: écrivez à{" "}
-              <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>. Le droit français s&apos;applique à ce site.
+              <a href={`mailto:${EDITEUR.courriel}`}>{EDITEUR.courriel}</a>. Le droit français s’applique à ce site.
             </p>
           </section>
         </div>

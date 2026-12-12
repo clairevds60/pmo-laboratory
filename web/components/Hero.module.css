@@ -122,7 +122,8 @@
   font-weight: 700;
   letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--cyan-clair);
+  /* blanc, pas --cyan-clair : ici passent aussi les rayons tournants, et seul le blanc reste au-dessus de 4,5:1 */
+  color: #fff;
 }
 
 .ruler {

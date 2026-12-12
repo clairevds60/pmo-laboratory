@@ -23,7 +23,7 @@ const FORMULES: Formule[] = [
     tagline: "Le PMO seul aux commandes",
     mensuel: { montant: "39\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
     annuel: { montant: "390\u00a0€", unite: "HT / an", detail: "Soit 32,50\u00a0€\u00a0HT par mois" },
-    meta: "1 utilisateur · jusqu'à 20 projets",
+    meta: "1 utilisateur · jusqu’à 20 projets",
     features: [
       "Portefeuille et vue COMEX",
       "Registre des risques",
@@ -39,11 +39,11 @@ const FORMULES: Formule[] = [
     tagline: "Un PMO et son portefeuille",
     mensuel: { montant: "149\u00a0€", unite: "HT / mois", detail: "Sans engagement" },
     annuel: { montant: "1\u00a0490\u00a0€", unite: "HT / an", detail: "Soit 124,17\u00a0€\u00a0HT par mois" },
-    meta: "Jusqu'à 10 utilisateurs · projets illimités",
+    meta: "Jusqu’à 10 utilisateurs · projets illimités",
     features: [
       "Tout Solo, plus\u00a0:",
       "Charge & capacité par profil",
-      "Grille d'arbitrage pondérée",
+      "Grille d’arbitrage pondérée",
       "Comptes rendus de comité",
       "CAPEX / OPEX et trajectoire",
       "Rôles et droits par utilisateur",
@@ -59,7 +59,7 @@ const FORMULES: Formule[] = [
     meta: "Utilisateurs illimités · plusieurs entités",
     features: [
       "Tout Équipe, plus\u00a0:",
-      "SSO et annuaire d'entreprise",
+      "SSO et annuaire d’entreprise",
       "Hébergement à convenir ensemble",
       "Consolidation multi-portefeuilles",
       "Reprise de vos référentiels",
@@ -72,7 +72,7 @@ const FORMULES: Formule[] = [
 
 const RYTHMES = [
   { id: "mensuel", label: "Mensuel" },
-  { id: "annuel", label: "Annuel — 2 mois offerts" },
+  { id: "annuel", label: "Annuel — 2\u00a0mois offerts" },
 ] as const;
 
 type Rythme = (typeof RYTHMES)[number]["id"];
