@@ -120,7 +120,7 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   (`localStorage`, clé `pmolab.donnees.v1.<identifiant>`), rien n'est envoyé. Un enregistrement
   illisible, d'un autre format, ou qui empêche l'écran de se calculer, est mis de côté
   (`….ecarte`) et l'outil repart de la démonstration. En bas du menu, « Repartir de la
-  démonstration » efface l'enregistrement du compte, après confirmation.
+  démonstration » efface l'enregistrement du compte et sa copie mise de côté, après confirmation.
   Limites voulues à ce stade : le portefeuille de base reste la démonstration (seuls les
   changements sont gardés) ; rien n'est partagé entre postes ni entre collègues ; deux onglets
   du même compte, le dernier qui écrit l'emporte. Le jour où l'outil a son serveur, un autre

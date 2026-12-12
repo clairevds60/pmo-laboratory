@@ -133,12 +133,12 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     if (document.visibilityState === "hidden") this.enregistrer();
   };
 
-  /** « Repartir de la démonstration » : efface l'enregistrement du compte, après confirmation, puis recharge. */
+  /** « Repartir de la démonstration » : efface l'enregistrement du compte et sa copie mise de côté, après confirmation, puis recharge. */
   private repartirDeLaDemo = () => {
     const en = this.moteur.state.langue === "en";
     const question = en
       ? "Erase everything you have entered in the tool on this browser and start again from the demo data? This cannot be undone."
-      : "Effacer tout ce que vous avez saisi dans l'outil sur ce navigateur et repartir des données de démonstration ? Cette action est définitive.";
+      : "Effacer tout ce que vous avez saisi dans l’outil sur ce navigateur et repartir des données de démonstration\u00a0? Cette action est définitive.";
     if (!window.confirm(question)) return;
     this.enregistrementArrete = true;
     clearTimeout(this.minuterieEnregistrement);
