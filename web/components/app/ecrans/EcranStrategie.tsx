@@ -32,8 +32,8 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
               <div style={{ fontSize: "13px", lineHeight: "1.65", color: "rgba(255,255,255,0.72)", maxWidth: "860px" }}>{vm.L.p2}</div>
             ) : null}
             <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
-              <div style={{ minWidth: "1080px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) repeat(8, 74px) 128px", gap: "0 8px", padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" }}>
+              <div style={sx({ minWidth: `${vm.ye1LargeurBp ?? ""}` })}>
+                <div style={sx({ display: "grid", gridTemplateColumns: `${vm.ye1GrilleBp ?? ""}`, gap: "0 8px", padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.1)", background: "#0D0719", fontSize: "9.5px", fontWeight: "700", letterSpacing: "0.6px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)" })}>
                   <div>{vm.L.p5}</div>
                   {liste(vm.colsBp).map((cb, i_cb) => (
                     <Fragment key={i_cb}>
@@ -44,7 +44,7 @@ export default function EcranStrategie({ vm }: { vm: Vals }) {
                 </div>
                 {liste(vm.lignesBp).map((lb, i_lb) => (
                   <Fragment key={i_lb}>
-                    <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) repeat(8, 74px) 128px", gap: "0 8px", padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" }}>
+                    <div style={sx({ display: "grid", gridTemplateColumns: `${vm.ye1GrilleBp ?? ""}`, gap: "0 8px", padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.05)", alignItems: "center" })}>
                       <div style={{ minWidth: "0" }}>
                         <div style={{ fontSize: "12.5px", fontWeight: "600", lineHeight: "1.3" }}>{lb.enjeu}</div>
                         <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginTop: "3px" }}>

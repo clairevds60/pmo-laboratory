@@ -23,6 +23,33 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                   {vm.L.gq1}
                 </span>
               ) : null}
+              {vm.fd?.leverVisibleYe3 ? (
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px", maxWidth: "380px" }}>
+                  <span onClick={vm.fd?.leverYe3} title={vm.fd?.leverTitreYe3} data-geste="lever-refus" role="button" tabIndex={vm.fd?.leverYe3 ? 0 : -1} aria-disabled={vm.fd?.leverYe3 ? undefined : true} onKeyDown={clavier} style={sx({ padding: "12px 20px", border: `1px solid ${vm.fd?.leverBordYe3 ?? ""}`, background: `${vm.fd?.leverFondYe3 ?? ""}`, fontSize: "11.5px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: `${vm.fd?.leverCurseurYe3 ?? ""}`, opacity: `${vm.fd?.leverOpaciteYe3 ?? ""}`, whiteSpace: "nowrap" })}>
+                    {vm.L.ye31}
+                  </span>
+                  {vm.fd?.leverRaisonVisibleYe3 ? (
+                    <div data-raison="lever-refus" style={{ fontSize: "12px", lineHeight: "1.5", color: "rgba(255,255,255,0.72)" }}>
+                      {vm.fd?.leverRaisonYe3}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              {vm.fd?.leverMotifVisibleYe3 ? (
+                <div style={{ flex: "1 1 100%", display: "flex", flexDirection: "column", gap: "10px", padding: "16px 18px", border: "1px solid #EF4444", background: "rgba(255,255,255,0.02)" }}>
+                  <div style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#FFFFFF", fontWeight: "700" }}>{vm.L.ye32}</div>
+                  <textarea rows={3} value={vm.fd?.leverMotifYe3 ?? ""} onChange={vm.fd?.saisirLeverYe3} aria-label={vm.L.ye32} style={{ width: "100%", boxSizing: "border-box", padding: "11px 13px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.55", resize: "vertical" }} />
+                  <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
+                    <span onClick={vm.fd?.confirmerLeverYe3} role="button" tabIndex={vm.fd?.confirmerLeverYe3 ? 0 : -1} aria-disabled={vm.fd?.confirmerLeverYe3 ? undefined : true} onKeyDown={clavier} style={sx({ padding: "12px 20px", background: `${vm.fd?.leverFondOkYe3 ?? ""}`, border: "1px solid #00D9FF", color: `${vm.fd?.leverTexteOkYe3 ?? ""}`, fontSize: "12px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" })}>
+                      {vm.L.ye33}
+                    </span>
+                    <span onClick={vm.fd?.annulerLeverYe3} role="button" tabIndex={vm.fd?.annulerLeverYe3 ? 0 : -1} aria-disabled={vm.fd?.annulerLeverYe3 ? undefined : true} onKeyDown={clavier} style={{ padding: "12px 20px", border: "1px solid rgba(255,255,255,0.24)", fontSize: "12px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", cursor: "pointer" }}>
+                      {vm.L.n202}
+                    </span>
+                    <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.6)" }}>{vm.fd?.leverAideYe3}</span>
+                  </div>
+                </div>
+              ) : null}
             </div>
           ) : null}
           {vm.fd?.projetCreeVisible ? (
@@ -416,6 +443,9 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                   {vm.fd?.critRien ? (
                     <div style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#10B981" }}>{vm.L.xin1}</div>
                   ) : null}
+                  {vm.fd?.critRefusVisibleYe3 ? (
+                    <div data-raison="demande-refusee" style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#EF4444" }}>{vm.fd?.critRefusYe3}</div>
+                  ) : null}
                   {vm.fd?.promouvoirVisible ? (
                     <span className="pl-h7" onClick={vm.fd?.promouvoir} role="button" tabIndex={vm.fd?.promouvoir ? 0 : -1} aria-disabled={vm.fd?.promouvoir ? undefined : true} onKeyDown={clavier} style={{ alignSelf: "flex-start", marginTop: "4px", padding: "11px 18px", border: "1px solid rgba(0,217,255,0.5)", background: "rgba(0,217,255,0.1)", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer" }}>
                       {vm.L.fd24}
@@ -430,7 +460,11 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                 <div style={{ fontSize: "15px", fontWeight: "800" }}>{vm.L.gq55}</div>
                 {vm.explications ? (
-                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.78)", maxWidth: "760px" }}>{vm.L.gq56}</div>
+                  <>
+                    {vm.fd?.engExplicVisibleYe3 ? (
+                      <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.78)", maxWidth: "760px" }}>{vm.L.gq56}</div>
+                    ) : null}
+                  </>
                 ) : null}
                 <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "11px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)" }}>
                   {vm.fd?.engagerResume}
@@ -448,6 +482,11 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                   </Fragment>
                 ))}
               </div>
+              {vm.fd?.engFautesVisibleYe3 ? (
+                <div data-raison="financement" style={{ fontSize: "12.5px", lineHeight: "1.55", color: "#F59E0B", maxWidth: "760px" }}>
+                  {vm.fd?.engFautesYe3}
+                </div>
+              ) : null}
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)" }}>{vm.fd?.engMotifTitre}</div>
                 <textarea rows={2} value={vm.fd?.engMotif ?? ""} onChange={vm.fd?.saisirEngMotif} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.5", resize: "vertical" }} />
@@ -525,7 +564,12 @@ export default function EcranFicheDemande({ vm }: { vm: Vals }) {
                             {bc.editable ? (
                               <>
                                 {bc.estTexte ? (
-                                  <input type="text" value={bc.valeur ?? ""} onChange={bc.saisir} onBlur={bc.quitter} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px" }} />
+                                  <>
+                                    <input type="text" value={bc.valeur ?? ""} onChange={bc.saisir} onBlur={bc.quitter} style={sx({ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: `1px solid ${bc.bordSaisie ?? ""}`, color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px" })} />
+                                    {bc.erreurVisible ? (
+                                      <div style={{ fontSize: "12px", lineHeight: "1.5", color: "#F59E0B" }}>{bc.erreurTexteYe3}</div>
+                                    ) : null}
+                                  </>
                                 ) : null}
                                 {bc.estNombre ? (
                                   <>

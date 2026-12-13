@@ -237,17 +237,21 @@ export default function Contenu({ vm }: { vm: Vals }) {
         <EcranRetrospective vm={vm} />
         <EcranPremierJour vm={vm} />
         <EcranMobilite vm={vm} />
-        <div style={{ marginTop: "auto", borderTop: "1px solid rgba(0,217,255,0.18)", background: "linear-gradient(100deg, rgba(0,217,255,0.07), rgba(10,4,22,0.6))", padding: "20px 26px", display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
-            <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
-              {vm.L.n265}
+        {vm.ye2BandeauSuiteVisible ? (
+          <div style={{ marginTop: "auto", borderTop: "1px solid rgba(0,217,255,0.18)", background: "linear-gradient(100deg, rgba(0,217,255,0.07), rgba(10,4,22,0.6))", padding: "20px 26px", display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
+              <div style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10px", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.55)" }}>
+                {vm.L.n265}
+              </div>
+              <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)", maxWidth: "720px" }}>{vm.suiteTexte}</div>
             </div>
-            <div style={{ fontSize: "13.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.86)", maxWidth: "720px" }}>{vm.suiteTexte}</div>
+            {vm.ye2SuiteVisible ? (
+              <span className="pl-ha" onClick={vm.suiteAller} role="button" tabIndex={vm.suiteAller ? 0 : -1} aria-disabled={vm.suiteAller ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                {vm.suiteCta}{" →"}
+              </span>
+            ) : null}
           </div>
-          <span className="pl-ha" onClick={vm.suiteAller} role="button" tabIndex={vm.suiteAller ? 0 : -1} aria-disabled={vm.suiteAller ? undefined : true} onKeyDown={clavier} style={{ padding: "13px 22px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
-            {vm.suiteCta}{" →"}
-          </span>
-        </div>
+        ) : null}
         {vm.visActive ? (
           <div style={sx({ height: `${vm.visRetrait ?? ""}`, flex: "none" })} />
         ) : null}

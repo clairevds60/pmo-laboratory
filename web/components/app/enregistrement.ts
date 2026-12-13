@@ -95,7 +95,7 @@ const NAVIGATION = new Set([
   // (les brouillons, eux, sont gardés : messagesBrouillons, engagementBrouillons, depBrouillon… ; ficheSaisie aussi,
   // car la maquette y range le texte validé d'un champ de fiche projet et la réponse à un challenge)
   "ficheOuverte", "ficheErreur", "planSaisie", "rafSaisie", "saisieErreur", "saisieAuteur",
-  "seuilsSaisie", "seuilsErreur",
+  "seuilsSaisie", "seuilsErreur", "scenMotifYe2",
 ]);
 
 /** Les fonctions et éléments d'affichage React n'ont pas leur place dans un enregistrement. */

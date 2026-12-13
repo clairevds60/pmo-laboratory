@@ -334,7 +334,7 @@ export default function EcranCycle({ vm }: { vm: Vals }) {
                         <div style={{ display: "flex", gap: "9px", flexWrap: "wrap" }}>
                           {liste(ag.issues).map((is, i_is) => (
                             <Fragment key={i_is}>
-                              <span onClick={is.choisir} role="button" tabIndex={is.choisir ? 0 : -1} aria-disabled={is.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 15px", border: `1px solid ${is.bord ?? ""}`, background: `${is.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${is.poids ?? ""}`, color: `${is.couleur ?? ""}`, cursor: "pointer" })}>
+                              <span onClick={is.choisir} title={is.raison} role="button" tabIndex={is.choisir ? 0 : -1} aria-disabled={is.choisir ? undefined : true} onKeyDown={clavier} style={sx({ padding: "10px 15px", border: `1px solid ${is.bord ?? ""}`, background: `${is.fond ?? ""}`, fontSize: "12.5px", fontWeight: `${is.poids ?? ""}`, color: `${is.couleur ?? ""}`, cursor: `${is.curseur ?? ""}`, opacity: `${is.opacite ?? ""}` })}>
                                 {is.nom}
                               </span>
                             </Fragment>
