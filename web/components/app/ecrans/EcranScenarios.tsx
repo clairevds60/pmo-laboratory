@@ -94,6 +94,42 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
                   {vm.SC?.scenSuiviLien}
                 </span>
               </div>
+              {vm.SC?.ye2ActionsVisible ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "12px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                  <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
+                    <span onClick={vm.SC?.ye2Retirer} title={vm.SC?.ye2RetraitRaison} role="button" tabIndex={vm.SC?.ye2Retirer ? 0 : -1} aria-disabled={vm.SC?.ye2Retirer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 16px", border: "1px solid rgba(255,255,255,0.3)", color: "#FFFFFF", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: `${vm.SC?.ye2RetraitCurseur ?? ""}`, opacity: `${vm.SC?.ye2RetraitOpacite ?? ""}` })}>
+                      {vm.SC?.ye2RetraitNom}
+                    </span>
+                    {vm.SC?.ye2RenvoiVisible ? (
+                      <span onClick={vm.SC?.ye2Renvoyer} title={vm.SC?.ye2RenvoiRaison} role="button" tabIndex={vm.SC?.ye2Renvoyer ? 0 : -1} aria-disabled={vm.SC?.ye2Renvoyer ? undefined : true} onKeyDown={clavier} style={sx({ padding: "9px 16px", border: "1px solid rgba(245,158,11,0.6)", color: "#F59E0B", fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: `${vm.SC?.ye2RenvoiCurseur ?? ""}`, opacity: `${vm.SC?.ye2RenvoiOpacite ?? ""}` })}>
+                        {vm.SC?.ye2RenvoiNom}
+                      </span>
+                    ) : null}
+                    <span style={{ flex: "1", minWidth: "220px", fontSize: "12px", lineHeight: "1.5", color: "rgba(255,255,255,0.62)", textWrap: "pretty" }}>
+                      {vm.SC?.ye2ActionsNote}
+                    </span>
+                  </div>
+                  {vm.SC?.ye2MotifVisible ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <span style={{ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: "#F59E0B" }}>
+                        {vm.SC?.ye2MotifSur}
+                      </span>
+                      <textarea rows={2} value={vm.SC?.ye2RenvoiMotif ?? ""} onChange={vm.SC?.ye2SaisirMotif} placeholder={vm.SC?.ye2MotifAide} aria-label={vm.SC?.ye2MotifAide} style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", background: "#0A0416", border: "1px solid rgba(255,255,255,0.18)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "13px", lineHeight: "1.5", resize: "vertical" }} />
+                      <div style={{ display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap" }}>
+                        <span onClick={vm.SC?.ye2ConfirmerRenvoi} role="button" tabIndex={vm.SC?.ye2ConfirmerRenvoi ? 0 : -1} aria-disabled={vm.SC?.ye2ConfirmerRenvoi ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 16px", background: "#F59E0B", color: "#0C0618", fontSize: "11px", fontWeight: "800", letterSpacing: "1px", textTransform: "uppercase", whiteSpace: "nowrap", cursor: "pointer" }}>
+                          {vm.SC?.ye2ConfirmerNom}
+                        </span>
+                        <span onClick={vm.SC?.ye2AnnulerRenvoi} role="button" tabIndex={vm.SC?.ye2AnnulerRenvoi ? 0 : -1} aria-disabled={vm.SC?.ye2AnnulerRenvoi ? undefined : true} onKeyDown={clavier} style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", whiteSpace: "nowrap", cursor: "pointer" }}>
+                          {vm.SC?.ye2AnnulerNom}
+                        </span>
+                        <span style={sx({ fontFamily: "var(--font-plex-mono), monospace", fontSize: "10.5px", color: `${vm.SC?.ye2CompteCouleur ?? ""}` })}>
+                          {vm.SC?.ye2Compte}
+                        </span>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {liste(vm.SC?.scenSuiviLignes).map((sl, i_sl) => (
                   <Fragment key={i_sl}>
@@ -125,9 +161,29 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
               </div>
             </div>
           ) : null}
+          {vm.SC?.ye2RetourVisible ? (
+            <div style={sx({ border: "1px solid rgba(255,255,255,0.10)", borderLeft: `3px solid ${vm.SC?.ye2RetourCouleur ?? ""}`, background: "#100A20", padding: "14px 18px", display: "flex", flexDirection: "column", gap: "6px" })}>
+              <span style={sx({ fontSize: "10.5px", fontWeight: "700", letterSpacing: "1.5px", textTransform: "uppercase", color: `${vm.SC?.ye2RetourCouleur ?? ""}` })}>
+                {vm.SC?.ye2RetourSur}
+              </span>
+              <span style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.84)", maxWidth: "720px", textWrap: "pretty" }}>
+                {vm.SC?.ye2RetourTexte}
+              </span>
+              {vm.SC?.ye2RetourAvecMotif ? (
+                <span style={{ fontSize: "13px", lineHeight: "1.6", color: "#FFFFFF", fontStyle: "italic", maxWidth: "720px" }}>
+                  {vm.SC?.ye2RetourMotif}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
           {vm.SC?.figeVisible ? (
             <div style={{ borderLeft: "3px solid #00D9FF", background: "rgba(0,217,255,0.05)", padding: "12px 16px", fontSize: "12.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.84)", marginBottom: "-12px" }}>
               {vm.SC?.figeTexte}
+            </div>
+          ) : null}
+          {vm.ye1ScenCreesVisible ? (
+            <div data-ye1="scenarios-crees" style={{ borderLeft: "3px solid #00D9FF", background: "rgba(0,217,255,0.05)", padding: "12px 16px", fontSize: "12.5px", lineHeight: "1.55", color: "rgba(255,255,255,0.84)", marginBottom: "-12px" }}>
+              {vm.ye1ScenCreesTexte}
             </div>
           ) : null}
           <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
@@ -162,6 +218,11 @@ export default function EcranScenarios({ vm }: { vm: Vals }) {
               ))}
             </div>
           </div>
+          {vm.ye1ScenConsoVisible ? (
+            <div data-ye1="scenarios-conso" style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.62)", maxWidth: "760px", marginBottom: "-12px" }}>
+              {vm.ye1ScenConsoTexte}
+            </div>
+          ) : null}
           <div style={{ fontSize: "12.5px", lineHeight: "1.6", color: "rgba(255,255,255,0.62)", maxWidth: "760px" }}>{vm.SC?.ydeNoteCapacite}</div>
         </div>
       ) : null}

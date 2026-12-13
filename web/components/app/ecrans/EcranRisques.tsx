@@ -118,6 +118,11 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
+              {vm.ye1CotesVide ? (
+                <div data-ye1="risques-cotes-vide" style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", minWidth: "0" }}>
+                  {vm.ye1CotesVideTexte}
+                </div>
+              ) : null}
             </div>
           </div>
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
@@ -149,6 +154,11 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
                 </Fragment>
               ))}
             </div>
+            {vm.ye1MitigVide ? (
+              <div data-ye1="mitigations-vide" style={{ padding: "28px 20px", fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", minWidth: "0", position: "sticky", left: "0" }}>
+                {vm.ye1MitigVideTexte}
+              </div>
+            ) : null}
           </div>
           <div style={{ border: "1px solid rgba(255,255,255,0.10)", background: "#100A20", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.055)", overflowX: "auto" }}>
             <div style={{ minWidth: "920px" }}>
@@ -184,17 +194,17 @@ export default function EcranRisques({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
-              {vm.risquesVide ? (
-                <div style={{ padding: "28px 20px", display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-                  <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", minWidth: "0" }}>{vm.risquesVideTexte}</div>
-                  {vm.focusActif ? (
-                    <span onClick={vm.retirerFocus} role="button" tabIndex={vm.retirerFocus ? 0 : -1} aria-disabled={vm.retirerFocus ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 14px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
-                      {vm.L.xpf3}
-                    </span>
-                  ) : null}
-                </div>
-              ) : null}
             </div>
+            {vm.risquesVide ? (
+              <div style={{ padding: "28px 20px", display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", position: "sticky", left: "0" }}>
+                <div style={{ fontSize: "13px", lineHeight: "1.6", color: "rgba(255,255,255,0.7)", minWidth: "0" }}>{vm.risquesVideTexte}</div>
+                {vm.focusActif ? (
+                  <span onClick={vm.retirerFocus} role="button" tabIndex={vm.retirerFocus ? 0 : -1} aria-disabled={vm.retirerFocus ? undefined : true} onKeyDown={clavier} style={{ padding: "9px 14px", border: "1px solid rgba(0,217,255,0.5)", fontSize: "11.5px", fontWeight: "700", letterSpacing: "1px", textTransform: "uppercase", color: "#FFFFFF", cursor: "pointer", whiteSpace: "nowrap" }}>
+                    {vm.L.xpf3}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}

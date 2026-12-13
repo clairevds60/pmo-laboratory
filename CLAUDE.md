@@ -85,7 +85,7 @@ Les données affichées dans l'outil sont fictives (démonstration).
 ## L'outil PMO Lab : écrans générés
 Les écrans viennent de la maquette « PMO Lab App v7 » **corrigée** : branche `integration` du
 dépôt local `.claude/worktrees/maquette-git` (sur le poste de Claire, hors GitHub). Dernier commit
-converti : **012809a** (vagues 1 et 2a). Copie propre à convertir :
+converti : **9e62eb6** (vagues 1 et 2a, puis lot de logique des tests de bout en bout). Copie propre à convertir :
 `.claude/worktrees/maquette-integration/PMO Lab App v7.dc.html`.
 **Ne plus convertir depuis l'artefact Claude Design d'origine**
 (https://claude.ai/code/artifact/504a1c84-eaa5-427c-b9b9-bfb16934f769) : il est plus ancien, une

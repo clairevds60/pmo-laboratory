@@ -337,10 +337,17 @@ export default function EcranFicheProjet({ vm }: { vm: Vals }) {
                   </div>
                 </Fragment>
               ))}
-              <div style={sx({ borderLeft: `3px solid ${vm.couleurLivrables ?? ""}`, padding: "12px 14px", background: "rgba(255,255,255,0.03)", display: "flex", flexDirection: "column", gap: "5px" })}>
-                <span style={sx({ fontSize: "12.5px", fontWeight: "700", color: `${vm.couleurLivrables ?? ""}` })}>{vm.titreLivrables}</span>
-                <span style={{ fontSize: "12px", lineHeight: "1.55", color: "rgba(255,255,255,0.72)" }}>{vm.texteLivrables}</span>
-              </div>
+              {vm.livrablesVisibleYe3 ? (
+                <div style={sx({ borderLeft: `3px solid ${vm.couleurLivrables ?? ""}`, padding: "12px 14px", background: "rgba(255,255,255,0.03)", display: "flex", flexDirection: "column", gap: "5px" })}>
+                  <span style={sx({ fontSize: "12.5px", fontWeight: "700", color: `${vm.couleurLivrables ?? ""}` })}>{vm.titreLivrables}</span>
+                  <span style={{ fontSize: "12px", lineHeight: "1.55", color: "rgba(255,255,255,0.72)" }}>{vm.texteLivrables}</span>
+                </div>
+              ) : null}
+              {vm.horsRefFicheYe3 ? (
+                <div data-fiche="hors-referentiel" style={{ borderLeft: "3px solid rgba(255,255,255,0.3)", padding: "12px 14px", background: "rgba(255,255,255,0.03)", fontSize: "12px", lineHeight: "1.55", color: "rgba(255,255,255,0.72)" }}>
+                  {vm.horsRefTexteYe3}
+                </div>
+              ) : null}
               <div style={{ display: "flex", flexDirection: "column", gap: "4px", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "12px" }}>
                 <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontSize: "9.5px", letterSpacing: "1.4px", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>
                   {vm.L.c37}

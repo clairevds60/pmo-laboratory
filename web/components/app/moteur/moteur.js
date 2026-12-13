@@ -17,26 +17,29 @@ import {
   ROUTE, EVM, SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT,
   GROUPES_DEPOT, PORTES, GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES,
   NOTE_POND, SCENARIOS, BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI,
-  CP_POSSIBLES, CHAMPS_BC, GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED,
-  FIL_SEED, DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe,
-  perimetreDe, nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR,
-  NOTIFS_BASE, NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS,
-  COLONNES_MODELE, NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE,
-  METHO_MIGRATION, LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2,
-  FRAGS, tr, trad, LEVIER_PROJET, NEUTRE_ECO, arrondi2, fmtMEur, fmtMEurSigne,
-  jourUtcEco, JOUR_DEMO_ECO, ANNEE_DEMO_ECO, joursAvantDemo, ID_COURT_ECO, plurielEn, idsLigneEco, semainesDepuisMois,
-  NATURE_DEMANDE_YCH, projetsCreesDeYch, montantCreeYch, budgetCreeYch, natureCreeYch, aCpCreeYch, etatCreeYch, UNITE_EN_YCH,
-  echeanceEnYch, dureeEnYch, ENVELOPPE, BUDGET, LEVIERS_BUDGET, PID_SIGNAL, RISQUE_SIGNAL, expoRisqueP,
-  mEurP, R1_P, EXPO_R1, TEXTE_R1_P, POSITIONS_P, CYCLES_P, cycleP, RETRO,
-  VERDICT_COULEUR, SEMAINE_COMITE_ARB, nomScenarioArb, listeNomsArb, piedDroitYde, refusTrancherYde, verrouSeanceYde, SEMAINES_MOIS_YDE,
-  chargePlanYde, PROFIL_SURBA_YDE, picChargeYde, DEPART_SURBA_YDE, PIC_SURBA_YDE, TEXTE_SURBA_YDE, SOURCE_SURBA_YDE, DECL_D2_YDE,
-  SOURCE_D2_YDE, TEXTE_SAP_YDE, CONTESTE, REPONSES, R0, razPersonne, miseDeCote, SAISIES_LIBRES,
-  garderSaisies, MOTS_PALETTE, DROIT_EN_XCO, decisionsVisiteYco, CHAPITRES, VIOLET, GRIS_P, FERIES_2026,
-  deNom, auteurSaisieTemps, saisieTempsDe, saisieTempsAvec, MEMBRES_P, SIGNAUX_P, OPTIONS_P, PROJETS_CREES_DEPART,
-  MOTIFS_TYPES_P, RETOURS_P, DELEGATION, TRACE_DELEGATION, TRACE_BROUILLON_SUPPRIME, GARDE_ADMIN, REFUS_DROIT_EN, ETATS_DOSSIER,
-  ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, MONTANT_OK, xinMontant, enDe, XIN_NOTE_MIN, XIN_NOTE_MAX,
-  XIN_DECISIONS, xinFinance, xinReporte, CAPACITES_YDM, BC_EN_YDM, enBcYdm, focusDepotYdm, piedRefusYdm,
-  DOSSIERS_P, ditEN, EN_JOURNEE, porteSeanceYjo, seanceYjo, EN_YJO, DOUTEUSES_EN_YJO,
+  CP_POSSIBLES, CHAMPS_BC, GROUPES_BC, TXT, aUnChiffreYe3, BC_TEXTE_YE3, bcTexteOkYe3, bcTexteFautifYe3,
+  nombreDepotOkYe3, BC_VIDE_YE3, fautesDossierYe3, montantsEcartYe3, depasseFinanceYe3, CRIT_AUTO, SAISIE_SEED, BC_SEED,
+  PIECES_SEED, FIL_SEED, DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS,
+  contribDe, perimetreDe, nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR,
+  NIVEAU_COULEUR, NOTIFS_BASE, NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT,
+  DIMENSIONS, COLONNES_MODELE, NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS,
+  METHO_DETECTE, METHO_MIGRATION, LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG,
+  FRAGS2, FRAGS, tr, trad, LEVIER_PROJET, NEUTRE_ECO, arrondi2, fmtMEur,
+  fmtMEurSigne, jourUtcEco, JOUR_DEMO_ECO, ANNEE_DEMO_ECO, joursAvantDemo, ID_COURT_ECO, plurielEn, idsLigneEco,
+  semainesDepuisMois, NATURE_DEMANDE_YCH, projetsCreesDeYch, montantCreeYch, budgetCreeYch, natureCreeYch, aCpCreeYch, etatCreeYch,
+  UNITE_EN_YCH, echeanceEnYch, dureeEnYch, etpCreeYe1, moisJalonYe1, routeYe1, mEurFrYe1, ENVELOPPE,
+  BUDGET, LEVIERS_BUDGET, PID_SIGNAL, RISQUE_SIGNAL, expoRisqueP, mEurP, R1_P, EXPO_R1,
+  TEXTE_R1_P, POSITIONS_P, CYCLES_P, cycleP, RETRO, VERDICT_COULEUR, SEMAINE_COMITE_ARB, nomScenarioArb,
+  listeNomsArb, piedDroitYde, refusTrancherYde, verrouSeanceYde, SEMAINES_MOIS_YDE, chargePlanYde, PROFIL_SURBA_YDE, picChargeYde,
+  DEPART_SURBA_YDE, PIC_SURBA_YDE, TEXTE_SURBA_YDE, SOURCE_SURBA_YDE, DECL_D2_YDE, SOURCE_D2_YDE, TEXTE_SAP_YDE, CONTESTE,
+  REPONSES, R0, razPersonne, miseDeCote, SAISIES_LIBRES, garderSaisies, JOUR_YE2, insecYe2,
+  VISITE_JOUR_YE2, SUITES_CONTESTE_EN_YE2, scenarioDecideYe2, sortiParArretYe2, texteD5Ye2, MOTS_PALETTE, DROIT_EN_XCO, decisionsVisiteYco,
+  CHAPITRES, VIOLET, GRIS_P, FERIES_2026, deNom, auteurSaisieTemps, saisieTempsDe, saisieTempsAvec,
+  MEMBRES_P, SIGNAUX_P, OPTIONS_P, PROJETS_CREES_DEPART, MOTIFS_TYPES_P, RETOURS_P, DELEGATION, TRACE_DELEGATION,
+  TRACE_BROUILLON_SUPPRIME, GARDE_ADMIN, REFUS_DROIT_EN, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, MONTANT_OK,
+  xinMontant, enDe, XIN_NOTE_MIN, XIN_NOTE_MAX, XIN_DECISIONS, xinFinance, xinReporte, CAPACITES_YDM,
+  BC_EN_YDM, enBcYdm, focusDepotYdm, piedRefusYdm, DOSSIERS_P, ditEN, EN_JOURNEE, porteSeanceYjo,
+  seanceYjo, EN_YJO, DOUTEUSES_EN_YJO,
 } from "./donnees";
 
 export class Moteur extends LogiqueBase {
@@ -44,6 +47,7 @@ export class Moteur extends LogiqueBase {
     ecran: 'cycle', chargement: false, q: '', etatFiltre: 'Tous', tri: 'nom', sens: 1,
     raccourcis: true, raccourciPalette: 'Ctrl K', paletteSel: null, lienInconnu: null,
     fiche: 'sap', pValeur: 40, pRisque: 35, pCout: 25, decisions: {}, comiteClos: false,
+    scenMotifYe2: null, scenRetourYe2: null, // lot e2e-decisions (e2e-170) : motif de renvoi en cours de saisie (écran, null = fermé) ; dernier retrait ou renvoi du scénario soumis
     semaine: 38, critFiltre: 'Tous', clos: {}, etapeImport: 1,
     decideurs: {}, pModif: null,
     porte: 'Toutes', gates: {}, scenario: 'ref', horsScenario: {}, decale: false, scenSoumis: null, scenArrete: null, scenApplique: {},
@@ -415,7 +419,9 @@ export class Moteur extends LogiqueBase {
     const base = { visChap: chap, visEtape: idx, ecran: st.e, chargement: false, refus: null, recu: null };
     if (ch.persona) base.persona = ch.persona;
     clearTimeout(this._tr);
-    this.setState(Object.assign(base, st.p || {}), () => { if (st.j) this.tracer(st.j); this.planifier(); });
+    // lot e2e-decisions (outil-moteur-3) : une case du plan jouée par une étape s'ajoute au plan courant, sans effacer les autres saisies
+    const pYe2 = st.p && st.p.plan ? Object.assign({}, st.p, { plan: Object.assign({}, this.state.plan, st.p.plan) }) : st.p;
+    this.setState(Object.assign(base, pYe2 || {}), () => { if (st.j) this.tracer(st.j); this.planifier(); });
     if (st.p && st.p.recu) this._tr = setTimeout(() => this.setState({ recu: null }), 6000);
   }
 
@@ -565,28 +571,51 @@ export class Moteur extends LogiqueBase {
       const auteur = qui ? (typeof qui === 'string' ? qui : (qui.par || qui.qui || qui.nom || EF('auteur non relevé', 'author not recorded'))) : EF('auteur non relevé', 'author not recorded');
       const date = (qui && typeof qui === 'object' && qui.date) || AUJOURDHUI;
       const lib = LIB_ARB[v] ? EF(LIB_ARB[v][0], LIB_ARB[v][1]) : v;
+      // décision n°13 : un report n'est pas une décision sur le fond — « Reporté » comme en séance (ETATS_DOSSIER.reporte),
+      // le dossier reste en attente et revient au chef de projet (périmètre « Décisions sur mes projets »)
+      const reporteYe2 = v === 'Reporter';
+      // relecture audit D1 et D2 : la ligne d'un projet ensuite sorti par le scénario arrêté est remplacée par cet arrêt (sortiParArretYe2)
+      const sortiYe2 = sortiParArretYe2(s, pid, EF), attenteYe2 = reporteYe2 && !sortiYe2;
       return {
-        id: 'arb-' + pid, ref: 'ARB-2609-' + pid.toUpperCase(), projet: p.nom, etat: 'decide', titre: EF('Arbitrage 2026 — ', '2026 arbitration — ') + p.nom + ' : ' + lib,
-        montant: p.budget, montantCouleur: v === 'Reporter' ? AMBER : GREEN, porteur: CP_PROJET[pid] || '—', age: EF('décidé le ', 'decided on ') + date + ' · ' + auteur,
+        id: 'arb-' + pid, ref: 'ARB-2609-' + pid.toUpperCase(), projet: p.nom, etat: attenteYe2 ? 'reporte' : 'decide', titre: EF('Arbitrage 2026 — ', '2026 arbitration — ') + p.nom + ' : ' + lib + (sortiYe2 ? EF(', puis sorti de 2026', ', then taken out of 2026') : ''),
+        montant: sortiYe2 ? '—' : p.budget, montantCouleur: sortiYe2 ? 'rgba(255,255,255,0.45)' : (v === 'Reporter' ? AMBER : GREEN), porteur: CP_PROJET[pid] || '—', age: (reporteYe2 ? EF('reporté le ', 'deferred on ') : EF('décidé le ', 'decided on ')) + date + ' · ' + auteur + (sortiYe2 ? ' · ' + sortiYe2 : ''),
         declType: EF('Arbitrage', 'Arbitration'), retenue: lib, decision: null, promesse: null, preuve: null,
-        source: 'arbitrage', projetId: pid, date: date, auteur: auteur, attente: false,
+        source: 'arbitrage', projetId: pid, date: date, auteur: auteur, attente: attenteYe2,
       };
     }).filter(Boolean);
     // 4. décisions d'engagement prises dans l'outil par la Direction (dossier d'une demande)
     const engagements = DEMANDES.concat(s.nouvelles || []).map((dm) => {
       if (!((s.bc || {})[dm.id] || {}).decision) return null;
       const bc = Object.assign({}, BC_SEED[dm.id] || {}, (s.bc || {})[dm.id] || {});
-      const capex = lireNombre(bc.capex);
+      const capex = lireNombre(xinFinance(bc.decision) && bc.capexFinanceYe3 ? bc.capexFinanceYe3 : bc.capex); // passe 4 (ye3) : le CAPEX financé, gardé avec la décision
       const auteur = bc.decisionPar || EF('auteur non relevé', 'author not recorded');
+      // décision n°13 : un engagement reporté reste en attente (« Reporté »), jusqu'à ce que la Direction tranche de nouveau
+      const reporteYe2 = xinReporte(bc.decision);
       return {
-        id: 'eng-' + dm.id, ref: 'ENG-' + dm.id.toUpperCase(), projet: dm.demandeur || '', etat: 'decide', titre: EF('Engagement — ', 'Commitment — ') + dm.nom + ' : ' + bc.decision,
+        id: 'eng-' + dm.id, ref: 'ENG-' + dm.id.toUpperCase(), projet: dm.demandeur || '', etat: reporteYe2 ? 'reporte' : 'decide', titre: EF('Engagement — ', 'Commitment — ') + dm.nom + ' : ' + bc.decision,
         montant: capex == null ? '—' : fmtNombre(capex, 2) + ' M€', montantCouleur: '#FFFFFF', porteur: dm.demandeur || '—',
-        age: bc.decisionDate ? (EF('décidé le ', 'decided on ') + bc.decisionDate + ' · ' + auteur) : EF('date non relevée', 'date not recorded'),
+        age: bc.decisionDate ? ((reporteYe2 ? EF('reporté le ', 'deferred on ') : EF('décidé le ', 'decided on ')) + bc.decisionDate + ' · ' + auteur) : EF('date non relevée', 'date not recorded'),
         declType: EF('Engagement', 'Commitment'), retenue: bc.decision, decision: null, promesse: null, preuve: null,
-        source: 'engagement', demandeId: dm.id, projetId: null, date: bc.decisionDate || null, auteur: auteur, attente: false,
+        source: 'engagement', demandeId: dm.id, projetId: null, date: bc.decisionDate || null, auteur: auteur, attente: reporteYe2,
       };
     }).filter(Boolean);
-    return dossiers.concat(seances, arbitrages, engagements);
+    // 5. e2e-158 : le scénario arrêté en séance (écran Scénarios), décision du jour
+    return dossiers.concat(seances, arbitrages, engagements, scenarioDecideYe2(s, EF, this._sortieYe2));
+  }
+
+  // e2e-158 et décision n°13 : une décision qui n'a pas de fiche au registre (arbitrage, engagement, scénario) s'ouvre sur
+  // son écran, la même cible depuis le registre et depuis le COMEX. Rend false pour un dossier qui a sa fiche au registre.
+  ouvrirDecisionYe2(s, d) {
+    if (d.source === 'arbitrage') { if (this.autorisePour('arbitrage', s.persona) || !d.projetId) this.aller('arbitrage'); else this.aller('fiche', { fiche: d.projetId }); return true; }
+    if (d.source === 'engagement') { this.aller('demande', { demande: d.demandeId }); return true; }
+    if (d.source === 'scenario') {
+      if (this.autorisePour('scenarios', s.persona)) this.aller('scenarios', { scenario: d.scenarioId });
+      else if (this.autorisePour('arbitrage', s.persona)) this.aller('arbitrage');
+      else if (d.projetId) this.aller('fiche', { fiche: d.projetId });
+      else this.aller('portefeuille');
+      return true;
+    }
+    return false;
   }
 
   pv(s, ecran) {
@@ -820,7 +849,10 @@ export class Moteur extends LogiqueBase {
             fond: actif ? (b[0] === 'reporte' ? 'rgba(245,158,11,0.14)' : (b[0] === 'autre' ? 'rgba(167,139,250,0.14)' : 'rgba(16,185,129,0.14)')) : 'transparent',
             couleur: actif ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
             poids: actif ? 700 : 500,
-            choisir: () => {
+            // reste-045 : sans le droit de trancher (« Arbitrer », ou PMO sans délégation), l'issue est désactivée et grisée ;
+            // la raison est écrite au-dessus des boutons (seanceVerrouTexte) et au survol
+            curseur: peutTrancherP ? 'pointer' : 'not-allowed', opacite: peutTrancherP ? 1 : 0.45, raison: peutTrancherP ? '' : verrouSeanceYde(s, EF),
+            choisir: !peutTrancherP ? null : () => {
               if (b[0] !== 'autre' || this.state.cyIssue[x.id] || !peutTrancherP) { decider(b[0]); return; }
               // « Retenir une autre option » ouvre le choix parmi les options instruites non recommandées
               const a2 = Object.assign({}, this.state.cyAutre || {});
@@ -864,7 +896,7 @@ export class Moteur extends LogiqueBase {
       { nom: 'Bénéfices promis', avant: mE(benAvant), apres: mE(benAvant + dBen), couleur: dBen < 0 ? AMBER : (dBen > 0 ? GREEN : '#FFFFFF'), note: nul(dBen) ? EF('Aucune promesse n’a été révisée.', 'No promise was revised.') : EF('Promesse révisée de ' + fmtSigne(dBen, 2) + ' M€, à reporter au suivi des bénéfices une fois le procès-verbal signé, hors de l’outil.', 'Promise revised by ' + fmtSigne(dBen, 2) + ' M€, to carry into benefits tracking once the minutes are signed, outside the tool.') },
     ];
 
-    const evmL = [['Bascule SAP S/4HANA', 'sap'], ['Refonte SIRH', 'sirh'], ['Migration data centre', 'dc'], ['Socle données & reporting', 'data'], ['CRM commerce phase 2', 'crm']].map((x) => [x[0], EVM[x[1]].pv, EVM[x[1]].ev, EVM[x[1]].ac]).map((e) => {
+    const evmL = [['Bascule SAP S/4HANA', 'sap'], ['Refonte SIRH', 'sirh'], ['Migration data centre', 'dc'], ['Socle données & reporting', 'data'], ['CRM commerce phase 2', 'crm']].map((x) => { const v = this._evmProjetYe1 ? this._evmProjetYe1({ id: x[1] }) : EVM[x[1]]; return [x[0], v.pv, v.ev, v.ac]; }).map((e) => {
       const spi = e[2] / e[1], cpi = e[2] / e[3];
       const col = (x) => (x >= 1 ? GREEN : (x >= 0.95 ? CYAN : (x >= 0.9 ? AMBER : RED)));
       return { nom: e[0], spi: spi.toFixed(2).replace('.', ','), cpi: cpi.toFixed(2).replace('.', ','), spiCouleur: col(spi), cpiCouleur: col(cpi) };
@@ -942,8 +974,9 @@ export class Moteur extends LogiqueBase {
       etatNom: ETATS_DOSSIER[d.etat].nom, etatCouleur: ETATS_DOSSIER[d.etat].couleur,
       chaine: chaineDe(d),
       ouvrir: () => {
-        if (d.source === 'arbitrage') { this.aller('arbitrage'); return; }
-        if (d.source === 'engagement') { this.aller('demande', { demande: d.demandeId }); return; }
+        // décision n°13 : un arbitrage reporté revient au chef de projet ; sans accès à l'écran Arbitrage, la ligne ouvre la fiche du projet
+        // (arbitrage, engagement et scénario : ouvrirDecisionYe2, même cible qu'au COMEX)
+        if (this.ouvrirDecisionYe2(s, d)) return;
         this.setState({ cyDossier: d.id });
       },
     }));
@@ -1237,6 +1270,8 @@ export class Moteur extends LogiqueBase {
     // projet sorti : son consommé reste dans le réel (réparti comme son budget) ; seul le non consommé est rendu
     const partConso = (p, nat) => { const b = BUDGET[p.id]; const t = b.capex + b.opex; return t > 0 ? consoProjet(p) * b[nat] / t : 0; };
     const renduDe = (p) => Math.max(0, BUDGET[p.id].capex + BUDGET[p.id].opex - consoProjet(p));
+    // lot e2e-decisions (ye2), e2e-158 : la ligne du scénario arrêté au registre (decisionsVivantes) lit le même rendu et le même consommé que la séance
+    this._sortieYe2 = { rendu: renduDe, conso: consoProjet };
     const capexBrut = actifsPf.reduce((t, p) => t + BUDGET[p.id].capex, 0) + sortisEco.reduce((t, p) => t + partConso(p, 'capex'), 0) + creesEcoYch.reduce((t, p) => t + montantCreeYch(p.capex), 0);
     const opexBrut = actifsPf.reduce((t, p) => t + BUDGET[p.id].opex, 0) + sortisEco.reduce((t, p) => t + partConso(p, 'opex'), 0) + creesEcoYch.reduce((t, p) => t + montantCreeYch(p.opex), 0);
     // « engagés », une seule règle lue par le COMEX, le Portefeuille, l'Économie et la Stratégie : budgets des projets actifs,
@@ -1252,6 +1287,8 @@ export class Moteur extends LogiqueBase {
     const axesEnDerive = STRATEGIE.filter((a) => !dansLaCible(a.cle)).length;
     // valeur acquise d'un projet, feuilles de temps validées comprises ; seuils et interrupteurs lus dans les règles d'alerte
     const evmProjet = (p) => { const e = EVM[p.id]; const ac = e.ac + craKe(p.id) / 1000; return { pv: e.pv, ev: e.ev, ac: ac, spi: e.pv ? e.ev / e.pv : 1, cpi: ac ? e.ev / ac : 1 }; };
+    // lot chiffres (ye1, outil-moteur-26) : le tableau du cycle (pv) lit la même valeur acquise, feuilles de temps validées comprises
+    this._evmProjetYe1 = evmProjet;
     const sousSpi = (v) => regleActive('spi') && arrondi2(v) < seuilDe('spi');
     const sousCpi = (v) => regleActive('cpi') && arrondi2(v) < seuilDe('cpi');
     // TCPI : alerte au-delà de 2 − seuil CPI (1,10 pour un seuil de 0,90)
@@ -1543,7 +1580,7 @@ export class Moteur extends LogiqueBase {
     });
     const lignesVues = lignes.map((p) => (p._cree ? ligneCree(p) : {
       nom: p.nom, phase: phaseDe(p.phase),
-      owner: estSorti(p.id) ? (p.owner + EF(' · sorti du portefeuille 2026 — comité du 18.09 · ajustements appliqués · ', ' · out of the 2026 portfolio — 18.09 committee · adjustments applied · ') + (sortieAppliquee(p.id) && s.scenApplique[p.id].lu ? EF('lu par ', 'read by ') + CP_PROJET[p.id] : EF('à lire par ', 'to be read by ') + CP_PROJET[p.id])) : p.owner,
+      owner: estSorti(p.id) ? (p.owner + EF(' · sorti du portefeuille 2026 le ' + JOUR_YE2 + ', à confirmer au comité du 18.09 · ajustements appliqués · ', ' · out of the 2026 portfolio on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 · adjustments applied · ') + (sortieAppliquee(p.id) && s.scenApplique[p.id].lu ? EF('lu par ', 'read by ') + CP_PROJET[p.id] : EF('à lire par ', 'to be read by ') + CP_PROJET[p.id])) : p.owner,
       etat: estSorti(p.id) ? EF('Sorti · 2027', 'Out · 2027') : p.etat,
       etatCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.45)' : ETAT_COULEUR[p.etat],
       opacite: estSorti(p.id) ? 0.55 : 1,
@@ -1599,7 +1636,7 @@ export class Moteur extends LogiqueBase {
     const attenteMax = Math.max.apply(null, soumis.map((p) => ATTENTE[p.id] || 0));
     // source du compte « tout le portefeuille » (COMEX) : lignes importées, sorties actées, projets nés d'une demande
     const srcLignes = (sortis.length
-      ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + plurielEn(sortis.length, 'removal', 'removals') + ' agreed at the 18.09 committee')
+      ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' le ' + JOUR_YE2 + ', à confirmer au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + plurielEn(sortis.length, 'removal', 'removals') + ' agreed on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09')
       : EF('lignes du portefeuille importé', 'rows of the imported portfolio'))
       + (projetsCreesTous.length ? EF(' + ' + projetsCreesTous.length + ' ' + pluriel(projetsCreesTous.length, 'projet né', 'projets nés') + ' d’une demande passée en G4', ' + ' + projetsCreesTous.length + ' ' + plurielEn(projetsCreesTous.length, 'project', 'projects') + ' born from a request past G4') : '');
     // source de « engagés » : la règle unique, dite en clair (le consommé des projets sortis seulement s'il y en a)
@@ -1613,7 +1650,7 @@ export class Moteur extends LogiqueBase {
     const srcPf = (s.persona === 'Contributeur'
       ? EF('vos projets actifs', 'your active projects')
       : (sortis.length
-        ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + pluriel(sortis.length, 'removal', 'removals') + ' agreed at the 18.09 committee')
+        ? EF(PROJETS.length + ' lignes importées − ' + sortis.length + ' ' + pluriel(sortis.length, 'sortie actée', 'sorties actées') + ' le ' + JOUR_YE2 + ', à confirmer au comité du 18.09', PROJETS.length + ' imported rows − ' + sortis.length + ' ' + plurielEn(sortis.length, 'removal', 'removals') + ' agreed on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09')
         : EF('lignes du portefeuille importé', 'rows of the imported portfolio')))
       + (mesCrees.length ? EF(' + ' + mesCrees.length + ' ' + pluriel(mesCrees.length, 'projet né', 'projets nés') + ' d’une demande passée en G4', ' + ' + mesCrees.length + ' ' + plurielEn(mesCrees.length, 'project', 'projects') + ' born from a request past G4') : '');
     const kpis = [
@@ -1631,7 +1668,7 @@ export class Moteur extends LogiqueBase {
       { valeur: String(nbPortefeuilleYch), libelle: EF(pluriel(nbPortefeuilleYch, 'projet au portefeuille', 'projets au portefeuille'), plurielEn(nbPortefeuilleYch, 'project in the portfolio', 'projects in the portfolio')), couleur: '#FFFFFF', ombre: 'none', source: srcLignes, aller: () => this.aller('portefeuille', { etatFiltre: 'Tous' }) },
       { valeur: String(enDerive), libelle: 'en dérive', couleur: RED, ombre: '0 0 26px rgba(239,68,68,0.55)', source: 'état saisi par le chef de projet', aller: () => this.aller('portefeuille', { etatFiltre: 'Dérive' }) },
       { valeur: budgetTotal, libelle: 'engagés', couleur: '#FFFFFF', ombre: 'none', source: srcEngagesYch, aller: () => this.aller('budget') },
-      { valeur: String(decisionsDues), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: 'projets soumis au comité du 18/09', aller: () => this.aller('arbitrage') },
+      { valeur: String(decisionsDues), libelle: 'décisions dues', couleur: CYAN, ombre: '0 0 26px rgba(0,217,255,0.7)', source: EF('projets soumis au comité du 18.09, sans issue en séance (un report en est une) ni sortis', 'projects submitted to the 18.09 committee, with no outcome in session (a deferral is one) and not removed'), aller: () => this.aller('arbitrage') },
     ];
     // courbe COMEX : projets actifs seulement (décision provisoire n°8)
     const evmPV = actifsPf.reduce((t, p) => t + EVM[p.id].pv, 0), evmEV = actifsPf.reduce((t, p) => t + EVM[p.id].ev, 0);
@@ -1654,12 +1691,16 @@ export class Moteur extends LogiqueBase {
     const comexLegende = EF('Prévu ' + avPrevu + ' % contre réalisé ' + avReel + ' % en septembre — valeur planifiée et valeur acquise rapportées au budget des ' + actifsPf.length + ' ' + pluriel(actifsPf.length, 'projet suivi', 'projets suivis') + ' en valeur acquise' + (nbPortefeuilleYch !== actifsPf.length ? ' (sur ' + nbPortefeuilleYch + ' au portefeuille)' : ''),
       'Planned ' + avPrevu + '% against actual ' + avReel + '% in September — planned and earned value over the budget of the ' + actifsPf.length + ' ' + plurielEn(actifsPf.length, 'project', 'projects') + ' tracked in earned value' + (nbPortefeuilleYch !== actifsPf.length ? ' (out of ' + nbPortefeuilleYch + ' in the portfolio)' : ''));
     const dusCx = this.decisionsVivantes(s).filter((x) => x.attente);
-    const comexPlus = dusCx.length > 3 ? EF((dusCx.length - 3) + ' ' + pluriel(dusCx.length - 3, 'dossier de plus', 'dossiers de plus') + ' au registre des décisions', (dusCx.length - 3) + ' more ' + pluriel(dusCx.length - 3, 'case', 'cases') + ' in the decision register') : '';
+    // décision n°13 : un report reste en attente au registre. Le titre garde son compte (« décisions dues ») et dit les reports ;
+    // au-delà des 3 dossiers affichés, « +N » dit combien de dossiers restent au registre, et combien sont reportés
+    const reportesCxYe2 = dusCx.filter((x) => x.etat === 'reporte').length, reportesPlusYe2 = dusCx.slice(3).filter((x) => x.etat === 'reporte').length;
+    const comexTitreYe2 = comexTitre + (reportesCxYe2 ? EF(' · ' + reportesCxYe2 + ' ' + pluriel(reportesCxYe2, 'reportée en attente', 'reportées en attente'), ' · ' + reportesCxYe2 + ' deferred, still pending') : '');
+    const comexPlus = dusCx.length > 3 ? EF('+' + (dusCx.length - 3) + ' ' + pluriel(dusCx.length - 3, 'dossier', 'dossiers') + ' au registre des décisions', '+' + (dusCx.length - 3) + ' more ' + plurielEn(dusCx.length - 3, 'case', 'cases') + ' in the decision register') + (reportesPlusYe2 ? EF(', dont ' + reportesPlusYe2 + ' ' + pluriel(reportesPlusYe2, 'reporté', 'reportés'), ', ' + reportesPlusYe2 + ' of them deferred') : '') : '';
     const comexDossiers = dusCx.slice(0, 3).map((x, i) => ({
       num: EF('Dossier ', 'Case ') + (i + 1), titre: x.titre, sous: x.projet + ' · ' + x.montant + ' · ' + EF('porté par ', 'carried by ') + x.porteur,
-      etat: x.etat === 'reporte' ? EF('reporté en séance', 'deferred in session') : (x.etat === 'seance' ? EF('à trancher en séance', 'to settle in session') : EF('en instruction', 'under assessment')),
+      etat: x.etat === 'reporte' ? (x.source === 'engagement' ? EF('reporté au dossier d’engagement', 'deferred in the commitment file') : EF('reporté en séance', 'deferred in session')) : (x.etat === 'seance' ? EF('à trancher en séance', 'to settle in session') : EF('en instruction', 'under assessment')),
       etatCouleur: x.etat === 'reporte' ? ETATS_DOSSIER.reporte.couleur : (x.etat === 'seance' ? CYAN : 'rgba(255,255,255,0.55)'),
-      ouvrir: () => this.aller('registre', { cyDossier: x.id }),
+      ouvrir: () => { if (!this.ouvrirDecisionYe2(s, x)) this.aller('registre', { cyDossier: x.id }); },
     }));
 
     // ---------- fiche ----------
@@ -1693,7 +1734,7 @@ export class Moteur extends LogiqueBase {
       jalons: estSorti(p0.id) ? jalonsP0.slice(0, 3).map((j) => (jalonPasse(j)
         ? { nom: EF(j[0], j[1]), date: j[2], couleur: GREEN, dateCouleur: 'rgba(255,255,255,0.6)' }
         : { nom: EF(j[0] + ' — suspendu → 2027', j[1] + ' — suspended → 2027'), date: '2027', couleur: 'rgba(255,255,255,0.25)', dateCouleur: 'rgba(255,255,255,0.45)' })).concat([
-        { nom: EF('Clôture 2026 — décision du comité du 18.09', '2026 closure — committee decision of 18.09'), date: AUJOURDHUI.slice(0, 5), couleur: CYAN, dateCouleur: CYAN },
+        { nom: EF('Clôture 2026 — décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09', '2026 closure — decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09'), date: AUJOURDHUI.slice(0, 5), couleur: CYAN, dateCouleur: CYAN },
       ]) : jalonsP0.map((j) => ({
         nom: EF(j[0], j[1]), date: j[2],
         couleur: jalonPasse(j) ? GREEN : (j === prochainP0 ? (p0.ecart > 5 ? RED : AMBER) : 'rgba(255,255,255,0.3)'),
@@ -1795,9 +1836,9 @@ export class Moteur extends LogiqueBase {
     const projetADesRisques = rFocus !== null && RISQUES.some((r) => mienRisque(r) && r.projet === rFocus);
     const nomFocusR = rFocus !== null ? ((PROJETS.filter((p) => p.id === s.focus)[0] || {}).nom || '') : '';
     const risquesVideTexte = risques.length > 0 ? '' : ((rFocus !== null && !projetADesRisques)
-      ? EF('Aucun risque au registre pour le projet « ' + nomFocusR + ' ». La vue est limitée à ce projet.', 'No risk in the register for the project “' + nomFocusR + '”. The view is limited to this project.')
+      ? EF('Aucun risque au registre pour le projet «\u00a0' + nomFocusR + '\u00a0». La vue est limitée à ce projet.', 'No risk in the register for the project “' + nomFocusR + '”. The view is limited to this project.')
       : (critFiltre !== 'Tous'
-        ? EF('Aucun risque de niveau « ' + critFiltre + ' »' + (rFocus !== null ? ' sur le projet « ' + nomFocusR + ' »' : ' dans votre périmètre') + '. Choisissez « Tous » pour voir les autres.', 'No “' + tr(critFiltre) + '” risk' + (rFocus !== null ? ' on the project “' + nomFocusR + '”' : ' in your scope') + '. Choose “All” to see the others.')
+        ? EF('Aucun risque de niveau «\u00a0' + critFiltre + '\u00a0»' + (rFocus !== null ? ' sur le projet «\u00a0' + nomFocusR + '\u00a0»' : ' dans votre périmètre') + '. Choisissez «\u00a0Tous\u00a0» pour voir les autres.', 'No “' + tr(critFiltre) + '” risk' + (rFocus !== null ? ' on the project “' + nomFocusR + '”' : ' in your scope') + '. Choose “All” to see the others.')
         : EF('Aucun risque dans votre périmètre.', 'No risk in your scope.')));
 
     // ---------- arbitrage ----------
@@ -1843,11 +1884,11 @@ export class Moteur extends LogiqueBase {
           const MOT = { 'Financer': 'financé', 'Conditionner': 'conditionné', 'Reporter': 'reporté' };
           const MOT_EN = { 'Financer': 'funded', 'Conditionner': 'conditional', 'Reporter': 'deferred' };
           const mot = MOT[v];
-          this.tracer('Décision du comité du 18.09 — ' + p.nom + ' : ' + mot + (avant ? ' (modifié : ' + MOT[avant] + ' → ' + mot + ')' : ''), undefined, { projet: p.id });
+          this.tracer(ditEN('Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — ' + p.nom + '\u00a0: ' + mot + (avant ? ' (modifié\u00a0: ' + MOT[avant] + ' → ' + mot + ')' : ''), 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — ' + p.nom + ': ' + MOT_EN[v] + (avant ? ' (changed: ' + MOT_EN[avant] + ' → ' + MOT_EN[v] + ')' : '')), undefined, { projet: p.id });
           // le chef de projet reçoit une vraie alerte ; le sponsor n'a pas de rôle dans l'outil : il lira le compte rendu
           const cp = CP_PROJET[p.id];
           const prevenir = !!cp && cp !== qui;
-          if (prevenir) this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), qui, EF('Décision du comité du 18.09 sur « ', 'Committee decision of 18.09 on “') + p.nom + EF(' » : ', '”: ') + EF(mot, MOT_EN[v]) + (avant ? EF(' (modifié : ' + MOT[avant] + ' → ' + mot + ')', ' (changed: ' + MOT_EN[avant] + ' → ' + MOT_EN[v] + ')') : ''), 'validation', null, EF('Voir la fiche', 'See the sheet'), 'fiche', { fiche: p.id });
+          if (prevenir) this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), qui, EF('Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09, sur «\u00a0', 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09, on “') + p.nom + EF('\u00a0»\u00a0: ', '”: ') + EF(mot, MOT_EN[v]) + (avant ? EF(' (modifié\u00a0: ' + MOT[avant] + ' → ' + mot + ')', ' (changed: ' + MOT_EN[avant] + ' → ' + MOT_EN[v] + ')') : ''), 'validation', null, EF('Voir la fiche', 'See the sheet'), 'fiche', { fiche: p.id });
           this.confirmer(avant ? EF('Décision modifiée', 'Decision changed') : EF('Décision enregistrée', 'Decision recorded'), p.nom + ' — ' + EF(mot, MOT_EN[v]), prevenir
             ? EF('inscrite au journal · notifiée au chef de projet (', 'written to the log · notified to the project manager (') + cp + EF(') · le sponsor la lira au compte rendu', ') · the sponsor will read it in the minutes')
             : EF('inscrite au journal · vous êtes le chef de projet · le sponsor la lira au compte rendu', 'written to the log · you are the project manager · the sponsor will read it in the minutes'));
@@ -1906,19 +1947,22 @@ export class Moteur extends LogiqueBase {
       + '.' + (auteursCr.length
         ? EF(' Décisions horodatées et attribuées à ', ' Decisions timestamped and attributed to ') + decideursTexte + (sansAuteurCr ? EF(' (certaines sans décideur enregistré)', ' (some without a recorded decision-maker)') : '') + '.'
         : '');
-    const crPied = EF('horodaté 18.09.2026 · pondérations valeur ', 'timestamped 18.09.2026 · weightings value ') + pct(wV) + EF(' / risque ', ' / risk ') + pct(wR) + EF(' / coût ', ' / cost ') + pct(wC)
+    const crPied = EF('horodaté ' + AUJOURDHUI + ' · à confirmer au comité du 18.09 · pondérations valeur ', 'timestamped ' + AUJOURDHUI + ' · to be confirmed at the committee of 18.09 · weightings value ') + pct(wV) + EF(' / risque ', ' / risk ') + pct(wR) + EF(' / coût ', ' / cost ') + pct(wC)
       + (auteursCr.length
         ? ' · ' + EF(pluriel(auteursCr.length, 'décideur ', 'décideurs '), pluriel(auteursCr.length, 'decision-maker ', 'decision-makers ')) + decideursTexte + EF(' · chefs de projet alertés, sauf quand ils décident eux-mêmes', ' · project managers alerted, except when they decide themselves')
         : (decidesCr.length ? '' : EF(' · aucune décision', ' · no decision')));
-    // une seule clôture, quel que soit le bouton : trace « Comité du 18.09 clos » et reçu ; un comité déjà clos ne se reclôt pas
+    // une seule clôture, quel que soit le bouton : trace « Séance close le 09.09, à confirmer au comité du 18.09 » et reçu ; un comité déjà clos ne se reclôt pas
     const clore = () => {
       if (!complet) return;
       const deja = !!this.state.comiteClos;
       this.setState({ etapeComite: 3, comiteClos: true });
       if (deja) return;
-      this.tracer('Comité du 18.09 clos — ' + nbDecisions + ' ' + pluriel(nbDecisions, 'décision', 'décisions') + ' : ' + nF + ' ' + pluriel(nF, 'financé', 'financés') + ', ' + nC + ' sous condition, ' + nR + ' ' + pluriel(nR, 'reporté', 'reportés')
+      this.tracer(ditEN('Séance close le ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — ' + nbDecisions + ' ' + pluriel(nbDecisions, 'décision', 'décisions') + '\u00a0: ' + nF + ' ' + pluriel(nF, 'financé', 'financés') + ', ' + nC + ' sous condition, ' + nR + ' ' + pluriel(nR, 'reporté', 'reportés')
         + (nbSortisSoumis ? ', ' + nbSortisSoumis + ' ' + pluriel(nbSortisSoumis, 'projet sorti', 'projets sortis') + ' par le scénario arrêté' : '')
-        + (scenEnAttente ? ' · scénario « ' + nomScenarioArb(s.scenSoumis, (fr) => fr) + ' » soumis, non traité' : ''));
+        + (scenEnAttente ? ' · scénario «\u00a0' + nomScenarioArb(s.scenSoumis, (fr) => fr) + '\u00a0» soumis, non traité' : ''),
+        'Session closed on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — ' + nbDecisions + ' ' + plurielEn(nbDecisions, 'decision', 'decisions') + ': ' + nF + ' funded, ' + nC + ' conditional, ' + nR + ' deferred'
+        + (nbSortisSoumis ? ', ' + nbSortisSoumis + ' ' + plurielEn(nbSortisSoumis, 'project', 'projects') + ' out by the settled scenario' : '')
+        + (scenEnAttente ? ' · scenario “' + nomScenarioArb(s.scenSoumis, (fr, en) => en) + '” submitted, not handled' : '')));
       if (scenEnAttente) this.confirmer(EF('Comité clos · scénario non traité', 'Committee closed · scenario not handled'), nomScenAttente, EF('le scénario soumis n’a pas été arrêté : il figure « non traité » au compte rendu et rien ne change au portefeuille', 'the submitted scenario was not settled: it is marked “not handled” in the minutes and nothing changes in the portfolio'));
       else this.confirmer(EF('Comité clos', 'Committee closed'), nbDecisions + ' ' + EF(pluriel(nbDecisions, 'décision', 'décisions'), pluriel(nbDecisions, 'decision', 'decisions')), EF('compte rendu prêt · inscrit au journal', 'minutes ready · written to the log'));
     };
@@ -1997,23 +2041,35 @@ export class Moteur extends LogiqueBase {
     const sommeDem = wV + wC;
     const couleurScoreDem = (sc) => (sc >= 7 ? GREEN : (sc >= 5 ? CYAN : AMBER));
     // Geste refusé faute de droit (règles 8 et 10a) : titre, objet visé, pied commun, reçu ambre.
-    const nomPorteYdm = (g) => { const p = porteDe(g); return EF(p.nom, p.nomEn || p.nom); };
+    // Décision n°8 de Claire (e2e-155) : tout écran de demande parle en G0 à G4, noms de PORTES, même avec la méthodologie du client ; ses codes restent aux écrans de projet.
+    const nomPorteYdm = (g) => { const p = PORTES[g]; return EF(p.nom, p.nomEn || p.nom); };
     const refusDroitYdm = (cle, objet) => { const p = piedRefusYdm(cle); this.confirmer(EF('Action réservée', 'Action reserved'), objet, EF(p[0], p[1]), 'refus'); };
     const optsDecision = CHAMPS_BC.filter((c) => c.cle === 'decision')[0].options;
     const libDecision = (dcn) => { const o = optsDecision.filter((x) => x[0] === dcn)[0]; return o ? TT(o) : dcn; };
     // Écart entre un critère de porte et la fiche : « contredit » (non cochable à la main) ou simple rappel.
     const ecartCrit = (g, i, x) => {
       const bc = (x && x.bc) || {};
+      // e2e-110 (ye3) : un dossier financé dont le coût ou le business case est devenu fautif ne lance pas de projet ; la raison cite les valeurs.
+      if (g === 4 && i === 0 && xinFinance(bc.decision) && fautesDossierYe3(bc).length) return { contredit: true, texte: EF('financé, mais le dossier d’engagement est à corriger : ', 'funded, but the commitment file needs correcting: ') + fautesDossierYe3(bc).map((f) => EF(f[0], f[1])).join(' · ') };
+      // e2e-110, passe 3 (ye3) : un coût au-dessus du montant financé ne lance pas de projet (même sous condition) ; un coût revu à la baisse passe.
+      if (g === 4 && i === 0 && xinFinance(bc.decision) && depasseFinanceYe3(bc).length) return { contredit: true, texte: EF('au-dessus du montant financé par la Direction : ', 'above the amount funded by the Executive: ') + depasseFinanceYe3(bc).map((f) => EF(f[0], f[1])).join(' · ') + EF(' — un projet ne part pas au-delà de ce qui a été financé', ' — a project does not start beyond what was funded') };
       if (g === 4 && i === 0) {
         const dcn = String(bc.decision || '');
         if (xinFinance(dcn) && dcn.indexOf('Financ\u00e9 \u2014') !== 0) return { contredit: false, texte: EF('Financé sous condition — condition : « ', 'Funded with conditions — condition: “') + (bc.decisionMotif || '—') + EF(' » · à cocher quand elle est levée', '” · tick once it is lifted') };
         if (xinFinance(dcn)) return null;
+        // Relecture d'audit D1 (ye3) : sans décision, un dossier fautif ne peut pas être financé (règle 14) ; la fiche dit ce qui l'en empêche, calculé depuis le dossier.
+        if ((!dcn || dcn === '—') && fautesDossierYe3(bc).length) { const fautesD1Ye3 = fautesDossierYe3(bc), corrigerYe3 = fautesD1Ye3.some((f) => f[0].indexOf('«') !== -1); return { contredit: true, texte: (corrigerYe3 ? EF('dossier d’engagement à corriger avant la décision de la Direction\u00a0: ', 'commitment file to correct before the Executive decision: ') : EF('dossier d’engagement à compléter avant la décision de la Direction\u00a0: ', 'commitment file to complete before the Executive decision: ')) + fautesD1Ye3.map((f) => EF(f[0], f[1])).join(' · ') }; }
         if (!dcn || dcn === '—') return { contredit: true, texte: EF('décision de la Direction attendue : elle se prend sur la fiche de la demande', 'Executive decision awaited: it is taken on the request sheet') };
         return { contredit: true, texte: EF('contredit par la Direction : « ', 'contradicted by the Executive: “') + libDecision(dcn) + (bc.decisionMotif ? ' — ' + bc.decisionMotif : '') + EF(' »', '”') };
       }
       if (g === 3 && i === 2) {
         const faux = (v) => !!v && v !== '—' && !MONTANT_OK(v);
         if (faux(bc.capex) || faux(bc.opex)) return { contredit: true, texte: EF('montant invalide dans le dossier : CAPEX « ', 'invalid amount in the file: CAPEX “') + (bc.capex || '—') + EF(' » · OPEX « ', '” · OPEX “') + (bc.opex || '—') + EF(' » — nombre en M€ supérieur à 0, ex. 0,45', '” — number in €M above 0, e.g. 0.45') };
+      }
+      // e2e-125 (ye3) : bénéfice, date ou propriétaire tapés mais vides de sens ; la raison cite la valeur fautive.
+      if (g === 3 && i === 0) {
+        const fautesYe3 = Object.keys(BC_TEXTE_YE3).filter((k) => bcTexteFautifYe3(k, bc[k])).map((k) => EF(BC_TEXTE_YE3[k].faute[0] + ' «\u00a0', BC_TEXTE_YE3[k].faute[1] + ' “') + bc[k] + EF('\u00a0»', '”'));
+        if (fautesYe3.length) return { contredit: true, texte: EF('à corriger dans le dossier\u00a0: ', 'to correct in the file: ') + fautesYe3.join(' · ') };
       }
       return null;
     };
@@ -2027,7 +2083,7 @@ export class Moteur extends LogiqueBase {
     };
     const nbParPorte = PORTES.map((_, i) => DEM_TOUTES.filter((d) => gateDe(d) === i).length);
     const portes = PORTES.map((g, i) => ({
-      code: porteDe(i).code, nom: porteDe(i).nom, nb: String(nbParPorte[i]),
+      code: g.code, nom: nomPorteYdm(i), nb: String(nbParPorte[i]),
       fond: s.porte === g.code ? 'rgba(0,217,255,0.12)' : '#100A20',
       filet: s.porte === g.code ? CYAN : 'transparent',
       codeCouleur: s.porte === g.code ? CYAN : 'rgba(255,255,255,0.5)',
@@ -2046,14 +2102,14 @@ export class Moteur extends LogiqueBase {
           valeur: notee ? (dv + '/10') : '—', cout: notee ? (dc + '/10') : '—',
           score: notee && sommeDem > 0 ? fmtNombre(sc, 1) : '—',
           scoreCouleur: notee && sommeDem > 0 ? couleurScoreDem(sc) : 'rgba(255,255,255,0.4)',
-          gate: porteDe(g).code, gateNom: porteDe(g).nom,
+          gate: PORTES[g].code, gateNom: nomPorteYdm(g),
           gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : 'rgba(255,255,255,0.5)')),
           etatLibelle: et === 'refusee' ? EF(' · refusée', ' · refused') : (et === 'renvoyee' ? EF(' · renvoyée au demandeur', ' · sent back') : ''),
           etatCouleur: et === 'refusee' ? RED : AMBER,
           action: et === 'refusee' ? EF('Refusée', 'Refused') : (g === 4 ? 'Projet ouvert' : (et === 'renvoyee' ? EF('Compléments attendus', 'Additions expected') : (!peutInstruire ? ((aEngagerD && s.persona === 'Direction' && droitDe(s, 'arbitrer')) ? EF('Engager →', 'Commit →') : EF('Lire le dossier →', 'Read the file →')) : (reporteeD ? EF('Reportée →', 'Deferred →') : (aEngagerD ? EF('Engagement attendu', 'Commitment awaited') : 'Faire passer →'))))),
           actionCouleur: (g === 4 || et) ? 'rgba(255,255,255,0.45)' : (aEngagerD ? AMBER : CYAN),
           // Une demande renvoyée ou reportée s'ouvre sur sa fiche : on lit le motif, on ne franchit pas la porte.
-          promouvoir: () => { if (!peutInstruire || et === 'renvoyee' || reporteeD) { this.aller('demande', { demande: d.id }); return; } if (g >= 4 || et === 'refusee') return; this.setState({ porteEnCours: d.id, critCoches: {}, porteIssue: null, porteMotif: '' }, () => defilerPorte(3)); },
+          promouvoir: () => { if (!peutInstruire || et === 'renvoyee' || et === 'refusee' || reporteeD) { this.aller('demande', { demande: d.id }); return; } if (g >= 4 || et === 'refusee') return; this.setState({ porteEnCours: d.id, critCoches: {}, porteIssue: null, porteMotif: '' }, () => defilerPorte(3)); },
           ouvrir: () => this.aller('demande', { demande: d.id }),
         };
       });
@@ -2139,7 +2195,9 @@ export class Moteur extends LogiqueBase {
       const engagerOk = s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee' && etatSel !== 'renvoyee' && droitDe(s, 'arbitrer');
       // Sans le droit « Arbitrer », la Direction voit pourquoi la décision d'engagement ne lui est pas offerte (règle 8).
       const engagerSansDroitYdm = s.persona === 'Direction' && gSel === 3 && !decisionPrise(dSel.id) && etatSel !== 'refusee' && etatSel !== 'renvoyee' && !droitDe(s, 'arbitrer');
-      const engPret = !!engIssue && (engIssue === 'financer' || String(engMotif).trim().length >= MOTIF_MIN);
+      // e2e-110 (ye3) : la Direction ne finance (Financer, Financer sous condition) qu'un dossier dont le coût et le business case tiennent ; reporter reste possible.
+      const fautesEngYe3 = fautesDossierYe3(bcSel), financeYe3 = (iss) => iss === 'financer' || iss === 'condition';
+      const engPret = !!engIssue && (engIssue === 'financer' || String(engMotif).trim().length >= MOTIF_MIN) && !(financeYe3(engIssue) && fautesEngYe3.length > 0);
       const enTT = (v, table) => { const t = TT(v); if (s.langue !== 'en') return t; const fr = TXT(v); const en = enDe(table, fr); return en !== fr ? en : t; };
       const ligne = (grille, notes, preuves, sources, i) => ({
         nom: TT([grille[i][0], grille[i][1]]),
@@ -2155,6 +2213,14 @@ export class Moteur extends LogiqueBase {
       const critSuiv = (CRITERES_PORTE[gSel + 1] || []).map((c, i) => { let ok = false; try { ok = !!(CRIT_AUTO[gSel + 1] && CRIT_AUTO[gSel + 1][i] && CRIT_AUTO[gSel + 1][i](xSel)); } catch (e) { ok = false; } return { texte: c, ok: ok, ecart: ok ? null : ecartCrit(gSel + 1, i, xSel) }; });
       const critManquants = critSuiv.filter((c) => !c.ok);
       const montantDe = (v) => xinMontant(lireNombre(v, 0.01, 500));
+      // mdo-06 (ye3) : lever un refus. Seul le droit « Porte » (le PMO) le peut, avec un motif de MOTIF_MIN caractères au moins :
+      // même champ et même règle que le renvoi (porteMotif ; porteIssue 'lever' sur porteEnCours). Les autres voient le geste grisé, avec la raison.
+      const leverDroitYe3 = droitDe(s, 'porte');
+      const leverOuvertYe3 = etatSel === 'refusee' && leverDroitYe3 && s.porteIssue === 'lever' && s.porteEnCours === dSel.id;
+      const leverOkYe3 = String(s.porteMotif || '').trim().length >= MOTIF_MIN;
+      const piedLeverYe3 = piedRefusYdm('porte');
+      // Passe 3 (ye3) : « (le PMO) » n'est dit qu'à un autre rôle, et seulement si le PMO a bien le droit « Porte ».
+      const pmoPorteYe3 = s.persona !== 'PMO' && droitDe(Object.assign({}, s, { persona: 'PMO' }), 'porte');
       fd = {
         nom: dSel.nom, demandeur: dSel.demandeur, sponsor: enTT(xSel.sponsor, SPONSORS_POSSIBLES),
         canal: enTT(xSel.canal, CANAUX_POSSIBLES), date: xSel.date, instance: enTT(xSel.instance, CANAUX_POSSIBLES),
@@ -2163,7 +2229,7 @@ export class Moteur extends LogiqueBase {
         budget: (xSel.budget && xSel.budget !== '—') ? xSel.budget : (MONTANT_OK(bcSel.capex) ? 'CAPEX ' + montantDe(bcSel.capex) + ' M€' : '—'),
         run: (xSel.run && xSel.run !== '—') ? EF(xSel.run, String(xSel.run).replace(/ M€\/an$/, ' M€/yr')) : (MONTANT_OK(bcSel.opex) ? montantDe(bcSel.opex) + EF(' M€/an', ' M€/yr') : '—'),
         phase: TT(xSel.phase),
-        gate: porteDe(gSel).code, gateNom: porteDe(gSel).nom,
+        gate: PORTES[gSel].code, gateNom: nomPorteYdm(gSel),
         gateCouleur: gSel >= 3 ? GREEN : (gSel >= 2 ? CYAN : 'rgba(255,255,255,0.5)'),
         valeur: notee ? (vSel + '/10') : '—', cout: notee ? (cSel + '/10') : '—',
         score: notee && sommeDem > 0 ? fmtNombre(scSel, 1) : '—',
@@ -2185,8 +2251,10 @@ export class Moteur extends LogiqueBase {
         repris: CHAMPS_REPRIS.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
         aCompleter: CHAMPS_A_COMPLETER.map((c) => ({ nom: TT(c[0]), detail: TT(c[1]) })),
         critSuiv: critManquants.map((c) => ({ texte: c.texte, detail: c.ecart ? c.ecart.texte : '', detailVisible: !!c.ecart })),
-        critRien: critManquants.length === 0,
-        porteSuivante: gSel >= 4 ? '' : porteDe(gSel + 1).code + ' · ' + nomPorteYdm(gSel + 1),
+        critRien: critManquants.length === 0 && etatSel !== 'refusee',
+        // Relecture (ye3) : une demande refusée n'a pas « rien qui manque » — sa porte n'est pas instruite tant que le refus tient.
+        critRefusVisibleYe3: etatSel === 'refusee', critRefusYe3: EF('Demande refusée : la porte n’est pas instruite tant que le refus tient. ', 'Request refused: the gate is not assessed while the refusal stands. ') + (leverDroitYe3 ? EF('Vous pouvez lever le refus, avec un motif : bouton « Lever le refus » en haut de la fiche.', 'You can lift the refusal, with a reason: “Lift the refusal” button at the top of the sheet.') : EF('Seul un rôle qui a le droit « Porte »' + (pmoPorteYe3 ? ' (le PMO)' : '') + ' peut lever le refus, avec un motif.', 'Only a role with the “Gate” right' + (pmoPorteYe3 ? ' (the PMO)' : '') + ' can lift the refusal, with a reason.')),
+        porteSuivante: gSel >= 4 ? '' : PORTES[gSel + 1].code + ' · ' + nomPorteYdm(gSel + 1),
         critVisibles: gSel < 4 && critSuiv.length > 0,
         devenue: gSel >= 4,
         promouvoirVisible: peutInstruire && gSel < 4 && etatSel !== 'refusee' && etatSel !== 'renvoyee',
@@ -2194,7 +2262,7 @@ export class Moteur extends LogiqueBase {
         retour: () => this.aller(autorise('demandes') && s.persona !== 'Contributeur' ? 'demandes' : 'mesdemandes'),
         retourNom: autorise('demandes') && s.persona !== 'Contributeur' ? EF('← Demandes & portes', '← Demands & gates') : EF('← Mes demandes', '← My requests'),
         sOrdre: saisieSel.ordre && saisieSel.ordre !== '—' ? enTT(saisieSel.ordre, ORDRES_VALEUR) : '—',
-        sUtilisateurs: saisieSel.utilisateurs ? String(saisieSel.utilisateurs) : '—',
+        sUtilisateurs: nombreDepotOkYe3(saisieSel.utilisateurs) ? fmtNombre(Number(String(saisieSel.utilisateurs).trim())) : '—',
         sImpacts: (saisieSel.impacts || []).length ? saisieSel.impacts.map((i) => enTT(i, IMPACTS_POSSIBLES)).join(' · ') : '—',
         sCharge: saisieSel.charge ? String(saisieSel.charge) : '—',
         etatVisible: !!etatSel,
@@ -2203,6 +2271,33 @@ export class Moteur extends LogiqueBase {
         etatFond: etatSel === 'refusee' ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)',
         completerVisible: peutCompleter,
         completer: () => { this.aller('depot', { dep: Object.assign({}, saisieDe(dSel)), depPieces: piecesDe(dSel).slice(), depEdit: dSel.id, depEtape: null }); focusDepotYdm(15); },
+        leverVisibleYe3: etatSel === 'refusee', leverMotifVisibleYe3: leverOuvertYe3,
+        leverTitreYe3: leverDroitYe3 ? '' : EF(piedLeverYe3[0], piedLeverYe3[1]), leverCurseurYe3: leverDroitYe3 ? 'pointer' : 'not-allowed', leverOpaciteYe3: leverDroitYe3 ? '1' : '0.6',
+        leverBordYe3: leverOuvertYe3 ? RED : 'rgba(239,68,68,0.45)', leverFondYe3: leverOuvertYe3 ? 'rgba(239,68,68,0.16)' : 'transparent',
+        // Relecture de mdo-06 : sans le droit « Porte », la raison se lit sous le bouton grisé (pas seulement au survol), comme pour l'engagement.
+        leverRaisonVisibleYe3: etatSel === 'refusee' && !leverDroitYe3, leverRaisonYe3: EF('Levée du refus non offerte : ' + piedLeverYe3[0] + '.', 'Lifting the refusal not offered: ' + piedLeverYe3[1] + '.'),
+        leverYe3: () => {
+          if (!droitDe(this.state, 'porte')) { refusDroitYdm('porte', dSel.nom); return; }
+          this.setState({ porteEnCours: leverOuvertYe3 ? null : dSel.id, porteIssue: leverOuvertYe3 ? null : 'lever', porteMotif: '', critCoches: {} });
+        },
+        leverMotifYe3: s.porteMotif || '', saisirLeverYe3: (ev) => this.setState({ porteMotif: ev.target.value }),
+        leverFondOkYe3: leverOkYe3 ? CYAN : 'transparent', leverTexteOkYe3: leverOkYe3 ? '#0C0618' : 'rgba(255,255,255,0.55)',
+        leverAideYe3: leverOkYe3 ? '' : EF('Dix caractères minimum\u00a0: un motif vide n\u2019est pas un motif.', 'Ten characters minimum: an empty reason is not a reason.'),
+        annulerLeverYe3: () => this.setState({ porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }),
+        confirmerLeverYe3: () => {
+          // Revérifié au clic : droit « Porte », demande toujours refusée, motif d'au moins MOTIF_MIN caractères.
+          if (!droitDe(this.state, 'porte')) { refusDroitYdm('porte', dSel.nom); return; }
+          const motif = String(this.state.porteMotif || '').trim();
+          if (((this.state.demEtats || {})[dSel.id] || {}).etat !== 'refusee' || motif.length < MOTIF_MIN) return;
+          const id = dSel.id, code = PORTES[gSel].code, refusAvant = motifDe(dSel);
+          this.setState((st) => { const de = Object.assign({}, st.demEtats); delete de[id]; return { demEtats: de, porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '' }; });
+          // Le refus lev\u00e9 ferme (marque trait\u00e9es) les alertes de refus encore ouvertes chez leurs destinataires (type 'risque' de confirmerIssue).
+          this.setState((st) => { const nf = Object.assign({}, st.notifsFaites); (st.notifsDem || []).forEach((n) => { if (n.demande === id && n.type === 'risque' && ['Lire le motif', 'Read the reason'].indexOf(n.action) !== -1) nf[n.id] = true; }); return { notifsFaites: nf }; });
+          this.ajouterEtape(id, ['Refus lev\u00e9 par ' + identite.nom + ' \u2014 motif\u00a0: ' + motif + ' \u2014 la demande revient \u00e0 instruire en ' + code, 'Refusal lifted by ' + identite.nom + ' \u2014 reason: ' + motif + ' \u2014 the request is back for assessment at ' + code]);
+          this.tracer(ditEN('Refus levé\u00a0: ' + dSel.nom + ' — ' + motif + ' (refus levé\u00a0: «\u00a0' + refusAvant + '\u00a0») — la demande revient à instruire en ' + code, 'Refusal lifted: ' + dSel.nom + ' — ' + motif + ' (lifted refusal: “' + refusAvant + '”) — the request is back for assessment at ' + code), undefined, { demande: id });
+          pourDe(dSel).forEach((p) => this.notifier(p, identite.nom, votreDem(dSel, p) + dSel.nom + EF('\u00a0» n\u2019est plus refusée\u00a0: ' + identite.nom + ' a levé le refus — ', '” is no longer refused: ' + identite.nom + ' lifted the refusal — ') + motif + EF(' — elle revient à instruire en ', ' — it is back for assessment at ') + code, 'demande', id));
+          this.confirmer(EF('Refus levé', 'Refusal lifted'), dSel.nom, EF('la demande revient à instruire en ' + code + ' · le demandeur est prévenu', 'the request is back for assessment at ' + code + ' · the requester is notified'));
+        },
         pieces: piecesSel.map((p) => ({ nom: p.nom, taille: p.taille })), piecesVisibles: piecesSel.length > 0,
         noterVisible: !notee && peutInstruire && etatSel !== 'refusee',
         notesV: GRILLE_VALEUR.map((g, i) => ligneNote('V', g, i)),
@@ -2236,7 +2331,7 @@ export class Moteur extends LogiqueBase {
         bcGroupes: GROUPES_BC.filter((g) => gSel >= g.gate - 1).map((g) => ({
           titre: TT(g.titre), sous: TT(g.sous),
           // Un montant invalide (« à corriger ») ne compte pas : le compteur dit la même chose que le panneau de porte.
-          compteur: CHAMPS_BC.filter((c) => c.gate === g.gate && bcSel[c.cle] && bcSel[c.cle] !== '—' && (c.type !== 'nombre' || MONTANT_OK(bcSel[c.cle]))).length + ' / ' + CHAMPS_BC.filter((c) => c.gate === g.gate).length,
+          compteur: CHAMPS_BC.filter((c) => c.gate === g.gate && bcSel[c.cle] && bcSel[c.cle] !== '—' && (c.type !== 'nombre' || MONTANT_OK(bcSel[c.cle])) && bcTexteOkYe3(c.cle, bcSel[c.cle])).length + ' / ' + CHAMPS_BC.filter((c) => c.gate === g.gate).length,
           filet: gSel === g.gate - 1 ? AMBER : GREEN,
           champs: CHAMPS_BC.filter((c) => c.gate === g.gate).map((c) => {
             const v = bcSel[c.cle] === undefined ? '' : String(bcSel[c.cle]);
@@ -2247,12 +2342,12 @@ export class Moteur extends LogiqueBase {
             const editable = champEditable(c);
             // Montant : le texte tapé est gardé tel quel ; il est contrôlé à la sortie du champ.
             const k = dSel.id + '|' + c.cle;
-            const invalide = c.type === 'nombre' && rempli && !MONTANT_OK(v);
+            const invalide = (c.type === 'nombre' && rempli && !MONTANT_OK(v)) || bcTexteFautifYe3(c.cle, v);
             const ancien = traces[k] !== undefined ? traces[k] : String((BC_SEED[dSel.id] || {})[c.cle] || '');
             // Chaque modification du dossier est tracée une fois, avec l'ancienne et la nouvelle valeur.
             // Un montant invalide n'est pas tracé : il est signalé sous le champ jusqu'à correction.
             const tracerChamp = (avant, apres) => {
-              const fauxMontant = c.type === 'nombre' && !!apres && apres !== '—' && !MONTANT_OK(apres);
+              const fauxMontant = (c.type === 'nombre' && !!apres && apres !== '—' && !MONTANT_OK(apres)) || bcTexteFautifYe3(c.cle, apres);
               // Deux écritures du même montant (0,10 et 0.1) ne sont pas une modification.
               const memeValeur = (c.type === 'nombre' && MONTANT_OK(avant) && MONTANT_OK(apres)) ? lireNombre(avant, 0.01, 500) === lireNombre(apres, 0.01, 500) : String(avant || '') === String(apres || '');
               const change = !memeValeur && !fauxMontant;
@@ -2273,6 +2368,7 @@ export class Moteur extends LogiqueBase {
               bord: invalide ? 'rgba(245,158,11,0.6)' : (rempli ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.16)'),
               erreurVisible: invalide && traces[k + '|vu'] === v, bordSaisie: (invalide && traces[k + '|vu'] === v) ? AMBER : 'rgba(255,255,255,0.18)',
               erreur: EF('Montant en M€ supérieur à 0, avec une virgule ou un point : ex. 0,45', 'Amount in €M above 0, with a comma or a point: e.g. 0.45'),
+              erreurTexteYe3: BC_TEXTE_YE3[c.cle] ? EF(BC_TEXTE_YE3[c.cle].regle[0], BC_TEXTE_YE3[c.cle].regle[1]) : '',
               saisir: (ev) => {
                 const nv = ev.target.value;
                 if (!champEditable(c)) return;
@@ -2311,9 +2407,15 @@ export class Moteur extends LogiqueBase {
         engOk: engPret,
         engFond: engPret ? CYAN : 'transparent',
         engTexte: engPret ? '#0C0618' : 'rgba(255,255,255,0.55)',
+        // Relecture (ye3) : « Le dossier d'engagement est complet côté PMO » (L.gq56) ne s'affiche que sur un dossier sans faute ; sinon la raison ambre dit le contraire.
+        engExplicVisibleYe3: fautesEngYe3.length === 0,
+        engFautesVisibleYe3: fautesEngYe3.length > 0, engFautesYe3: EF('Financement impossible tant que le dossier n’est pas corrigé : ', 'Funding unavailable until the file is corrected: ') + fautesEngYe3.map((f) => EF(f[0], f[1])).join(' · ') + EF('. Vous pouvez reporter, avec un motif.', '. You can defer, with a reason.'),
         confirmerEngagement: () => {
           // Revérifié au clic : seule la Direction tranche, sur une demande en G3 ni renvoyée ni refusée.
           if (this.state.persona === 'Direction' && !droitDe(this.state, 'arbitrer')) { refusDroitYdm('arbitrer', dSel.nom); return; }
+          // e2e-110 (ye3) : revérifié au clic, sur le dossier enregistré : un coût ou un business case fautif ne se finance pas.
+          const fautesClicYe3 = fautesDossierYe3(Object.assign({}, BC_SEED[dSel.id] || {}, (this.state.bc || {})[dSel.id] || {}));
+          if (this.state.persona === 'Direction' && engagerOk && financeYe3(engIssue) && fautesClicYe3.length) { this.confirmer(EF('Financement refusé', 'Funding refused'), dSel.nom, EF('dossier d’engagement à corriger : ', 'commitment file to be corrected: ') + fautesClicYe3.map((f) => EF(f[0], f[1])).join(' · '), 'refus'); return; }
           if (!engPret || !engagerOk || this.state.persona !== 'Direction') return;
           const choix = XIN_DECISIONS[engIssue];
           const lib = choix[0], libAff = TT(choix);
@@ -2323,9 +2425,13 @@ export class Moteur extends LogiqueBase {
           if (avant === lib && String(bcSel.decisionMotif || '') === motif) return;
           const modif = avant ? ' (modifié : ' + avant + ' → ' + lib + ')' : '';
           this.setState((st) => { const bc = Object.assign({}, st.bc); bc[id] = Object.assign({}, bc[id] || {}, { decision: lib, decisionMotif: motif, decisionPar: identite.nom, decisionDate: AUJOURDHUI, represente: null }); const eb = Object.assign({}, st.engagementBrouillons); delete eb[cleEng]; return { bc: bc, engagementBrouillons: eb }; });
+          // e2e-110, passe 3 (ye3) : le coût financé (dossier enregistré au moment de la décision) est gardé avec elle ; G4 refuse ensuite un coût au-dessus.
+          if (engIssue !== 'reporter') this.setState((st) => { const bc = Object.assign({}, st.bc), cur = Object.assign({}, BC_SEED[id] || {}, bc[id] || {}); bc[id] = Object.assign({}, bc[id] || {}, { capexFinanceYe3: String(cur.capex || ''), opexFinanceYe3: String(cur.opex || '') }); return { bc: bc }; });
           const modifEnYdm = avant ? ' (changed: ' + enDe(optsDecision, avant) + ' → ' + choix[1] + ')' : '';
           this.ajouterEtape(id, ['Décision d\u2019engagement de la Direction : ' + lib + (motif ? ' — ' + motif : '') + modif, 'Executive commitment decision: ' + choix[1] + (motif ? ' — ' + motif : '') + modifEnYdm]);
           this.tracer('Engagement — « ' + dSel.nom + ' » : ' + lib + (motif ? ' — ' + motif : '') + modif, identite.nom, { demande: id });
+          // Effet de bord de mdo-05 (ye3) : la décision posée ferme (marque traitée) l'alerte de report que le PMO avait encore ouverte sur cette demande.
+          this.setState((st) => { const nf = Object.assign({}, st.notifsFaites); (st.notifsDem || []).forEach((n) => { if (n.pour === 'PMO' && n.demande === id && ['Lire le motif du report', 'Read the deferral reason'].indexOf(n.action) !== -1) nf[n.id] = true; }); return { notifsFaites: nf }; });
           if (engIssue === 'reporter') this.notifier('PMO', identite.nom, EF('« ', '“') + dSel.nom + EF(' » est reportée par la Direction', '” is deferred by the Executive') + EF(' — motif : ', ' — reason: ') + motif + EF(' — à représenter à un prochain comité', ' — to be re-presented at a later committee'), 'relance', id, EF('Lire le motif du report', 'Read the deferral reason'));
           else this.notifier('PMO', identite.nom, EF('Engagement tranché sur « ', 'Commitment settled on “') + dSel.nom + EF(' » : ', '”: ') + libAff + (engIssue === 'condition' ? EF(' — condition : ', ' — condition: ') + motif : (motif ? ' — ' + motif : '')) + EF(' — affecter un chef de projet et poser le jalon pour lancer', ' — assign a project manager and set the milestone to launch'), 'validation', id, EF('Préparer le lancement', 'Prepare the launch'));
           pourDe(dSel).filter((p) => p !== 'PMO').forEach((p) => this.notifier(p, identite.nom, EF('« ', '“') + dSel.nom + EF(' » — décision de la Direction : ', '” — Executive decision: ') + libAff + (motif ? ' — ' + motif : ''), engIssue === 'reporter' ? 'relance' : 'validation', id));
@@ -2431,11 +2537,20 @@ export class Moteur extends LogiqueBase {
     const memeChamp = (a, b, k) => valeurComparee(a[k]) === valeurComparee(b[k]) || (autresRef[k] || []).some((v) => valeurComparee(v) === valeurComparee(a[k]));
     const memeSaisie = (a, b) => Object.keys(Object.assign({}, a, b)).every((k) => memeChamp(a, b, k));
     const clesPieces = (l) => (l || []).map((p) => p.nom + '|' + p.taille).sort().join('/');
-    const complementsVides = modeEdit && memeSaisie(dep, saisieDe(demEdit)) && clesPieces(depPieces) === clesPieces(piecesDe(demEdit));
+    // e2e-096 (ye3) : la saisie telle qu'elle sera déposée. Un nombre facultatif refusé à la relecture (« à corriger ») n'est pas déposé :
+    // la fiche le compte comme manquant ; en complément, la valeur déjà déposée reste ; une case vidée reste vide ('', gardé par l'enregistrement : une clé retirée laisserait reparaître la valeur de départ au rechargement).
+    const avantYe3 = modeEdit ? saisieDe(demEdit) : {}, depNetYe3 = Object.assign({}, dep);
+    CHAMPS_DEPOT.forEach((c) => { if (c.groupe > 0 && c.type === 'nombre' && depVide(c)) { if (String(dep[c.cle] == null ? '' : dep[c.cle]).trim() && nombreDepotOkYe3(avantYe3[c.cle])) depNetYe3[c.cle] = avantYe3[c.cle]; else depNetYe3[c.cle] = ''; } });
+    const complementsVides = modeEdit && memeSaisie(depNetYe3, saisieDe(demEdit)) && clesPieces(depPieces) === clesPieces(piecesDe(demEdit));
+    // Relecture (ye3) : des compléments dont le seul changement est un nombre refusé ne disent pas « Rien n'a changé » : ils citent la valeur à corriger et ce qui reste déposé.
+    const refusesYe3 = complementsVides ? CHAMPS_DEPOT.filter((c) => c.groupe > 0 && c.type === 'nombre' && depVide(c) && String(dep[c.cle] == null ? '' : dep[c.cle]).trim()) : [];
+    const refusTxtYe3 = refusesYe3.map((c) => { const v = String(dep[c.cle]).trim(), garde = nombreDepotOkYe3(avantYe3[c.cle]) ? fmtNombre(Number(String(avantYe3[c.cle]).trim())) : ''; return EF(c.nom[0] + ' «\u00a0' + v + '\u00a0» est à corriger (nombre entier de 1 à ' + fmtNombre(9999999) + ')\u00a0: ' + (garde ? 'la valeur déposée reste ' + garde : 'rien n’est déposé'), c.nom[1] + ' “' + v + '” needs correcting (whole number from 1 to ' + fmtNombre(9999999) + '): ' + (garde ? 'the filed value stays ' + garde : 'nothing is filed')); }).join(' · ');
+    // e2e-096, passe 3 (ye3) : le reçu du dépôt, ou des compléments, dit le nombre écarté, seulement s'il y en a un ; la valeur tapée ne se traduit pas.
+    const ecartesTxtYe3 = CHAMPS_DEPOT.filter((c) => c.groupe > 0 && c.type === 'nombre' && depVide(c) && String(dep[c.cle] == null ? '' : dep[c.cle]).trim()).map((c) => { const v = String(dep[c.cle]).trim(), garde = modeEdit && nombreDepotOkYe3(avantYe3[c.cle]) ? fmtNombre(Number(String(avantYe3[c.cle]).trim())) : ''; return EF(c.nom[0] + ' « ' + v + ' » non déposé (à corriger)' + (garde ? ', la valeur déposée reste ' + garde : ''), c.nom[1] + ' “' + v + '” not filed (to correct)' + (garde ? ', the filed value stays ' + garde : '')); }).join(' · ');
     const depAQuelqueChose = depPieces.length > 0 || Object.keys(dep).some((k) => valeurComparee(dep[k]) !== '');
     const blocageDepotTxt = !deposable ? (EF('Il manque : ', 'Missing: ') + nomsManquants)
       : (modeEdit && !demEditAMoi ? EF('Cette demande n’est pas à vous : seul son demandeur peut la compléter.', 'This request is not yours: only its requester can complete it.')
-      : (complementsVides ? EF('Rien n’a changé depuis le dépôt : modifiez ou joignez quelque chose.', 'Nothing has changed since filing: edit or attach something.') : ''));
+      : (complementsVides ? (refusTxtYe3 ? refusTxtYe3 + EF('. Rien d’autre n’a changé.', '. Nothing else has changed.') : EF('Rien n’a changé depuis le dépôt : modifiez ou joignez quelque chose.', 'Nothing has changed since filing: edit or attach something.')) : ''));
     const depotActif = !blocageDepotTxt;
     // « Enregistrer le brouillon » n'apparaît que s'il y a quelque chose à enregistrer.
     const brouillonPossible = !modeEdit && depAQuelqueChose;
@@ -2448,7 +2563,7 @@ export class Moteur extends LogiqueBase {
     const detailDepuis = (d, etapes, neuf) => {
       const det = {
         probleme: [d.probleme, d.probleme], sansRien: [d.sansRien, d.sansRien],
-        manquants: CHAMPS_DEPOT.filter((c) => c.groupe > 0 && depVide(c)).map((c) => [c.nom[0] + ' — ' + porteDe(c.groupe).code, c.nom[1] + ' — ' + porteDe(c.groupe).code]),
+        manquants: CHAMPS_DEPOT.filter((c) => c.groupe > 0 && (c.type === 'nombre' ? !nombreDepotOkYe3(d[c.cle]) : depVide(c))).map((c) => [c.nom[0] + ' — ' + PORTES[c.groupe].code, c.nom[1] + ' — ' + PORTES[c.groupe].code]),
         saisie: { ordre: d.ordre, utilisateurs: d.utilisateurs, impacts: (d.impacts || []).slice(), charge: d.charge },
       };
       if (etapes) det.etapes = etapes;
@@ -2462,10 +2577,11 @@ export class Moteur extends LogiqueBase {
       if (!deposable) return;
       // Compléments refusés sur une demande qui n'est pas à soi, ou sans aucun changement (le renvoi n'est pas levé).
       if (modeEdit && !demEditAMoi) { this.confirmer(EF('Compléments refusés', 'Additions refused'), demEdit.nom, EF('seul son demandeur peut compléter cette demande', 'only its requester can complete this request'), 'refus'); return; }
+      if (complementsVides && refusTxtYe3) { this.confirmer(EF('Valeur à corriger', 'Value to correct'), demEdit.nom, refusTxtYe3 + EF(' — rien d’autre n’a changé', ' — nothing else has changed'), 'refus'); return; }
       if (complementsVides) { this.confirmer(EF('Rien n’a changé', 'Nothing has changed'), demEdit.nom, EF('modifiez ou joignez quelque chose avant d’enregistrer des compléments', 'edit or attach something before saving additions'), 'refus'); return; }
       // En mode compléter, l'intitulé reste celui du dépôt : reçu, journal, alerte et fiche disent le même nom.
       const nom = modeEdit ? demEdit.nom : String(dep.intitule).trim();
-      const saisie = Object.assign({}, dep, modeEdit ? { intitule: demEdit.nom } : {});
+      const saisie = Object.assign({}, depNetYe3, modeEdit ? { intitule: demEdit.nom } : {});
       if (modeEdit) {
         const id = demEdit.id;
         const etaitRenvoyee = etatDe(demEdit) === 'renvoyee';
@@ -2479,7 +2595,7 @@ export class Moteur extends LogiqueBase {
         this.tracer('Compl\u00e9ments apport\u00e9s \u00e0 la demande \u00ab ' + nom + ' \u00bb' + (etaitRenvoyee ? ' \u2014 renvoi lev\u00e9, instruction \u00e0 reprendre' : ''), identite.nom, { demande: id });
         // L'auteur ne se notifie jamais lui-même : un PMO qui complète n'alerte pas le PMO.
         if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, EF('Compléments apportés à « ', 'Details added to “') + nom + EF(' » — instruction à reprendre', '” — assessment to resume'), 'validation', id, EF('Reprendre l\u2019instruction', 'Resume assessment'));
-        this.confirmer(EF('Compléments enregistrés', 'Additions saved'), nom, s.persona !== 'PMO' ? EF('le PMO est notifié · instruction à reprendre', 'the PMO is notified · assessment to resume') : EF('instruction à reprendre', 'assessment to resume'));
+        this.confirmer(EF('Compléments enregistrés', 'Additions saved'), nom, (s.persona !== 'PMO' ? EF('le PMO est notifié · instruction à reprendre', 'the PMO is notified · assessment to resume') : EF('instruction à reprendre', 'assessment to resume')) + (ecartesTxtYe3 ? ' · ' + ecartesTxtYe3 : ''));
         this.aller('demande', { demande: id });
         return;
       }
@@ -2495,7 +2611,7 @@ export class Moteur extends LogiqueBase {
       this.setState((st) => ({ nouvelles: (st.nouvelles || []).concat([nouvelle]), dep: {}, depPieces: [], depEdit: null, depEtape: null, depBrouillon: null, brouillons: (st.brouillons || []).filter((b) => b.id !== idBrouillon) }), () => this.aller('demande', { demande: id }));
       this.tracer('Demande déposée par ' + identite.nom + ' — « ' + nom + ' » : recevable, en attente d\u2019instruction', identite.nom, { demande: id });
       if (s.persona !== 'PMO') this.notifier('PMO', identite.nom, EF('Nouvelle demande déposée : « ', 'New request filed: “') + nom + EF(' » — à instruire', '” — to assess'), 'demande', id, EF('Instruire', 'Assess'));
-      this.confirmer(EF('Demande déposée', 'Request filed'), nom, EF('recevable · instruction attendue du PMO', 'admissible · assessment awaited from the PMO'));
+      this.confirmer(EF('Demande déposée', 'Request filed'), nom, EF('recevable · instruction attendue du PMO', 'admissible · assessment awaited from the PMO') + (ecartesTxtYe3 ? ' · ' + ecartesTxtYe3 : ''));
     };
     const enregistrerBrouillon = () => {
       if (!depAQuelqueChose) return;
@@ -2542,7 +2658,9 @@ export class Moteur extends LogiqueBase {
     const scoreDoublon = (nomX) => { const communs = motsDe(nomX).filter((m) => motsQ.indexOf(m) !== -1); return communs.reduce((t, m) => t + m.length, 0) + (communs.length > 1 ? 4 : 0); };
     let doublon = null;
     if (motsQ.length) {
-      const cands = DEM_TOUTES.filter((d) => d.id !== s.depEdit).map((d) => ({ nom: d.nom, sc: scoreDoublon(d.nom), sous: porteDe(gateDe(d)).code + ' · ' + nomPorteYdm(gateDe(d)) + ' · ' + d.demandeur, ouvrir: this.demandeAccessible(d.id) ? (() => this.aller('demande', { demande: d.id })) : null }))
+      const cands = DEM_TOUTES.filter((d) => d.id !== s.depEdit && !projetsCreesTous.some((p) => p.demande === d.id)).map((d) => ({ nom: d.nom, sc: scoreDoublon(d.nom), sous: PORTES[gateDe(d)].code + ' · ' + nomPorteYdm(gateDe(d)) + ' · ' + d.demandeur, ouvrir: this.demandeAccessible(d.id) ? (() => this.aller('demande', { demande: d.id })) : null }))
+        // Relecture (ye3, décision n°1 « d9 partout ») : un projet ouvert depuis une demande se trouve comme projet, à la place de sa demande ; le lien ouvre la demande d'origine (pas encore de fiche projet).
+        .concat(projetsCreesTous.map((p) => ({ nom: p.nom, sc: scoreDoublon(p.nom), sous: EF('projet en cours · ', 'project underway · ') + p.owner + EF(' · ouvert depuis une demande', ' · opened from a request'), ouvrir: this.demandeAccessible(p.demande) ? ouvrirCree(p) : null })))
         .concat(PROJETS.map((p) => ({ nom: p.nom, sc: scoreDoublon(p.nom), sous: EF('projet en cours · ', 'project underway · ') + p.owner, ouvrir: autorise('fiche') ? (() => this.aller('fiche', { fiche: p.id })) : null })));
       doublon = cands.filter((c) => c.sc >= 6).sort((a, b) => b.sc - a.sc)[0] || null;
     }
@@ -2682,7 +2800,7 @@ export class Moteur extends LogiqueBase {
       const completer = () => { this.aller('depot', { dep: Object.assign({}, saisieDe(d)), depPieces: piecesDe(d).slice(), depEdit: d.id, depEtape: null }); focusDepotYdm(15); };
       return {
         nom: d.nom, date: x.date || '', motif: motifDe(d), motifVisible: !!motifDe(d),
-        gate: porteDe(g).code + ' · ' + nomPorteYdm(g),
+        gate: PORTES[g].code + ' · ' + nomPorteYdm(g),
         gateCouleur: et === 'refusee' ? RED : (g >= 3 ? GREEN : (g >= 2 ? CYAN : AMBER)),
         etat: etatTxt, etatCouleur: et === 'refusee' ? RED : (et === 'renvoyee' ? AMBER : 'rgba(255,255,255,0.72)'),
         actionNom: peutCompleter ? EF('compléter →', 'complete →') : EF('ouvrir →', 'open →'),
@@ -2731,7 +2849,7 @@ export class Moteur extends LogiqueBase {
     const moisDeDate = (d) => { const m = String(d || '').match(/^(\d{1,2})\.(\d{1,2})/); return m ? (Number(m[2]) - 1) + (Number(m[1]) - 1) / 30.4 : null; };
     const pctMois = (m) => ((Math.max(0, Math.min(12, m)) / 12) * 100).toFixed(2) + '%';
     const routePf = mesProjets.filter((p) => !s.focus || p.id === s.focus).map((p) => {
-      const r = ROUTE[p.id];
+      const r = routeYe1(p.id);
       const glisse = glisseDe(p.id);
       const dec = glisse / 30.4;
       // un seul écart par projet : celui du portefeuille, en jours ; le référentiel s'en déduit
@@ -2751,7 +2869,7 @@ export class Moteur extends LogiqueBase {
         // le jalon reste dans l'année affichée ; au-delà de décembre, il est annoncé « reporté en 2027 »
         jalon: pctMois(jalonM), aJalon: true,
         couleur: estSorti(p.id) ? 'rgba(255,255,255,0.28)' : ETAT_COULEUR[p.etat],
-        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 · comité du 18.09', 'out of the 2026 portfolio · 18.09 committee') : ((ecartJ === 0 ? EF('au référentiel', 'on baseline') : ((ecartJ > 0 ? '+' : '−') + Math.abs(ecartJ) + EF(' j sur référentiel', ' d against baseline')))
+        derive: estSorti(p.id) ? EF('sorti du portefeuille 2026 le ' + JOUR_YE2 + ' · à confirmer au comité du 18.09', 'out of the 2026 portfolio on ' + JOUR_YE2 + ' · to be confirmed at the committee of 18.09') : ((ecartJ === 0 ? EF('au référentiel', 'on baseline') : ((ecartJ > 0 ? '+' : '−') + Math.abs(ecartJ) + EF(' j sur référentiel', ' d against baseline')))
           + (glisse ? (depNom ? EF(' · dont +' + glisse + ' j simulés, via ' + depNom, ' · incl. +' + glisse + ' d simulated, via ' + depNom) : EF(' · dont +' + glisse + ' j simulés', ' · incl. +' + glisse + ' d simulated')) : '')
           + (jalonM > 12 ? EF(' · jalon reporté en 2027', ' · milestone pushed to 2027') : '')),
         derCouleur: estSorti(p.id) ? 'rgba(255,255,255,0.5)' : (ecartJ > 5 ? RED : (ecartJ > 0 ? AMBER : 'rgba(255,255,255,0.5)')),
@@ -2797,12 +2915,65 @@ export class Moteur extends LogiqueBase {
     const nomScenFr = (sc) => nomScenarioArb(sc, (fr) => fr);
     const horsCourant = figeDe(s.scenario) || s.horsScenario[s.scenario] || defaut.exclus;
     const dedans = (id, exclus) => exclus.indexOf(id) === -1;
+    // lot chiffres (ye1) : les projets ouverts depuis une demande (d9, ceux créés en séance) sont retenus d'office dans chaque scénario :
+    // budget voté en G4 et note de valeur de leur demande comptés, charge comptée seulement si leurs ETP sont connus (sinon « non estimée »).
+    // Ils ne se sortent pas d'un scénario et ne comptent pas pour « garder au moins un projet » : les exclusions existantes ne changent pas.
+    const creesScenYe1 = projetsCreesTous.filter((p) => !estSorti(p.id));
+    // (passe 5) une demande jamais notée (valeur null) ou sans note lisible compte 5, la valeur par défaut, comme une demande introuvable
+    const valeurCreeYe1 = (p) => { const d = DEM_TOUTES.filter((x) => x.id === p.demande)[0]; const v = d ? valeurDe(d) : null; return typeof v === 'number' && isFinite(v) ? v : 5; };
+    const baseCreesYe1 = { bud: creesScenYe1.reduce((t, p) => t + budgetCreeYch(p), 0), etp: creesScenYe1.reduce((t, p) => t + etpCreeYe1(p), 0), val: creesScenYe1.reduce((t, p) => t + valeurCreeYe1(p), 0) };
+    // lot chiffres (ye1, relecture) : « garder au moins un projet » compte les projets d'origine. Quand ils sont tous sortis mais qu'un
+    // projet ouvert depuis une demande reste retenu, le portefeuille n'est pas vide : la jauge et le refus disent la règle telle qu'elle est.
+    const videScenYe1 = () => (creesScenYe1.length
+      ? { badge: EF('Aucun projet d’origine gardé', 'No original project kept'), couleur: RED, niveau: 4, chemin: EF('Tous les projets d’origine sont sortis\u00a0: gardez-en au moins un. Les projets ouverts depuis une demande, retenus d’office, ne suffisent pas pour soumettre un scénario au comité.', 'Every original project is dropped: keep at least one. Projects opened from a request, kept by default, are not enough to submit a scenario to the committee.') }
+      : { badge: EF('Aucun projet gardé', 'No project kept'), couleur: RED, niveau: 4, chemin: EF('Tous les projets sont sortis\u00a0: gardez au moins un projet, un portefeuille vide ne se soumet pas au comité.', 'Every project is dropped: keep at least one project, an empty portfolio is not submitted to the committee.') });
+    const refusVideScenYe1 = () => (creesScenYe1.length
+      ? [EF('Garder au moins un projet d’origine', 'Keep at least one original project'), EF('ce scénario sort tous les projets d’origine\u00a0: les projets ouverts depuis une demande, retenus d’office, ne suffisent pas pour le soumettre au comité', 'this scenario drops every original project: projects opened from a request, kept by default, are not enough to submit it to the committee')]
+      : [EF('Garder au moins un projet', 'Keep at least one project'), EF('ce scénario sort tous les projets\u00a0: un portefeuille vide ne se soumet pas au comité', 'this scenario drops every project: an empty portfolio is not submitted to the committee')]);
+    // lot chiffres (ye1, e2e-149) : le résumé d'une carte dit vrai sur ses chiffres. La « Référence » vaut les engagés du Portefeuille
+    // (projets ouverts depuis une demande compris) tant qu'aucun scénario n'a sorti de projet ; après l'arrêt d'un scénario qui en
+    // sort, elle reste la base d'avant l'arbitrage, et le dit.
+    // lot chiffres (ye1, passe 3) : CAPEX et OPEX d'un scénario, comptés comme le réel de l'Économie (capexBrut, opexBrut) mais sur sa
+    // liste : budget des projets gardés, part consommée des projets qu'il sort (partConso), projets ouverts depuis une demande ; leviers non
+    // compris, comme la carte. Sa place face à l'enveloppe se juge comme dansLaCible : chaque nature dans son enveloppe votée, et le total.
+    // (passe 4) l'Économie, elle, compte les leviers simulés qui bougent le budget (nbSLeviers, nbBLeviers) : s'il y en a, la phrase le dit.
+    const enveloppeScenYe1 = (exclus) => {
+      const nat = (n) => PROJETS.reduce((t, p) => t + (dedans(p.id, exclus) ? BUDGET[p.id][n] : partConso(p, n)), 0) + creesScenYe1.reduce((t, p) => t + montantCreeYch(p[n]), 0);
+      const capex = nat('capex'), opex = nat('opex'), env = ENVELOPPE.capex + ENVELOPPE.opex, m1 = (v) => fmtMEur(v, 1), m2 = (v) => fmtMEur(v, 2), f1 = (v) => mEurFrYe1(v, 1), f2 = (v) => mEurFrYe1(v, 2), hl = nbSLeviers + nbBLeviers > 0 ? EF(', hors leviers simulés', ', excluding simulated levers') : '';
+      const eC = arrondi2(capex - ENVELOPPE.capex), eO = arrondi2(opex - ENVELOPPE.opex), eT = arrondi2(arrondi2(capex) + arrondi2(opex) - env);
+      if (eC <= 0 && eO <= 0 && eT <= 0) return EF('Le scénario tient dans l’enveloppe votée de ' + f1(env) + hl + '\u00a0: CAPEX et OPEX chacun dans la sienne.', 'The scenario fits within the voted ' + m1(env) + ' envelope' + hl + ': CAPEX and OPEX each within its own.');
+      if (eT <= 0) return eO > 0 ? EF('Le total tient sous les ' + f1(env) + ' votés' + hl + ', mais l’OPEX dépasse de ' + f2(eO) + ' son enveloppe de ' + f1(ENVELOPPE.opex) + '.', 'The total stays under the voted ' + m1(env) + hl + ', but OPEX exceeds its ' + m1(ENVELOPPE.opex) + ' envelope by ' + m2(eO) + '.')
+        : EF('Le total tient sous les ' + f1(env) + ' votés' + hl + ', mais le CAPEX dépasse de ' + f2(eC) + ' son enveloppe de ' + f1(ENVELOPPE.capex) + '.', 'The total stays under the voted ' + m1(env) + hl + ', but CAPEX exceeds its ' + m1(ENVELOPPE.capex) + ' envelope by ' + m2(eC) + '.');
+      return EF('Le scénario dépasse l’enveloppe de ' + f1(env) + ' de ' + f2(eT) + hl + '\u00a0: ', 'The scenario exceeds the ' + m1(env) + ' envelope by ' + m2(eT) + hl + ': ')
+        + (eC > 0 && eO > 0 ? EF('les deux natures dépassent, ' + f2(eC) + ' de CAPEX et ' + f2(eO) + ' d’OPEX.', 'both natures overrun, ' + m2(eC) + ' of CAPEX and ' + m2(eO) + ' of OPEX.')
+          : (eC > 0 ? EF('le CAPEX dépasse la sienne de ' + f2(eC) + ', l’OPEX reste dans la sienne.', 'CAPEX exceeds its own by ' + m2(eC) + ', OPEX stays within its own.')
+            : EF('l’OPEX dépasse la sienne de ' + f2(eO) + ', le CAPEX reste dans la sienne.', 'OPEX exceeds its own by ' + m2(eO) + ', CAPEX stays within its own.')));
+    };
+    const resumeScenYe1 = (x, c) => {
+      // (passe 3) la base ne se date pas : un projet ouvert depuis une demande après l'arrêt y entre aussi ; elle se décrit par sa liste
+      if (x.id === 'ref' && scenArrete && scenArrete.exclus.length) return EF('Tous les projets d’origine gardés, sans arbitrage', 'Every original project kept, with no arbitration')
+        + (creesScenYe1.length ? EF(', plus ' + pluriel(creesScenYe1.length, 'le projet ouvert', 'les ' + creesScenYe1.length + ' projets ouverts') + ' depuis une demande', ', plus ' + plurielEn(creesScenYe1.length, 'the project', 'the ' + creesScenYe1.length + ' projects') + ' opened from a request') : '')
+        + EF('\u00a0: la base d’avant l’arrêt de «\u00a0' + nomScen(scenArrete) + '\u00a0», à laquelle se comparent les scénarios.', ': the baseline from before “' + nomScen(scenArrete) + '” was settled, which the scenarios are compared with.');
+      // lot chiffres (ye1, e2e-176) : « Budget −20 % » est la proposition de la direction financière ; ce qu'elle rend vraiment (budget
+      // non consommé du projet sorti) et sa place face à l'enveloppe, nature par nature (enveloppeScenYe1), se lisent sur la carte.
+      if (x.id === 'budget') {
+        const cR = calcul([]), rendu = cR.bud - c.bud, libere = cR.etp - c.etp;
+        const pctR = cR.bud > 0 ? Math.round((rendu / cR.bud) * 100) : 0;
+        // (passe 3) ce qu'il rend se lit sur la Référence d'origine (tous les projets gardés) ; si la carte Référence est ajustée, la phrase le dit et donne cette base
+        const refAjusteeYe1 = (figeDe('ref') || s.horsScenario.ref || []).length > 0;
+        return EF('Proposition de la direction financière, objectif −20\u00a0%\u00a0: sortir le plus gros budget non encore engagé. Il ne rend que ' + mEurFrYe1(rendu, 1) + ' (' + fmtNombre(-pctR) + '\u00a0% sur la Référence' + (refAjusteeYe1 ? ' d’origine, ' + mEurFrYe1(cR.bud, 1) : '') + '), le consommé restant au réel, et ne libère que ' + F1(libere) + '\u00a0ETP. ',
+          'Finance’s proposal, target −20%: drop the largest budget not yet committed. It returns only ' + fmtMEur(rendu, 1) + ' (' + fmtNombre(-pctR) + '% of the ' + (refAjusteeYe1 ? 'original Baseline, ' + fmtMEur(cR.bud, 1) : 'Baseline') + '), the amount already spent staying in the actuals, and frees only ' + F1(libere) + ' FTE. ') + enveloppeScenYe1(x.exclus);
+      }
+      return EF(x.resume, x.resumeEn || x.resume);
+    };
+    // lot chiffres (ye1, e2e-176) : un projet sorti par un scénario ne rend que son budget non consommé ; son consommé reste au réel,
+    // comme dans les engagés du Portefeuille et du COMEX (engagesYch). La Référence vaut donc les engagés, un scénario arrêté aussi.
     const calcul = (exclus) => {
       const gardes = PROJETS.filter((p) => dedans(p.id, exclus));
-      const bud = gardes.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+      const bud = gardes.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0) + PROJETS.filter((p) => !dedans(p.id, exclus)).reduce((t, p) => t + consoProjet(p), 0);
       const etp = gardes.reduce((t, p) => t + (ETP[p.id] || 0), 0);
       const val = gardes.reduce((t, p) => t + p.valeur, 0);
-      return { bud: bud, etp: etp, val: val, pct: Math.round((etp / CAPACITE_NETTE) * 100), n: gardes.length };
+      return { bud: bud + baseCreesYe1.bud, etp: etp + baseCreesYe1.etp, val: val + baseCreesYe1.val, pct: Math.round(((etp + baseCreesYe1.etp) / CAPACITE_NETTE) * 100), n: gardes.length };
     };
     // jauge d'effort : combien manque-t-il, et quel est le chemin le plus court pour tenir
     const F1 = (n) => n.toFixed(1).replace('.', ',');
@@ -2810,7 +2981,7 @@ export class Moteur extends LogiqueBase {
     const jaugeEffort = (c, exclus) => {
       const ecart = c.etp - CAPACITE_NETTE;
       // un portefeuille vide ne tient pas : il ne se soumet pas
-      if (!c.n) return { badge: EF('Aucun projet gardé', 'No project kept'), couleur: RED, niveau: 4, chemin: EF('Tous les projets sont sortis : gardez au moins un projet, un portefeuille vide ne se soumet pas au comité.', 'Every project is dropped: keep at least one project, an empty portfolio is not submitted to the committee.') };
+      if (!c.n) return videScenYe1();
       if (c.pct <= 95) return { badge: EF('Tient', 'Holds'), couleur: GREEN, niveau: 0, chemin: EF('Marge de ' + F1(-ecart) + ' ETP sous la capacité nette : soumis en l\u2019état.', F1(-ecart) + ' FTE of margin under the net capacity: submitted as is.') };
       if (c.pct <= 100) return { badge: EF('Tient · sans marge', 'Holds · no margin'), couleur: AMBER, niveau: 1, chemin: EF(F1(-ecart) + ' ETP de marge seulement, au-dessus de l\u2019objectif de 95 % : à soumettre avec réserve.', 'Only ' + F1(-ecart) + ' FTE of margin, above the 95% target: to be submitted with a caveat.') };
       if (ecart <= 1) return { badge: EF('Ajustement léger', 'Light adjustment'), couleur: AMBER, niveau: 2, chemin: EF('Il manque ' + F1(ecart) + ' ETP : retirez un projet ou décalez-en un à 2027 (passez-le à « Sorti » dans la liste ci-dessous), puis soumettez.', 'Short by ' + F1(ecart) + ' FTE: remove a project or push one to 2027 (set it to “Dropped” in the list below), then submit.') };
@@ -2824,9 +2995,11 @@ export class Moteur extends LogiqueBase {
       const rec = (debut, acc) => { if (acc.length) combos.push(acc); if (acc.length === 3) return; for (let i = debut; i < gardes.length; i++) rec(i + 1, acc.concat([gardes[i]])); };
       rec(0, []);
       const choix = combos.filter(couvre).sort((a, b) => { const ca = cout(a), cb = cout(b); return (ca[0] - cb[0]) || (ca[1] - cb[1]); })[0];
-      const renfort = ecart <= 2 ? EF(', ou obtenir un renfort externe de 2 ETP (+0,35 M€)', ', or get an external reinforcement of 2 FTE (+0,35 M€)') : '';
+      // lot chiffres (ye1, e2e-184) : un renfort ne se pose pas dans un scénario (le levier de la Stratégie est une simulation ; scénarios,
+      // Charge et séance comptent la même capacité nette) : la jauge ne le conseille plus, elle dit où il se décide (décision n°6).
+      const renfort = ecart <= 2 ? (choix && choix.length > 1 ? EF(' (un renfort externe, lui, se décide en séance, hors scénario)', ' (an external reinforcement is decided in session, outside the scenario)') : EF('\u00a0; un renfort externe, lui, se décide en séance, hors scénario', '; an external reinforcement is decided in session, outside the scenario')) : '';
       if (!choix) return { badge: EF('Hors de portée en l\u2019état', 'Out of reach as is'), couleur: RED, niveau: 4, chemin: EF('Il manque ' + F1(ecart) + ' ETP : aucune sortie de projets encore peu engagés ne suffit' + renfort + ' — la capacité elle-même est à revoir avec la DSI.', 'Short by ' + F1(ecart) + ' FTE: dropping projects that are still barely committed is not enough' + renfort + ' — capacity itself has to be reviewed with the IT department.') };
-      const noms = choix.map((p) => EF('« ', '“') + p.nom + EF(' »', '”')).join(EF(' et ', ' and '));
+      const noms = choix.map((p) => EF('«\u00a0', '“') + p.nom + EF('\u00a0»', '”')).join(EF(' et ', ' and '));
       const libere = choix.reduce((t, p) => t + (ETP[p.id] || 0), 0);
       if (choix.length === 1) return { badge: EF('Un projet à sortir', 'One project to drop'), couleur: ORANGE, niveau: 3, chemin: EF('Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + '.', 'Short by ' + F1(ecart) + ' FTE: drop ' + noms + ' (' + F1(libere) + ' FTE)' + renfort + '.') };
       return { badge: EF((choix.length === 2 ? 'Deux' : 'Trois') + ' projets à sortir', (choix.length === 2 ? 'Two' : 'Three') + ' projects to drop'), couleur: RED, niveau: 4, chemin: EF('Il manque ' + F1(ecart) + ' ETP : sortir ' + noms + ' (' + F1(libere) + ' ETP)' + renfort + ', ou revoir la capacité avec la DSI avant de promettre.', 'Short by ' + F1(ecart) + ' FTE: drop ' + noms + ' (' + F1(libere) + ' FTE)' + renfort + ', or review capacity with the IT department before promising.') };
@@ -2840,11 +3013,11 @@ export class Moteur extends LogiqueBase {
       const ok = c.pct <= 100;
       const j = jaugeEffort(c, ex);
       // une carte ajustée ne garde pas le résumé de la proposition d'origine : elle dit ce qui sort vraiment
-      const resumeX = memeListe(ex, x.exclus) ? EF(x.resume, x.resumeEn || x.resume)
+      const resumeX = memeListe(ex, x.exclus) ? resumeScenYe1(x, c)
         : (ex.length ? EF('(ajusté) Ce scénario sort ', '(adjusted) This scenario drops ') + nomsListe(ex, EF) : EF('(ajusté) Ce scénario garde tous les projets', '(adjusted) This scenario keeps every project'))
           + EF(' ; la proposition d’origine ', '; the original proposal ') + (x.exclus.length ? EF('sortait ', 'dropped ') + nomsListe(x.exclus, EF) : EF('les gardait tous', 'kept them all')) + '.';
       return {
-        nom: EF(x.nom, x.nomEn || x.nom), resume: (scenArrete && scenArrete.id === x.id ? EF('Arrêté au comité du 18.09 — ', 'Settled at the 18.09 committee — ') : (scenSoumis && scenSoumis.id === x.id ? EF('Soumis au comité — ', 'Submitted to the committee — ') : '')) + resumeX,
+        nom: EF(x.nom, x.nomEn || x.nom), resume: (scenArrete && scenArrete.id === x.id ? EF('Arrêté le ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — ', 'Settled on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — ') : (scenSoumis && scenSoumis.id === x.id ? EF('Soumis au comité — ', 'Submitted to the committee — ') : '')) + resumeX,
         budget: c.bud.toFixed(1).replace('.', ',') + ' M€',
         charge: c.pct + ' %', valeur: String(c.val),
         chargeCouleur: c.pct <= 95 ? GREEN : (ok ? AMBER : RED),
@@ -2874,7 +3047,7 @@ export class Moteur extends LogiqueBase {
         opacite: dans ? 1 : 0.5,
         curseur: listeFigee ? 'not-allowed' : 'pointer',
         // la liste d'un scénario soumis ou arrêté est figée : on ne la rejoue plus sous la même étiquette
-        basculer: () => (listeFigee ? this.confirmer(EF('Liste figée', 'List frozen'), nomScen(fige), scenArrete ? EF('arrêté au comité du 18.09 : sa liste de projets ne change plus', 'settled at the 18.09 committee: its project list no longer changes') : EF('soumis au comité : sa liste ne change plus avant la séance', 'submitted to the committee: its list no longer changes before the session'), 'refus') : this.setState((st) => {
+        basculer: () => (listeFigee ? this.confirmer(EF('Liste figée', 'List frozen'), nomScen(fige), scenArrete ? EF('arrêté le ' + JOUR_YE2 + ', à confirmer au comité du 18.09\u00a0: sa liste de projets ne change plus', 'settled on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09: its project list no longer changes') : EF('soumis au comité : sa liste ne change plus avant la séance', 'submitted to the committee: its list no longer changes before the session'), 'refus') : this.setState((st) => {
           const cur = (st.horsScenario[st.scenario] || (SCENARIOS.filter((y) => y.id === st.scenario)[0] || SCENARIOS[0]).exclus).slice();
           const i = cur.indexOf(p.id);
           if (i === -1) { cur.push(p.id); } else { cur.splice(i, 1); }
@@ -2883,6 +3056,27 @@ export class Moteur extends LogiqueBase {
         })),
       };
     });
+    // lot chiffres (ye1) : une ligne par projet ouvert depuis une demande, retenue d'office ; le clic dit pourquoi et ne change rien
+    creesScenYe1.forEach((p) => arbitrageScenario.push({
+      nom: p.nom, budget: budgetCreeYch(p) > 0 ? EF(mEurFrYe1(budgetCreeYch(p), 1), fmtMEur(budgetCreeYch(p), 1)) : '—', etp: etpCreeYe1(p) > 0 ? F1(etpCreeYe1(p)) : '—', valeur: valeurCreeYe1(p) + '/10',
+      etat: EF('Retenu', 'Kept'), couleur: GREEN, opacite: 1, curseur: 'not-allowed',
+      basculer: () => this.confirmer(EF('Retenu d’office', 'Kept by default'), p.nom, EF('ouvert depuis une demande à la porte G4\u00a0: il compte dans chaque scénario et ne se sort pas ici', 'opened from a request at gate G4: it counts in every scenario and cannot be dropped here'), 'refus'),
+    }));
+    const sansEtpScenYe1 = creesScenYe1.filter((p) => !(etpCreeYe1(p) > 0)).length;
+    const chargeCreesYe1 = !sansEtpScenYe1 ? EF('charge comptée (' + F1(baseCreesYe1.etp) + '\u00a0ETP)', 'load counted (' + F1(baseCreesYe1.etp) + ' FTE)')
+      : (sansEtpScenYe1 === creesScenYe1.length ? EF('charge non estimée (aucun ETP saisi), donc absente de la charge crête', 'load not estimated (no FTE entered), so left out of the peak load')
+        : EF('charge non estimée pour ' + sansEtpScenYe1 + ' d’entre eux (aucun ETP saisi), donc absente de la charge crête', 'load not estimated for ' + sansEtpScenYe1 + ' of them (no FTE entered), so left out of the peak load'));
+    const noteCreesScenYe1 = !creesScenYe1.length ? '' : (creesScenYe1.length === 1
+      ? EF('«\u00a0' + creesScenYe1[0].nom + '\u00a0», ouvert depuis une demande (porte G4), est retenu d’office dans chaque scénario\u00a0: budget (' + mEurFrYe1(baseCreesYe1.bud, 1) + ') et note de valeur comptés, ', '“' + creesScenYe1[0].nom + '”, opened from a request (gate G4), is kept by default in every scenario: budget (' + fmtMEur(baseCreesYe1.bud, 1) + ') and value score counted, ')
+      : EF(creesScenYe1.length + ' projets ouverts depuis une demande (porte G4) sont retenus d’office dans chaque scénario\u00a0: budget (' + mEurFrYe1(baseCreesYe1.bud, 1) + ') et notes de valeur comptés, ', creesScenYe1.length + ' projects opened from a request (gate G4) are kept by default in every scenario: budget (' + fmtMEur(baseCreesYe1.bud, 1) + ') and value scores counted, ')) + chargeCreesYe1 + '.';
+    // lot chiffres (ye1, passe 3) : depuis e2e-176, le budget d'une carte compte le consommé des projets qu'elle sort (il reste au réel) ;
+    // la somme des lignes « Retenu » ne le contient pas : la note sous la liste le chiffre, pour le scénario affiché, s'il y en a un.
+    const consoSortisScenYe1 = PROJETS.filter((p) => !dedans(p.id, horsCourant)).reduce((t, p) => t + consoProjet(p), 0);
+    const noteConsoScenYe1 = Math.round(consoSortisScenYe1 * 10) > 0 ? EF('Budget de la carte\u00a0: les lignes «\u00a0Retenu\u00a0», plus le consommé des projets sortis (' + mEurFrYe1(consoSortisScenYe1, 1) + '), qui reste au réel.', 'Card budget: the “Kept” lines, plus what was already spent on the dropped projects (' + fmtMEur(consoSortisScenYe1, 1) + '), which stays in the actuals.') : '';
+    // lot chiffres (ye1, relecture) : un scénario soumis ou arrêté fige sa LISTE (les projets d'origine qu'il sort), pas ses chiffres.
+    // Sa décision (titre, motif, effets) se lit sur cette liste, projets retenus d'office compris, comme sa carte et le verdict :
+    // un projet ouvert depuis une demande après la soumission y compte aussi. Les chiffres enregistrés restent au journal.
+    const scenFigeEnDirectYe1 = (sc) => { if (!sc) return null; const c = calcul(sc.exclus); return Object.assign({}, sc, { bud: c.bud, etp: c.etp, val: c.val, pct: c.pct }); };
 
     // ---------- scénario : soumission, arrêt en séance, application automatique ----------
     // rien ne change au portefeuille tant que la séance n'a pas arrêté le scénario ; à l'arrêt, le système applique lui-même chaque sortie
@@ -2914,7 +3108,7 @@ export class Moteur extends LogiqueBase {
     const soumettreScenario = () => {
       if (scenArrete) { this.aller('portefeuille', { etatFiltre: 'Tous' }); return; }
       if (scenSoumis) { this.aller('arbitrage', { etapeComite: 2 }); return; }
-      if (!resteUnProjet) { this.confirmer(EF('Garder au moins un projet', 'Keep at least one project'), nomCourant, EF('ce scénario sort tous les projets : un portefeuille vide ne se soumet pas au comité', 'this scenario drops every project: an empty portfolio is not submitted to the committee'), 'refus'); return; }
+      if (!resteUnProjet) { const rv = refusVideScenYe1(); this.confirmer(rv[0], nomCourant, rv[1], 'refus'); return; }
       if (!okCourant) { this.confirmer(EF('Ce scénario ne tient pas encore', 'This scenario does not hold yet'), jCourant.badge, EF('sortez d\u2019abord un projet dans la liste ci-dessous : un scénario se soumet quand il tient', 'take a project out in the list below first: a scenario is submitted once it holds'), 'refus'); return; }
       const ex = horsCourant.slice().sort();
       // le nom se recalcule à l'affichage (id + ajusté) ; nom reste en français pour les autres lecteurs
@@ -2933,11 +3127,13 @@ export class Moteur extends LogiqueBase {
       const applique = {};
       ex.forEach((id) => { applique[id] = { qui: EF('système', 'system'), quand: quand, par: identite.nom, lu: null, gel: SEMAINE_COMITE_ARB }; });
       this.setState((st) => ({ scenArrete: Object.assign({}, scenSoumis, { arretePar: identite.nom, arreteQuand: quand }), scenApplique: Object.assign({}, st.scenApplique, applique) }));
-      this.tracer('Décision du comité du 18.09 — scénario « ' + nomScenFr(scenSoumis) + ' » arrêté : ' + (ex.length ? nomsFr(ex) + pluriel(ex.length, ' sort', ' sortent') : 'aucun projet ne sort') + ' du portefeuille 2026 · charge crête ' + cRef.pct + ' % → ' + scenSoumis.pct + ' % · ' + F1(etpDe(ex)) + ' ETP rendus · motif : demande ' + F1(cRef.etp) + ' ETP pour ' + F1(CAPACITE_NETTE) + ' ETP nets');
+      this.tracer(ditEN('Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — scénario «\u00a0' + nomScenFr(scenSoumis) + '\u00a0» arrêté\u00a0: ' + (ex.length ? insecYe2(nomsFr(ex)) + pluriel(ex.length, ' sort', ' sortent') : 'aucun projet ne sort') + ' du portefeuille 2026 · charge crête ' + cRef.pct + '\u00a0% → ' + scenSoumis.pct + '\u00a0% · ' + F1(etpDe(ex)) + '\u00a0ETP rendus · motif\u00a0: demande ' + F1(cRef.etp) + '\u00a0ETP pour ' + F1(CAPACITE_NETTE) + '\u00a0ETP nets',
+        'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — scenario “' + nomScenarioArb(scenSoumis, (fr, en) => en) + '” settled: ' + (ex.length ? nomsListe(ex, (fr, en) => en) + plurielEn(ex.length, ' leaves', ' leave') : 'no project leaves') + ' the 2026 portfolio · peak load ' + cRef.pct + '% → ' + scenSoumis.pct + '% · ' + F1(etpDe(ex)) + ' FTE returned · reason: ' + F1(cRef.etp) + ' FTE requested for ' + F1(CAPACITE_NETTE) + ' net FTE'));
       ex.forEach((id) => {
         const p = projetDe(id); const cp = CP_PROJET[id];
-        this.tracer('Ajustements appliqués automatiquement sur « ' + p.nom + ' » (décision du 18.09) — plan de charge gelé après la semaine du comité (à partir du ' + (SEM_DATES[SEMAINE_COMITE_ARB + 1] || [''])[0] + '), ' + F1(ETP[id] || 0) + ' ETP rendus, fiche close, reste à faire ' + F1(rafDe(id)) + ' M€ porté à 2027, budget non engagé rendu · alerte envoyée à ' + cp, 'système', { projet: id });
-        this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), identite.nom, EF('Décision du comité du 18.09 — ajustements appliqués sur « ', 'Committee decision of 18.09 — adjustments applied to “') + p.nom + EF(' ». Le scénario « ', '”. Scenario “') + nomScen(scenSoumis) + EF(' » sort ce projet du portefeuille 2026 ; le système a gelé le plan de charge (', '” takes this project out of the 2026 portfolio; the system froze the workload plan (') + F1(ETP[id] || 0) + EF(' ETP rendus), clos la fiche, porté le reste à faire (', ' FTE returned), closed the sheet, carried the remaining work (') + F1(rafDe(id)) + EF(' M€) à 2027 et rendu le budget non engagé. Motif : ', ' M€) to 2027 and returned the uncommitted budget. Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' nets. Rien à décider de votre côté : prenez-en connaissance sur la fiche.', ' net. Nothing to decide on your side: read it on the sheet.'), 'validation', null, EF('Prendre connaissance', 'Acknowledge'), 'fiche', { fiche: id });
+        this.tracer(ditEN('Ajustements appliqués automatiquement sur «\u00a0' + p.nom + '\u00a0» (décision du ' + JOUR_YE2 + ') — plan de charge gelé après la semaine du comité (à partir du ' + (SEM_DATES[SEMAINE_COMITE_ARB + 1] || [''])[0] + '), ' + F1(ETP[id] || 0) + '\u00a0ETP rendus, fiche close, reste à faire ' + F1(rafDe(id)) + '\u00a0M€ porté à 2027, budget non engagé rendu · alerte envoyée à ' + cp,
+          'Adjustments applied automatically to “' + p.nom + '” (decision of ' + JOUR_YE2 + ') — workload plan frozen after the committee week (from ' + (SEM_DATES[SEMAINE_COMITE_ARB + 1] || [''])[0] + '), ' + F1(ETP[id] || 0) + ' FTE returned, sheet closed, remaining work ' + F1(rafDe(id)) + ' M€ carried to 2027, uncommitted budget returned · alert sent to ' + cp), 'système', { projet: id });
+        this.notifier(cp === MOI.PMO ? 'PMO' : ('Contributeur|' + cp), identite.nom, EF('Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — ajustements appliqués sur «\u00a0', 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — adjustments applied to “') + p.nom + EF('\u00a0». Le scénario «\u00a0', '”. Scenario “') + nomScen(scenSoumis) + EF('\u00a0» sort ce projet du portefeuille 2026\u00a0; le système a gelé le plan de charge (', '” takes this project out of the 2026 portfolio; the system froze the workload plan (') + F1(ETP[id] || 0) + EF('\u00a0ETP rendus), clos la fiche, porté le reste à faire (', ' FTE returned), closed the sheet, carried the remaining work (') + F1(rafDe(id)) + EF('\u00a0M€) à 2027 et rendu le budget non engagé. Motif\u00a0: ', ' M€) to 2027 and returned the uncommitted budget. Reason: ') + F1(cRef.etp) + EF('\u00a0ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' nets. Rien à décider de votre côté\u00a0: prenez-en connaissance sur la fiche.', ' net. Nothing to decide on your side: read it on the sheet.'), 'validation', null, EF('Prendre connaissance', 'Acknowledge'), 'fiche', { fiche: id });
       });
       if (identite.nom !== MOI.PMO) this.notifier('PMO', identite.nom, EF('Scénario « ', 'Scenario “') + nomScen(scenSoumis) + EF(' » arrêté en séance — ajustements appliqués automatiquement sur ', '” settled in session — adjustments applied automatically to ') + ex.length + EF(pluriel(ex.length, ' projet, son chef de projet alerté', ' projets, leurs chefs de projet alertés') + ' ; reste à suivre la prise de connaissance', pluriel(ex.length, ' project, its project manager alerted', ' projects, their project managers alerted') + '; acknowledgement left to track'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenSoumis.id });
       this.confirmer(EF('Scénario arrêté · ajustements appliqués', 'Scenario settled · adjustments applied'), nomScen(scenSoumis), F1(etpDe(ex)) + EF(' ETP rendus · portefeuille, feuille de route, charge et fiches mis à jour · ', ' FTE returned · portfolio, roadmap, workload and sheets updated · ') + EF(pluriel(ex.length, 'chef de projet alerté', 'chefs de projet alertés'), pluriel(ex.length, 'project manager alerted', 'project managers alerted')) + EF(' · inscrit au journal', ' · written to the log'));
@@ -2949,11 +3145,11 @@ export class Moteur extends LogiqueBase {
       if (cp !== identite.nom) { this.confirmer(EF('Lecture attendue du chef de projet', 'Acknowledgement expected from the project manager'), p.nom, EF('la prise de connaissance est celle de ', 'the acknowledgement belongs to ') + cp + EF(' — les ajustements, eux, sont déjà appliqués', ' — the adjustments themselves are already applied'), 'refus'); return; }
       const quand = this.maintenant();
       this.setState((st) => ({ scenApplique: Object.assign({}, st.scenApplique, { [id]: Object.assign({}, st.scenApplique[id], { lu: { qui: identite.nom, quand: quand } }) }) }));
-      this.tracer('« ' + p.nom + ' » — ' + identite.nom + ' a pris connaissance des ajustements appliqués par décision du 18.09', identite.nom);
-      this.notifier('PMO', identite.nom, EF('« ', '“') + p.nom + EF(' » — ', '” — ') + identite.nom + EF(' a pris connaissance des ajustements de la décision du 18.09', ' has acknowledged the adjustments of the 18.09 decision'), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenArrete ? scenArrete.id : s.scenario });
+      this.tracer(ditEN('«\u00a0' + p.nom + '\u00a0» — ' + identite.nom + ' a pris connaissance des ajustements appliqués par décision du ' + JOUR_YE2, '“' + p.nom + '” — ' + identite.nom + ' acknowledged the adjustments applied by the decision of ' + JOUR_YE2), identite.nom);
+      this.notifier('PMO', identite.nom, EF('«\u00a0', '“') + p.nom + EF('\u00a0» — ', '” — ') + identite.nom + EF(' a pris connaissance des ajustements de la décision du ' + JOUR_YE2, ' has acknowledged the adjustments of the decision of ' + JOUR_YE2), 'validation', null, EF('Suivre', 'Track'), 'scenarios', { scenario: scenArrete ? scenArrete.id : s.scenario });
       this.confirmer(EF('Lecture tracée', 'Acknowledgement recorded'), p.nom, EF('le PMO est notifié · inscrit au journal', 'the PMO is notified · written to the log'));
     };
-    const scenRef = scenArrete || scenSoumis;
+    const scenRef = scenFigeEnDirectYe1(scenArrete || scenSoumis);
     const ligneSortie = (id) => {
       const p = projetDe(id); const app = sortieAppliquee(id); const lu = sortieLue(id);
       return {
@@ -2980,13 +3176,13 @@ export class Moteur extends LogiqueBase {
     const scenVals = {
       soumettreScenario, arreterScenario,
       figeVisible: listeFigee,
-      figeTexte: listeFigee ? (EF('« ', '“') + nomScen(fige) + EF(' » ', '” ') + (scenArrete ? EF('est arrêté au comité du 18.09 : sa liste de projets est figée et ne se rejoue plus.', 'was settled at the 18.09 committee: its project list is frozen and can no longer be replayed.') : EF('est soumis au comité : sa liste de projets est figée jusqu\u2019à la séance.', 'is submitted to the committee: its project list is frozen until the session.'))) : '',
-      scenBouton: scenArrete ? EF('Arrêté le 18.09 · voir le portefeuille', 'Settled on 18.09 · see the portfolio') : (scenSoumis ? EF('Soumis · ouvrir la séance', 'Submitted · open the session') : (okCourant ? EF('Soumettre au comité', 'Submit to the committee') : EF('Ne se soumet pas en l\u2019état', 'Cannot be submitted as is'))),
+      figeTexte: listeFigee ? (EF('«\u00a0', '“') + nomScen(fige) + EF('\u00a0» ', '” ') + (scenArrete ? EF('est arrêté le ' + JOUR_YE2 + ', à confirmer au comité du 18.09\u00a0: sa liste de projets est figée et ne se rejoue plus.', 'was settled on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09: its project list is frozen and can no longer be replayed.') : EF('est soumis au comité : sa liste de projets est figée jusqu\u2019à la séance.', 'is submitted to the committee: its project list is frozen until the session.'))) : '',
+      scenBouton: scenArrete ? EF('Arrêté le ' + JOUR_YE2 + ' · voir le portefeuille', 'Settled on ' + JOUR_YE2 + ' · see the portfolio') : (scenSoumis ? EF('Soumis · ouvrir la séance', 'Submitted · open the session') : (okCourant ? EF('Soumettre au comité', 'Submit to the committee') : EF('Ne se soumet pas en l\u2019état', 'Cannot be submitted as is'))),
       scenBoutonBord: (okCourant || scenRef) ? 'rgba(0,217,255,0.5)' : 'rgba(255,255,255,0.22)',
       scenBoutonCouleur: (okCourant || scenRef) ? '#FFFFFF' : 'rgba(255,255,255,0.5)',
       scenSuiviVisible: !!scenRef,
       scenSuiviCouleur: scenArrete ? (nbLu === nbSorties ? GREEN : AMBER) : CYAN,
-      scenSuiviSur: scenArrete ? EF('Scénario arrêté · comité du 18.09', 'Scenario settled · 18.09 committee') : s.comiteClos ? EF('Scénario soumis · non traité par le comité du 18.09, clos', 'Submitted scenario · not handled by the 18.09 committee, now closed') : EF('Scénario soumis · en attente de la séance du 18.09', 'Scenario submitted · awaiting the 18.09 session'),
+      scenSuiviSur: scenArrete ? EF('Scénario arrêté le ' + JOUR_YE2 + ' · à confirmer au comité du 18.09', 'Scenario settled on ' + JOUR_YE2 + ' · to be confirmed at the committee of 18.09') : s.comiteClos ? EF('Scénario soumis · non traité, séance close le ' + JOUR_YE2, 'Submitted scenario · not handled, session closed on ' + JOUR_YE2) : EF('Scénario soumis · en attente de la séance du 18.09', 'Scenario submitted · awaiting the 18.09 session'),
       scenSuiviTexte: scenArrete
         ? (EF('« ', '“') + nomScen(scenArrete) + EF(' »', '”') + EF(' arrêté par ', ' settled by ') + scenArrete.arretePar + ' · ' + nbSorties + EF(pluriel(nbSorties, ' projet sorti', ' projets sortis') + ' du portefeuille 2026, ajustements appliqués automatiquement · ', pluriel(nbSorties, ' project', ' projects') + ' out of the 2026 portfolio, adjustments applied automatically · ') + nbLu + '/' + nbSorties + EF(pluriel(nbSorties, ' prise de connaissance par le chef de projet', ' prises de connaissance par les chefs de projet') + '. Portefeuille, feuille de route, charge et fiches lisent déjà ce scénario.', pluriel(nbSorties, ' acknowledged by the project manager', ' acknowledged by the project managers') + '. Portfolio, roadmap, workload and sheets already read this scenario.'))
         : (scenSoumis ? (EF('« ', '“') + nomScen(scenSoumis) + EF(' »', '”') + EF(' soumis par ', ' submitted by ') + scenSoumis.par + EF(' le ', ' on ') + scenSoumis.quand + EF(' · charge crête ', ' · peak load ') + scenSoumis.pct + ' %. ' + EF('Rien ne change au portefeuille tant que la séance ne l\u2019a pas arrêté : la Direction tranche à l\u2019étape 02.', 'Nothing changes in the portfolio until the session settles it: the Executive decides at step 02.')) : ''),
@@ -3001,7 +3197,7 @@ export class Moteur extends LogiqueBase {
       scenComiteTitre: scenRef ? (EF('« ', '“') + nomScen(scenRef) + EF(' » — ', '” — ') + EF('charge crête ', 'peak load ') + scenRef.pct + ' %, ' + F1(scenRef.bud) + ' M€, ' + scenRef.val + EF(' points de valeur', ' value points')) : '',
       scenComiteTexte: scenArrete
         ? (EF('Arrêté par ', 'Settled by ') + scenArrete.arretePar + EF(' le ', ' on ') + scenArrete.arreteQuand + '. ' + EF('Ajustements appliqués automatiquement sur ', 'Adjustments applied automatically to ') + nbSorties + EF(pluriel(nbSorties, ' projet ; ', ' projets ; '), pluriel(nbSorties, ' project; ', ' projects; ')) + nbLu + '/' + nbSorties + EF(pluriel(nbSorties, ' prise de connaissance par le chef de projet', ' prises de connaissance par les chefs de projet') + '. Portefeuille, feuille de route, charge et fiches lisent ce scénario.', pluriel(nbSorties, ' acknowledged by the project manager', ' acknowledged by the project managers') + '. Portfolio, roadmap, workload and sheets read this scenario.'))
-        : (scenSoumis && s.comiteClos ? EF('Le comité du 18.09 a été clos sans arrêter ce scénario : il figure « non traité » au compte rendu et rien ne change au portefeuille.', 'The 18.09 committee was closed without settling this scenario: it is marked “not handled” in the minutes and nothing changes in the portfolio.') : scenSoumis ? (EF('Soumis le ', 'Submitted on ') + scenSoumis.quand + '. ' + EF('L\u2019arrêter sort ', 'Settling it takes ') + nbSorties + EF(pluriel(nbSorties, ' projet du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — son chef de projet en est alerté, sans rien à décider. Rien ne bouge avant.', ' projets du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — leurs chefs de projet en sont alertés, sans rien à décider. Rien ne bouge avant.'), pluriel(nbSorties, ' project out of the 2026 portfolio and applies the adjustments below at once — its project manager is alerted, with nothing to decide. Nothing moves before.', ' projects out of the 2026 portfolio and applies the adjustments below at once — their project managers are alerted, with nothing to decide. Nothing moves before.')) + (s.etapeComite === 2 ? '' : EF(' Se tranche à l\u2019étape 02, en séance.', ' Settled at step 02, in session.'))) : ''),
+        : (scenSoumis && s.comiteClos ? EF('La séance a été close le ' + JOUR_YE2 + ' sans arrêter ce scénario\u00a0: il figure «\u00a0non traité\u00a0» au compte rendu et rien ne change au portefeuille.', 'The session was closed on ' + JOUR_YE2 + ' without settling this scenario: it is marked “not handled” in the minutes and nothing changes in the portfolio.') : scenSoumis ? (EF('Soumis le ', 'Submitted on ') + scenSoumis.quand + '. ' + EF('L\u2019arrêter sort ', 'Settling it takes ') + nbSorties + EF(pluriel(nbSorties, ' projet du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — son chef de projet en est alerté, sans rien à décider. Rien ne bouge avant.', ' projets du portefeuille 2026 et applique aussitôt les ajustements ci-dessous — leurs chefs de projet en sont alertés, sans rien à décider. Rien ne bouge avant.'), pluriel(nbSorties, ' project out of the 2026 portfolio and applies the adjustments below at once — its project manager is alerted, with nothing to decide. Nothing moves before.', ' projects out of the 2026 portfolio and applies the adjustments below at once — their project managers are alerted, with nothing to decide. Nothing moves before.')) + (s.etapeComite === 2 ? '' : EF(' Se tranche à l\u2019étape 02, en séance.', ' Settled at step 02, in session.'))) : ''),
       scenComiteBouton: !!scenSoumis && !scenArrete && !s.comiteClos && s.etapeComite === 2,
       scenComiteBoutonNom: EF('Arrêter et appliquer', 'Settle and apply'),
       scenComiteNote: scenArrete ? EF('inscrit au compte rendu · horodaté · appliqué', 'in the minutes · timestamped · applied') : (peutTrancher ? (s.persona === 'PMO' && !!s.delegation ? EF('décision du PMO sous délégation de la Direction · appliquée aussitôt, tracée, notifiée', 'PMO decision under delegation from the Executive · applied at once, logged, notified') : EF('décision de la Direction · appliquée aussitôt, tracée, notifiée', 'Executive decision · applied at once, logged, notified')) : (droitDe(s, 'arbitrer') ? EF('seule la Direction arrête — ou le PMO sous délégation', 'only the Executive settles — or the PMO under delegation') : EF('lecture seule : droit « Arbitrer » requis', 'read-only: “Arbitrate” right required'))),
@@ -3014,16 +3210,116 @@ export class Moteur extends LogiqueBase {
       ficheSortieVisible: estSorti(p0.id),
       ficheSortieCouleur: p0Lu ? GREEN : (p0App ? CYAN : AMBER),
       ficheSortieFond: p0Lu ? 'rgba(16,185,129,0.06)' : (p0App ? 'rgba(0,217,255,0.06)' : 'rgba(245,158,11,0.07)'),
-      ficheSortieSur: EF('Décision du comité du 18.09 · scénario « ', 'Committee decision of 18.09 · scenario “') + nomScen(scenArrete) + EF(' » · arrêté par ', '” · settled by ') + (scenArrete ? scenArrete.arretePar : ''),
+      ficheSortieSur: EF('Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 · scénario «\u00a0', 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 · scenario “') + nomScen(scenArrete) + EF('\u00a0» · arrêté par ', '” · settled by ') + (scenArrete ? scenArrete.arretePar : ''),
       ficheSortieTitre: p0App ? (EF('Ce projet sort du portefeuille 2026 — ajustements appliqués automatiquement le ', 'This project leaves the 2026 portfolio — adjustments applied automatically on ') + p0App.quand) : EF('Ce projet sort du portefeuille 2026', 'This project leaves the 2026 portfolio'),
       ficheSortieTexte: (EF('Motif : ', 'Reason: ') + F1(cRef.etp) + EF(' ETP demandés pour ', ' FTE requested for ') + F1(CAPACITE_NETTE) + EF(' ETP nets (', ' net FTE (') + cRef.pct + EF(' %) ; le scénario retenu ramène la charge crête à ', ' %); the chosen scenario brings peak load down to ') + (scenArrete ? scenArrete.pct : '') + ' %. ') + (p0Lu ? (EF('Lu par ', 'Read by ') + p0Lu.qui + EF(' le ', ' on ') + p0Lu.quand + EF(' · le PMO est notifié · tout est au journal.', ' · the PMO is notified · everything is in the log.')) : (CP_PROJET[p0.id] === identite.nom ? EF('Rien à décider de votre côté : les ajustements ci-dessous sont faits et tracés au journal. Prenez-en connaissance — cette lecture est notifiée au PMO.', 'Nothing to decide on your side: the adjustments below are done and written to the log. Acknowledge them — the acknowledgement is notified to the PMO.') : (EF('Rien à décider pour le chef de projet : les ajustements ci-dessous sont faits et tracés au journal. Prise de connaissance attendue de ', 'Nothing to decide for the project manager: the adjustments below are done and written to the log. Acknowledgement expected from ') + CP_PROJET[p0.id] + '.'))),
       ficheSortieBouton: !!p0App && !p0Lu && CP_PROJET[p0.id] === identite.nom,
       ficheSortieBoutonNom: EF('J\u2019ai pris connaissance', 'Acknowledged'),
       ficheSortieEtapes: ajustementsDe(p0.id).map((n) => ({ nom: n, marque: '✓', couleur: p0Lu ? GREEN : CYAN })),
       appliquerSortie: () => prendreConnaissanceDe(p0.id),
-      ydeSources: EF('budget = somme des projets retenus · charge crête = ETP demandés ÷ ' + F1(CAPACITE_NETTE) + ' ETP nets (' + CAPACITE + ' déclarés × ' + Math.round(DISPO * 100) + ' %) · valeur = somme des notes', 'budget = sum of the kept projects · peak load = requested FTE ÷ ' + F1(CAPACITE_NETTE) + ' net FTE (' + CAPACITE + ' declared × ' + Math.round(DISPO * 100) + '%) · value = sum of the scores'),
+      ydeSources: EF('budget = projets retenus + consommé des projets sortis, qui reste au réel · charge crête = ETP demandés ÷ ' + F1(CAPACITE_NETTE) + ' ETP nets (' + CAPACITE + ' déclarés × ' + Math.round(DISPO * 100) + ' %) · valeur = somme des notes', 'budget = kept projects + what was already spent on the dropped projects, which stays in the actuals · peak load = requested FTE ÷ ' + F1(CAPACITE_NETTE) + ' net FTE (' + CAPACITE + ' declared × ' + Math.round(DISPO * 100) + '%) · value = sum of the scores'),
       ydeNoteCapacite: EF("Capacité nette : " + F1(CAPACITE_NETTE) + " ETP (" + CAPACITE + " déclarés, " + Math.round(DISPO * 100) + " % disponibles). Un scénario n'est pas seulement une somme de budgets : s'il dépasse la capacité nette, il ne tient pas encore — la jauge indique l'effort pour y arriver, et la question posée au comité devient « lequel sort », pas « comment on tient ».", 'Net capacity: ' + F1(CAPACITE_NETTE) + ' FTE (' + CAPACITE + ' declared, ' + Math.round(DISPO * 100) + '% available). A scenario is not just a sum of budgets: if it exceeds net capacity, it does not hold yet — the gauge shows the effort needed to get there, and the question put to the committee becomes “which one leaves”, not “how do we cope”.'),
     };
+
+    // ---- lot e2e-decisions (ye2) : e2e-170, décision n°7 — retirer ou renvoyer un scénario soumis ----
+    // Tant qu'il n'est ni arrêté ni le comité clos : son auteur le retire (la Direction est notifiée) ; la Direction (ou le
+    // PMO sous délégation) le renvoie à son auteur avec un motif. Droit « Arbitrer » vérifié au geste et montré à l'écran.
+    const ouvertYe2 = !!scenSoumis && !scenArrete && !s.comiteClos;
+    const droitYe2 = droitDe(s, 'arbitrer');
+    const parYe2 = scenSoumis ? scenSoumis.par : '';
+    const auteurYe2 = !!scenSoumis && parYe2 === identite.nom;
+    // e2e-170 (relecture) : un scénario soumis par la Direction ne quitte l'ordre du jour que par elle (retrait) ; personne d'autre
+    // ne le retire ni ne le renvoie, PMO sous délégation compris (la séance l'arrête ou non)
+    const parDirYe2 = !!scenSoumis && !auteurYe2 && parYe2 === MOI.Direction;
+    const soumisDirYe2 = EF('soumis par la Direction\u00a0: elle seule peut le retirer', 'submitted by the Executive: only the Executive can withdraw it');
+    const raisonRetraitYe2 = !droitYe2 ? piedDroitYde('arbitrer', EF) : (auteurYe2 ? '' : (parDirYe2 ? soumisDirYe2 : EF('réservé à ' + parYe2 + ', qui l’a soumis', 'reserved for ' + parYe2 + ', who submitted it')));
+    const raisonRenvoiYe2 = !droitYe2 ? piedDroitYde('arbitrer', EF) : (auteurYe2 ? EF('c’est vous qui l’avez soumis\u00a0: retirez-le plutôt', 'you submitted it: withdraw it instead')
+      : parDirYe2 ? soumisDirYe2 : (peutTrancher ? '' : (s.persona === 'PMO' ? EF('sans délégation active, le renvoi revient à la Direction', 'without an active delegation, sending back belongs to the Executive') : EF('seule la Direction renvoie un scénario — ou le PMO sous délégation active', 'only the Executive sends a scenario back — or the PMO under an active delegation'))));
+    // refus commun aux deux gestes : [titre, détail, pied], ou null si le geste est permis
+    const refusYe2 = (raison) => {
+      if (scenArrete) return [EF('Décision figée', 'Decision frozen'), nomScen(scenArrete), EF('un scénario arrêté en séance ne se retire ni ne se renvoie', 'a scenario settled in session can be neither withdrawn nor sent back')];
+      if (s.comiteClos) return [EF('Comité clos', 'Committee closed'), nomScen(scenSoumis), EF('séance close le ' + JOUR_YE2 + '\u00a0: le scénario figure «\u00a0non traité\u00a0» au compte rendu', 'session closed on ' + JOUR_YE2 + ': the scenario is marked “not handled” in the minutes')];
+      // droit « Arbitrer » manquant : « Action réservée » et la formule commune ; règle du geste (auteur, délégation) : « Décision réservée »
+      return raison ? refusTrancherYde(s, EF, nomScen(scenSoumis), raison) : null;
+    };
+    const cibleYe2 = (pour) => (this.autorisePour('scenarios', pour) ? 'scenarios' : 'journee');
+    const retirerYe2 = () => {
+      if (!scenSoumis) return;
+      const r = refusYe2(raisonRetraitYe2);
+      if (r) { this.confirmer(r[0], r[1], r[2], 'refus'); return; }
+      const fr = nomScenFr(scenSoumis), en = nomScenarioArb(scenSoumis, (a, b) => b);
+      const pour = s.persona === 'Direction' ? 'PMO' : 'Direction';
+      this.setState({ scenSoumis: null, scenMotifYe2: null, scenRetourYe2: { id: scenSoumis.id, ajuste: scenSoumis.ajuste, geste: 'retrait', par: identite.nom, quand: this.maintenant(), motif: '', auteur: parYe2 } });
+      this.tracer(ditEN('Scénario «\u00a0' + fr + '\u00a0» retiré de l’ordre du jour du comité du 18.09 par son auteur — rien n’avait changé au portefeuille',
+        'Scenario “' + en + '” withdrawn from the agenda of the 18.09 committee by its author — nothing had changed in the portfolio'));
+      this.notifier(pour, identite.nom, ditEN('Scénario «\u00a0' + fr + '\u00a0» retiré par ' + identite.nom + '\u00a0: il n’est plus à arrêter au comité du 18.09',
+        'Scenario “' + en + '” withdrawn by ' + identite.nom + ': no longer to settle at the 18.09 committee'), 'demande', null, EF('Voir les scénarios', 'See the scenarios'), cibleYe2(pour), { scenario: scenSoumis.id });
+      this.confirmer(EF('Scénario retiré', 'Scenario withdrawn'), nomScen(scenSoumis), EF('retiré de l’ordre du jour du 18.09 · ' + (pour === 'PMO' ? 'le PMO est notifié' : 'la Direction est notifiée') + ' · inscrit au journal · à retravailler puis soumettre de nouveau',
+        'withdrawn from the 18.09 agenda · ' + (pour === 'PMO' ? 'the PMO is notified' : 'the Executive is notified') + ' · written to the log · rework it, then submit it again'));
+    };
+    const renvoyerYe2 = () => {
+      if (!scenSoumis) return;
+      const r = refusYe2(raisonRenvoiYe2);
+      if (r) { this.confirmer(r[0], r[1], r[2], 'refus'); return; }
+      this.setState({ scenMotifYe2: s.scenMotifYe2 == null ? '' : null });
+    };
+    const confirmerRenvoiYe2 = () => {
+      if (!scenSoumis) return;
+      const r = refusYe2(raisonRenvoiYe2);
+      if (r) { this.confirmer(r[0], r[1], r[2], 'refus'); return; }
+      const motif = String(s.scenMotifYe2 || '').trim();
+      if (motif.length < MOTIF_MIN) {
+        this.confirmer(EF('Motif trop court', 'Reason too short'), nomScen(scenSoumis), EF('un renvoi dit pourquoi\u00a0: ' + MOTIF_MIN + ' caractères au moins (' + motif.length + ' ' + pluriel(motif.length, 'saisi', 'saisis') + ')', 'a reason is needed to send it back: at least ' + MOTIF_MIN + ' characters (' + motif.length + ' typed)'), 'refus');
+        return;
+      }
+      const fr = nomScenFr(scenSoumis), en = nomScenarioArb(scenSoumis, (a, b) => b);
+      const pour = parYe2 === MOI.Direction ? 'Direction' : 'PMO';
+      this.setState({ scenSoumis: null, scenMotifYe2: null, scenRetourYe2: { id: scenSoumis.id, ajuste: scenSoumis.ajuste, geste: 'renvoi', par: identite.nom, quand: this.maintenant(), motif: motif, auteur: parYe2 } });
+      this.tracer(ditEN('Scénario «\u00a0' + fr + '\u00a0» renvoyé à ' + parYe2 + ' avant la séance du 18.09 — motif\u00a0: ' + motif,
+        'Scenario “' + en + '” sent back to ' + parYe2 + ' before the 18.09 session — reason: ' + motif));
+      this.notifier(pour, identite.nom, ditEN('Scénario «\u00a0' + fr + '\u00a0» renvoyé par ' + identite.nom + ' — motif\u00a0: «\u00a0' + motif + '\u00a0» · à retravailler avant de le soumettre de nouveau',
+        'Scenario “' + en + '” sent back by ' + identite.nom + ' — reason: “' + motif + '” · to rework before submitting it again'), 'relance', null, EF('Reprendre le scénario', 'Rework the scenario'), cibleYe2(pour), { scenario: scenSoumis.id });
+      this.confirmer(EF('Scénario renvoyé', 'Scenario sent back'), nomScen(scenSoumis), EF('renvoyé à ' + parYe2 + ' avec votre motif · notifié · inscrit au journal · rien ne change au portefeuille',
+        'sent back to ' + parYe2 + ' with your reason · notified · written to the log · nothing changes in the portfolio'));
+    };
+    const motifYe2 = s.scenMotifYe2 == null ? null : String(s.scenMotifYe2);
+    const nbMotifYe2 = motifYe2 == null ? 0 : motifYe2.trim().length;
+    const retourYe2 = s.scenRetourYe2 || null;
+    // le bandeau s'adresse à son lecteur : « retravaillez-le » à qui reprend le scénario (l'auteur renvoyé, ou qui l'a retiré)
+    const repreneurYe2 = !retourYe2 ? '' : (retourYe2.geste === 'renvoi' ? retourYe2.auteur : retourYe2.par);
+    const aMoiYe2 = !!retourYe2 && repreneurYe2 === identite.nom;
+    const noteYe2 = !droitYe2 ? EF('Lecture seule\u00a0: ', 'Read-only: ') + piedDroitYde('arbitrer', EF) + '.'
+      : [!raisonRetraitYe2 ? EF('Vous l’avez soumis\u00a0: retirez-le tant que la séance ne l’a pas arrêté, puis retravaillez-le.', 'You submitted it: withdraw it while the session has not settled it, then rework it.') : EF('Retrait\u00a0: ', 'Withdrawal: ') + raisonRetraitYe2 + '.',
+        !raisonRenvoiYe2 ? EF('Renvoyez-le à ' + parYe2 + ' avec un motif (' + MOTIF_MIN + ' caractères au moins) tant que la séance ne l’a pas arrêté.', 'Send it back to ' + parYe2 + ' with a reason (at least ' + MOTIF_MIN + ' characters) while the session has not settled it.')
+          : (auteurYe2 ? (s.persona === 'PMO' ? EF('Le renvoi, avec un motif, revient à la Direction.', 'Sending back, with a reason, belongs to the Executive.') : '') : EF('Renvoi\u00a0: ', 'Sending back: ') + raisonRenvoiYe2 + '.')].filter(Boolean).join(' ');
+    Object.assign(scenVals, {
+      ye2ActionsVisible: ouvertYe2,
+      ye2Retirer: retirerYe2, ye2Renvoyer: renvoyerYe2, ye2ConfirmerRenvoi: confirmerRenvoiYe2, ye2AnnulerRenvoi: () => this.setState({ scenMotifYe2: null }),
+      ye2SaisirMotif: (ev) => this.setState({ scenMotifYe2: ev.target.value }),
+      ye2RetraitNom: EF('Retirer le scénario', 'Withdraw the scenario'), ye2RetraitRaison: raisonRetraitYe2,
+      ye2RetraitCurseur: raisonRetraitYe2 ? 'not-allowed' : 'pointer', ye2RetraitOpacite: raisonRetraitYe2 ? 0.5 : 1,
+      ye2RenvoiNom: EF('Renvoyer à ', 'Send back to ') + parYe2, ye2RenvoiRaison: raisonRenvoiYe2,
+      // e2e-170 (relecture) : l'auteur ne voit pas « Renvoyer à » son propre nom (la note lui dit qui renvoie) ; un scénario de la
+      // Direction ne se renvoie pas (passe 3) : personne ne verrait qu'un bouton grisé, la note « Soumis par la Direction… » suffit
+      ye2RenvoiVisible: !auteurYe2 && !parDirYe2,
+      ye2RenvoiCurseur: raisonRenvoiYe2 ? 'not-allowed' : 'pointer', ye2RenvoiOpacite: raisonRenvoiYe2 ? 0.5 : 1,
+      ye2ActionsNote: droitYe2 && parDirYe2 ? EF('Soumis par la Direction\u00a0: elle seule peut le retirer de l’ordre du jour, tant que la séance ne l’a pas arrêté.', 'Submitted by the Executive: only the Executive can withdraw it from the agenda, while the session has not settled it.') : noteYe2,
+      ye2MotifVisible: ouvertYe2 && motifYe2 != null && !raisonRenvoiYe2,
+      ye2MotifSur: EF('Motif du renvoi — lu par ', 'Reason for sending back — read by ') + parYe2,
+      ye2MotifAide: EF('Pourquoi ce scénario repart-il en préparation\u00a0? (' + MOTIF_MIN + ' caractères au moins)', 'Why does this scenario go back to preparation? (at least ' + MOTIF_MIN + ' characters)'),
+      ye2RenvoiMotif: motifYe2 || '',
+      ye2Compte: nbMotifYe2 + ' / ' + MOTIF_MIN + EF(' caractères', ' characters'), ye2CompteCouleur: nbMotifYe2 >= MOTIF_MIN ? GREEN : AMBER,
+      ye2ConfirmerNom: EF('Confirmer le renvoi', 'Confirm sending back'), ye2AnnulerNom: EF('Annuler', 'Cancel'),
+      ye2RetourVisible: !!retourYe2 && !scenSoumis && !s.visActive,
+      ye2RetourCouleur: retourYe2 && retourYe2.geste === 'renvoi' ? AMBER : CYAN,
+      ye2RetourSur: retourYe2 && retourYe2.geste === 'renvoi' ? EF('Scénario renvoyé', 'Scenario sent back') : EF('Scénario retiré', 'Scenario withdrawn'),
+      ye2RetourTexte: !retourYe2 ? '' : (EF('«\u00a0', '“') + nomScen(retourYe2) + EF('\u00a0» ', '” ') + (retourYe2.geste === 'renvoi'
+        ? EF('renvoyé à ' + retourYe2.auteur + ' par ' + retourYe2.par + ' le ' + retourYe2.quand + '. Rien n’a changé au portefeuille\u00a0: ' + (aMoiYe2 ? 'retravaillez-le avec ce motif, puis soumettez-le de nouveau.' : repreneurYe2 + ' le retravaille avec ce motif avant de le soumettre de nouveau.'), 'sent back to ' + retourYe2.auteur + ' by ' + retourYe2.par + ' on ' + retourYe2.quand + '. Nothing changed in the portfolio: ' + (aMoiYe2 ? 'rework it with this reason, then submit it again.' : repreneurYe2 + ' reworks it with this reason before submitting it again.'))
+        : EF('retiré de l’ordre du jour du 18.09 par ' + retourYe2.par + ' le ' + retourYe2.quand + '. Rien n’a changé au portefeuille\u00a0: ' + (aMoiYe2 ? 'retravaillez-le, puis soumettez-le de nouveau.' : 'il reviendra au comité si ' + repreneurYe2 + ' le soumet de nouveau.'), 'withdrawn from the 18.09 agenda by ' + retourYe2.par + ' on ' + retourYe2.quand + '. Nothing changed in the portfolio: ' + (aMoiYe2 ? 'rework it, then submit it again.' : 'it comes back to the committee if ' + repreneurYe2 + ' submits it again.')))),
+      ye2RetourAvecMotif: !!retourYe2 && !!retourYe2.motif,
+      ye2RetourMotif: retourYe2 && retourYe2.motif ? EF('Motif\u00a0: «\u00a0', 'Reason: “') + retourYe2.motif + EF('\u00a0»', '”') : '',
+    });
+    // ---- fin du lot e2e-decisions (e2e-170) ----
 
     // ---------- valeur acquise ----------
     // seuils et interrupteurs lus dans les règles d'alerte (sousSpi, sousCpi, surTcpi) ; projets sortis en ligne grisée, hors totaux
@@ -3293,7 +3589,7 @@ export class Moteur extends LogiqueBase {
       };
     });
     const ficheProprio = sortiF
-      ? EF('Projet sorti du portefeuille 2026 par la décision du comité du 18.09 : fiche close, lecture seule.', 'Project removed from the 2026 portfolio by the 18.09 committee decision: sheet closed, read only.')
+      ? EF('Projet sorti du portefeuille 2026 par la décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09\u00a0: fiche close, lecture seule.', 'Project removed from the 2026 portfolio by the decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09: sheet closed, read only.')
       : (jeTiens
         ? (s.persona === 'PMO'
           ? EF('Vous tenez cette fiche : vous êtes le chef de projet de ce projet. Les autres rôles ne la remplissent pas à votre place.', 'You own this sheet: you are the project manager of this project. No other role fills it in for you.')
@@ -3313,7 +3609,16 @@ export class Moteur extends LogiqueBase {
       challCouleur: nbChallenges(p.id) > 0 ? RED : 'rgba(255,255,255,0.4)',
       ouvrir: () => this.aller('fiche', { fiche: p.id }),
     }));
-    const fichesIncompletes = PROJETS.filter((p) => completude(p.id) < 100).length;
+    // lot chiffres (ye1, d9 partout) : un projet ouvert depuis une demande n'a pas encore de fiche projet. Il a sa ligne « fiche à
+    // produire » (son chef de projet, ou « à affecter »), compte parmi les fiches incomplètes, et sa ligne ouvre sa demande d'origine.
+    const fichesAProduireYe1 = projetsCreesTous.filter((p) => !estSorti(p.id));
+    fichesAProduireYe1.forEach((p) => attributions.push({
+      nom: p.nom, cp: aCpCreeYch(p) ? p.cp : EF('à affecter', 'to assign'), moi: aCpCreeYch(p) && p.cp === moi ? EF('vous', 'you') : '',
+      pct: EF('fiche à produire', 'sheet to produce'), barre: '0%', couleur: RED,
+      chall: EF('aucun challenge', 'no challenge'), challCouleur: 'rgba(255,255,255,0.4)',
+      ouvrir: ouvrirCree(p),
+    }));
+    const fichesIncompletes = PROJETS.filter((p) => completude(p.id) < 100).length + fichesAProduireYe1.length;
     const craKpis = [
       { val: fmtT(jSaisis) + ' / ' + jOuvres, lib: EF('jours saisis sur jours ouvrés', 'days entered of working days'), couleur: jSaisis === jOuvres ? GREEN : AMBER },
       { val: jTravail > 0 ? Math.round((jProjet / jTravail) * 100) + ' %' : '—', lib: EF('taux d’imputation projet', 'project charge rate'), couleur: CYAN },
@@ -3356,7 +3661,7 @@ export class Moteur extends LogiqueBase {
     const rouverte = etatCra === 'Brouillon' && (histoBrut.slice(-1)[0] || {}).type === 'rouvre';
     const nbSoumissions = histoBrut.filter((e) => e.type === 'soumis').length;
     const versionCra = nbSoumissions === 0 ? EF('jamais soumise', 'never submitted') : EF('version ' + nbSoumissions, 'version ' + nbSoumissions);
-    const finMois = (moisCra.n < 10 ? '0' : '') + moisCra.n + '.' + moisCra.id.slice(5, 7) + '.2026';
+    const finMois = (moisCra.n < 10 ? '0' : '') + moisCra.n + '.' + moisCra.id.slice(5, 7) + '.' + moisCra.id.slice(0, 4);
     const echeanceCra = etatCra === 'Validé'
       ? EF('validée — les jours sont passés en consommé', 'approved — the days are now actuals')
       : (etatCra === 'Soumis'
@@ -3367,7 +3672,7 @@ export class Moteur extends LogiqueBase {
             : EF((rouverte ? 'rouverte par le manager — ' : '') + 'à corriger et resoumettre dès que possible (période close le ' + finMois + ')', (rouverte ? 'reopened by the manager — ' : '') + 'to correct and resubmit as soon as possible (period ended on ' + finMois + ')'))
           : (moisCra.courant
             ? EF('à soumettre avant le ' + finMois + ' — il reste 21 jours', 'due before ' + finMois + ' — 21 days left')
-            : (moisCra.rempli ? EF('période close le ' + finMois, 'period ended on ' + finMois) : EF('période non ouverte — ouverture le 01.' + moisCra.id.slice(5, 7) + '.2026', 'period not open — opens 01.' + moisCra.id.slice(5, 7) + '.2026')))));
+            : (moisCra.rempli ? EF('période close le ' + finMois, 'period ended on ' + finMois) : EF('période non ouverte — ouverture le 01.' + moisCra.id.slice(5, 7) + '.' + moisCra.id.slice(0, 4), 'period not open — opens 01.' + moisCra.id.slice(5, 7) + '.' + moisCra.id.slice(0, 4))))));
     const echeanceCouleur = etatCra === 'Validé' ? GREEN : (etatCra === 'Renvoyé' ? RED : ((etatCra === 'Brouillon' && moisCra.courant) ? AMBER : 'rgba(255,255,255,0.5)'));
     const soumettable = (etatCra === 'Brouillon' || etatCra === 'Renvoyé') && moisCra.rempli && peutSaisir;
     const blocage = !soumettable ? '' : (incomplets.length > 0
@@ -3515,9 +3820,15 @@ export class Moteur extends LogiqueBase {
     const refusRetourFn = autorise(accueilRole) ? (() => this.aller(accueilRole)) : (premierOuvert ? premierOuvert.aller : null);
     const refusQuiNom = (UTILISATEURS.filter((u) => u.role === 'Administrateur')[0] || { nom: EF('un administrateur', 'an administrator') }).nom;
     const refusSansEcranTxt = refusRetourFn ? '' : EF('Votre rôle n\u2019a plus aucun écran ouvert : demandez à ' + refusQuiNom + ' de rétablir un droit dans la matrice.', 'Your role no longer has any screen open: ask ' + refusQuiNom + ' to restore a right in the matrix.');
+    // e2e-060 (passe 3) : « vous ne voyez que vos propres demandes » n'est vrai que pour qui a l'écran « Mes demandes » (Demandeur ;
+    // « Demandes que je porte » du chef de projet) ; un autre rôle sans « Lire » (PMO, Direction) lit seulement que l'écran lui est fermé
+    const mesDemandesYe2 = menu.some((g) => g.items.some((it) => it.cle === 'mesdemandes'));
+    // e2e-060 (passe 4) : la Feuille de temps reste ouverte sans « Lire » (droit « Feuille de temps ») ; si elle l'est, la phrase la nomme aussi
+    const feuilleTempsYe2 = autorise('cra');
     const refusPerimetreTxt = !droitDe(s, 'lire')
-      ? EF('Cet écran n\u2019est pas ouvert à votre rôle : vous ne voyez que vos propres demandes.', 'This screen is not open to your role: you only see your own requests.')
-      : (perim ? (EF('Cet écran n\u2019est pas ouvert à votre rôle. Votre périmètre : ', 'This screen is not open to your role. Your scope: ') + mesProjets.map((p) => p.nom).join(' · ')) : EF('Votre périmètre couvre tout le portefeuille.', 'Your scope covers the whole portfolio.'));
+      ? (refusRetourFn && mesDemandesYe2 ? (feuilleTempsYe2 ? EF('Cet écran n\u2019est pas ouvert à votre rôle\u00a0: vous ne voyez que vos propres demandes et votre feuille de temps.', 'This screen is not open to your role: you only see your own requests and your timesheet.') : EF('Cet écran n\u2019est pas ouvert à votre rôle : vous ne voyez que vos propres demandes.', 'This screen is not open to your role: you only see your own requests.')) : EF('Cet écran n\u2019est pas ouvert à votre rôle.', 'This screen is not open to your role.'))
+      // e2e-060 : sans écran ouvert, le refus ne promet plus « vos propres demandes » ; le périmètre nomme aussi les projets ouverts depuis une demande (décision n°1)
+      : (perim ? (EF('Cet écran n\u2019est pas ouvert à votre rôle. Votre périmètre : ', 'This screen is not open to your role. Your scope: ') + mesProjets.concat(mesCrees).map((p) => p.nom).join(' · ')) : EF('Votre périmètre couvre tout le portefeuille.', 'Your scope covers the whole portfolio.'));
 
     // ---------- focus ----------
     // carte prioritaire : le projet actif de mon périmètre qui dérive le plus ; ses risques en retard, pas ceux de tout le portefeuille
@@ -3604,10 +3915,14 @@ export class Moteur extends LogiqueBase {
     // ---------- matrice de risques ----------
     const zone = (n) => (n >= 15 ? RED : (n >= 8 ? AMBER : (n >= 4 ? 'rgba(0,217,255,0.85)' : 'rgba(255,255,255,0.14)')));
     const encre = (n) => (n >= 4 ? '#0C0618' : '#FFFFFF');
+    // lot chiffres (ye1, e2e-030) : le périmètre de travail (fiche ouverte, « PÉRIMÈTRE X × ») vaut pour tout le registre, comme pour sa liste :
+    // matrice, cotation et exposition, indicateurs, plan de mitigation et son alerte. Retirer le périmètre (×) rend tout le registre.
+    const dansFocusRYe1 = (r) => rFocus === null || (!!r && r.projet === rFocus);
+    const risqueActifYe1 = (r) => risqueActif(r) && dansFocusRYe1(r);
     const matriceRisques = [5, 4, 3, 2, 1].map((pr) => ({
       prob: String(pr),
       cases: [1, 2, 3, 4, 5].map((im) => {
-        const dedans = RISQUES.filter((r) => risqueActif(r) && r.prob === pr && r.impact === im);
+        const dedans = RISQUES.filter((r) => risqueActifYe1(r) && r.prob === pr && r.impact === im);
         const n = pr * im;
         return {
           nb: dedans.length ? String(dedans.length) : '',
@@ -3621,7 +3936,7 @@ export class Moteur extends LogiqueBase {
     const expoDe = (r) => (r.prob / 5) * EXPO[r.id].impact;
     const expoApres = (r) => (r.cibleProb / 5) * EXPO[r.id].impact;
     // risques ouverts de mon périmètre, hors projets sortis du portefeuille 2026
-    const ouverts = RISQUES.filter(risqueActif);
+    const ouverts = RISQUES.filter(risqueActifYe1);
     const expoBrute = ouverts.reduce((t, r) => t + expoDe(r), 0);
     const expoResid = ouverts.reduce((t, r) => t + expoApres(r), 0);
     const coutMitig = ouverts.reduce((t, r) => t + EXPO[r.id].cout, 0);
@@ -3632,7 +3947,7 @@ export class Moteur extends LogiqueBase {
       { valeur: meR(coutMitig), libelle: 'coût des mitigations', couleur: CYAN, source: 'budget des actions de réduction inscrites au registre' },
       { valeur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)).toFixed(1).replace('.', ',') + '×', libelle: 'retour sur mitigation', couleur: ((expoBrute - expoResid) / Math.max(0.01, coutMitig)) >= 1 ? GREEN : RED, source: 'exposition évitée ÷ coût des mitigations — sous 1, on dépense plus que ce qu\u2019on évite' },
     ];
-    const risquesCotes = RISQUES.filter(risqueActif).map((r) => {
+    const risquesCotes = RISQUES.filter(risqueActifYe1).map((r) => {
       const avant = r.prob * r.impact, apres = r.cibleProb * r.cibleImpact;
       const gainE = expoDe(r) - expoApres(r), coutE = EXPO[r.id].cout;
       const ratio = gainE / Math.max(0.001, coutE);
@@ -3649,12 +3964,16 @@ export class Moteur extends LogiqueBase {
         verdictMitig: ratio >= 2 ? 'mitigation rentable' : (ratio >= 1 ? 'gain à peine supérieur au coût' : 'la mitigation coûte plus que le risque évité'),
       };
     });
-    const mitigations = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return r && mienRisque(r) && !risqueSorti(r); }).map((m) => {
+    const mitigations = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return r && mienRisque(r) && !risqueSorti(r) && dansFocusRYe1(r); }).map((m) => {
       const r = RISQUES.filter((x) => x.id === m.risque)[0];
       const c = { 'Faite': GREEN, 'En cours': CYAN, 'Planifiée': 'rgba(255,255,255,0.6)', 'En retard': RED, 'À décider': AMBER }[m.etat];
       return { action: m.action, risque: r.nom, owner: m.owner, date: m.date, etat: m.etat, couleur: c };
     });
-    const mitigEnRetard = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return (m.etat === 'En retard' || m.etat === 'À décider') && !(r && risqueSorti(r)); }).length;
+    const mitigEnRetard = MITIGATIONS.filter((m) => { const r = RISQUES.filter((x) => x.id === m.risque)[0]; return (m.etat === 'En retard' || m.etat === 'À décider') && r && mienRisque(r) && !(r && risqueSorti(r)) && dansFocusRYe1(r); }).length;
+    // lot chiffres (ye1, relecture) : un panneau vidé par le périmètre (ou un périmètre sans risque ouvert) le dit, comme la liste du bas
+    const ouRisqueYe1 = rFocus !== null ? (nomFocusR ? EF(' sur le projet «\u00a0' + nomFocusR + '\u00a0»', ' on the project “' + nomFocusR + '”') : EF(' sur ce périmètre', ' in this scope')) : EF(' dans votre périmètre', ' in your scope');
+    const cotesVideYe1 = risquesCotes.length ? '' : EF('Aucun risque ouvert à coter', 'No open risk to rate') + ouRisqueYe1 + '.';
+    const mitigVideYe1 = mitigations.length ? '' : EF('Aucune action de mitigation', 'No mitigation action') + ouRisqueYe1 + '.';
 
     // ---------- stratégie ----------
     // budget : le même réel CAPEX / OPEX que l'écran Économie (projets actifs, consommé des sortis, leviers des deux écrans)
@@ -3793,12 +4112,22 @@ export class Moteur extends LogiqueBase {
       };
     };
     const benefices = benefBase.map((p) => ligneBenef(p, false)).concat(benefSortis.map((p) => ligneBenef(p, true)));
+    // lot chiffres (ye1, d9 partout) : un projet ouvert depuis une demande a sa ligne, sans chiffre (son bénéfice se fixe avec sa fiche
+    // projet) ; il n'entre pas dans les totaux, qui restent ceux du référentiel des bénéfices.
+    mesCrees.filter((p) => !estSorti(p.id)).forEach((p) => benefices.push({
+      nom: p.nom, indicateur: EF('Bénéfice pas encore défini au référentiel\u00a0: il se chiffre avec la fiche projet', 'Benefit not defined in the register yet: it is quantified with the project sheet'),
+      owner: bcDe(p.demande).proprietaire ? EF(bcDe(p.demande).proprietaire, enBcYdm(bcDe(p.demande).proprietaire)) : p.owner,
+      echeance: bcDe(p.demande).dateMesure ? EF(bcDe(p.demande).dateMesure, echeanceEnYch(bcDe(p.demande).dateMesure)) : EF('échéance à fixer', 'date to set'), sorti: false, opacite: '1', attendu: '—', constate: '—', ecart: '—',
+      constateCouleur: 'rgba(255,255,255,0.4)', ecartCouleur: 'rgba(255,255,255,0.4)', etat: EF('À définir', 'To define'), etatCouleur: AMBER,
+      barre: '0%', barreCouleur: AMBER,
+    }));
     const promis = benefBase.reduce((t, p) => t + BENEFICES[p.id].attendu, 0);
     const mesureTot = benefBase.reduce((t, p) => t + (BENEFICES[p.id].constate || 0), 0);
     const aMesurer = benefBase.filter((p) => BENEFICES[p.id].constate === null).length;
     const nonTenusBase = benefBase.filter((p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; }).length;
+    // lot chiffres (ye1, passe 3) : la liste montre aussi la ligne d'un projet ouvert depuis une demande, sans montant ; la source compte le référentiel (passe 4 : à zéro, « aucun projet »)
     const perimBenef = s.persona === 'Contributeur'
-      ? EF(' · ' + pluriel(benefBase.length, 'le projet que vous portez', 'les ' + benefBase.length + ' projets que vous portez'), ' · ' + plurielEn(benefBase.length, 'the project you carry', 'the ' + benefBase.length + ' projects you carry'))
+      ? !benefBase.length ? EF(' · aucun projet du référentiel des bénéfices que vous portez', ' · no project you carry in the benefits baseline') : EF(' · ' + pluriel(benefBase.length, 'le projet du référentiel des bénéfices que vous portez', 'les ' + benefBase.length + ' projets du référentiel des bénéfices que vous portez'), ' · ' + plurielEn(benefBase.length, 'the project you carry in the benefits baseline', 'the ' + benefBase.length + ' projects you carry in the benefits baseline'))
       : EF(' · ' + benefBase.length + ' ' + pluriel(benefBase.length, 'projet actif', 'projets actifs') + ' du référentiel des bénéfices', ' · ' + benefBase.length + ' active ' + plurielEn(benefBase.length, 'project', 'projects') + ' in the benefits baseline');
     const beneficesKpis = [
       { valeur: fmtMEur(promis, 1), libelle: 'bénéfices promis', couleur: '#FFFFFF', filet: CYAN, source: EF('somme des bénéfices annoncés dans les dossiers d\u2019engagement', 'sum of the benefits announced in the commitment files') + perimBenef },
@@ -3935,8 +4264,8 @@ export class Moteur extends LogiqueBase {
       if (decidesMoi > 0) actions.push({ cle: 'decidesMoi', nb: String(decidesMoi), libelle: EF(pluriel(decidesMoi, 'décision prise sur vos projets', 'décisions prises sur vos projets'), plurielEn(decidesMoi, 'decision taken on your projects', 'decisions taken on your projects')), texte: EF('Le comité a tranché. Le motif, les options écartées et les engagements qui vous reviennent sont au dossier.', 'The committee has decided. The reason, the options set aside and the commitments that fall to you are in the case.'), couleur: VIOLET, cible: 'registre', cta: EF('Voir la décision', 'See the decision'), source: EF('dossiers décidés sur les projets de votre périmètre', 'decided cases on the projects in your scope'), aller: () => this.aller('registre') });
       const aLireMoi = sortis.filter((id) => CP_PROJET[id] === identite.nom && !sortieLue(id));
       const nbLireMoi = aLireMoi.length, nomArreteMoi = nomScenarioArb(scenArrete, EF);
-      // le comité du 18.09 est un fait passé : sa date reste
-      if (nbLireMoi > 0) actions.push({ cle: 'aLireMoi', nb: String(nbLireMoi), libelle: EF(pluriel(nbLireMoi, 'projet sorti par décision du comité, ajustements appliqués', 'projets sortis par décision du comité, ajustements appliqués'), plurielEn(nbLireMoi, 'project removed by committee decision, adjustments applied', 'projects removed by committee decision, adjustments applied')), texte: EF('Le comité du 18.09 a arrêté le scénario « ' + nomArreteMoi + ' » : ' + nomsDe(aLireMoi) + pluriel(nbLireMoi, ' sort', ' sortent') + ' du portefeuille 2026. Le système a déjà gelé le plan de charge (' + F1(etpDe(aLireMoi)) + ' ETP rendus), ' + pluriel(nbLireMoi, 'clos la fiche', 'clos les fiches') + ', porté le reste à faire à 2027 et rendu le budget non engagé. Rien à décider : prenez-en connaissance.', 'The 18.09 committee settled the “' + nomArreteMoi + '” scenario: ' + nomsDe(aLireMoi) + plurielEn(nbLireMoi, ' leaves', ' leave') + ' the 2026 portfolio. The system has already frozen the load plan (' + F1(etpDe(aLireMoi)) + ' FTE released), closed the ' + plurielEn(nbLireMoi, 'sheet', 'sheets') + ', moved the remaining work to 2027 and released the uncommitted budget. Nothing to decide: please acknowledge it.'), couleur: CYAN, cible: 'fiche', cta: EF('Prendre connaissance', 'Acknowledge'), source: EF('projets de votre périmètre sortis par décision de comité, ajustements appliqués, lecture non tracée', 'projects in your scope removed by committee decision, adjustments applied, reading not logged'), aller: () => this.aller('fiche', { fiche: aLireMoi[0] }) });
+      // e2e-146 : l'arrêt se date du jour où il a été décidé (09.09) ; le comité du 18.09 reste la séance à venir
+      if (nbLireMoi > 0) actions.push({ cle: 'aLireMoi', nb: String(nbLireMoi), libelle: EF(pluriel(nbLireMoi, 'projet sorti par décision du comité, ajustements appliqués', 'projets sortis par décision du comité, ajustements appliqués'), plurielEn(nbLireMoi, 'project removed by committee decision, adjustments applied', 'projects removed by committee decision, adjustments applied')), texte: EF('Le scénario «\u00a0' + nomArreteMoi + '\u00a0» a été arrêté le ' + JOUR_YE2 + ', à confirmer au comité du 18.09\u00a0: ' + insecYe2(nomsDe(aLireMoi)) + pluriel(nbLireMoi, ' sort', ' sortent') + ' du portefeuille 2026. Le système a déjà gelé le plan de charge (' + F1(etpDe(aLireMoi)) + '\u00a0ETP rendus), ' + pluriel(nbLireMoi, 'clos la fiche', 'clos les fiches') + ', porté le reste à faire à 2027 et rendu le budget non engagé. Rien à décider\u00a0: prenez-en connaissance.', 'The “' + nomArreteMoi + '” scenario was settled on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09: ' + nomsDe(aLireMoi) + plurielEn(nbLireMoi, ' leaves', ' leave') + ' the 2026 portfolio. The system has already frozen the load plan (' + F1(etpDe(aLireMoi)) + ' FTE released), closed the ' + plurielEn(nbLireMoi, 'sheet', 'sheets') + ', moved the remaining work to 2027 and released the uncommitted budget. Nothing to decide: please acknowledge it.'), couleur: CYAN, cible: 'fiche', cta: EF('Prendre connaissance', 'Acknowledge'), source: EF('projets de votre périmètre sortis par décision de comité, ajustements appliqués, lecture non tracée', 'projects in your scope removed by committee decision, adjustments applied, reading not logged'), aller: () => this.aller('fiche', { fiche: aLireMoi[0] }) });
       if (surcharges > 0) actions.push({ cle: 'surchargeMoi', nb: String(surcharges), libelle: EF(pluriel(surcharges, 'semaine au-delà de votre capacité', 'semaines au-delà de votre capacité'), plurielEn(surcharges, 'week above your capacity', 'weeks above your capacity')), texte: EF('Votre charge projetée dépasse la capacité nette. Signalez-le avant le comité : après, c’est un jalon qui saute.', 'Your projected load exceeds your net capacity. Flag it before the committee: afterwards, a milestone slips.'), couleur: RED, cible: 'charge', cta: EF('Voir ma charge', 'See my load'), source: EF('plan de charge projeté sur votre profil', 'projected load plan on your profile'), aller: () => this.aller('charge') });
     } else if (s.persona === 'Direction') {
       // un comité clos sans arrêt laisse le scénario soumis, non traité : il n'est plus « à arrêter en séance »
@@ -3977,13 +4306,13 @@ export class Moteur extends LogiqueBase {
 
     // Chaque geste prévient vraiment quelqu'un : une alerte chez chaque destinataire (jamais la personne qui agit) et une ligne de journal.
     // [clé de l'action, [[bouton, journal, journal EN, suite du reçu, suite EN, destinataires]]] ; {qui} = les destinataires.
-    // Les mentions tournées vers l'avenir lisent la séance du cycle en cours ; les faits passés (comité du 18.09) gardent leur date.
+    // Les mentions tournées vers l'avenir lisent la séance du cycle en cours ; un fait passé garde sa date (arrêt du scénario le 09.09, à confirmer au comité du 18.09).
     // Un destinataire = { pour, fr, en, type, action, cible, extra, demande } ; sans destinataire possible, le bouton n'apparaît pas.
     const nonTenu = (p) => { const b = BENEFICES[p.id]; return b.constate !== null && b.constate < b.attendu * 0.9; };
     const enRetard = RISQUES.filter((r) => r.retard && !s.clos[r.id]);
     const GESTES_JOURNEE = [
-      ['sortiesNonLues', [['Relancer les chefs de projet', 'Relance envoyée à {qui} \u2014 ajustements du 18.09 à lire', 'Follow-up sent to {qui} \u2014 18.09 adjustments to read', 'lecture attendue sous 48 h', 'reading expected within 48 h',
-        () => sortis.filter((id) => !sortieLue(id) && versNom(CP_PROJET[id])).map((id) => ({ pour: versNom(CP_PROJET[id]), fr: 'Relance : prenez connaissance de la sortie de « ' + projetDe(id).nom + ' » décidée au comité du 18.09', en: 'Follow-up: read the exit of \u201c' + nomEN(projetDe(id).nom) + '\u201d decided by the 18.09 committee', type: 'relance', action: 'Prendre connaissance', cible: 'fiche', extra: { fiche: id } }))]]],
+      ['sortiesNonLues', [['Relancer les chefs de projet', 'Relance envoyée à {qui} \u2014 ajustements du ' + JOUR_YE2 + ' à lire', 'Follow-up sent to {qui} \u2014 ' + JOUR_YE2 + ' adjustments to read', 'lecture attendue sous 48 h', 'reading expected within 48 h',
+        () => sortis.filter((id) => !sortieLue(id) && versNom(CP_PROJET[id])).map((id) => ({ pour: versNom(CP_PROJET[id]), fr: 'Relance\u00a0: prenez connaissance de la sortie de «\u00a0' + projetDe(id).nom + '\u00a0» décidée le ' + JOUR_YE2 + ', à confirmer au comité du 18.09', en: 'Follow-up: read the exit of \u201c' + nomEN(projetDe(id).nom) + '\u201d decided on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09', type: 'relance', action: 'Prendre connaissance', cible: 'fiche', extra: { fiche: id } }))]]],
       ['cra', [['Soumettre la feuille', '', '', 'la feuille part en validation, sans ouvrir l\u2019écran', '', null]]],
       ['surchargeMoi', [['Signaler ma surcharge', 'Surcharge signalée au PMO', 'Overload flagged to the PMO', 'il la voit dans ses alertes et dans le plan de charge', 'they see it in their alerts and in the load plan',
         () => [{ pour: 'PMO', fr: 'Surcharge signalée par ' + identite.nom + ' : ' + surcharges + ' ' + pluriel(surcharges, 'semaine', 'semaines') + ' au-delà de sa capacité', en: 'Overload flagged by ' + identite.nom + ': ' + surcharges + ' ' + pluriel(surcharges, 'week', 'weeks') + ' above capacity', type: 'risque', action: 'Voir la charge', cible: 'charge' }]]]],
@@ -4124,17 +4453,25 @@ export class Moteur extends LogiqueBase {
       NAV.concat([{ items: BAS_NAV }]).some((g) => g.items.some((it) => ouvert(it) && (it[0] === cle || (!!GROUPES[it[0]] && membresGroupe(it[0], s.persona).indexOf(cle) !== -1))))
       || (sousEcransYco[cle] || []).some((p) => dansMenuYco(p)));
     const choixSuiteYco = (liste) => (liste || []).filter((x) => (!x[3] || x[3].indexOf(s.persona) !== -1) && x[2] !== ecran && dansMenuYco(x[2]))[0];
-    const porteProjetYco = methoOn ? porteDe(4).code : 'G4';
+    const porteProjetYco = PORTES[4].code;
     const vosDecisionsYco = [EF('Voir les décisions', 'See the decisions'), 'registre'];
     const mesProjetsYco = [EF('Voir mes projets', 'See my projects'), 'portefeuille'];
+    // reste-045 (relecture) : l'entrée « séance » du cycle ne vaut que pour qui peut trancher (Direction, ou PMO sous délégation)
+    const trancheYe2 = droitDe(s, 'arbitrer') && (s.persona === 'Direction' || (s.persona === 'PMO' && !!s.delegation));
     const SUITES = {
       journee: [
+        // reste-045 : sans le droit « Arbitrer », la séance ne s'ouvre pas : le PMO ou la Direction lit le portefeuille, la séance revient à d'autres
+        [EF('Le comité du 18 se prépare depuis le portefeuille\u00a0: vous en lisez les états\u00a0; la séance revient aux rôles qui portent le droit «\u00a0' + NOM_DROIT.arbitrer + '\u00a0».', 'The committee on the 18th is prepared from the portfolio: you read its statuses; the session belongs to the roles holding the “' + REFUS_DROIT_EN.arbitrer + '” right.'), EF('Ouvrir le portefeuille', 'Open the portfolio'), 'portefeuille', droitDe(s, 'arbitrer') ? [] : ['PMO', 'Direction']],
         [EF('Le comité du 18 se prépare depuis le portefeuille : vérifiez les états, puis ouvrez la séance.', 'The committee on the 18th is prepared from the portfolio: check the statuses, then open the session.'), EF('Ouvrir le portefeuille', 'Open the portfolio'), 'portefeuille', ['PMO', 'Direction']],
         [EF('Vos projets passent au comité du 18 : vérifiez leur état dans Mes projets.', 'Your projects go before the committee on the 18th: check their status in My projects.')].concat(mesProjetsYco),
       ],
       cycle: [
-        [EF('Le mois se conclut en séance : les écarts relevés y deviennent des décisions.', 'The month ends in session: the gaps found there become decisions.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage'],
-        [EF('Vos projets passent au comité du 18 : vérifiez leur état dans Mes projets.', 'Your projects go before the committee on the 18th: check their status in My projects.')].concat(mesProjetsYco),
+        [EF('Le mois se conclut en séance : les écarts relevés y deviennent des décisions.', 'The month ends in session: the gaps found there become decisions.'), EF('Ouvrir la séance', 'Open the session'), 'arbitrage', trancheYe2 ? null : []],
+        [EF('Vos projets passent au comité du 18 : vérifiez leur état dans Mes projets.', 'Your projects go before the committee on the 18th: check their status in My projects.')].concat(mesProjetsYco, [['Contributeur']]),
+        // reste-045 (relecture) : le PMO qui porte « Arbitrer » sans délégation active instruit ; la Direction tranche
+        [EF('Vous instruisez le cycle\u00a0: sans délégation active, la Direction tranche en séance. Le registre dit où en est chaque dossier.', 'You assess the cycle: without an active delegation, the Executive decides in session. The register shows where each case stands.'), EF('Voir les décisions', 'See the decisions'), 'registre', (s.persona === 'PMO' && droitDe(s, 'arbitrer') && !s.delegation) ? ['PMO'] : []],
+        // reste-045 : un rôle qui consulte sans trancher (sans le droit « Arbitrer ») suit les dossiers au registre
+        [EF('Vous consultez le cycle\u00a0: en séance, la décision revient aux rôles qui portent le droit «\u00a0' + NOM_DROIT.arbitrer + '\u00a0». Le registre dit où en est chaque dossier.', 'You are viewing the cycle: in session, the decision belongs to the roles holding the “' + REFUS_DROIT_EN.arbitrer + '” right. The register shows where each case stands.'), EF('Voir les décisions', 'See the decisions'), 'registre'],
       ],
       depot: [[EF('Une fois déposée, la demande suit son instruction : c\u2019est là que vous voyez sa porte et son état.', 'Once filed, the request goes through assessment: that is where you see its gate and status.'), EF('Voir mes demandes', 'See my requests'), 'mesdemandes']],
       mesdemandes: [[EF('Un autre besoin à faire entrer dans le circuit se dépose ici, en quatre champs.', 'Another need to bring into the process is filed here, in four fields.'), EF('Déposer une demande', 'File a request'), 'depot']],
@@ -4192,10 +4529,13 @@ export class Moteur extends LogiqueBase {
       [EF('Rien d\u2019autre ne vous attend ici.', 'Nothing else is waiting for you here.'), EF('Revenir à ma journée', 'Back to my day'), 'journee'],
     ];
     // dernier recours : la première entrée du menu de la personne
-    const premierEcranYco = menu.length ? cleReelle(menu[0].items[0].cle) : ecran;
+    // e2e-060 : sinon la première entrée ouverte du bas du menu ; sans aucun écran ouvert, aucun (null), jamais le refus lui-même
+    const premierEcranYco = menu.length ? cleReelle(menu[0].items[0].cle) : (BAS_NAV.filter(ouvert).map((it) => cleReelle(it[0]))[0] || null);
     const sui = choixSuiteYco(SUITES[ecran]) || choixSuiteYco(REPLIS) || [EF('Rien d\u2019autre ne vous attend ici.', 'Nothing else is waiting for you here.'), EF('Revenir à mon accueil', 'Back to my home'), premierEcranYco];
     const suiteTexte = sui[0], suiteCta = sui[1];
-    const suiteAller = () => this.aller(sui[2]);
+    // e2e-060 : le bouton ne s'affiche que s'il mène à un autre écran ouvert au rôle ; sinon le bandeau garde son seul texte
+    const suiteVisibleYe2 = !!sui[2] && sui[2] !== 'refus' && sui[2] !== ecran && autorise(sui[2]);
+    const suiteAller = () => { if (suiteVisibleYe2) this.aller(sui[2]); };
 
     // ---------- visite guidée ----------
     // en-tête « relevé 09.09.2026 · hh:mm » : la date reste fixe, l'heure est celle de l'horloge du journal,
@@ -4425,8 +4765,12 @@ export class Moteur extends LogiqueBase {
         barre: Math.round((ok / Math.max(1, lignes.length)) * 100) + '%' };
     });
     const portes_ = BLUEPRINT.reduce((t, b) => t.concat(b.livre, b.prepare), []);
-    const horsBlueprint = actifsPf.filter((p) => portes_.indexOf(p.id) === -1);
-    const budgetHors = horsBlueprint.reduce((t, p) => t + parseFloat(p.budget.replace(',', '.')), 0);
+    // lot chiffres (ye1, d9 partout) : un projet ouvert depuis une demande a sa colonne dans la grille. Aucun enjeu ne le nomme tant que sa
+    // fiche projet ne l'y rattache pas (règle de l'import : sans lien, le projet sort du blueprint) : colonne vide, et il compte hors blueprint.
+    const creesBpYe1 = projetsCreesTous.filter((p) => !estSorti(p.id));
+    const ye1GrilleBp = 'minmax(0,1fr) repeat(' + (PROJETS.length + creesBpYe1.length) + ', 74px) 128px', ye1LargeurBp = (1080 + Math.max(0, creesBpYe1.length - 1) * 82) + 'px';
+    const horsBlueprint = actifsPf.filter((p) => portes_.indexOf(p.id) === -1).concat(creesBpYe1.map((p) => Object.assign({}, p, { _cree: true })));
+    const budgetHors = horsBlueprint.reduce((t, p) => t + (p._cree ? budgetCreeYch(p) : parseFloat(p.budget.replace(',', '.'))), 0);
     const nonCouverts = BLUEPRINT.filter((b) => etatBp(b) !== 'En trajectoire').length;
     // « non couvert » (aucun projet) et « instruit, non livré » (un projet le prépare) ne disent pas la même chose
     const sansPorteur = BLUEPRINT.filter((b) => etatBp(b) === 'Non couvert');
@@ -4487,7 +4831,7 @@ export class Moteur extends LogiqueBase {
     })));
 
     const COURT = { sap: 'SAP', sirh: 'SIRH', dc: 'Data centre', sdsi: 'Schéma dir.', four: 'Portail', crm: 'CRM', data: 'Socle données', cyber: 'NIS2' };
-    const colsBp = PROJETS.map((p) => ({ court: (COURT[p.id] || p.nom) + (estSorti(p.id) ? EF(' (sorti)', ' (left)') : ''), hors: portes_.indexOf(p.id) === -1 }));
+    const colsBp = PROJETS.map((p) => ({ court: (COURT[p.id] || p.nom) + (estSorti(p.id) ? EF(' (sorti)', ' (left)') : ''), hors: portes_.indexOf(p.id) === -1 })).concat(creesBpYe1.map((p) => ({ court: p.nom.split(' ')[0].length > 9 ? p.nom.split(' ')[0].slice(0, 8) + '.' : p.nom.split(' ')[0], hors: true })));
     const lignesBp = BLUEPRINT.map((b) => ({
       enjeu: b.enjeu, dim: b.dim,
       etat: etatBp(b), couleur: couleurBp[etatBp(b)],
@@ -4499,7 +4843,7 @@ export class Moteur extends LogiqueBase {
           taille: l ? '13px' : (pr ? '11px' : '5px'),
           titre: so && (l || pr) ? EF(p.nom + ' est sorti du portefeuille 2026', tr(p.nom) + ' left the 2026 portfolio') : (l ? EF(p.nom + ' livre cet enjeu', tr(p.nom) + ' delivers this stake') : (pr ? EF(p.nom + ' instruit cet enjeu sans le livrer', tr(p.nom) + ' assesses this stake without delivering it') : '')),
         };
-      }),
+      }).concat(creesBpYe1.map((p) => ({ fond: 'transparent', bord: 'rgba(255,255,255,0.10)', taille: '5px', titre: EF(p.nom + ' n’est encore rattaché à aucun enjeu', p.nom + ' is not linked to any stake yet') }))),
     }));
 
     // ---------- point de départ import ----------
@@ -4560,16 +4904,23 @@ export class Moteur extends LogiqueBase {
         const sec = (titre, entete, lignes) => [titre, entete.join(';')].concat(lignes.map((l) => l.join(';'))).concat(['']);
         const blocs = [];
         const coche = (idx) => contenus[idx] && contenus[idx].actif;
+        // lot chiffres (ye1) : les projets ouverts depuis une demande (d9, ceux créés en séance) ont leur ligne, avec leurs chiffres :
+        // budget voté en G4, rien de consommé, atterrissage = budget (comme l'écran Économie et le total réel) ; ETP et charge vides tant qu'ils ne sont pas estimés
+        const creesCsvYe1 = projetsCreesTous.filter((p) => !estSorti(p.id));
+        const chargeCsvYe1 = (p) => (etpCreeYe1(p) > 0 || (p.charge || 0) > 0 ? (p.charge || 0) : '');
+        const pfCsvYe1 = creesCsvYe1.map((p) => [T(p.nom), T(p.owner), T(p.phase), T(etatPfYch(p)), n2(budgetCreeYch(p)), n2(0), n2(budgetCreeYch(p)), p.ecart || 0, chargeCsvYe1(p)]);
+        const chargeLignesYe1 = creesCsvYe1.map((p) => [T(p.nom), etpCreeYe1(p) > 0 ? n2(etpCreeYe1(p)) : '', chargeCsvYe1(p)]);
+        const budgetCsvYe1 = creesCsvYe1.map((p) => [T(p.nom), n2(montantCreeYch(p.capex)), n2(montantCreeYch(p.opex)), n2(0), n2(budgetCreeYch(p)), E('Ouvert depuis une demande (porte G4)', 'Opened from a request (gate G4)')]);
         if (coche(0)) blocs.push(sec(T(contenuDef[0]), [E('Indicateur', 'Indicator'), E('Valeur', 'Value')], comexKpis.map((k) => [T(k.libelle), T(k.valeur)]).concat([[E('Avancement prévu (%)', 'Planned progress (%)'), avPrevu], [E('Avancement réalisé (%)', 'Actual progress (%)'), avReel]])));
         if (coche(1)) blocs.push(sec(T(contenuDef[1]), en ? ['Project', 'Owner', 'Phase', 'Status', 'Budget (M€)', 'Spent (M€)', 'Forecast (M€)', 'Delay (days)', 'Load (%)'] : ['Projet', 'Porteur', 'Phase', 'État', 'Budget (M€)', 'Consommé (M€)', 'Atterrissage (M€)', 'Écart (jours)', 'Charge (%)'],
-          actifsPf.map((p) => [T(p.nom), T(p.owner), T(p.phase), T(p.etat), n2(BUDGET[p.id].capex + BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), p.ecart, p.charge])));
+          actifsPf.map((p) => [T(p.nom), T(p.owner), T(p.phase), T(p.etat), n2(BUDGET[p.id].capex + BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), p.ecart, p.charge]).concat(pfCsvYe1)));
         if (coche(2)) blocs.push(sec(T(contenuDef[2]), [E('Projet soumis', 'Submitted project'), E('Décision', 'Decision')], soumis.map((p) => [T(p.nom), estSorti(p.id) ? E('Sorti du portefeuille 2026', 'Left the 2026 portfolio') : (s.decisions[p.id] ? T(s.decisions[p.id]) : E('À trancher', 'To settle'))])));
-        if (coche(3)) blocs.push(sec(T(contenuDef[3]), [E('Projet', 'Project'), E('ETP demandés', 'FTE requested'), E('Charge (%)', 'Load (%)')], actifsPf.map((p) => [T(p.nom), n2(ETP[p.id] || 0), p.charge])));
+        if (coche(3)) blocs.push(sec(T(contenuDef[3]), [E('Projet', 'Project'), E('ETP demandés', 'FTE requested'), E('Charge (%)', 'Load (%)')], actifsPf.map((p) => [T(p.nom), n2(ETP[p.id] || 0), p.charge]).concat(chargeLignesYe1)));
         if (coche(4)) blocs.push(sec(T(contenuDef[4]), [E('Risque', 'Risk'), E('Projet', 'Project'), E('Responsable', 'Owner'), E('Revue', 'Review'), E('Niveau', 'Level')], RISQUES.filter((r) => !s.clos[r.id] && !risqueHorsPf(r)).map((r) => [T(r.nom), T(r.projet), T(r.owner), r.echeance, T(r.niveau)])));
         if (coche(5)) blocs.push(sec(T(contenuDef[5]), [E('Axe ou levier', 'Axis or lever'), E('Cible', 'Target'), E('Constaté', 'Actual'), E('État', 'Status')], axes.map((a) => [T(a.nom), T(a.cible), T(a.reel), T(a.etat)]).concat(leviersVues.filter((l) => l.etat === 'Retenu').map((l) => [T(l.nom), '', T(l.budget), T(l.etat)]))));
         if (coche(6)) {
           blocs.push(sec(E('Économie du portefeuille — budget', 'Portfolio economics — budget'), [E('Projet', 'Project'), 'CAPEX (M€)', 'OPEX (M€)', E('Consommé (M€)', 'Spent (M€)'), E('Atterrissage (M€)', 'Forecast (M€)'), E('Statut', 'Status')],
-            actifsPf.map((p) => [T(p.nom), n2(BUDGET[p.id].capex), n2(BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), E('Actif', 'Active')])
+            actifsPf.map((p) => [T(p.nom), n2(BUDGET[p.id].capex), n2(BUDGET[p.id].opex), n2(consoProjet(p)), n2(atterrissageDe(p)), E('Actif', 'Active')]).concat(budgetCsvYe1)
               .concat(sortisEco.map((p) => [T(p.nom), n2(partConso(p, 'capex')), n2(partConso(p, 'opex')), n2(consoProjet(p)), n2(consoProjet(p)), E('Sorti du portefeuille 2026', 'Left the 2026 portfolio')]))
               .concat([[E('Total réel (leviers simulés compris)', 'Total actuals (simulated levers included)'), n2(capexReel), n2(opexReel), '', n2(attTot), budgetTenu ? E('Enveloppe tenue', 'Envelope holds') : E('Enveloppe non tenue', 'Envelope does not hold')]])));
           blocs.push(sec(E('Économie du portefeuille — valeur acquise', 'Portfolio economics — earned value'), [E('Projet', 'Project'), 'SPI', 'CPI', E('Décision proposée', 'Proposed decision')], evm.map((v) => [T(v.nom), T(v.spi), T(v.cpi), T(v.decision)])));
@@ -4611,7 +4962,7 @@ export class Moteur extends LogiqueBase {
       largeur: (100 / poulsYch.length) + '%',
       couleur: (logoNeutre || reporte(p)) ? 'rgba(255,255,255,0.22)' : ETAT_COULEUR[etatPfYch(p)],
       opacite: (logoNeutre || reporte(p)) ? 1 : (etatPfYch(p) === 'Tenu' ? 0.5 : 1),
-      titre: logoNeutre ? '' : (p.nom + ' — ' + (estSorti(p.id) ? EF('sorti — comité du 18.09', 'out — 18.09 committee') : (reporte(p) ? EF('reporté au comité', 'deferred by the committee') : etatPfYch(p)))),
+      titre: logoNeutre ? '' : (p.nom + ' — ' + (estSorti(p.id) ? EF('sorti le ' + JOUR_YE2 + ' — à confirmer au comité du 18.09', 'out on ' + JOUR_YE2 + ' — to be confirmed at the committee of 18.09') : (reporte(p) ? EF('reporté au comité', 'deferred by the committee') : etatPfYch(p)))),
     }));
     const teintePouls = logoNeutre ? 'rgba(255,255,255,0.55)' : (parEtat['Dérive'] > 0 ? RED : (parEtat['Surveiller'] > 0 ? AMBER : GREEN));
     const enAttente = NOTIFS_BASE.filter((n) => !s.notifsFaites[n.id]).length;
@@ -4679,7 +5030,7 @@ export class Moteur extends LogiqueBase {
     const aTrancher = METHO_MIGRATION.filter((m) => !m.sur).length;
     const impacts = [
       { ou: 'Portefeuille et fiche projet', quoi: 'les 6 phases client remplacent Cadrage / Build / Recette / Cutover' },
-      { ou: 'Demandes', quoi: 'les 5 portes J0 → J4 remplacent G1 → G4, avec leurs 21 critères' },
+      { ou: 'Demandes', quoi: EF('les demandes gardent leurs portes G0 → G4\u00a0: les 5 portes J0 → J4 du client et leurs 21 critères ne s’appliquent pas aux demandes', 'requests keep their gates G0 → G4: the client’s 5 gates J0 → J4 and their 21 criteria do not apply to requests') },
       { ou: 'Comité', quoi: '3 instances, chacune avec son rythme, sa tranche de délégation et son quorum' },
       { ou: 'Fiche projet', quoi: '8 livrables attendus, rattachés à leur porte — un livrable manquant bloque le passage' },
       { ou: 'Journal', quoi: 'le changement de référentiel est daté et attribué : les décisions passées restent lues avec l\u2019ancien' },
@@ -4692,7 +5043,8 @@ export class Moteur extends LogiqueBase {
     // ---------- livrables de la fiche (référentiel client) ----------
     const PORTE_DE_PHASE = { 'Opportunité': 'J0', 'Faisabilité': 'J1', 'Conception': 'J2', 'Réalisation': 'J2', 'Déploiement': 'J3', 'Bilan': 'J4' };
     const FOURNIS = { 'Note de cadrage': true, 'Business case chiffré': true, 'Analyse de risques': true, 'Dossier d\u2019architecture': true, 'Plan de recette': true, 'PV de recette': false, 'Homologation sécurité': false, 'Bilan de bénéfices': false };
-    const porteFiche = PORTE_DE_PHASE[phaseDe(p0.phase)] || 'J1';
+    // e2e-059 (ye3) : un projet sans phase équivalente (Schéma directeur, « hors référentiel ») n'a pas de porte J : plus de J1 par défaut.
+    const porteFiche = PORTE_DE_PHASE[phaseDe(p0.phase)] || '';
     const rangPorte = ['J0', 'J1', 'J2', 'J3', 'J4'].indexOf(porteFiche);
     const livrablesFiche = METHO_DETECTE.livrables
       .filter((l) => ['J0', 'J1', 'J2', 'J3', 'J4'].indexOf(l.porte) <= rangPorte)
@@ -4786,7 +5138,7 @@ export class Moteur extends LogiqueBase {
       allerAccueil: () => this.aller(autorise('journee') ? 'journee' : (ACCUEIL_PERSONA[s.persona] || 'journee')),
       clientsEx, retirerClient, portees, identiteFaite, sansClient: !cli,
       livrablesFiche, referentielOn: methoOn,
-      porteFiche: porteFiche + ' — ' + (METHO_DETECTE.portes[rangPorte] ? METHO_DETECTE.portes[rangPorte].nom.split(' — ')[1] : ''),
+      porteFiche: porteFiche ? porteFiche + ' — ' + (METHO_DETECTE.portes[rangPorte] ? METHO_DETECTE.portes[rangPorte].nom.split(' — ')[1] : '') : EF('hors référentiel — garde ses phases', 'outside the framework — keeps its phases'),
       titreLivrables: bloquants > 0 ? (bloquants + ' ' + EF(pluriel(bloquants, 'livrable obligatoire manquant', 'livrables obligatoires manquants'), plurielEn(bloquants, 'required deliverable missing', 'required deliverables missing'))) : EF('Tous les livrables obligatoires sont fournis', 'All required deliverables are provided'),
       couleurLivrables: bloquants > 0 ? RED : GREEN,
       texteLivrables: bloquants > 0
@@ -4825,7 +5177,7 @@ export class Moteur extends LogiqueBase {
       bpAlerte: nonCouverts > 0,
       bpTitre: bpTitreV,
       bpTexte: bpTexteV,
-      horsBlueprint: horsBlueprint.map((p) => ({ nom: p.nom, budget: p.budget, owner: p.owner, ouvrir: () => this.aller('fiche', { fiche: p.id }) })),
+      horsBlueprint: horsBlueprint.map((p) => (p._cree ? { nom: p.nom + EF(' · ouvert depuis une demande, à rattacher à un enjeu avec sa fiche projet', ' · opened from a request, to link to a stake with its project sheet'), budget: EF(mEurFrYe1(budgetCreeYch(p), 1), fmtMEur(budgetCreeYch(p), 1)), owner: p.owner, ouvrir: ouvrirCree(p) } : { nom: p.nom, budget: p.budget, owner: p.owner, ouvrir: () => this.aller('fiche', { fiche: p.id }) })),
       bpHors: horsBlueprint.length > 0,
       bpHorsTitre: bpHorsTitreV,
       bpHorsTexte: 'Ces projets ne rapprochent d\u2019aucun état cible. Ce n\u2019est pas interdit — mais cela doit être un choix assumé en comité, pas un oubli de cadrage.',
@@ -4942,6 +5294,7 @@ export class Moteur extends LogiqueBase {
       sepCycle: rangSection('cycle'), sepJournee: rangSection('journee'),
       sepBudget: rangSection('budget'), sepEvm: rangSection('evm'), sepBenefices: rangSection('benefices'),
       suiteTexte, suiteCta, suiteAller,
+      ye2SuiteVisible: suiteVisibleYe2, ye2BandeauSuiteVisible: suiteVisibleYe2 || !!refusRetourFn,
       voirJournee: VIS('journee') && !s.chargement,
       voirCra: VIS('cra') && !s.chargement,
       voirMatrice: VIS('matrice') && !s.chargement,
@@ -5105,6 +5458,7 @@ export class Moteur extends LogiqueBase {
       voirRoute: VIS('route') && !s.chargement,
       voirScenarios: VIS('scenarios') && !s.chargement,
       voirEvm: VIS('evm') && !s.chargement,
+      livrablesVisibleYe3: !!porteFiche, horsRefFicheYe3: !porteFiche, horsRefTexteYe3: EF('Aucune phase équivalente dans le référentiel client : ce projet garde ses phases actuelles, sans porte ni livrable attendu par le référentiel.', 'No equivalent phase in the client framework: this project keeps its current phases, with no gate or deliverable required by the framework.'),
 
       portes, demandes: demandesVues, porteVide: demandesVues.length === 0,
       porteOuverte: !!dPorte && peutInstruire && etatDe(dPorte) !== 'renvoyee' && etatDe(dPorte) !== 'refusee', critVues, critOk,
@@ -5176,7 +5530,7 @@ export class Moteur extends LogiqueBase {
       SC: scenVals,
       capaciteTexte: 'capacité brute ' + CAPACITE + ' ETP · disponibilité ' + Math.round(DISPO * 100) + ' % (congés, run, réunions, absences) · capacité nette ' + CAPACITE_NETTE.toFixed(1).replace('.', ',') + ' ETP',
       titreVerdict: okCourant ? (serreCourant ? EF('Ce scénario tient, sans marge', 'This scenario holds, with no margin') : EF('Ce scénario tient', 'This scenario holds')) : (EF('Ce scénario ne tient pas encore — ', 'This scenario does not hold yet — ') + jCourant.badge.toLowerCase()),
-      verdict: EF('Charge crête à ' + cCourant.pct + ' % de la capacité nette, pour ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ et ' + cCourant.val + ' points de valeur. ', 'Peak load at ' + cCourant.pct + '% of net capacity, for ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ and ' + cCourant.val + ' value points. ') + jCourant.chemin + (okCourant ? '' : EF(' Une fois l\u2019écart couvert, le scénario se soumet au comité avec la liste de ce qui sort.', ' Once the gap is covered, the scenario goes to the committee with the list of what leaves.')),
+      verdict: EF('Charge crête à ' + cCourant.pct + ' % de la capacité nette, pour ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ et ' + cCourant.val + ' points de valeur. ', 'Peak load at ' + cCourant.pct + '% of net capacity, for ' + cCourant.bud.toFixed(1).replace('.', ',') + ' M€ and ' + cCourant.val + ' value points. ') + jCourant.chemin + (okCourant || !resteUnProjet ? '' : EF(' Une fois l\u2019écart couvert, le scénario se soumet au comité avec la liste de ce qui sort.', ' Once the gap is covered, the scenario goes to the committee with the list of what leaves.')),
       bordVerdict: jCourant.couleur,
       fondVerdict: jCourant.niveau <= 0 ? 'rgba(16,185,129,0.08)' : (jCourant.niveau <= 2 ? 'rgba(245,158,11,0.08)' : (jCourant.niveau === 3 ? 'rgba(249,115,22,0.08)' : 'rgba(239,68,68,0.08)')),
 
@@ -5191,6 +5545,7 @@ export class Moteur extends LogiqueBase {
       voirComex: VIS('comex') && !s.chargement,
       comexTitre, comexPrevu, comexReel, comexX, comexYPlan, comexYReel, comexEcart, comexLegende, comexDossiers, comexMois: 'SEPT',
       comexPlus, comexPlusVoir: !!comexPlus, comexAucun: comexDossiers.length === 0, comexPlusAller: () => this.aller('registre', { cyDossier: null, cyFiltre: 'tous' }),
+      ye2ComexTitre: comexTitreYe2,
       comexXTexte: comexX + 22, comexYTexte: comexYReel + 34,
       voirImport: VIS('import') && !s.chargement,
       voirParam: VIS('param') && !s.chargement,
@@ -5210,10 +5565,13 @@ export class Moteur extends LogiqueBase {
       compteur: compteurPf,
       reinitialiser: () => this.setState({ q: '', etatFiltre: 'Tous', focus: null }, () => this.majURL()),
       messageVide: messageVidePf,
+      ye1ScenCreesVisible: !!noteCreesScenYe1, ye1ScenCreesTexte: noteCreesScenYe1, ye1ScenConsoVisible: !!noteConsoScenYe1, ye1ScenConsoTexte: noteConsoScenYe1,
+      ye1CotesVide: !!cotesVideYe1, ye1CotesVideTexte: cotesVideYe1, ye1MitigVide: !!mitigVideYe1, ye1MitigVideTexte: mitigVideYe1,
+      ye1GrilleBp, ye1LargeurBp,
 
       fiche, retourPortefeuille: () => this.aller('portefeuille', { focus: null }), allerRisques: () => this.aller('risques'), allerCra: () => this.aller('cra'),
       champsFiche, ficheProprio, ficheProprioCouleur, monRoleFiche, attributions,
-      resumeAttributions: EF(fichesIncompletes + ' ' + pluriel(fichesIncompletes, 'fiche', 'fiches') + ' sur ' + PROJETS.length + ' ' + pluriel(fichesIncompletes, 'incompl\u00e8te', 'incompl\u00e8tes') + ' \u2014 une fiche incompl\u00e8te ne passe pas en comit\u00e9', fichesIncompletes + ' of ' + PROJETS.length + ' sheets incomplete \u2014 an incomplete sheet does not reach the committee'),
+      resumeAttributions: EF(fichesIncompletes + ' ' + pluriel(fichesIncompletes, 'fiche', 'fiches') + ' sur ' + attributions.length + ' ' + pluriel(fichesIncompletes, 'incompl\u00e8te', 'incompl\u00e8tes') + ' \u2014 une fiche incompl\u00e8te ne passe pas en comit\u00e9', fichesIncompletes + ' of ' + attributions.length + ' sheets incomplete \u2014 an incomplete sheet does not reach the committee'),
 
       semaines, profils, alerteCharge,
       planLignes, planColonnes, planProjets: PLAN_PROJETS,

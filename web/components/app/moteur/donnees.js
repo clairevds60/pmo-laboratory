@@ -568,12 +568,41 @@ const GROUPES_BC = [
   { gate: 4, titre: ['Lancement \u00b7 porte G4', 'Launch \u00b7 gate G4'], sous: ['La d\u00e9cision, un chef de projet, un jalon. Au franchissement, la demande devient un projet du portefeuille, avec pour budget le CAPEX plus la premi\u00e8re ann\u00e9e d\u2019OPEX.', 'The decision, a project manager, a milestone. On crossing, the request becomes a portfolio project, with CAPEX plus the first year of OPEX as its budget.'] },
 ];
 const TXT = (v) => (Array.isArray(v) ? String(v[0] || '') : String(v || ''));
+// ---- lot demandes (ye3) : le business case de la porte G3 se contrôle (e2e-125) ----
+// Bénéfice et date de mesure portent au moins un chiffre (« 0,3 M€/an », « T3 2027 ») ; le propriétaire est nommé :
+// trois caractères au moins, dont une lettre. Une valeur tapée qui ne dit rien n'est pas « vérifiée dans la fiche ».
+const aUnChiffreYe3 = (v) => /\d/.test(String(v || ''));
+const BC_TEXTE_YE3 = {
+  benefice: { ok: aUnChiffreYe3, faute: ['bénéfice sans chiffre', 'benefit without a figure'], regle: ['Bénéfice à chiffrer\u00a0: au moins un chiffre, ex. 0,35\u00a0M€/an ou\u00a03\u00a0jours gagnés', 'Benefit to quantify: at least one figure, e.g. €0.35M/yr or 3 days saved'] },
+  dateMesure: { ok: aUnChiffreYe3, faute: ['date de mesure sans chiffre', 'measurement date without a figure'], regle: ['Date de mesure avec au moins un chiffre\u00a0: ex. T3 2027', 'Measurement date with at least one figure: e.g. Q3 2027'] },
+  proprietaire: { ok: (v) => { const t = String(v || '').trim(); return t.length >= 3 && /\p{L}/u.test(t); }, faute: ['propriétaire non nommé', 'owner not named'], regle: ['Propriétaire à nommer\u00a0: trois caractères au moins, dont une lettre — ex. R. Fauvel', 'Owner to be named: at least three characters, including a letter — e.g. R. Fauvel'] },
+};
+const bcTexteOkYe3 = (cle, v) => !BC_TEXTE_YE3[cle] || BC_TEXTE_YE3[cle].ok(v);
+// Valeur tapée mais fautive ; une case vide (ou « — ») n'est pas une faute : elle reste « à produire ».
+const bcTexteFautifYe3 = (cle, v) => !!v && v !== '—' && !bcTexteOkYe3(cle, v);
+// e2e-096 (ye3) : un nombre du dépôt (« Utilisateurs touchés ») vaut s'il est un entier de 1 à 9 999 999, la règle de depVide.
+const nombreDepotOkYe3 = (v) => /^\d{1,7}$/.test(String(v === undefined || v === null ? '' : v).trim()) && Number(v) >= 1;
+// e2e-110 (ye3) : ce qui empêche d'engager un dossier — coût absent ou invalide (MONTANT_OK), business case absent ou fautif (BC_TEXTE_YE3).
+// Chaque faute est un couple [fr, en] qui cite la valeur tapée ; une liste vide = dossier engageable.
+// Relecture (ye3) : une case du business case vide (ou « — ») après G3 bloque comme un coût vide : elle est « à produire ».
+const BC_VIDE_YE3 = { benefice: ['bénéfice à produire', 'benefit missing'], dateMesure: ['date de mesure à produire', 'measurement date missing'], proprietaire: ['propriétaire du bénéfice à nommer', 'benefit owner to be named'] };
+const fautesDossierYe3 = (bc) => {
+  const b = bc || {}, tape = (v) => !!v && v !== '—';
+  const cout = [['capex', 'CAPEX'], ['opex', 'OPEX']].filter((m) => !MONTANT_OK(b[m[0]])).map((m) => (tape(b[m[0]]) ? [m[1] + ' « ' + b[m[0]] + ' »', m[1] + ' “' + b[m[0]] + '”'] : [m[1] + ' à produire', m[1] + ' missing']));
+  return cout.concat(Object.keys(BC_TEXTE_YE3).filter((k) => !bcTexteOkYe3(k, b[k])).map((k) => (tape(b[k]) ? [BC_TEXTE_YE3[k].faute[0] + ' « ' + b[k] + ' »', BC_TEXTE_YE3[k].faute[1] + ' “' + b[k] + '”'] : BC_VIDE_YE3[k])));
+};
+// e2e-110, passe 3 (ye3) : le coût financé est gardé avec la décision (capexFinanceYe3, opexFinanceYe3 dans le dossier). Un coût AU-DESSUS
+// du montant financé contredit G4 : un projet ne part pas au-delà de ce que la Direction a financé. Un coût revu à la baisse passe :
+// c'est ainsi que se lève une condition « ramener le CAPEX à… » d'un financement sous condition. Chaque dépassement est un couple [fr, en].
+// Passe 4 : les deux montants s'affichent arrondis comme ailleurs (xinMontant) tant que l'écart se voit, sinon avec les décimales qu'il faut (3 au moins).
+const montantsEcartYe3 = (a, b) => { let d = 2, fa = xinMontant(a), fb = xinMontant(b); while (fa === fb && d < 10) { d++; fa = fmtNombre(a, d); fb = fmtNombre(b, d); } return [fa, fb]; };
+const depasseFinanceYe3 = (bc) => { const b = bc || {}; return [['capex', 'CAPEX'], ['opex', 'OPEX']].map((m) => [m[1], lireNombre(b[m[0]], 0.01, 500), lireNombre(b[m[0] + 'FinanceYe3'], 0.01, 500)]).filter((x) => x[1] !== null && x[2] !== null && x[1] - x[2] > 1e-9).map((x) => { const v = montantsEcartYe3(x[1], x[2]); return [x[0] + ' ' + v[0] + ' M€ pour ' + v[1] + ' M€ financés', x[0] + ' ' + v[0] + ' M€ for ' + v[1] + ' M€ funded']; }); };
 // Ce que chaque critère de porte vérifie dans la fiche. Le PMO peut toujours cocher à la main : l'écart est alors visible.
 const CRIT_AUTO = {
   1: [(x) => !!x.demandeur, (x) => TXT(x.probleme).length >= 20 && TXT(x.sansRien).length >= 20, (x) => !!x.saisie.ordre && x.saisie.ordre !== '—'],
   2: [(x) => !!x.saisie.charge, (x) => (x.saisie.impacts || []).length > 0, (x) => !!x.sponsor && String(x.sponsor).indexOf('non d') === -1 && String(x.sponsor).indexOf('not app') === -1],
-  3: [(x) => !!(x.bc.benefice && x.bc.dateMesure && x.bc.proprietaire), (x) => !!x.bc.capacite && String(x.bc.capacite).indexOf('V\u00e9rifi\u00e9e') === 0, (x) => MONTANT_OK(x.bc.capex) && MONTANT_OK(x.bc.opex)],
-  4: [(x) => String(x.bc.decision || '').indexOf('Financ\u00e9 \u2014') === 0, (x) => !!x.bc.cp && x.bc.cp !== '—', (x) => !!x.bc.jalon],
+  3: [(x) => Object.keys(BC_TEXTE_YE3).every((k) => bcTexteOkYe3(k, x.bc[k])), (x) => !!x.bc.capacite && String(x.bc.capacite).indexOf('V\u00e9rifi\u00e9e') === 0, (x) => MONTANT_OK(x.bc.capex) && MONTANT_OK(x.bc.opex)],
+  4: [(x) => String(x.bc.decision || '').indexOf('Financ\u00e9 \u2014') === 0 && fautesDossierYe3(x.bc).length === 0 && depasseFinanceYe3(x.bc).length === 0, (x) => !!x.bc.cp && x.bc.cp !== '—', (x) => !!x.bc.jalon],
 };
 const SAISIE_SEED = {
   d1: { ordre: 'de 0,5 à 2 M€', utilisateurs: 320, impacts: ['SI', 'Métier', 'Réglementaire'], charge: '420 j/h' },
@@ -1956,6 +1985,21 @@ Object.assign(EN, {
   'RSSI': 'CISO', 'Achats': 'Procurement', 'Direction industrielle': 'Industrial department',
 });
 // ---- fin du lot chiffres (tête) ----
+// ---- lot chiffres, vague e2e (ye1) : d9 partout (export, scénarios) ----
+// ETP connus d'un projet ouvert depuis une demande : aucun aujourd'hui (charge 0, pas d'ETP au dossier) ; 0 = charge non estimée.
+const etpCreeYe1 = (p) => (typeof p.etp === 'number' && isFinite(p.etp) && p.etp > 0 ? p.etp : (ETP[p.id] || 0));
+// Calendrier (e2e-022) : une seule source pour les dates, les jalons de la fiche (JALONS_FICHE). La barre d'un projet se termine
+// à sa « Clôture et transfert », son losange est le jalon clé de la fiche (le troisième) ; ROUTE garde le début, la vague et la
+// dépendance, et ses durée et jalon ne servent plus que pour un projet sans jalons. « jj.mm » → mois (janvier = 0), comme le calendrier.
+const moisJalonYe1 = (d) => { const m = String(d || '').match(/^(\d{1,2})\.(\d{1,2})/); return m ? (Number(m[2]) - 1) + (Number(m[1]) - 1) / 30.4 : null; };
+const routeYe1 = (id) => {
+  const r = ROUTE[id], j = JALONS_FICHE[id] || [];
+  const fin = j.length ? moisJalonYe1(j[j.length - 1][2]) : null, cle = j.length >= 3 ? moisJalonYe1(j[2][2]) : null;
+  return Object.assign({}, r, (fin !== null && fin > r.debut) ? { duree: fin - r.debut } : {}, cle !== null ? { jalon: cle } : {});
+};
+// Typographie (passe 4) : dans un texte français du lot, espace insécable entre le montant et « M€ » (fmtMEur met une espace ordinaire).
+const mEurFrYe1 = (v, d) => fmtMEur(v, d).replace(/ M€$/, '\u00a0M€');
+// ---- fin du lot chiffres, vague e2e (tête) ----
 // ---- fin du lot économie ----
 
 const ENVELOPPE = { capex: 11.0, opex: 7.0, amort: 5 };
@@ -2094,9 +2138,9 @@ Object.assign(EN, {
 
 const CONTESTE = { qui: 'Direction commerciale', quand: 'à l’instant', quoi: 'conteste le report du schéma directeur : un engagement client signé en novembre en dépend. Le compte rendu est diffusé depuis douze minutes.' };
 const REPONSES = [
-  { cle: 'maintenue', nom: 'Maintenir la décision', detail: 'la contestation est jointe au compte rendu, sans le rouvrir', suite: 'Décision maintenue. La contestation de la direction commerciale est annexée au compte rendu du 18.09 — elle sera relue au prochain comité.' },
+  { cle: 'maintenue', nom: 'Maintenir la décision', detail: 'la contestation est jointe au compte rendu, sans le rouvrir', suite: 'Décision maintenue. La contestation de la direction commerciale est annexée au compte rendu du comité du 18.09 — elle sera relue au prochain comité.' },
   { cle: 'rouverte', nom: 'Rouvrir le point', detail: 'il repasse au comité du 02.10 avec le dossier commercial', suite: 'Point rouvert. Le schéma directeur repasse au comité du 02.10 ; la direction commerciale doit produire l\u2019engagement client signé avant le 30.09.' },
-  { cle: 'comex', nom: 'Escalader au COMEX', detail: 'arbitrage hors séance, sous 8 jours', suite: 'Escalade actée. Le COMEX du 25.09 tranchera ; d\u2019ici là la décision du 18.09 s\u2019applique — un projet ne s\u2019arrête pas parce qu\u2019il est contesté.' },
+  { cle: 'comex', nom: 'Escalader au COMEX', detail: 'arbitrage hors séance, sous 8 jours', suite: 'Escalade actée. Le COMEX du 25.09 tranchera\u00a0; d\u2019ici là la décision du ' + AUJOURDHUI.slice(0, 5) + ' (à confirmer au comité du 18.09) s\u2019applique — un projet ne s\u2019arrête pas parce qu\u2019il est contesté.' },
 ];
 
 const R0 = { contrib: 'diallo', journal: [], contest: null, decisions: {}, decideurs: {}, pModif: null, scenSoumis: null, scenArrete: null, scenApplique: {}, gates: {}, etapeComite: 1, comiteClos: false, recu: null, journalOuvert: false, notifsOuvert: false, conflit: null, paletteOuverte: false, exportOuvert: false };
@@ -2105,7 +2149,7 @@ const R0 = { contrib: 'diallo', journal: [], contest: null, decisions: {}, decid
 // Changement de personne : ce qui appartient à la personne précédente repart de zéro.
 // Un objet neuf à chaque appel : deux personnes ne partagent jamais le même tableau ou le même objet.
 function razPersonne() {
-  return { dep: {}, depEdit: null, depPieces: [], depEtape: null, depBrouillon: null, q: '', etatFiltre: 'Tous', porte: 'Toutes', focus: null, porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '', engIssue: null, engMotif: '', challOuvert: null, craRenvoi: false, paletteQ: '', planSaisie: {}, rafSaisie: {}, saisieErreur: null, saisieAuteur: null, craConsultee: null, seuilsSaisie: {}, seuilsErreur: {}, ficheOuverte: null, ficheErreur: null };
+  return { dep: {}, depEdit: null, depPieces: [], depEtape: null, depBrouillon: null, q: '', etatFiltre: 'Tous', porte: 'Toutes', focus: null, porteEnCours: null, critCoches: {}, porteIssue: null, porteMotif: '', engIssue: null, engMotif: '', challOuvert: null, craRenvoi: false, paletteQ: '', planSaisie: {}, rafSaisie: {}, saisieErreur: null, saisieAuteur: null, craConsultee: null, seuilsSaisie: {}, seuilsErreur: {}, ficheOuverte: null, ficheErreur: null, scenMotifYe2: null };
 }
 // Le formulaire de dépôt va être vidé ou remplacé (menu « Déposer une demande », reprise d'un brouillon,
 // « compléter », changement de personne). Une saisie neuve non enregistrée devient un brouillon de son auteur ;
@@ -2154,6 +2198,93 @@ function garderSaisies(out, v) {
   };
   SAISIES_LIBRES.forEach((c) => copier(out, v, c.split('.')));
 }
+// ---- lot e2e-decisions (ye2) : visite guidée, dates du comité, scénario retiré ou renvoyé (préfixe ye2, suffixe Ye2) ----
+// visite guidée, chapitre 2 : le conflit joué porte sur une vraie case du plan (reçu et journal en anglais)
+Object.assign(EN, {
+  'Conflit résolu': 'Conflict settled',
+  'Business analyst · SAP — version fusionnée à 40\u00a0%': 'Business analyst · SAP — merged version at 40%',
+  'Cédric Meyer est notifié de l’arbitrage': 'Cédric Meyer is notified of the decision',
+  'Conflit d’édition sur Business analyst · SAP — versions fusionnées à 40\u00a0%': 'Editing conflict on Business analyst · SAP — versions merged at 40%',
+});
+// e2e-146 : une décision prise le jour de la démonstration (09.09) se dit « du 09.09, à confirmer au comité du 18.09 » ;
+// « comité du 18.09 » reste le nom de la séance à venir
+const JOUR_YE2 = AUJOURDHUI.slice(0, 5);
+// relecture : une liste de noms entre « » venue d'integration (nomsListe), glissée dans une phrase du lot, garde ses noms collés à leurs guillemets
+const insecYe2 = (x) => String(x).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');
+// e2e-146 : la visite guidée date aussi ses décisions du jour (lignes de journal, avec leur anglais)
+const VISITE_JOUR_YE2 = [
+  ['Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — Bascule SAP\u00a0: financé', 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — Bascule SAP: funded'],
+  ['Décision du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — Refonte SIRH\u00a0: conditionnée, 2\u00a0ETP recette à trouver', 'Decision of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — Refonte SIRH: conditional, 2 testing FTE to find'],
+  ['Décisions du ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — data centre financé, schéma directeur reporté, portail financé', 'Decisions of ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — data centre funded, IT master plan deferred, portal funded'],
+  ['Séance close le ' + JOUR_YE2 + ', à confirmer au comité du 18.09 — compte rendu horodaté et diffusé au COMEX', 'Session closed on ' + JOUR_YE2 + ', to be confirmed at the committee of 18.09 — minutes timestamped and sent to the COMEX'],
+];
+VISITE_JOUR_YE2.forEach((x) => { EN[x[0]] = x[1]; });
+// e2e-146 (relecture) : les suites de la contestation du compte rendu, en anglais ; la décision contestée date du 09.09
+const SUITES_CONTESTE_EN_YE2 = {
+  maintenue: 'Decision upheld. The sales department’s challenge is attached to the minutes of the 18.09 committee — it will be reviewed at the next committee.',
+  rouverte: 'Item reopened. The IT master plan goes back to the 02.10 committee; the sales department must produce the signed customer commitment before 30.09.',
+  comex: 'Escalation recorded. The executive committee of 25.09 will decide; until then the decision of ' + JOUR_YE2 + ' (to be confirmed at the committee of 18.09) applies — a project does not stop because it is challenged.',
+};
+REPONSES.forEach((r) => { if (SUITES_CONTESTE_EN_YE2[r.cle]) EN[r.suite] = SUITES_CONTESTE_EN_YE2[r.cle]; });
+// e2e-170 (décision n°7) : le motif d'un renvoi est une saisie libre, gardée telle quelle en anglais
+SAISIES_LIBRES.push('SC.ye2RenvoiMotif', 'SC.ye2RetourMotif');
+// e2e-158 : le scénario arrêté entre au registre des décisions (5e source de decisionsVivantes) : décidé, daté du jour, signé,
+// projets sortis nommés. projetId : un projet sorti du périmètre de la personne (le chef de projet le voit dans « Décisions
+// sur mes projets »), sinon le premier projet sorti.
+const scenarioDecideYe2 = (s, EF, sortie) => {
+  const sc = s.scenArrete;
+  if (!sc) return [];
+  const ex = sc.exclus || [];
+  const noms = ex.map((id) => (PROJETS.filter((p) => p.id === id)[0] || {}).nom || id);
+  const perim = perimetreDe(s.persona, s.contrib);
+  const budget = ex.reduce((t, id) => t + (BUDGET[id] ? BUDGET[id].capex + BUDGET[id].opex : 0), 0);
+  // e2e-158 (passe 3) : le montant reste le budget des projets sortis (comme les autres lignes d'arbitrage) ; la ligne dit ce qu'il
+  // mesure et ce qui est rendu, calculé comme dans la séance (sortie : rendu et consommé de calculVals, consommé des feuilles de temps compris)
+  const projetsSortisYe2 = ex.map((id) => PROJETS.filter((p) => p.id === id)[0]).filter(Boolean);
+  const sommeYe2 = (f) => projetsSortisYe2.reduce((t, p) => t + f(p), 0);
+  const meYe2 = (v, d) => fmtMEur(v, d).replace(' M€', '\u00a0M€');
+  const mesureYe2 = !ex.length ? '' : ' · ' + meYe2(budget, 1) + EF(' de budget sorti', ' of budget taken out') + (!sortie ? ''
+    : EF(', dont ', ', of which ') + meYe2(sommeYe2(sortie.rendu), 2) + EF(' non engagés rendus\u00a0; ', ' uncommitted returned; ') + meYe2(sommeYe2(sortie.conso), 2) + EF(' déjà consommés restent au réel', ' already spent stay in the actuals'));
+  return [{
+    id: 'scn-' + sc.id, ref: 'SCN-2609-' + String(sc.id).toUpperCase(), projet: noms.join(' · '), etat: 'decide',
+    // titre court (la ligne du registre coupe un titre trop long) : la décision, puis le scénario dans la ligne de date
+    titre: ex.length ? EF('Sortir de 2026\u00a0: ', 'Take out of 2026: ') + listeNomsArb(noms, EF(' et ', ' and ')) : EF('Garder tout le portefeuille 2026', 'Keep the whole 2026 portfolio'),
+    montant: ex.length ? fmtMEur(budget, 1) : '—', montantCouleur: '#FFFFFF', porteur: sc.par || '—',
+    age: EF('scénario «\u00a0', 'scenario “') + nomScenarioArb(sc, EF) + EF('\u00a0» arrêté le ', '” settled on ') + sc.arreteQuand + EF(' par ', ' by ') + sc.arretePar + EF(', à confirmer au comité du 18.09', ', to be confirmed at the committee of 18.09') + mesureYe2,
+    declType: EF('Scénario', 'Scenario'), retenue: nomScenarioArb(sc, EF), decision: null, promesse: null, preuve: null,
+    source: 'scenario', scenarioId: sc.id, projetId: (perim && ex.filter((id) => perim.indexOf(id) !== -1)[0]) || ex[0] || null,
+    date: sc.arreteQuand, auteur: sc.arretePar, attente: false,
+  }];
+};
+// relecture audit D1 et D2 : un projet sorti par le scénario arrêté est tranché par cet arrêt, qui remplace sa ligne d'arbitrage
+// (reportée, financée ou sous condition) : plus en attente, et hors du total « en jeu » (son budget compte une fois, dans la ligne
+// du scénario). Seul endroit qui le dit : rend la mention de la ligne (FR ou EN), '' si le projet n'est pas sorti.
+const sortiParArretYe2 = (s, pid, EF) => {
+  const sc = s.scenArrete;
+  if (!sc || (sc.exclus || []).indexOf(pid) === -1) return '';
+  return EF('sorti de 2026 par l’arrêt de «\u00a0', 'taken out of 2026 when “') + nomScenarioArb(sc, EF) + EF('\u00a0» le ', '” was settled on ') + String(sc.arreteQuand || '').split(' ')[0];
+};
+// dossier d5 (DEC-0506-01, intranet reporté) : son récit chiffré lit le portefeuille de départ, projets ouverts depuis une
+// demande compris (décision n°1 : d9, ouvert le 02.04, compte partout), avec la règle d'« engagés » (engagesYch : budgets
+// des projets actifs, chaque nature arrondie au centième). Ce sont les chiffres du contrôle du 07/09, avant tout geste de la
+// démonstration : ils égalent « engagés » au départ et ne bougent plus ensuite (un arrêt de scénario du 09.09 vient après).
+// Appelé par DOSSIERS_P à son évaluation (PROJETS_CREES_DEPART est alors déclaré) ; l'anglais est retenu dans EN.
+const texteD5Ye2 = (cle) => {
+  const crees = PROJETS_CREES_DEPART;
+  const capex = PROJETS.reduce((t, p) => t + BUDGET[p.id].capex, 0) + crees.reduce((t, p) => t + montantCreeYch(p.capex), 0);
+  const opex = PROJETS.reduce((t, p) => t + BUDGET[p.id].opex, 0) + crees.reduce((t, p) => t + montantCreeYch(p.opex), 0);
+  const engage = arrondi2(capex) + arrondi2(opex), retrait = 1.8, env = ENVELOPPE.capex + ENVELOPPE.opex, reste = arrondi2(engage - env);
+  const m = (v) => fmtNombre(arrondi2(v), 1) + ' M€';
+  const mFrYe2 = (v) => fmtNombre(arrondi2(v), 1) + '\u00a0M€'; // relecture : le récit français, espace insécable avant M€
+  const t = cle === 'decl'
+    ? ['Le portefeuille 2026 demandait ' + mFrYe2(engage + retrait) + ' pour une enveloppe de ' + mFrYe2(env) + '. La direction financière a demandé un premier retrait de ' + mFrYe2(retrait) + ', sans toucher aux projets réglementaires ni au cutover SAP.',
+      'The 2026 portfolio was asking for ' + m(engage + retrait) + ' against an envelope of ' + m(env) + '. Finance asked for a first cut of ' + m(retrait) + ', without touching the regulatory projects or the SAP cutover.']
+    : ['Contrôle du 07/09\u00a0: zéro engagement comptable sur l’intranet, et le plan de charge ne montre aucun transfert des 11\u00a0ETP·mois libérés vers un autre projet. L’engagé 2026 est ramené à ' + mFrYe2(engage) + (reste > 0 ? '\u00a0: il reste ' + mFrYe2(reste) + ' à trouver pour rentrer dans l’enveloppe.' : '\u00a0: il tient dans l’enveloppe.'),
+      'Check of 07/09: zero accounting commitment on the intranet, and the workload plan shows no transfer of the 11 FTE·months freed to another project. The 2026 committed amount is brought down to ' + m(engage) + (reste > 0 ? ': ' + m(reste) + ' still has to be found to fit the envelope.' : ': it fits the envelope.')];
+  EN[t[0]] = t[1];
+  return t[0];
+};
+// ---- fin du lot e2e-decisions (tête) ----
 // Palette de recherche : mots-clés en plus du titre affiché et de la clé interne de l'écran.
 const MOTS_PALETTE = {
   param: 'paramétrage réglages seuils règles droits utilisateurs settings',
@@ -2221,10 +2352,10 @@ const CHAPITRES = [
       { e: 'arbitrage', t: 'La séance s\u2019ouvre sur les pondérations : valeur, risque à ne pas faire, coût.', p: { etapeComite: 1 } },
       { e: 'arbitrage', t: 'Le classement se recalcule à chaque curseur : plus personne ne décide au doigt mouillé.', p: { pValeur: 55, pRisque: 25, pCout: 20 } },
       { e: 'arbitrage', t: 'En séance, on tranche projet par projet, dans l\u2019ordre du classement.', p: { etapeComite: 2 } },
-      { e: 'arbitrage', t: 'SAP est financé, sous réserve du plan de reprise de données.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer' }), { recu: { titre: 'Décision enregistrée', detail: 'Bascule SAP — financé', pied: 'notifiée à 4 personnes · tracée au journal' } }), j: 'Comité du 18.09 — Bascule SAP : financé' },
-      { e: 'arbitrage', t: 'Le SIRH est conditionné : le renfort recette devra être trouvé avant décembre.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer', sirh: 'Conditionner' }), { recu: { titre: 'Décision enregistrée', detail: 'Refonte SIRH — conditionnée', pied: 'condition à lever : 2 ETP recette' } }), j: 'Comité du 18.09 — Refonte SIRH : conditionnée, 2 ETP recette à trouver' },
-      { e: 'arbitrage', t: 'Cinq décisions, cinq confirmations : chacune est horodatée et attribuée.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer', sirh: 'Conditionner', dc: 'Financer', sdsi: 'Reporter', four: 'Financer' }), { recu: { titre: 'Séance complète', detail: '5 décisions sur 5', pied: 'le compte rendu peut être clos' } }), j: 'Comité du 18.09 — data centre financé, schéma directeur reporté, portail financé' },
-      { e: 'arbitrage', t: 'Le compte rendu s\u2019écrit tout seul : c\u2019est la trace opposable de la séance.', p: { etapeComite: 3, comiteClos: true }, j: 'Compte rendu du comité du 18.09 clos, horodaté et diffusé au COMEX' },
+      { e: 'arbitrage', t: 'SAP est financé, sous réserve du plan de reprise de données.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer' }), { recu: { titre: 'Décision enregistrée', detail: 'Bascule SAP — financé', pied: 'notifiée à 4 personnes · tracée au journal' } }), j: VISITE_JOUR_YE2[0][0] },
+      { e: 'arbitrage', t: 'Le SIRH est conditionné : le renfort recette devra être trouvé avant décembre.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer', sirh: 'Conditionner' }), { recu: { titre: 'Décision enregistrée', detail: 'Refonte SIRH — conditionnée', pied: 'condition à lever : 2 ETP recette' } }), j: VISITE_JOUR_YE2[1][0] },
+      { e: 'arbitrage', t: 'Cinq décisions, cinq confirmations : chacune est horodatée et attribuée.', p: Object.assign(decisionsVisiteYco({ sap: 'Financer', sirh: 'Conditionner', dc: 'Financer', sdsi: 'Reporter', four: 'Financer' }), { recu: { titre: 'Séance complète', detail: '5 décisions sur 5', pied: 'le compte rendu peut être clos' } }), j: VISITE_JOUR_YE2[2][0] },
+      { e: 'arbitrage', t: 'Le compte rendu s\u2019écrit tout seul : c\u2019est la trace opposable de la séance.', p: { etapeComite: 3, comiteClos: true }, j: VISITE_JOUR_YE2[3][0] },
       { e: 'portefeuille', t: 'La demande est devenue un projet : elle entre au portefeuille avec son propriétaire.', p: { gates: { d1: 4 }, etatFiltre: 'Tous' }, j: 'Dématérialisation des factures ouverte en projet (G4) et rattachée au portefeuille' },
       { e: 'charge', t: 'Et un projet engagé coûte des ETP — c\u2019est la capacité qui arbitrera la suite.', p: { semaine: 38 } },
       { e: 'charge', t: 'Rien ne se perd : chaque geste de la séance est inscrit au journal.', p: { journalOuvert: true }, d: 6200 },
@@ -2235,8 +2366,8 @@ const CHAPITRES = [
     steps: [
       { e: 'cra', t: 'Fin de mois : chacun déclare ses jours. Un jour = 1, décomposable au quart de jour. La démonstration reste au mercredi 09.09.2026 ; l’heure avance à chaque geste.', p: Object.assign({}, R0, { persona: 'Contributeur', craMois: '2026-09', craStatuts: { '2026-07': 'Validé', '2026-08': 'Validé' }, craEdits: {}, craHisto: {} }) },
       { e: 'cra', t: 'Il saisit aussi son reste à faire : c\u2019est lui qui sait, l\u2019outil ne l\u2019invente pas.', p: { rafEdits: { 'raf|sap': 3280 } }, j: 'Reste à faire « Bascule SAP » réestimé à 3\u202f280 j par le chef de projet' },
-      { e: 'charge', t: 'Deux personnes ont modifié la même ligne du plan : l\u2019outil ne choisit pas à leur place.', p: { persona: 'PMO', conflit: { ligne: 'Business analyst', col: 'SAP', mienne: 46, sienne: 58, qui: 'Cédric Meyer', quand: 'il y a 12 s' } } },
-      { e: 'charge', t: 'Le PMO fusionne les deux versions : l\u2019écart est tracé, personne n\u2019est écrasé.', p: { conflit: null, recu: { titre: 'Conflit résolu', detail: 'Business analyst · SAP — version fusionnée à 52 %', pied: 'Cédric Meyer est notifié de l’arbitrage' } }, j: 'Conflit d\u2019édition sur Business analyst · SAP — versions fusionnées à 52 %' },
+      { e: 'charge', t: 'Deux personnes ont modifié la même ligne du plan : l\u2019outil ne choisit pas à leur place.', p: { persona: 'PMO', semaine: 38, plan: { 'plan|38|1|0': 36 }, conflit: { k: 'plan|38|1|0', ligne: 'Business analyst', col: 'SAP', mienne: 36, sienne: 44, qui: 'Cédric Meyer', quand: 'il y a 12 s' } } },
+      { e: 'charge', t: 'Le PMO fusionne les deux versions : l\u2019écart est tracé, personne n\u2019est écrasé.', p: { conflit: null, plan: { 'plan|38|1|0': 40 }, recu: { titre: 'Conflit résolu', detail: 'Business analyst · SAP — version fusionnée à 40\u00a0%', pied: 'Cédric Meyer est notifié de l’arbitrage' } }, j: 'Conflit d\u2019édition sur Business analyst · SAP — versions fusionnées à 40\u00a0%' },
       { e: 'evm', t: 'Les jours saisis deviennent du coût réel : le CPI bouge le soir même.', p: {} },
       { e: 'journee', t: 'Et ce qui doit remonter remonte, sans attendre une réunion pour le découvrir.', p: {} },
     ],
@@ -2530,6 +2661,11 @@ const focusDepotYdm = (essais) => {
 };
 // Pied commun d'un refus de droit (règle 8), [français, anglais] : le nom du droit tel que l'écran Administration l'affiche.
 const piedRefusYdm = (cle) => ['votre rôle n\u2019a pas le droit « ' + NOM_DROIT[cle] + ' » — à demander à l\u2019administrateur', 'your role lacks the \u201c' + (REFUS_DROIT_EN[cle] || NOM_DROIT[cle]) + '\u201d right — ask the administrator'];
+// ---- lot demandes (ye3) : lever un refus de demande (mdo-06, décision n°9 de Claire) ----
+Object.assign(LABELS, { ye31: 'Lever le refus', ye32: 'Motif de la levée — transmis au demandeur tel quel et inscrit au journal\u00a0; la demande revient à instruire à sa porte', ye33: 'Confirmer la levée du refus' });
+// e2e-110, passe 3 (ye3) : un dossier financé au départ (d3) l'a été au montant de son dossier de départ.
+Object.keys(BC_SEED).forEach((k) => { const b = BC_SEED[k]; if (xinFinance(b.decision)) Object.assign(b, { capexFinanceYe3: b.capex, opexFinanceYe3: b.opex }); });
+Object.assign(LABELS_EN, { ye31: 'Lift the refusal', ye32: 'Reason for lifting — sent to the requester as is and recorded in the log; the request goes back for assessment at its gate', ye33: 'Confirm lifting the refusal' });
 
 const DOSSIERS_P = [
   { id: 'd1', ref: 'DEC-2609-01', projet: 'Bascule SAP S/4HANA — vague 1', etat: 'seance',
@@ -2599,7 +2735,7 @@ const DOSSIERS_P = [
     resume: 'La chaîne complète, du déclencheur à la preuve. Promesse tenue, dossier soldé.',
     montant: '1,80 M€', montantCouleur: GREEN, porteur: 'Marc Leroy', age: 'soldé il y a 2 j', declType: 'Contrainte budget',
     declQuand: 'Déclenché le 28/05', declRegle: 'arbitrage demandé par la direction financière — engagé 2026 au-dessus de l’enveloppe de 18,0 M€',
-    declTexte: 'Le portefeuille 2026 demandait 21,3 M€ pour une enveloppe de 18,0 M€. La direction financière a demandé un premier retrait de 1,8 M€, sans toucher aux projets réglementaires ni au cutover SAP.',
+    declTexte: texteD5Ye2('decl'),
     declSource: 'lettre de cadrage budgétaire du 28/05 · portefeuille engagé au 31/05',
     preuves: [{ nom: 'À sortir', valeur: '1,80 M€', couleur: AMBER, note: 'premier retrait demandé sur l’engagé' }, { nom: 'Candidats', valeur: '3 projets', couleur: CYAN, note: 'ni réglementaires, ni sur le chemin critique' }, { nom: 'Valeur', valeur: '5 / 10', couleur: AMBER, note: 'l’intranet est le moins bien noté des trois' }],
     optsCle: null,
@@ -2613,7 +2749,7 @@ const DOSSIERS_P = [
       voix: [['HR', 'Pour'], ['ML', 'Pour'], ['CM', 'Abstention'], ['SB', 'Pour']] },
     promesse: { indic: 'Engagement budgétaire 2026 non consommé', montant: '1,80 M€', date: '31/08/2026', porteur: 'Marc Leroy — PMO', critere: 'Aucun engagement comptable sur la refonte de l’intranet au 31/08, et aucun report de charge masqué sur un autre projet du portefeuille.' },
     preuve: { chiffre: '1,80 M€', contre: 'conforme à la promesse — 100 %', verdict: 'Tenu', couleur: GREEN, barre: '100%',
-      texte: 'Contrôle du 07/09 : zéro engagement comptable sur l’intranet, et le plan de charge ne montre aucun transfert des 11 ETP·mois libérés vers un autre projet. L’engagé 2026 est ramené à 19,5 M€ : il reste 1,5 M€ à trouver pour rentrer dans l’enveloppe.',
+      texte: texteD5Ye2('preuve'),
       relance: null } },
   { id: 'd6', ref: 'DEC-2609-03', projet: 'Mise en conformité NIS2', etat: 'instruire',
     titre: 'Financer la conformité NIS2, ou attendre janvier',
@@ -2766,24 +2902,27 @@ export {
   ROUTE, EVM, SPONSORS_POSSIBLES, CANAUX_POSSIBLES, ENJEUX_POSSIBLES, ORDRES_VALEUR, IMPACTS_POSSIBLES, CHAMPS_DEPOT,
   GROUPES_DEPOT, PORTES, GRILLE_VALEUR, GRILLE_COUT, DEMANDE_DETAIL, CHAMPS_REPRIS, CHAMPS_A_COMPLETER, DEMANDES,
   NOTE_POND, SCENARIOS, BENEFICES, REGLES_BASE, ROLE_PERSONA, DEMANDEUR_MOI, IDENTITES, AUJOURDHUI,
-  CP_POSSIBLES, CHAMPS_BC, GROUPES_BC, TXT, CRIT_AUTO, SAISIE_SEED, BC_SEED, PIECES_SEED,
-  FIL_SEED, DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS, contribDe,
-  perimetreDe, nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR, NIVEAU_COULEUR,
-  NOTIFS_BASE, NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT, DIMENSIONS,
-  COLONNES_MODELE, NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS, METHO_DETECTE,
-  METHO_MIGRATION, LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG, FRAGS2,
-  FRAGS, tr, trad, LEVIER_PROJET, NEUTRE_ECO, arrondi2, fmtMEur, fmtMEurSigne,
-  jourUtcEco, JOUR_DEMO_ECO, ANNEE_DEMO_ECO, joursAvantDemo, ID_COURT_ECO, plurielEn, idsLigneEco, semainesDepuisMois,
-  NATURE_DEMANDE_YCH, projetsCreesDeYch, montantCreeYch, budgetCreeYch, natureCreeYch, aCpCreeYch, etatCreeYch, UNITE_EN_YCH,
-  echeanceEnYch, dureeEnYch, ENVELOPPE, BUDGET, LEVIERS_BUDGET, PID_SIGNAL, RISQUE_SIGNAL, expoRisqueP,
-  mEurP, R1_P, EXPO_R1, TEXTE_R1_P, POSITIONS_P, CYCLES_P, cycleP, RETRO,
-  VERDICT_COULEUR, SEMAINE_COMITE_ARB, nomScenarioArb, listeNomsArb, piedDroitYde, refusTrancherYde, verrouSeanceYde, SEMAINES_MOIS_YDE,
-  chargePlanYde, PROFIL_SURBA_YDE, picChargeYde, DEPART_SURBA_YDE, PIC_SURBA_YDE, TEXTE_SURBA_YDE, SOURCE_SURBA_YDE, DECL_D2_YDE,
-  SOURCE_D2_YDE, TEXTE_SAP_YDE, CONTESTE, REPONSES, R0, razPersonne, miseDeCote, SAISIES_LIBRES,
-  garderSaisies, MOTS_PALETTE, DROIT_EN_XCO, decisionsVisiteYco, CHAPITRES, VIOLET, GRIS_P, FERIES_2026,
-  deNom, auteurSaisieTemps, saisieTempsDe, saisieTempsAvec, MEMBRES_P, SIGNAUX_P, OPTIONS_P, PROJETS_CREES_DEPART,
-  MOTIFS_TYPES_P, RETOURS_P, DELEGATION, TRACE_DELEGATION, TRACE_BROUILLON_SUPPRIME, GARDE_ADMIN, REFUS_DROIT_EN, ETATS_DOSSIER,
-  ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, MONTANT_OK, xinMontant, enDe, XIN_NOTE_MIN, XIN_NOTE_MAX,
-  XIN_DECISIONS, xinFinance, xinReporte, CAPACITES_YDM, BC_EN_YDM, enBcYdm, focusDepotYdm, piedRefusYdm,
-  DOSSIERS_P, ditEN, EN_JOURNEE, porteSeanceYjo, seanceYjo, EN_YJO, DOUTEUSES_EN_YJO,
+  CP_POSSIBLES, CHAMPS_BC, GROUPES_BC, TXT, aUnChiffreYe3, BC_TEXTE_YE3, bcTexteOkYe3, bcTexteFautifYe3,
+  nombreDepotOkYe3, BC_VIDE_YE3, fautesDossierYe3, montantsEcartYe3, depasseFinanceYe3, CRIT_AUTO, SAISIE_SEED, BC_SEED,
+  PIECES_SEED, FIL_SEED, DROIT_ECRAN, NOM_DROIT, POURQUOI_DROIT, PERIMETRE_PERSONA, ACCUEIL_PERSONA, CONTRIBUTEURS,
+  contribDe, perimetreDe, nomMoi, CRA_LIGNES_EXTRA, CRA_MAPPE, CRA_STATUT_INIT, CRA_HISTO_INIT, ETAT_COULEUR,
+  NIVEAU_COULEUR, NOTIFS_BASE, NOTIF_COULEUR, DOUTEUSES, ECRANS_MOBILE, LIGNES_CAPEX, LIGNES_OPEX, BLUEPRINT,
+  DIMENSIONS, COLONNES_MODELE, NIVEAUX_MODELE, SOURCES_PPM, CLIENTS_EX, GABARIT_LAYOUTS, GABARIT_THEME, METHO_FORMATS,
+  METHO_DETECTE, METHO_MIGRATION, LECONS, MISSIONS, LABELS, LABELS_EN, EN, FRAG,
+  FRAGS2, FRAGS, tr, trad, LEVIER_PROJET, NEUTRE_ECO, arrondi2, fmtMEur,
+  fmtMEurSigne, jourUtcEco, JOUR_DEMO_ECO, ANNEE_DEMO_ECO, joursAvantDemo, ID_COURT_ECO, plurielEn, idsLigneEco,
+  semainesDepuisMois, NATURE_DEMANDE_YCH, projetsCreesDeYch, montantCreeYch, budgetCreeYch, natureCreeYch, aCpCreeYch, etatCreeYch,
+  UNITE_EN_YCH, echeanceEnYch, dureeEnYch, etpCreeYe1, moisJalonYe1, routeYe1, mEurFrYe1, ENVELOPPE,
+  BUDGET, LEVIERS_BUDGET, PID_SIGNAL, RISQUE_SIGNAL, expoRisqueP, mEurP, R1_P, EXPO_R1,
+  TEXTE_R1_P, POSITIONS_P, CYCLES_P, cycleP, RETRO, VERDICT_COULEUR, SEMAINE_COMITE_ARB, nomScenarioArb,
+  listeNomsArb, piedDroitYde, refusTrancherYde, verrouSeanceYde, SEMAINES_MOIS_YDE, chargePlanYde, PROFIL_SURBA_YDE, picChargeYde,
+  DEPART_SURBA_YDE, PIC_SURBA_YDE, TEXTE_SURBA_YDE, SOURCE_SURBA_YDE, DECL_D2_YDE, SOURCE_D2_YDE, TEXTE_SAP_YDE, CONTESTE,
+  REPONSES, R0, razPersonne, miseDeCote, SAISIES_LIBRES, garderSaisies, JOUR_YE2, insecYe2,
+  VISITE_JOUR_YE2, SUITES_CONTESTE_EN_YE2, scenarioDecideYe2, sortiParArretYe2, texteD5Ye2, MOTS_PALETTE, DROIT_EN_XCO, decisionsVisiteYco,
+  CHAPITRES, VIOLET, GRIS_P, FERIES_2026, deNom, auteurSaisieTemps, saisieTempsDe, saisieTempsAvec,
+  MEMBRES_P, SIGNAUX_P, OPTIONS_P, PROJETS_CREES_DEPART, MOTIFS_TYPES_P, RETOURS_P, DELEGATION, TRACE_DELEGATION,
+  TRACE_BROUILLON_SUPPRIME, GARDE_ADMIN, REFUS_DROIT_EN, ETATS_DOSSIER, ETAPES_CHAINE, PID_DOSSIER, SOURCE_SIGNAL, MONTANT_OK,
+  xinMontant, enDe, XIN_NOTE_MIN, XIN_NOTE_MAX, XIN_DECISIONS, xinFinance, xinReporte, CAPACITES_YDM,
+  BC_EN_YDM, enBcYdm, focusDepotYdm, piedRefusYdm, DOSSIERS_P, ditEN, EN_JOURNEE, porteSeanceYjo,
+  seanceYjo, EN_YJO, DOUTEUSES_EN_YJO,
 };
