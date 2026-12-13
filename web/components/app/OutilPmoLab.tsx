@@ -4,6 +4,7 @@ import { Component, createRef } from "react";
 import { EDITEUR } from "@/components/editeur";
 import Coquille from "./Coquille";
 import { etatAEnregistrer, envelopper, relire, restaurer, type Magasin } from "./enregistrement";
+import { ACCUEIL_PERSONA, DROIT_ECRAN } from "./moteur/donnees";
 import { Moteur } from "./moteur/moteur";
 import maquette from "./moteur/reglages.json";
 import { liste, type Vals } from "./outils";
@@ -16,6 +17,8 @@ type MoteurOutil = {
   state: { ecran?: string; visActive?: boolean; paletteOuverte?: boolean; langue?: string } & Record<string, unknown>;
   __hote: { redessiner(rappel?: () => void): void } | null;
   renderVals(): Vals;
+  /** Le rôle donné (par défaut, celui de l'état) a-t-il le droit d'ouvrir cet écran ? */
+  autorisePour(ecran: string, persona?: string): boolean;
   componentDidMount(): void;
   componentWillUnmount(): void;
   // écouteurs et minuteries posés par le moteur, retirés en partant
@@ -33,6 +36,32 @@ type MoteurOutil = {
  */
 function etatReel(moteur: MoteurOutil): Record<string, unknown> {
   return moteur.state.visActive && moteur._avantVisite ? moteur._avantVisite : moteur.state;
+}
+
+/**
+ * La navigation à l'arrivée, une fois les données d'une personne reprises (elle n'est pas enregistrée :
+ * voir NAVIGATION dans enregistrement.ts) :
+ *  - l'écran : l'accueil du rôle repris. Le moteur neuf part de « Pilotage du mois », l'accueil du PMO, qu'un
+ *    autre rôle n'a pas forcément le droit de voir. Même choix que le moteur pour une adresse refusée
+ *    (lireURL) : l'accueil du rôle, sinon le premier écran permis, sinon l'écran de refus. Une adresse avec
+ *    ancre garde la priorité : le moteur la relit au montage ;
+ *  - l'assistant d'import : un import déjà fait se rouvre sur son résultat, pas sur le dépôt du fichier.
+ */
+function arrivee(moteur: MoteurOutil): Record<string, unknown> {
+  const s = moteur.state;
+  const persona = String(s.persona);
+  const accueils: Record<string, string> = ACCUEIL_PERSONA;
+  const accueil = accueils[persona] || "journee";
+  let ecran = accueil;
+  if (!moteur.autorisePour(ecran, persona)) {
+    ecran = Object.keys(DROIT_ECRAN).find((k) => moteur.autorisePour(k, persona)) ?? "refus";
+  }
+  return {
+    ecran,
+    // l'écran de refus dit quel droit manque pour l'accueil du rôle
+    ...(ecran === "refus" ? { refus: accueil } : {}),
+    ...(s.importFait === true ? { etapeImport: 4 } : {}),
+  };
 }
 
 type Props = {
@@ -90,7 +119,7 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
     const reglages = etat ? { ...maquette.reglages, visiteAuto: false } : { ...maquette.reglages };
     this.moteur = new Moteur(reglages) as unknown as MoteurOutil;
     this.moteur.__hote = this;
-    const reprise = etat ? restaurer(this.moteur, etat) : "complet";
+    const reprise = etat ? restaurer(this.moteur, etat, () => arrivee(this.moteur)) : "complet";
     if (props.enregistrement !== null && (illisible || reprise !== "complet")) {
       // l'enregistrement n'a pas pu être repris en entier : on en garde une copie avant qu'il soit remplacé
       void props.magasin.ecarter(props.compte, props.enregistrement);
@@ -163,6 +192,8 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
 
   componentDidMount() {
     this.moteur.__hote = this;
+    // le thème enregistré se réapplique : tout le style clair passe par cet attribut, que le moteur ne pose qu'au clic
+    document.body.setAttribute("data-clair", this.moteur.state.clair ? "1" : "0");
     window.addEventListener("pagehide", this.enregistrer);
     document.addEventListener("visibilitychange", this.auMasquage);
     this.moteur.componentDidMount();
@@ -171,14 +202,19 @@ export default class OutilPmoLab extends Component<Props, { version: number }> {
   }
 
   /**
-   * Ce qui est à l'écran : son nom, et pour une fiche projet ou une fiche de demande, laquelle. Passer
-   * d'une fiche à une autre ouvre aussi un nouvel écran. Le projet ou la demande choisis ne comptent
-   * que sur leur fiche : ailleurs, choisir une ligne d'une liste ne doit pas faire remonter la page.
+   * Ce qui est à l'écran : son nom, et pour une fiche projet, une fiche de demande ou une feuille de temps,
+   * laquelle. Passer d'une fiche ou d'une feuille à une autre ouvre aussi un nouvel écran (« ouvrir la feuille »,
+   * en bas du panneau de l'équipe, affiche la feuille en haut de la page). Le projet ou la demande choisis ne
+   * comptent que sur leur fiche : ailleurs, choisir une ligne d'une liste ne doit pas faire remonter la page.
    */
   private ecranAffiche(): string {
     const s = this.moteur.state;
     if (s.ecran === "fiche") return "fiche|" + String(s.fiche);
     if (s.ecran === "demande") return "demande|" + String(s.demande);
+    if (s.ecran === "cra") {
+      const consultee = s.craConsultee as { qui?: unknown } | null | undefined;
+      return "cra|" + String(s.craPersonne ?? "") + "|" + String(consultee?.qui ?? "");
+    }
     return String(s.ecran);
   }
 

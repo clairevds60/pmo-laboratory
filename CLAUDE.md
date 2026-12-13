@@ -116,7 +116,9 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   accès de démonstration, `web/app/connexion/FormulaireConnexion.tsx`) : l'état du moteur (tout ce que l'utilisatrice change
   par-dessus la démonstration) est enregistré une demi-seconde après chaque modification, et
   quand on quitte la page, sauf ce qui relève de la navigation (liste `NAVIGATION` : écran,
-  panneaux, filtres, visite guidée). Il est remis en place à l'ouverture suivante ; quelqu'un
+  panneaux, filtres, visite guidée). Il est remis en place à l'ouverture suivante, sur l'écran
+  d'accueil du rôle repris (fonction `arrivee` de `OutilPmoLab`, qui déduit aussi de l'état
+  repris ce que la navigation doit montrer, par exemple un import déjà fait) ; quelqu'un
   qui revient ne voit plus la visite guidée démarrer seule. Rangement : le navigateur
   (`localStorage`, clé `pmolab.donnees.v1.<identifiant>`), rien n'est envoyé. Un enregistrement
   illisible, d'un autre format, ou qui empêche l'écran de se calculer, est mis de côté
@@ -132,7 +134,9 @@ corrections vont directement sur le site). Un script convertit la maquette en co
   Une nouvelle clé d'état venue d'une maquette est enregistrée d'office : si elle ne relève que
   de l'affichage, l'ajouter à `NAVIGATION`. Règle : les brouillons et ce qui est validé sont
   gardés ; un panneau ouvert, une sélection, un message d'erreur ou une case en cours de frappe
-  (pas encore validée) ne le sont pas. Une clé dont la valeur change de forme (liste devenue
+  (pas encore validée) ne le sont pas. Avant de ranger une case de frappe en `NAVIGATION`,
+  vérifier dans le moteur que la valeur validée est copiée ailleurs : sinon (cas de
+  `ficheSaisie`), la clé est gardée. Une clé dont la valeur change de forme (liste devenue
   objet…) est laissée de côté à la reprise ; si son sens change, monter `FORMAT`.
 - **Tests de bout en bout** : gardés hors du dépôt, sur le poste de Claire (`.claude/banc/`,
   banc Playwright, et `.claude/workflows/e2e-pmo-lab.js`, parcours confiés à des agents, dont

@@ -83,7 +83,7 @@ const NAVIGATION = new Set([
   "q", "paletteQ", "etatFiltre", "tri", "sens", "critFiltre", "porte", "cyFiltre",
   // panneaux, fenêtres et confirmations ouverts
   "paletteOuverte", "journalOuvert", "notifsOuvert", "reglagesOuverts", "exportOuvert", "exportPret", "pemOuvert",
-  "sources", "challOuvert", "explicationsManuel", "recu", "conflit", "message", "cyOuvert", "cyDossier", "cyStation",
+  "sources", "challOuvert", "craRenvoi", "recu", "conflit", "message", "cyOuvert", "cyDossier", "cyStation", "cyAutre",
   "porteEnCours", "porteIssue", "porteMotif", "engIssue", "engMotif",
   // visite guidée
   "visActive", "visChap", "visEtape", "visPause", "visChoix",
@@ -92,8 +92,9 @@ const NAVIGATION = new Set([
   // sélection dans la palette, adresse non reconnue, raccourci affiché (déduit du poste à chaque ouverture)
   "paletteSel", "lienInconnu", "raccourciPalette",
   // cases en cours de frappe, pas encore validées, et messages d'erreur de saisie
-  // (les brouillons, eux, sont gardés : messagesBrouillons, engagementBrouillons, depBrouillon…)
-  "ficheOuverte", "ficheSaisie", "ficheErreur", "planSaisie", "rafSaisie", "saisieErreur", "saisieAuteur",
+  // (les brouillons, eux, sont gardés : messagesBrouillons, engagementBrouillons, depBrouillon… ; ficheSaisie aussi,
+  // car la maquette y range le texte validé d'un champ de fiche projet et la réponse à un challenge)
+  "ficheOuverte", "ficheErreur", "planSaisie", "rafSaisie", "saisieErreur", "saisieAuteur",
   "seuilsSaisie", "seuilsErreur",
 ]);
 
@@ -156,8 +157,14 @@ type MoteurRestaurable = { state: Record<string, unknown>; renderVals(): unknown
  *    abîmé) et ont été laissées de côté, le reste est repris ;
  *  - « refuse » : l'écran ne se calculait plus avec ces données ; le moteur repart de la démonstration.
  * Dans les deux derniers cas, l'appelant met l'enregistrement d'origine de côté (Magasin.ecarter).
+ * `arrivee` donne ce que la navigation, qui n'est pas enregistrée, doit valoir une fois les données reprises
+ * (l'écran d'accueil du rôle repris…) : calculée sur l'état repris, elle est vérifiée avec lui.
  */
-export function restaurer(moteur: MoteurRestaurable, etat: Record<string, unknown>): "complet" | "partiel" | "refuse" {
+export function restaurer(
+  moteur: MoteurRestaurable,
+  etat: Record<string, unknown>,
+  arrivee?: () => Record<string, unknown>,
+): "complet" | "partiel" | "refuse" {
   const depart = moteur.state;
   const repris: Record<string, unknown> = {};
   let laisses = 0;
@@ -168,6 +175,7 @@ export function restaurer(moteur: MoteurRestaurable, etat: Record<string, unknow
   }
   moteur.state = { ...depart, ...repris };
   try {
+    if (arrivee) moteur.state = { ...moteur.state, ...arrivee() };
     moteur.renderVals();
   } catch (erreur) {
     console.error("PMO Lab : les données enregistrées ne permettent plus d'afficher l'outil ; retour à la démonstration", erreur);
